@@ -1,16 +1,121 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minhas eletivas | AlunoTec</title><link rel="icon" href="../assets/icons/icone.png">
-  <link rel="stylesheet" href="../shared/management.css"><link rel="stylesheet" href="../shared/responsive-shell.css">
-  <link rel="stylesheet" href="../shared/banner.css"><link rel="stylesheet" href="../shared/app-extra.css">
-  <link rel="stylesheet" href="area.css">
-  <script src="../shared/access.js" defer></script><script src="../shared/teacher-service-config.js" defer></script>
-  <script src="../shared/teacher-service.js" defer></script><script src="../shared/app-shell.js" defer></script>
-  <script src="../shared/banner.js" defer></script><script src="area.js" defer></script>
-</head><body data-app-page="teacher"><main class="management-main">
-  <div class="management-heading"><h1>Minhas eletivas</h1><div class="lead">Consulte as turmas autorizadas para o semestre selecionado.</div></div>
-  <section class="management-card" id="teacherPortalGuard"><h2 id="portalGuardTitle">Verificando acesso</h2><p id="portalGuardText">Aguarde a confirmação da sessão.</p><a href="../index.html" class="management-button secondary">Voltar à entrada</a></section>
-  <section class="management-card" id="teacherPortal" hidden><div class="portal-heading"><div><h2 id="portalName"></h2><p id="portalSubject"></p></div><label>Semestre<select id="portalSemester"><option value="1">1º semestre</option><option value="2">2º semestre</option></select></label></div><p id="portalYear"></p><div id="portalClasses" class="portal-classes"></div><p id="portalFeedback" role="status"></p></section>
-  <section class="management-card" id="portalRoster" hidden><div class="portal-heading"><h2 id="portalClassTitle"></h2><button type="button" class="management-button secondary" id="closePortalRoster">Fechar lista</button></div><p id="portalClassInfo"></p><ol id="portalStudentList"></ol></section>
-</main></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eletivas do professor | AlunoTec</title>
+    <link rel="icon" href="../assets/icons/icone.png">
+    <link rel="stylesheet" href="../shared/management.css">
+    <link rel="stylesheet" href="../shared/responsive-shell.css">
+    <link rel="stylesheet" href="../shared/banner.css">
+    <link rel="stylesheet" href="../shared/app-extra.css">
+    <link rel="stylesheet" href="../shared/calendar.css">
+    <link rel="stylesheet" href="../shared/select.css">
+    <link rel="stylesheet" href="area.css">
+    <script src="../shared/access.js" defer></script>
+    <script src="../shared/teacher-service-config.js" defer></script>
+    <script src="../shared/teacher-service.js" defer></script>
+    <script src="../shared/attendance-core.js" defer></script>
+    <script src="../shared/app-shell.js" defer></script>
+    <script src="../shared/banner.js" defer></script>
+    <script src="../shared/calendar.js" defer></script>
+    <script src="../shared/select.js" defer></script>
+    <script src="records.js" defer></script>
+    <script src="area.js" defer></script>
+  </head>
+  <body data-app-page="teacher">
+    <!-- Os botões de chamada reutilizam os mesmos símbolos da Frequência. -->
+    <svg class="portal-symbols" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    </svg>
+    <main class="management-main">
+      <div class="management-heading">
+        <h1>Eletivas</h1>
+        <div class="lead">Gerencie suas turmas de eletivas, registre frequência, diário, notas e consulte os relatórios.</div>
+      </div>
+      <section class="management-card" id="teacherPortalGuard" aria-live="polite">
+        <h2 id="portalGuardTitle">Verificando acesso</h2>
+        <p id="portalGuardText">Aguarde a confirmação da sessão.</p>
+        <a href="../index.html" class="management-button secondary">Voltar à entrada</a>
+      </section>
+      <div id="teacherPortal" hidden>
+        <section class="portal-metrics" aria-label="Indicadores das minhas eletivas">
+          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-users"/></svg></span><div><small>Turmas vinculadas</small><strong id="portalClassCount">0</strong></div></article>
+          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-capelo"/></svg></span><div><small>Alunos no total</small><strong id="portalStudentCount">0</strong></div></article>
+          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-calendar"/></svg></span><div><small>Bimestre atual</small><strong id="portalBimesterMetric">—</strong></div></article>
+          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-book"/></svg></span><div><small>Disciplina / Matéria</small><strong id="portalSubjectMetric">—</strong></div></article>
+        </section>
+        <section class="management-card" aria-labelledby="portalListTitle">
+          <div class="portal-heading">
+            <div><h2 id="portalListTitle"><svg class="at-icon" aria-hidden="true"><use href="#at-icon-capelo"/></svg>Minhas Eletivas</h2><p id="portalName"></p></div>
+            <div class="portal-periods">
+              <label for="portalSemester">Atribuição semestral<select id="portalSemester"><option value="1">1º semestre</option><option value="2">2º semestre</option></select></label>
+              <label for="portalBimester">Período dos registros<select id="portalBimester"><option value="1">1º bimestre</option><option value="2">2º bimestre</option><option value="3">3º bimestre</option><option value="4">4º bimestre</option></select></label>
+            </div>
+          </div>
+          <p id="portalYear" class="portal-muted"></p>
+          <div id="portalClasses" class="portal-classes"></div>
+          <p id="portalFeedback" class="portal-feedback" role="status"></p>
+        </section>
+        <section class="management-card portal-workspace" id="portalWorkspace" aria-labelledby="portalClassTitle" hidden>
+          <div class="portal-heading">
+            <div><h2 id="portalClassTitle" tabindex="-1"></h2><p id="portalClassInfo"></p></div>
+            <button type="button" class="management-button secondary" id="closePortalWorkspace">Voltar às minhas eletivas</button>
+          </div>
+          <div id="portalTabs" class="portal-tabs" role="tablist" aria-label="Registros da eletiva">
+            <button type="button" role="tab" data-portal-tab="attendance" aria-controls="portalAttendancePanel">Frequência</button>
+            <button type="button" role="tab" data-portal-tab="diary" aria-controls="portalDiaryPanel">Diário</button>
+            <button type="button" role="tab" data-portal-tab="grades" aria-controls="portalGradesPanel">Notas</button>
+            <button type="button" role="tab" data-portal-tab="reports" aria-controls="portalReportsPanel">Relatórios</button>
+          </div>
+          <p id="portalWorkspaceMessage" class="portal-feedback" role="status"></p>
+          <div id="portalAttendancePanel" role="tabpanel" hidden>
+            <div class="portal-toolbar">
+              <label for="portalAttendanceDate">Data da aula<input id="portalAttendanceDate" type="date" required></label>
+              <label for="portalAttendanceShift">Turno<select id="portalAttendanceShift"><option value="">Todos</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></label>
+              <button id="portalMarkAll" type="button" class="management-button secondary">Preencher o restante como presente</button>
+              <button id="portalSaveAttendance" type="button" class="management-button">Salvar chamada</button>
+            </div>
+            <p id="portalAttendanceNotice" class="portal-muted"></p>
+            <div class="portal-table-wrap"><table><thead><tr><th>Nº</th><th>Aluno</th><th>Turma de origem</th><th>Status</th></tr></thead><tbody id="portalAttendanceRows"></tbody></table></div>
+            <h3>Chamadas anteriores do bimestre</h3>
+            <div id="portalAttendanceHistory" class="portal-history"></div>
+          </div>
+          <div id="portalDiaryPanel" role="tabpanel" hidden>
+            <div class="portal-heading"><h3>Diário de Classe</h3><button id="portalNewDiary" type="button" class="management-button secondary">Novo registro</button></div>
+            <form id="portalDiaryForm">
+              <fieldset id="portalDiaryFields" class="portal-form-grid">
+                <label>Eletiva<input id="portalDiaryElective" type="text" readonly></label>
+                <label>Turma<input id="portalDiaryClass" type="text" readonly></label>
+                <label for="portalDiaryDate">Data da aula<input id="portalDiaryDate" type="date" required></label>
+                <label>Bimestre<input id="portalDiaryBimester" type="text" readonly></label>
+                <label class="portal-wide">Conteúdo trabalhado<textarea id="portalDiaryContent" rows="3" maxlength="20000" required></textarea></label>
+                <label class="portal-wide">Descrição das atividades realizadas<textarea id="portalDiaryActivities" rows="4" maxlength="20000" required></textarea></label>
+                <label class="portal-wide">Observações<textarea id="portalDiaryObservations" rows="3" maxlength="20000"></textarea></label>
+                <label class="portal-wide portal-signature">Assinatura do professor<input id="portalDiarySignature" type="text" maxlength="160" required><small>Seu nome ficará associado ao registro e à identificação autenticada.</small></label>
+              </fieldset>
+              <div class="portal-form-actions"><button id="portalSaveDiary" type="submit" class="management-button">Salvar diário</button></div>
+            </form>
+            <h3>Registros deste bimestre</h3>
+            <div id="portalDiaryList" class="portal-history"></div>
+          </div>
+          <div id="portalGradesPanel" role="tabpanel" hidden>
+            <div class="portal-toolbar"><label for="portalGradeDate">Data dos lançamentos alterados<input id="portalGradeDate" type="date" required></label><button id="portalSaveGrades" type="button" class="management-button">Salvar notas</button></div>
+            <p class="portal-muted">Notas de 0 a 10. Apenas os alunos alterados serão enviados para o bimestre selecionado.</p>
+            <div class="portal-table-wrap"><table><thead><tr><th>Aluno</th><th>Nota da avaliação</th><th>Nota bimestral</th><th>Observações</th><th>Data do lançamento</th></tr></thead><tbody id="portalGradeRows"></tbody></table></div>
+          </div>
+          <div id="portalReportsPanel" role="tabpanel" hidden>
+            <h3>Relatório do bimestre</h3>
+            <div id="portalReportInfo" class="portal-report-info"></div>
+            <h3>Frequência dos alunos</h3>
+            <div class="portal-table-wrap"><table><thead><tr><th>Aluno</th><th>Presenças</th><th>Faltas</th><th>Justificadas</th><th>Frequência</th></tr></thead><tbody id="portalReportAttendance"></tbody></table></div>
+            <h3>Diário de Classe</h3><div id="portalReportDiary" class="portal-history"></div>
+            <h3>Notas lançadas</h3><div id="portalReportGrades" class="portal-history"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

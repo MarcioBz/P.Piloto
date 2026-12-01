@@ -1,45 +1,57 @@
 {
-  "baseline": "P.Piloto-main(3).zip — AlunoTec enviado pelo usuário em 27/11/2026",
+  "baseline": "P.Piloto-main(3).zip — projeto atual enviado pelo usuário",
+  "baseline_sha256": "61ca597bc4eb8cfc9450b872b36ca883ea50061354e9e3a19455df30c2ede55b",
   "files": {
     "CALENDARIOS-E-REALIDADES.md": "6a1cb5c7907d4815654790d0a65370e77f010da71096929562447b7442c5cf30",
     "DADOS-POR-ANO.md": "e647230eaff69ddf4161ac66edf2b6e22770f152ca76c9320d8d2f55c31941f2",
     "GUIA-EDICAO.md": "7eea887958e7a83aece0ecf4a6528d67ad19da8752615c56a82ea13ac1021c9b",
     "INICIAR.bat": "9fee2b2451a85ea0ce6d1e0ac48b99189c219015c051f9d2108edb80809cb7d1",
+    "README.md": "28f3f0345b62639fa1a6f483c0f501b0c39800e3c171cb83fc65a328fb97dc11",
     "RELATORIOS-TIMBRADOS.md": "e16e8d0bebfbdfdc5c61268e9e47870d42a3d1fdf0c9cfa81830a057fe16f0e2",
     "TURMAS-POR-SERIE.md": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc",
     "admin/dashboard.css": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
+    "admin/dashboard.html": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
     "admin/dashboard.js": "8a5bb0e03f27dc52092325b8f7ef223c6bc6dbca2873963348203e8fe8738e5a",
     "aluno/aluno.css": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
+    "aluno/aluno.html": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
     "aluno/aluno.js": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
     "assets/icons/icone.png": "ecd79121b9cf7665747f3568e3349000921e5bb632021cd62785c168f051829c",
     "assets/images/dashboard-sala.png": "483490c60bf40b7cf70d858c3664f02f8e202cdd99219a60d8fbb1256819a050",
     "assets/images/logo-alunotec.png": "bb4cdb792175dc4ce8fcd4698d60983de49a42c1fecef8b0c8138f4248a595f0",
     "assets/images/logo-alunotec1.png": "101342be94fe9daca5611762e9f8385a48d87e6140593a983f86950b100be490",
+    "config/backup.html": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
+    "config/backup.js": "c32ac183f6d3c5630a9e69a4bbe711c02bc2bc280c780deab2037e979561e189",
     "config/config-local.js": "6f8aff7edc6af66eef2b0ba59faf6dc0b06d4ad321a66def21c17dd8f63b2452",
+    "config/config.html": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
     "config/config.js": "61297b4deab031a5014a21bbf87fd29df3d055d7f56b8dcdecde5a090f120d58",
     "config/teachers.css": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
     "config/teachers.js": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
+    "database/enrollment-schema.sql": "60a3cba39b55c2b40a1ffcab6f9855af029ad3686e77980d68814b3973ab4dc9",
     "docs/AJUSTES-VISUAIS.md": "673a67734bffd3d452a9b098952dd7c1b7f0d34a8d76f1a52cb47521a5a6d231",
     "docs/ARQUITETURA-PROFESSORES.md": "9871969dd64a8e9ed9a849a95f8492ca8a507889c66386188dec645a6a9fa0d9",
     "docs/ARQUIVOS-ALTERADOS.md": "932be7bab6a6e1a78b642180855c0804e7be1532a66366f14a4d6b7ab3a69d5e",
     "docs/ARQUIVOS-PROFESSORES.md": "b5f70b32a8d7f032f2d18eb7d3490b79250c4af98ec8fccc7bc95eb5dda37bf0",
     "docs/AUTENTICACAO-PROFESSORES.md": "ae95673b8cbcb37fcdadb73686f0b3ae77f3727301e93190ebd8eb611bc7a79e",
+    "docs/CAMPOS-MATRICULA.csv": "207d88d9d7f6c36668adf3ed6ff1dd5d9cdb6780119168e70d22f7fbd6f1b562",
+    "docs/CARTOES-PADRONIZADOS.md": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
+    "docs/CONTRATOS_DE_DADOS.md": "e88d85a78c1dcbc39a02d789decca83e93f92e623f80443ff9501c8db252abc9",
+    "docs/MATRICULA-API.md": "c08e45119aa4993f2ef5e1f800eb8d49f0bfe8f0236825d5b27c005aa7e3704e",
+    "docs/MATRICULA-ARQUIVOS.md": "fe1b366d55d8b0e81ab4d5eaed2ad1c0293cb002ccc67468870af75f5a26268c",
+    "docs/MATRICULA-IMPLEMENTACAO.md": "e0169b64a3107266551642df4e1a703bc50e2fc09bba3ad71d7ba92ada71c80e",
+    "docs/MATRICULA-TESTES.md": "68bbef3f5551d608f333238be9c92901a0d466cfb4ca7c182de91456c60ec953",
     "docs/REVISAO_TECNICA.md": "879f822436c34c7ef7d623827bb9d6c9310c3e53f01eae233b340b27f0f3b5a7",
     "eletivas/eletivas.css": "36f3de8b9d669760bb69803d8117e80ea0204432c5dc524d665e4ec39afb1092",
     "eletivas/eletivas.html": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
     "eletivas/eletivas.js": "92bd7599414d48d83134cd8d32822e72b208fa8dfd6e6f6cab93968f9850b65d",
     "frequencia/frequencia.css": "36979f22212eac8582b90b8046388f4083e1e02dbff422fb88534e6700184ffa",
-    "frequencia/frequencia.js": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
-    "index.html": "5eb6ab0905411a7e943df5573d486d240a14def75f4c37499aab84c76ddb6660",
     "inst/inst.html": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
     "inst/inst.js": "80f48fd96cd9a045f833e6f4043e129cdb5fdf150505d474a059acfe5944a0fc",
-    "login/login.css": "c0011a3108eb66a68060d015d64ec3f60f69a244fccf3655aa032eae8b103668",
-    "login/login.js": "9a1da4e6dda6a42cfca8cc67a71cf8a8354a63be2856784b4adf28b281f9d447",
-    "login/teacher-login.css": "70a4d184b3cf728fa35e7164ccd7d3c10d8cbdd0a161a56e9e7f97a470e06ab9",
-    "login/teacher-login.js": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb",
-    "professores/area.css": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
-    "professores/area.html": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
-    "professores/area.js": "76ccc68f8802e3008e0745572fde2bdc80f212b8b756a8ae4c229ee49fcebb29",
+    "matricula/fields.js": "2127aec38d7dbfe25fa74154b6c21a4b81eb0b03d5d81f5a3b7d1e5f4388cd24",
+    "matricula/matricula.css": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
+    "matricula/matricula.html": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
+    "matricula/matricula.js": "a1ec06c5a35fd501c82d8f79df7cb8d38bc185932e4812856f613b2a172b401c",
+    "matricula/print.css": "e971ea8b581cb3f040abe9d982b8ea168cd7bb352be29e5a5cb5d5542f9c7571",
+    "matricula/print.js": "be2fbdfa9881f1c30875f231e7fd90ee57adaed07e7195807279e6504a675d89",
     "relat/relat.css": "c0712a5ab99b5f9d75993f7b60b824bb9888c982d362cdec895dd63e1c232863",
     "relat/relat.html": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
     "relat/relat.js": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
@@ -47,12 +59,16 @@
     "servidor-local.py": "bf27705300c871592483be2e40a3956a99281e847baff036cd162d926adf0cbd",
     "shared/access.js": "1c2da8801c9eb6645f84cfa9304f9f5e6cf44b0204796617470b0b6e8a211db6",
     "shared/app-extra.css": "ebd21f84eeea16089deaaba182ba12919ef193cf79a57b93f0197be9b8f39baf",
-    "shared/app-shell.js": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
     "shared/banner.css": "337338d27e1afdfd595e387a8402ba39ff0eccfb893d4e3f3262d07e76c4c7ee",
     "shared/banner.js": "6753c0006da14a61780eb71616a200607680d321ceaad343870ee951dff476cb",
     "shared/calendar.css": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
     "shared/calendar.js": "b4564f416f0565716680a9b5c957820914d520125074fc023cd3c0fd9b602057",
     "shared/class-groups.css": "926ead2d5498b2be645806b208605c225bcff13967bcb5aee508adae39af9838",
+    "shared/enrollment-picker.css": "dd7ff5bae2d4329e9e5b7cd53661cb1877e62b0687eea2e9f18b2ae4322b4986",
+    "shared/enrollment-picker.js": "7401acb45c965abb6f15bc3bae3315e3fa3f99a292b29de0b7c672a9804e3b8c",
+    "shared/enrollment-service-config.js": "46cba35cf1cfa2c72da89e123068589fb54cfc2f492298d5aca5f1e997236f21",
+    "shared/enrollment-service.js": "e1c2c6f349a569b77cac1a2d1cc489dcd0044344f17d4d47144c45d5264113a2",
+    "shared/enrollment-store.js": "a8a37a26c0fdbf2110309eb9603d7bbfc0a5d0c911767bcb0c4ddac5b1168269",
     "shared/management.css": "6e7c6810de061578830c2d6a9a12fa36c13accd8c76ea44c58701f2e64be69d4",
     "shared/profile.css": "e7e4b6c5184f230e9875fe78019646557dcb6f5229f2641eb7fe6667334c61f0",
     "shared/profile.js": "6919b6c3c3725af667beaf03d5f75f653ccb2b2c32e86dfe577e5377e461a1fa",
@@ -60,11 +76,55 @@
     "shared/select.css": "2d86232b063426cc8aba4cd17aa0ef9257958b1f9816e43d5ad89c13e2ef6ff0",
     "shared/select.js": "2c5de83f9d1b32d1d88ecbbf19f7d6e989f6df655418ec4a50dcc54ca2161c80",
     "shared/student-links.css": "d22e9c9433f8c418c8b0de10b9146d419ec09f0d105d155c748d6732be8d1766",
+    "shared/summary-cards.css": "c7d9f8b39835233629a2b0fde7c5cf47eeb1796fe91fd7d8a9710870a4db75ef",
     "shared/teacher-service-config.js": "8bbae825417d8411a0e77a0af5fdd6a0c15e624bd47808f748f2355af1a21f88",
-    "shared/teacher-service.js": "18715de15bd7a1cb674a0f402b35423649a23bfd1e086af3f890e77b951e55c4",
     "shared/teachers-store.js": "e3c6e1fdc4957ce33d2d51d936fce7cb54d162abbc443ef3338008d3d33a44cc",
     "shared/utils.js": "9f0311abea0834968e46952d3d9ca79b9faf31c618d59d857e578dac8a4d672a",
+    "tests/enrollment.cjs": "96263c2e4b40700500eb985ab5fb4d93d02cf9868cf4f0923a06043947ac0cfb",
+    "turmas/index.html": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
+    "turmas/script.js": "1c27c5ce7057483f5694f579283bf9003fa298bbf391563a64a657258d1fbaeb",
     "turmas/style.css": "37965032130bbe30e97be7201bae5341eee4749c196b02ed377f59cf4557dc68"
+  },
+  "teacherElectivesChanges": {
+    "frequencia/frequencia.html": {
+      "previous_sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
+      "sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
+      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas."
+    },
+    "frequencia/frequencia.js": {
+      "previous_sha256": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
+      "sha256": "2f77a4f023c774b6fcab7202726bbfc72644b38626993a57d69b6816bba1c6d3",
+      "reason": "Reutiliza a chamada e conecta o agente à mesma fonte autorizada, preservando o modo local."
+    },
+    "professores/area.html": {
+      "previous_sha256": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
+      "sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
+      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor."
+    },
+    "professores/area.css": {
+      "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
+      "sha256": "d19113ae5625cf9da7b8a4dce16936f7ad876e8f1667e318029053a917737b11",
+      "reason": "Estiliza somente o conteúdo da área do professor com o padrão verde existente."
+    },
+    "professores/area.js": {
+      "previous_sha256": "76ccc68f8802e3008e0745572fde2bdc80f212b8b756a8ae4c229ee49fcebb29",
+      "sha256": "e3af72dd2a77f281aa8b24754d50421c935b2e0d9baabca8f7f4d82692f1ddf0",
+      "reason": "Implementa os fluxos autorizados de frequência, diário, notas e relatórios."
+    },
+    "shared/teacher-service.js": {
+      "previous_sha256": "18715de15bd7a1cb674a0f402b35423649a23bfd1e086af3f890e77b951e55c4",
+      "sha256": "6095b6c5074ff0dc8ae9259a7b5b5ca1c273fe1564a2f411a0010f0293a0ab4e",
+      "reason": "Amplia o adaptador HTTP existente para os registros do professor e frequência compartilhada."
+    },
+    "tests/verify-files.py": {
+      "previous_sha256": "e8fd1286fca8b27a5d8aa418e17ce8ee311d921722e4f72e730332f7aab20c59",
+      "sha256": "0cf6317bb5d078e5f5712e2905bcd3482f068bb51ff5e71db535ef15233a8386",
+      "reason": "Confere também os IDs estáticos da área de eletivas do professor."
+    }
+  },
+  "scopeValidationChanges": {
+    "tests/preserved-files.json": "Registra a versão atual enviada pelo usuário e a preservação dos arquivos fora do escopo.",
+    "tests/scope.py": "Confere a base atual recebida e a lista explícita de alterações autorizadas."
   },
   "enrollmentCSS": {
     "bytes": 10204,
@@ -75,26 +135,73 @@
     "end": "    /* ==========================================================\n       EXPORTAR CSV",
     "sha256": "5eaea1c677335adb3245a49b7609c32ea4901e28d40b171fb9faeb79cb11f195"
   },
-  "visualCardChanges": {
-    "aluno/aluno.html": {
-      "previous_sha256": "588b55157622b3c5146620570fe2ab08b1f412942cfcc223918f349d08f48891",
-      "sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
-      "reason": "Padronização dos cartões solicitada pelo usuário em 27/11/2026."
+  "consolidation": {
+    "base": "AlunoTec-Eletivas-Professor.zip",
+    "base_sha256": "42e3e3de8e40ff7f5961e7bb632af1dbbda22eb4760786b3fd5ac95693aede40",
+    "restored_from": "AlunoTec-Icone-Matricula.zip (versão 8)",
+    "restored_from_sha256": "aeaba36402158b3f7c613a60a80a6de48f499bcb70fcce6c458d9fbedc65a240",
+    "reason": "Reúne o login aprovado, o encaixe no notebook, recuperação de senha e símbolo da Matrícula com a entrega de Eletivas."
+  },
+  "loginViewChanges": {
+    "index.html": {
+      "sha256": "2d58f50bd07943adf37159bd5434fb009ff7cc140c465cbdd5205304e9e4e35c",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "previous_sha256": "5eb6ab0905411a7e943df5573d486d240a14def75f4c37499aab84c76ddb6660"
     },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "00ca51233ad31f90017edab62601229b0f6083cef00ae42dcff7939e126bbb6a",
-      "sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
-      "reason": "Padronização dos cartões solicitada pelo usuário em 27/11/2026."
+    "login/login.css": {
+      "sha256": "1bc69ef3c96bd8d6f995833883e5362d3e510b688132decb9243a1f06afab137",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "previous_sha256": "c0011a3108eb66a68060d015d64ec3f60f69a244fccf3655aa032eae8b103668"
     },
-    "admin/dashboard.html": {
-      "previous_sha256": "2e66f04efd01478735c3ff206c35741d089600c8b43c2e81e1fe6a243a522734",
-      "sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
-      "reason": "Padronização dos cartões solicitada pelo usuário em 27/11/2026."
+    "login/login.js": {
+      "sha256": "cdab475d8c7dc3e656908159db85348e60e246cb74d85be194674e83aee4c1a6",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "previous_sha256": "9a1da4e6dda6a42cfca8cc67a71cf8a8354a63be2856784b4adf28b281f9d447"
     },
-    "config/config.html": {
-      "previous_sha256": "7c6930d51e14a587d0d605eee328acbaaabadf07e5de29bdd8d885bfb3868025",
-      "sha256": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
-      "reason": "Padronização dos cartões solicitada pelo usuário em 27/11/2026."
+    "login/teacher-login.css": {
+      "sha256": "8fe6c64fefe1da6cd721d033bc4aea8bdbe4d50f607346774ce2832e03f560de",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "previous_sha256": "70a4d184b3cf728fa35e7164ccd7d3c10d8cbdd0a161a56e9e7f97a470e06ab9"
+    },
+    "login/teacher-login.js": {
+      "sha256": "fc1aede1353ed9a8df437e8b09fe629b72dbf9e5ec5446e5737b98121b8e69db",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "previous_sha256": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb"
+    },
+    "login/fit.js": {
+      "sha256": "3d61bc5b338f4778ec96512d239a73bb56318eb1351e0554a5ed5e1f18e837b1",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "login/recovery.css": {
+      "sha256": "ebbb1f17d38a46ce7955ebc174bd1ee1c663d0d796d1456a6ee4203a77563c06",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "login/recovery.js": {
+      "sha256": "71c2780bc0af156de973f669bfd019a03681d20e8b3471a4a3ec80ea2e2e248b",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "docs/LOGIN-REFERENCIA.md": {
+      "sha256": "b7cebf32462854de58026823a9c71f5ef44cd2be9da20e9f4aadf0f78671173a",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "docs/RECUPERACAO-SENHA.md": {
+      "sha256": "7fe4eca6197f2273973d0240e795c13688129b3aa3911a0f57033ef79ae3b392",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "tests/login.cjs": {
+      "sha256": "a1bd6bfdbc28fcaefefea0914a93b1152cb4ce6dd457f5a60c2e33214df7f442",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    },
+    "tests/login-fit.cjs": {
+      "sha256": "f5a9a47b2584aeb422de13743bb1d80e9dc0cc9537907a3162657726f061ef05",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+    }
+  },
+  "navigationIconChanges": {
+    "shared/app-shell.js": {
+      "previous_sha256": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
+      "sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
+      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar."
     }
   }
 }

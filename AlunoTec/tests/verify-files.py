@@ -38,11 +38,11 @@ for path in ROOT.rglob('*.html'):
         destination = path.parent / value.split('?')[0].split('#')[0]
         if not destination.is_file():
             errors.append(f'{path.relative_to(ROOT)}: arquivo ausente {value}')
-    if path.name == 'matricula.html':
+    if path.name == 'matricula.html' or path.relative_to(ROOT).as_posix() == 'professores/area.html':
         source = path.with_suffix('.js').read_text(encoding='utf-8')
         used = set(re.findall(r'\$\("([A-Za-z][A-Za-z0-9-]+)"\)', source))
         for name in sorted(used - set(page.ids)):
-            errors.append(f'Matrícula usa um ID estático ausente: {name}')
+            errors.append(f'{path.relative_to(ROOT)} usa um ID estático ausente: {name}')
 
 for path in ROOT.rglob('*.css'):
     for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)', path.read_text(encoding='utf-8')):

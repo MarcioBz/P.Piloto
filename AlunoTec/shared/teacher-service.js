@@ -7,6 +7,9 @@
   const managerRoles = new Set(["ADMINISTRADOR", "ADMIN", "SUPER_ADMIN", "SECRETARIA", "ADMINISTRATIVO"]);
   const normalizeRole = role => String(role || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const canManage = session => session?.authenticated === true && managerRoles.has(normalizeRole(session.role));
+  const attendanceRoles = new Set([...managerRoles, "AGENTE_EDUCACIONAL"]);
+  const canRecordAttendance = session => session?.authenticated === true && attendanceRoles.has(normalizeRole(session.role));
+  const query = values => "?" + new URLSearchParams(Object.entries(values).filter(([, value]) => value != null && value !== "").map(([key, value]) => [key, String(value)]));
   async function request(path, options = {}) {
     if (!enabled) throw new Error("O acesso dos professores ainda depende da configuração do serviço de autenticação da escola.");
     const base = new URL(config.basePath || "/api/alunotec", location.origin);
@@ -17,7 +20,11 @@
       const response = await fetch(base.href.replace(/\/$/, "") + path, { ...options, credentials: "same-origin", cache: "no-store", signal: controller.signal,
         headers: { "Content-Type": "application/json", ...(csrf ? { "X-CSRF-Token": csrf } : {}), ...options.headers } });
       const payload = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(payload?.message || (response.status === 401 ? "Sua sessão expirou. Entre novamente." : response.status === 403 ? "Seu perfil não tem permissão para esta operação." : "O serviço de professores não está disponível."));
+      if (!response.ok) {
+        const error = new Error(payload?.message || (response.status === 401 ? "Sua sessão expirou. Entre novamente." : response.status === 403 ? "Seu perfil não tem permissão para esta operação." : "O serviço de professores não está disponível."));
+        error.status = response.status;
+        throw error;
+      }
       if (!payload || typeof payload !== "object") throw new Error("Resposta inválida do serviço de professores.");
       return payload;
     } finally { clearTimeout(timeout); }
@@ -28,7 +35,7 @@
     return result;
   }
   const api = {
-    enabled, canManage, session,
+    enabled, canManage, canRecordAttendance, session,
     async login(code) {
       if (!/^\d{5}$/.test(String(code))) throw new Error("Informe o código individual com exatamente 5 dígitos.");
       await request("/teacher/login", { method: "POST", body: JSON.stringify({ code }) });
@@ -42,7 +49,13 @@
     status: (id, status) => request(`/teachers/${encodeURIComponent(id)}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
     remove: id => request(`/teachers/${encodeURIComponent(id)}`, { method: "DELETE", body: "{}" }),
     classes: (year, semester) => request(`/teacher/classes?year=${encodeURIComponent(year)}&semester=${encodeURIComponent(semester)}`),
-    roster: (id, year, semester) => request(`/teacher/classes/${encodeURIComponent(id)}?year=${encodeURIComponent(year)}&semester=${encodeURIComponent(semester)}`)
+    roster: (id, year, semester) => request(`/teacher/classes/${encodeURIComponent(id)}?year=${encodeURIComponent(year)}&semester=${encodeURIComponent(semester)}`),
+    // Professor e agente usam o mesmo recurso canônico de frequência.
+    attendance: scope => request("/attendance" + query(scope)),
+    recordAttendance: payload => request("/attendance", { method: "POST", body: JSON.stringify(payload) }),
+    workbook: (id, scope) => request(`/teacher/classes/${encodeURIComponent(id)}/workbook` + query(scope)),
+    saveDiary: (id, payload) => request(`/teacher/classes/${encodeURIComponent(id)}/diary`, { method: "POST", body: JSON.stringify(payload) }),
+    saveGrades: (id, payload) => request(`/teacher/classes/${encodeURIComponent(id)}/grades`, { method: "POST", body: JSON.stringify(payload) })
   };
   window.AlunoTecTeacherService = Object.freeze(api);
   window.AlunoTecAuth = Object.freeze({ ...window.AlunoTecAuth, teacherLogin: api.login });

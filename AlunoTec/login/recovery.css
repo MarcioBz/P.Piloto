@@ -1,0 +1,91 @@
+/* Recuperação de senha: reutiliza o pop-up e os controles visuais do login. */
+.recovery-dialog {
+  width: min(500px, calc(100vw - 32px));
+}
+
+.recovery-description {
+  margin: 12px 0 22px;
+  color: #627269;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recovery-availability {
+  margin: 0 0 20px;
+  padding: 12px;
+  border: 1px solid #dce9df;
+  border-radius: 11px;
+  background: #f4faf5;
+  color: #55735e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.recovery-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #355243;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recovery-dialog .input-container {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.recovery-dialog .input-container input {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+#recoveryCode {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 7px;
+}
+
+.recovery-dialog .primary-button {
+  padding-right: 15px;
+  padding-left: 15px;
+  font-size: 16px;
+}
+
+.recovery-sent {
+  margin: 0 0 18px;
+  color: #53705b;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.recovery-back {
+  display: block;
+  margin: 13px auto 0;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #008530;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recovery-success {
+  color: #356447;
+}
+
+.recovery-success strong {
+  font-size: 18px;
+}
+
+.recovery-success p {
+  margin: 12px 0 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recovery-error {
+  margin-top: 16px;
+  margin-bottom: 0;
+}

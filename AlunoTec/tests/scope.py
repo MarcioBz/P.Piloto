@@ -18,15 +18,19 @@ def digest(content):
 
 for name, expected in manifest['files'].items():
     assert digest((ROOT / name).read_bytes()) == expected, f'Arquivo alterado fora do escopo: {name}'
-print(f"PASS {len(manifest['files'])} arquivos originais preservados, incluindo os scripts de Professores.")
+print(f"PASS {len(manifest['files'])} arquivos originais preservados, incluindo o gerenciamento administrativo de Professores e as demais abas.")
 
-# A padronização visual posterior foi solicitada expressamente pelo usuário.
-# Mantém o hash anterior como registro e verifica o conteúdo revisado da entrega.
-visual_updates = manifest.get('visualCardChanges', {})
-for name, update in visual_updates.items():
-    assert digest((ROOT / name).read_bytes()) == update['sha256'], f'Alteração visual não revisada: {name}'
-if visual_updates:
-    print(f'PASS {len(visual_updates)} páginas com a padronização visual autorizada conferidas.')
+# Verifica separadamente as mudanças de Eletivas e as restaurações aprovadas.
+for group, label in [
+    ('teacherElectivesChanges', 'Eletivas'),
+    ('loginViewChanges', 'login restaurado'),
+    ('navigationIconChanges', 'símbolo da Matrícula'),
+]:
+    updates = manifest.get(group, {})
+    for name, update in updates.items():
+        assert digest((ROOT / name).read_bytes()) == update['sha256'], f'Alteração de {label} não revisada: {name}'
+    if updates:
+        print(f'PASS {len(updates)} arquivos de {label} conferidos.')
 
 css = (ROOT / 'matricula/matricula.css').read_bytes()
 base = manifest['enrollmentCSS']

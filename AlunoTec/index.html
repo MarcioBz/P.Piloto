@@ -16,17 +16,21 @@
 
     <title>AlunoTec | Sistema de Frequência Escolar</title>
 
-    <link rel="stylesheet" href="login/login.css" />
+    <link rel="icon" type="image/png" href="assets/icons/icone.png" />
     <script src="shared/access.js" defer></script>
     <script src="shared/teacher-service-config.js" defer></script>
     <script src="shared/teacher-service.js" defer></script>
     <script src="login/login.js" defer></script>
     <script src="login/teacher-login.js" defer></script>
+    <script src="login/recovery.js" defer></script>
+    <script src="login/fit.js" defer></script>
     <link rel="stylesheet" href="login/teacher-login.css">
-      <link rel="stylesheet" href="shared/app-extra.css">
+    <link rel="stylesheet" href="shared/app-extra.css">
+    <link rel="stylesheet" href="login/login.css?v=20261130-fit" />
+    <link rel="stylesheet" href="login/recovery.css" />
   </head>
 
-  <body>
+  <body class="login-view">
     <!-- =====================================================
          BIBLIOTECA DE ÍCONES
          Símbolos SVG reutilizados nos botões, formulários e mensagens da tela.
@@ -99,6 +103,11 @@
         <path d="M8 10h2m4 0h2" />
       </symbol>
 
+      <symbol id="icon-cap" viewBox="0 0 24 24">
+        <path d="m2 9 10-5 10 5-10 5Z" />
+        <path d="M6 11v5c3 3 9 3 12 0v-5M22 9v7" />
+      </symbol>
+
       <symbol id="icon-close" viewBox="0 0 24 24">
         <path d="M6 6 18 18M18 6 6 18" />
       </symbol>
@@ -109,301 +118,450 @@
          Divide a apresentação do produto e a área de autenticação.
     ===================================================== -->
 
-    <main class="login-page">
-      <!-- =====================================================
-           APRESENTAÇÃO DO SISTEMA
-           Coluna com a marca, a descrição do AlunoTec e seus benefícios.
-      ===================================================== -->
+    <div class="login-viewport" id="loginViewport">
+      <main class="login-page">
+        <!-- =====================================================
+             APRESENTAÇÃO DO SISTEMA
+             Coluna com a marca, a descrição do AlunoTec e seus benefícios.
+        ===================================================== -->
 
-      <section class="presentation" aria-label="Conheça o AlunoTec">
-        <div class="presentation-content">
-          <img
-            class="brand-logo"
-            src="assets/images/logo-alunotec.png"
-            alt="AlunoTec — Sistema de Frequência Escolar"
-          />
+        <section class="presentation" aria-label="Conheça o AlunoTec">
+          <div class="presentation-content">
+            <img
+              class="brand-logo"
+              src="assets/images/logo-alunotec.png"
+              alt="AlunoTec — Sistema de Frequência Escolar"
+            />
 
-          <div class="presentation-text">
-            <h1>
-              Mais<br />
-              <span>presença</span><br />
-              para um futuro<br />
-              com mais<br />
-              <span>oportunidades.</span>
-            </h1>
+            <div class="presentation-text">
+              <h1>
+                Mais<br />
+                <span>presença</span><br />
+                para um futuro<br />
+                com mais<br />
+                <span>oportunidades.</span>
+              </h1>
 
-            <div class="green-line" aria-hidden="true"></div>
+              <div class="green-line" aria-hidden="true"></div>
 
-            <p>
-              Registro de frequência de forma simples, organizada e em tempo
-              real, contribuindo para a permanência e o sucesso dos alunos.
-            </p>
+              <p>
+                Registro de frequência de forma simples, organizada e em tempo
+                real, contribuindo para a permanência e o sucesso dos alunos.
+              </p>
+            </div>
+
+            <!-- =====================================================
+                 BENEFÍCIOS
+                 Lista os recursos oferecidos pelo sistema nesta página.
+            ===================================================== -->
+
+            <ul class="benefits">
+              <li>
+                <span class="benefit-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-calendar" />
+                  </svg>
+                </span>
+
+                <strong>
+                  Registro<br />
+                  de frequência
+                </strong>
+              </li>
+
+              <li>
+                <span class="benefit-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-users" />
+                  </svg>
+                </span>
+
+                <strong>
+                  Acompanhamento<br />
+                  de alunos
+                </strong>
+              </li>
+
+              <li>
+                <span class="benefit-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-chart" />
+                  </svg>
+                </span>
+
+                <strong>
+                  Relatórios<br />
+                  em tempo real
+                </strong>
+              </li>
+
+              <li>
+                <span class="benefit-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-shield" />
+                  </svg>
+                </span>
+
+                <strong>
+                  Mais permanência,<br />
+                  mais aprendizagem
+                </strong>
+              </li>
+            </ul>
+
+            <footer class="presentation-footer">
+              <span class="footer-line" aria-hidden="true"></span>
+
+              <span> © <span data-current-year></span> AlunoTec. Todos os direitos reservados. </span>
+            </footer>
           </div>
+        </section>
 
-          <!-- =====================================================
-               BENEFÍCIOS
-               Lista os recursos oferecidos pelo sistema nesta página.
-          ===================================================== -->
+        <!-- =====================================================
+             LADO DIREITO
+             Área com o formulário principal e as opções alternativas de acesso.
+        ===================================================== -->
 
-          <ul class="benefits">
-            <li>
-              <span class="benefit-icon">
+        <section class="login-section" aria-labelledby="login-title">
+          <div class="login-card">
+            <!-- =====================================================
+                 CABEÇALHO DE ACESSO
+                 Marca e título exibidos acima dos controles de login.
+            ===================================================== -->
+
+            <header class="login-header">
+              <div class="title-line" aria-hidden="true"></div>
+
+              <h2 id="login-title">Bem-vindo ao</h2>
+
+              <div class="login-brand" aria-label="AlunoTec">
+                Aluno<span>Tec</span>
+              </div>
+
+              <p>Acesse sua conta para continuar.</p>
+            </header>
+
+            <!-- =====================================================
+                 STATUS DE CONEXÃO
+                 Mostra o estado de acesso à internet informado por login.js.
+            ===================================================== -->
+
+            <div
+              id="connectionStatus"
+              class="connection-status"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="status-dot" aria-hidden="true"></span>
+
+              <span id="connectionText"> Verificando conexão… </span>
+            </div>
+
+            <!-- =====================================================
+                 FORMULÁRIO DO ADMINISTRADOR
+                 E-mail, senha, opção de lembrar acesso e envio do login.
+            ===================================================== -->
+
+            <form id="loginForm">
+              <div class="field">
+                <label class="sr-only" for="email"> E-mail </label>
+
+                <div class="input-container">
+                  <svg class="icon input-icon" aria-hidden="true">
+                    <use href="#icon-user" />
+                  </svg>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="E-mail"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="sr-only" for="password"> Senha </label>
+
+                <div class="input-container">
+                  <svg class="icon input-icon" aria-hidden="true">
+                    <use href="#icon-lock" />
+                  </svg>
+
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Senha"
+                    autocomplete="current-password"
+                    required
+                  />
+
+                  <button
+                    id="togglePassword"
+                    class="toggle-password"
+                    type="button"
+                    aria-label="Mostrar senha"
+                    aria-controls="password"
+                    aria-pressed="false"
+                  >
+                    <svg class="icon" aria-hidden="true">
+                      <use id="eyeIcon" href="#icon-eye" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="login-options">
+                <label class="remember">
+                  <input id="remember" name="remember" type="checkbox" />
+
+                  <span> Lembrar de mim </span>
+                </label>
+
+                <button id="forgotPassword" class="forgot" type="button" aria-haspopup="dialog" aria-controls="passwordRecoveryDialog" aria-expanded="false">
+                  Esqueci minha senha?
+                </button>
+              </div>
+
+              <p id="loginMessage" class="message" role="alert" hidden></p>
+
+              <button id="loginButton" class="primary-button" type="submit">
+                <span id="loginButtonText">Entrar no AlunoTec</span>
+
                 <svg class="icon" aria-hidden="true">
-                  <use href="#icon-calendar" />
+                  <use href="#icon-arrow" />
                 </svg>
-              </span>
+              </button>
+            </form>
 
-              <strong>
-                Registro<br />
-                de frequência
-              </strong>
-            </li>
+            <!-- =====================================================
+                 DIVISOR DE FORMAS DE ACESSO
+                 Separa o login principal das opções institucional e convidado.
+            ===================================================== -->
 
-            <li>
-              <span class="benefit-icon">
+            <div class="divider" aria-hidden="true">
+              <span>OU</span>
+            </div>
+
+            <!-- Reutiliza os acessos existentes, com a organização da referência. -->
+            <div class="alternative-access">
+              <button
+                id="institutionalLogin"
+                class="institutional-button"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="institutionalModal"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-building" />
+                </svg>
+                <span>Institucional</span>
+              </button>
+
+              <button
+                id="teacherLoginOpen"
+                class="institutional-button"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="teacherLoginDialog"
+                aria-expanded="false"
+              >
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-cap" />
+                </svg>
+                <span>Professor</span>
+              </button>
+
+              <button
+                id="guestLogin"
+                class="institutional-button guest-button"
+                type="button"
+                title="Entrar para visualizar os dados neste dispositivo"
+              >
                 <svg class="icon" aria-hidden="true">
                   <use href="#icon-users" />
                 </svg>
-              </span>
-
-              <strong>
-                Acompanhamento<br />
-                de alunos
-              </strong>
-            </li>
-
-            <li>
-              <span class="benefit-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-chart" />
-                </svg>
-              </span>
-
-              <strong>
-                Relatórios<br />
-                em tempo real
-              </strong>
-            </li>
-
-            <li>
-              <span class="benefit-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-shield" />
-                </svg>
-              </span>
-
-              <strong>
-                Mais permanência,<br />
-                mais aprendizagem
-              </strong>
-            </li>
-          </ul>
-
-          <footer class="presentation-footer">
-            <span class="footer-line" aria-hidden="true"></span>
-
-            <span> © <span data-current-year></span> AlunoTec. Todos os direitos reservados. </span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           LADO DIREITO
-           Área com o formulário principal e as opções alternativas de acesso.
-      ===================================================== -->
-
-      <section class="login-section" aria-labelledby="login-title">
-        <div class="login-card">
-          <!-- =====================================================
-               CABEÇALHO DE ACESSO
-               Marca e título exibidos acima dos controles de login.
-          ===================================================== -->
-
-          <header class="login-header">
-            <div class="title-line" aria-hidden="true"></div>
-
-            <h2 id="login-title">Bem-vindo ao</h2>
-
-            <div class="login-brand" aria-label="AlunoTec">
-              Aluno<span>Tec</span>
-            </div>
-
-            <p>Acesse sua conta para continuar.</p>
-          </header>
-
-          <!-- =====================================================
-               STATUS DE CONEXÃO
-               Mostra o estado de acesso à internet informado por login.js.
-          ===================================================== -->
-
-          <div
-            id="connectionStatus"
-            class="connection-status"
-            role="status"
-            aria-live="polite"
-          >
-            <span class="status-dot" aria-hidden="true"></span>
-
-            <span id="connectionText"> Verificando conexão… </span>
-          </div>
-
-          <!-- =====================================================
-               FORMULÁRIO DO ADMINISTRADOR
-               E-mail, senha, opção de lembrar acesso e envio do login.
-          ===================================================== -->
-
-          <form id="loginForm">
-            <div class="field">
-              <label class="sr-only" for="email"> E-mail </label>
-
-              <div class="input-container">
-                <svg class="icon input-icon" aria-hidden="true">
-                  <use href="#icon-user" />
-                </svg>
-
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="E-mail"
-                  autocomplete="username"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="sr-only" for="password"> Senha </label>
-
-              <div class="input-container">
-                <svg class="icon input-icon" aria-hidden="true">
-                  <use href="#icon-lock" />
-                </svg>
-
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="Senha"
-                  autocomplete="current-password"
-                  required
-                />
-
-                <button
-                  id="togglePassword"
-                  class="toggle-password"
-                  type="button"
-                  aria-label="Mostrar senha"
-                  aria-controls="password"
-                  aria-pressed="false"
-                >
-                  <svg class="icon" aria-hidden="true">
-                    <use id="eyeIcon" href="#icon-eye" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="login-options">
-              <label class="remember">
-                <input id="remember" name="remember" type="checkbox" />
-
-                <span> Lembrar de mim </span>
-              </label>
-
-              <button id="forgotPassword" class="forgot" type="button">
-                Esqueci minha senha?
+                <span>Convidado</span>
               </button>
             </div>
 
-            <p id="loginMessage" class="message" role="alert" hidden></p>
+            <!-- Mantém disponível a entrada local enquanto as contas não estão conectadas. -->
+            <div class="at-local-access">
+              <button type="button" id="localLogin">Usar neste dispositivo</button>
+              <p id="localAccessNotice" hidden>Contas online ainda não configuradas.</p>
+            </div>
 
-            <button id="loginButton" class="primary-button" type="submit">
-              <span id="loginButtonText"> ENTRAR </span>
+            <!-- =====================================================
+                 RODAPÉ DO LOGIN
+                 Informações de identificação e direitos da página de entrada.
+            ===================================================== -->
 
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-arrow" />
-              </svg>
-            </button>
-          </form>
+            <footer class="login-footer">
+              AlunoTec
 
-          <!-- =====================================================
-               DIVISOR DE FORMAS DE ACESSO
-               Separa o login principal das opções institucional e convidado.
-          ===================================================== -->
+              <span>•</span>
 
-          <details class="teacher-login-access">
-            <summary>Acesso do professor</summary>
-            <form id="teacherLoginForm">
-              <label for="teacherLoginCode">Código individual de 5 dígitos</label>
-              <div class="teacher-login-row"><input id="teacherLoginCode" type="password" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" autocomplete="off" required placeholder="•••••"><button type="submit" id="teacherLoginSubmit">Entrar como professor</button></div>
-              <p id="teacherLoginNotice"></p><p id="teacherLoginError" role="alert" hidden></p>
-            </form>
-          </details>
+              Gestão de Frequência Escolar
 
-          <div class="at-local-access">
-            <p id="localAccessNotice" hidden>Use o sistema neste dispositivo. As contas online dependem da configuração do servidor.</p>
-            <button type="button" id="localLogin">Usar neste dispositivo</button>
+              <span>•</span>
+
+              <span data-current-year></span>
+            </footer>
           </div>
-          <div class="divider">
-            <span>OU</span>
-          </div>
+        </section>
+      </main>
+    </div>
 
-          <!-- =====================================================
-               ACESSO INSTITUCIONAL
-               Abre o modal de autenticação com código INEP e senha.
-          ===================================================== -->
+    <!-- Recuperação por e-mail: o código e a troca de senha são validados pelo serviço. -->
+    <dialog
+      id="passwordRecoveryDialog"
+      class="teacher-login-dialog recovery-dialog"
+      aria-labelledby="passwordRecoveryTitle"
+      aria-describedby="passwordRecoveryDescription"
+    >
+      <button
+        id="closePasswordRecovery"
+        class="access-modal-close"
+        type="button"
+        aria-label="Fechar recuperação de senha"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+      </button>
+      <span class="teacher-login-icon" aria-hidden="true">
+        <svg class="icon"><use href="#icon-lock" /></svg>
+      </span>
+      <h2 id="passwordRecoveryTitle">Esqueci minha senha</h2>
+      <p id="passwordRecoveryDescription" class="recovery-description">Informe o e-mail da sua conta para receber um código de recuperação.</p>
+      <p id="passwordRecoveryAvailability" class="recovery-availability" role="status" hidden></p>
 
-          <button
-            id="institutionalLogin"
-            class="institutional-button"
-            type="button"
-          >
-            <svg class="icon" aria-hidden="true">
-              <use href="#icon-building" />
-            </svg>
+      <form id="requestRecoveryForm">
+        <label class="recovery-field" for="recoveryEmail">
+          <span>E-mail da conta</span>
+          <span class="input-container">
+            <svg class="icon input-icon" aria-hidden="true"><use href="#icon-user" /></svg>
+            <input
+              id="recoveryEmail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="seu@email.com"
+              maxlength="254"
+              required
+            >
+          </span>
+        </label>
+        <button id="requestRecoveryCode" class="primary-button" type="submit">Enviar código por e-mail</button>
+      </form>
 
-            <span> Conta institucional </span>
-          </button>
+      <form id="resetPasswordForm" hidden>
+        <p id="recoverySentNotice" class="recovery-sent" role="status"></p>
+        <label class="recovery-field" for="recoveryCode">
+          <span>Código recebido por e-mail</span>
+          <span class="input-container">
+            <input
+              id="recoveryCode"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              minlength="6"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              required
+            >
+          </span>
+        </label>
+        <label class="recovery-field" for="recoveryNewPassword">
+          <span>Nova senha</span>
+          <span class="input-container">
+            <input
+              id="recoveryNewPassword"
+              name="newPassword"
+              type="password"
+              minlength="8"
+              maxlength="256"
+              autocomplete="new-password"
+              placeholder="Pelo menos 8 caracteres"
+              required
+            >
+          </span>
+        </label>
+        <label class="recovery-field" for="recoveryConfirmPassword">
+          <span>Confirmar nova senha</span>
+          <span class="input-container">
+            <input
+              id="recoveryConfirmPassword"
+              name="confirmPassword"
+              type="password"
+              minlength="8"
+              maxlength="256"
+              autocomplete="new-password"
+              required
+            >
+          </span>
+        </label>
+        <button id="saveRecoveryPassword" class="primary-button" type="submit">Salvar nova senha</button>
+        <button id="changeRecoveryEmail" class="recovery-back" type="button">Voltar e solicitar outro código</button>
+      </form>
 
-          <!-- =====================================================
-               ACESSO DE CONVIDADO
-               Botão para abrir a área com permissão somente de visualização.
-          ===================================================== -->
-
-          <button
-            id="guestLogin"
-            class="institutional-button guest-button"
-            type="button"
-          >
-            <svg class="icon" aria-hidden="true">
-              <use href="#icon-guest" />
-            </svg>
-
-            <span> Visualizar neste dispositivo </span>
-          </button>
-
-          <!-- =====================================================
-               RODAPÉ DO LOGIN
-               Informações de identificação e direitos da página de entrada.
-          ===================================================== -->
-
-          <footer class="login-footer">
-            AlunoTec
-
-            <span>•</span>
-
-            Gestão de Frequência Escolar
-
-            <span>•</span>
-
-            <span data-current-year></span>
-          </footer>
-        </div>
+      <section id="passwordRecoverySuccess" class="recovery-success" role="status" hidden>
+        <strong>Senha atualizada</strong>
+        <p>Entre novamente com sua nova senha.</p>
+        <button id="returnFromRecovery" class="primary-button" type="button">Voltar ao login</button>
       </section>
-    </main>
+      <p id="passwordRecoveryError" class="message recovery-error" role="alert" hidden></p>
+    </dialog>
+
+    <!-- O mesmo formulário de professor abre em um pop-up nativo. -->
+    <dialog
+      id="teacherLoginDialog"
+      class="teacher-login-dialog"
+      aria-labelledby="teacherLoginTitle"
+      aria-describedby="teacherLoginNotice"
+    >
+      <button
+        id="teacherLoginClose"
+        class="access-modal-close"
+        type="button"
+        aria-label="Fechar acesso do professor"
+      >
+        <svg class="icon" aria-hidden="true">
+          <use href="#icon-close" />
+        </svg>
+      </button>
+      <span class="teacher-login-icon" aria-hidden="true">
+        <svg class="icon"><use href="#icon-cap" /></svg>
+      </span>
+      <h2 id="teacherLoginTitle">Acesso do professor</h2>
+      <p class="teacher-login-intro">Entre com o código fornecido pela secretaria.</p>
+      <form id="teacherLoginForm">
+        <label for="teacherLoginCode">Código individual de 5 dígitos</label>
+        <div class="teacher-login-row">
+          <input
+            id="teacherLoginCode"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{5}"
+            minlength="5"
+            maxlength="5"
+            autocomplete="off"
+            required
+            placeholder="•••••"
+          >
+          <button type="submit" id="teacherLoginSubmit">Entrar</button>
+        </div>
+        <p id="teacherLoginNotice"></p>
+        <p id="teacherLoginError" role="alert" hidden></p>
+      </form>
+    </dialog>
 
     <!-- =====================================================
          MODAL - CONTA INSTITUCIONAL

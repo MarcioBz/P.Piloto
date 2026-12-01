@@ -86,6 +86,18 @@
   );
 
   let busy = false;
+  let previousButtonStates = new Map();
+  const idleLoginText = "Entrar no AlunoTec";
+
+  // O acesso compartilhado mantém os bloqueios das contas ainda não configuradas.
+  // Apenas o rótulo visual é atualizado para o texto da referência.
+  document.addEventListener("DOMContentLoaded", () => {
+    loginButtonText.textContent = idleLoginText;
+    if (loginButton.disabled) {
+      loginButton.title = "As contas online ainda não estão configuradas.";
+      institutionalButton.title = "O acesso institucional aguarda a configuração das contas.";
+    }
+  });
 
   /* ==========================================================
      SUPER ADMIN
@@ -151,16 +163,25 @@
   ========================================================== */
 
   function setBusy(value) {
+    const buttons = [
+      loginButton,
+      institutionalButton,
+      guestButton,
+      forgotButton,
+    ];
+
+    // Uma tentativa do convidado não deve reativar contas indisponíveis.
+    if (value) {
+      previousButtonStates = new Map(
+        buttons.map(button => [button, button.disabled])
+      );
+    }
+
+    for (const button of buttons) {
+      button.disabled = value || previousButtonStates.get(button) || false;
+    }
+
     busy = value;
-
-    loginButton.disabled = value;
-
-    institutionalButton.disabled = value;
-
-    guestButton.disabled = value;
-
-    forgotButton.disabled = value;
-
     form.setAttribute("aria-busy", String(value));
   }
 
@@ -251,7 +272,7 @@
           requestedRole: "SUPER_ADMIN",
         });
       } finally {
-        loginButtonText.textContent = "ENTRAR";
+        loginButtonText.textContent = idleLoginText;
       }
     });
   });
@@ -438,15 +459,7 @@
      Apresenta a orientação para recuperação da senha quando o usuário solicita ajuda.
   ========================================================== */
 
-  forgotButton.addEventListener("click", () => {
-    runAction(async () => {
-      const forgotPassword = getAuthMethod("forgotPassword");
-
-      await forgotPassword({
-        email: email.value.trim().toLowerCase(),
-      });
-    });
-  });
+  // A janela de recuperação e o envio do código ficam em recovery.js.
 
   /* ==========================================================
      LIMPAR ERROS

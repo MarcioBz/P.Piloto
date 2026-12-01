@@ -21,6 +21,12 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const attendanceCore = window.AlunoTecAttendance;
+  const attendanceSync = window.AlunoTecAttendanceSync;
+  let saving = false;
+  let syncing = false;
+  let loadedCall = null;
+  let loadedCallKey = "";
   let classes = [],
     classType = "base",
     roster = [],
@@ -313,13 +319,11 @@
       classSchoolYear(c) === localStorage.getItem(KEYS.year));
   }
   function callId(classId, date, shift) {
-    return `${localStorage.getItem(KEYS.year)}|${classId}|${date}|${shift || "Todos"}`;
+    return attendanceCore.key({ year: localStorage.getItem(KEYS.year), classId, date, shift });
   }
 
   function isAttendanceDate(value, year = localStorage.getItem(KEYS.year)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value)) || value.slice(0, 4) !== String(year)) return false;
-    const parsed = new Date(`${value}T12:00:00`);
-    return !Number.isNaN(parsed.getTime()) && isoDate(parsed) === value;
+    return attendanceCore.validDate(value, year);
   }
   function attendanceDateForYear(year) {
     year = String(year);
@@ -411,6 +415,11 @@
     const savedCall = classItem && validDate
       ? calls()[callId(classItem.id, date, $("shiftSelect").value)]
       : null;
+    const key = classItem && validDate ? callId(classItem.id, date, $("shiftSelect").value) : "";
+    if (!Object.keys(draft).length || key !== loadedCallKey) {
+      loadedCall = savedCall ? attendanceCore.clone(savedCall) : null;
+      loadedCallKey = key;
+    }
     const previousDraft = draft;
 
     roster = validDate ? getRoster(classItem, date) : [];
@@ -479,13 +488,7 @@
   }
 
   function statusButton(studentId, status, label, current, locked = "") {
-    const icon =
-      status === "presente"
-        ? "i-check"
-        : status === "ausente"
-          ? "i-x"
-          : "i-file";
-    return `<button type="button" class="status-button ${current === status ? "selected" : ""}" data-status="${status}" data-student="${esc(studentId)}" ${locked}><svg><use href="#${icon}"></use></svg>${label}</button>`;
+    return attendanceCore.statusButton(studentId, status, label, current, locked);
   }
 
   /* ==========================================================
@@ -495,11 +498,7 @@
   function updateStats() {
     const statuses = roster.map((student) => draft[student.id]?.status);
     const total = roster.length;
-    const present = statuses.filter((value) => value === "presente").length;
-    const absent = statuses.filter((value) => value === "ausente").length;
-    const justified = statuses.filter(
-      (value) => value === "justificado",
-    ).length;
+    const { present, absent, justified } = attendanceCore.summary(statuses.map(status => ({ status })));
     $("totalCount").textContent = total;
     $("presentCount").textContent = present;
     $("absentCount").textContent = absent;
@@ -739,7 +738,7 @@
      CALENDÁRIO
      Seleciona o período, navega entre meses e apresenta os dias com registros.
   ========================================================== */
-  function fillFutureCertificateDays(
+  async function fillFutureCertificateDays(
     studentId,
     startDate,
     numberOfDays,
@@ -758,6 +757,7 @@
       (item) => String(item.id) === String(studentId),
     );
     const callsData = calls();
+    const before = attendanceCore.clone(callsData);
     const shift = $("shiftSelect").value || "Todos";
     let filled = 0;
 
@@ -809,7 +809,7 @@
       filled++;
     }
 
-    if (filled) write(KEYS.attendance, callsData);
+    if (filled) await persistCalls(before, callsData);
     return filled;
   }
 
@@ -880,99 +880,103 @@
      EDIÇÃO E GRAVAÇÃO
      Salva alterações por estudante e persiste a chamada do dia selecionado.
   ========================================================== */
-  function saveStudentEdit(studentId) {
+  // O modo local mantém o armazenamento original. Com a integração ativada,
+  // Eletivas só atualiza o cache depois da confirmação da mesma API do professor.
+  async function persistCalls(previous, next) {
+    if (saving) throw new Error("Aguarde o salvamento em andamento.");
+    saving = true;
+    const main = document.querySelector(".main-area");
+    if (main) main.inert = true;
+    try {
+      return await attendanceSync.commit(previous, next);
+    } finally {
+      saving = false;
+      if (main) main.inert = false;
+    }
+  }
+
+  function editSnapshot(key) {
+    const previous = calls();
+    if (key === loadedCallKey) {
+      if (loadedCall) previous[key] = attendanceCore.clone(loadedCall);
+      else delete previous[key];
+    }
+    return previous;
+  }
+
+  async function saveStudentEdit(studentId) {
+    if (saving) return;
     const classItem = selectedClass();
     if (!classItem) return;
     if (!isAttendanceDate($("attendanceDate").value)) return toast("Escolha uma data válida do ano letivo selecionado.");
-    const key = callId(
-      classItem.id,
-      $("attendanceDate").value,
-      $("shiftSelect").value,
-    );
-    const data = calls();
+    const key = callId(classItem.id, $("attendanceDate").value, $("shiftSelect").value);
+    const before = editSnapshot(key);
+    const data = attendanceCore.clone(before);
     const call = data[key];
     if (!call?.students?.[studentId]) return;
-
     call.students[studentId] = {
       ...call.students[studentId],
       ...draft[studentId],
       updatedAt: new Date().toISOString(),
     };
+    call.id = key;
+    call.year = classSchoolYear(classItem);
     call.updatedAt = new Date().toISOString();
     call.type = classItem.type;
-    data[key] = call;
-    write(KEYS.attendance, data);
-    addActivity(
-      `Frequência de ${call.students[studentId].studentName || "aluno"} corrigida em ${classItem.name}, ${dateBR(call.date)}.`,
-    );
-    editingRows.delete(studentId);
-    dirtyRows.delete(studentId);
-    draft = {};
-    refreshAlerts();
-    render();
-    toast("Alteração da frequência salva.");
-    window.dispatchEvent(
-      new CustomEvent("alunotec:frequency-updated", {
+    try {
+      await persistCalls(before, data);
+      addActivity(`Frequência de ${call.students[studentId].studentName || "aluno"} corrigida em ${classItem.name}, ${dateBR(call.date)}.`);
+      editingRows.delete(studentId);
+      dirtyRows.delete(studentId);
+      draft = {};
+      refreshAlerts();
+      render();
+      toast("Alteração da frequência salva.");
+      window.dispatchEvent(new CustomEvent("alunotec:frequency-updated", {
         detail: { date: call.date, classId: classItem.id },
-      }),
-    );
+      }));
+    } catch (error) {
+      toast(error.message);
+    }
   }
 
-  function saveCall() {
+  async function saveCall() {
+    if (saving) return;
     const classItem = selectedClass();
     if (!classItem) return toast("Selecione uma turma.");
     if (!isAttendanceDate($("attendanceDate").value)) return toast("Escolha uma data válida do ano letivo selecionado.");
-    if (!roster.length) return toast("Não há alunos para registrar.");
-    if (roster.some((student) => !draft[student.id]?.status))
-      return toast("Marque a frequência de todos os alunos antes de salvar.");
-
-    const data = calls();
-    const key = callId(
-      classItem.id,
-      $("attendanceDate").value,
-      $("shiftSelect").value,
-    );
-    data[key] = {
-      id: key,
-      year: classSchoolYear(classItem),
-      classId: classItem.id,
-      className: classItem.name,
-      type: classItem.type,
-      date: $("attendanceDate").value,
-      shift: $("shiftSelect").value || "Todos",
-      updatedAt: new Date().toISOString(),
-      students: Object.fromEntries(
-        roster.map((student) => [
-          student.id,
-          {
-            ...draft[student.id],
-            studentId: student.id,
-            originStudentId: student.originStudentId || student.id,
-            studentName: student.name,
-            originClassId: student.originClassId,
-            originClassName: student.originClassName,
-            currentClassId: classItem.id,
-            currentClassName: classItem.name,
-          },
-        ]),
-      ),
-    };
-    write(KEYS.attendance, data);
-    editingRows.clear();
-    dirtyRows.clear();
-    draft = {};
-    addActivity(
-      `Chamada registrada em ${classItem.name}, ${dateBR($("attendanceDate").value)}.`,
-    );
-    refreshAlerts();
-    render();
-    $("savedStatus").hidden = false;
-    toast("Chamada salva neste dispositivo.");
-    window.dispatchEvent(
-      new CustomEvent("alunotec:frequency-updated", {
-        detail: { date: $("attendanceDate").value, classId: classItem.id },
-      }),
-    );
+    const date = $("attendanceDate").value;
+    const shift = $("shiftSelect").value;
+    const key = callId(classItem.id, date, shift);
+    const before = editSnapshot(key);
+    const data = attendanceCore.clone(before);
+    try {
+      data[key] = attendanceCore.createCall({
+        year: classSchoolYear(classItem),
+        classId: classItem.id,
+        className: classItem.name,
+        type: classItem.type,
+        date,
+        shift,
+        previous: before[key],
+        roster,
+        draft,
+      });
+      await persistCalls(before, data);
+      editingRows.clear();
+      dirtyRows.clear();
+      draft = {};
+      addActivity(`Chamada registrada em ${classItem.name}, ${dateBR(date)}.`);
+      refreshAlerts();
+      render();
+      $("savedStatus").hidden = false;
+      toast(classItem.type === "electives" && attendanceSync.remote ? "Chamada salva na fonte compartilhada." : "Chamada salva neste dispositivo.");
+      window.dispatchEvent(new CustomEvent("alunotec:frequency-updated", {
+        detail: { date, classId: classItem.id },
+      }));
+    } catch (error) {
+      toast(error.message);
+    }
   }
 
   /* ==========================================================
@@ -1143,12 +1147,18 @@
       updatedAt: new Date().toISOString(),
     };
     if (editingRows.has(studentId)) dirtyRows.add(studentId);
-    const filled = fillFutureCertificateDays(
-      studentId,
-      startDate,
-      days,
-      attachment,
-    );
+    let filled;
+    try {
+      filled = await fillFutureCertificateDays(
+        studentId,
+        startDate,
+        days,
+        attachment,
+      );
+    } catch (error) {
+      toast(error.message);
+      return;
+    }
     if (filled)
       addActivity(
         `Atestado de ${days} dia(s) registrado para ${draft[studentId].studentName || "aluno"}; ${filled} dia(s) futuro(s) preenchido(s).`,
@@ -1203,7 +1213,53 @@
      INICIALIZAÇÃO E EVENTOS
      Prepara campos, renderização inicial e ações dos filtros, botões e menus.
   ========================================================== */
-  function initialize() {
+  function hasUnsavedAttendance() {
+    if (saving || editingRows.size || dirtyRows.size) return true;
+    const classItem = selectedClass();
+    if (!classItem) return false;
+    const saved = calls()[callId(classItem.id, $("attendanceDate").value, $("shiftSelect").value)];
+    return Object.entries(draft).some(([id, record]) =>
+      !attendanceCore.equal(record, saved?.students?.[id] || { status: "" }));
+  }
+
+  async function pullSharedAttendance() {
+    if (syncing || document.hidden || hasUnsavedAttendance()) return;
+    syncing = true;
+    try {
+      const result = await attendanceSync.pull(localStorage.getItem(KEYS.year));
+      if (result.changed) {
+        draft = {};
+        refreshAlerts();
+        render();
+        window.dispatchEvent(new CustomEvent("alunotec:frequency-updated"));
+      }
+      if (result.conflicts.length) toast("Há chamadas locais em conflito. O histórico foi preservado; revise a migração no serviço compartilhado.");
+    } catch (error) {
+      if ([401, 403].includes(error.status) || error.code === "FORBIDDEN") {
+        const main = document.querySelector(".main-area");
+        if (main) main.inert = true;
+      }
+      toast(error.message);
+    } finally {
+      syncing = false;
+    }
+  }
+
+  async function initialize() {
+    // Em instalação conectada, confirma o perfil antes de ler a lista local.
+    try {
+      await attendanceSync.authorize();
+      const result = await attendanceSync.pull(window.AlunoTecShell.getYear());
+      if (result.conflicts.length) toast("O histórico local foi preservado. Revise os conflitos antes de ativar a integração.");
+    } catch (error) {
+      const main = document.querySelector(".main-area");
+      if (main) {
+        const message = document.createElement("p");
+        message.textContent = error.message;
+        main.replaceChildren(message);
+      }
+      return;
+    }
     $("attendanceDate").value = today();
     $("dateDisplay").textContent = dateBR(today());
     populateYears();
@@ -1215,6 +1271,7 @@
       resetForFilterChange();
       refreshAlerts();
       render();
+      pullSharedAttendance();
     });
     setupCustomSelect($("shiftSelect"));
     $("attendanceClassCards").addEventListener("click", event => {
@@ -1369,7 +1426,17 @@
         ),
       );
 
-    window.addEventListener("online", checkConnection);
+    window.addEventListener("focus", pullSharedAttendance);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSharedAttendance(); });
+    window.addEventListener("alunotec:attendance-cache", () => {
+      if (saving || syncing || hasUnsavedAttendance()) return;
+      draft = {};
+      render();
+      refreshAlerts();
+    });
+    // Atualização automática das chamadas do professor, sem apagar rascunhos.
+    if (window.AlunoTecTeacherService.enabled) setInterval(pullSharedAttendance, 30000);
+    window.addEventListener("online", () => { checkConnection(); pullSharedAttendance(); });
     window.addEventListener("offline", checkConnection);
     window.addEventListener("storage", (event) => {
       if (
@@ -1377,6 +1444,10 @@
           event.key,
         )
       ) {
+        if (hasUnsavedAttendance()) {
+          toast("Há dados alterados em outra aba. Salve ou descarte seu rascunho antes de atualizar.");
+          return;
+        }
         editingRows.clear();
         dirtyRows.clear();
         draft = {};

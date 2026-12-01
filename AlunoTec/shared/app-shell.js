@@ -46,7 +46,7 @@
       id: "enrollment",
       label: "Matrícula",
       href: "matricula/matricula.html",
-      icon: "calendar",
+      icon: "enrollment",
       group: "ADMINISTRAÇÃO",
     },
     {
@@ -69,6 +69,12 @@
     home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     calendar:
       '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    // Ficha de cadastro para identificar a entrada de Matrícula no menu.
+    enrollment:
+      '<path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/>' +
+      '<rect x="9" y="2" width="6" height="4" rx="1"/>' +
+      '<circle cx="12" cy="11" r="2"/>' +
+      '<path d="M8 18v-1a4 4 0 0 1 8 0v1"/>',
     users:
       '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     teacher:
