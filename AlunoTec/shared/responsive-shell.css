@@ -1629,3 +1629,72 @@ tbody tr:last-child td {
     padding-inline: 10px;
   }
 }
+
+/* Retorno de Turmas, Frequência e Alunos: mesmo botão e espaçamento. */
+.at-back-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 45px;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 5px 17px 5px 6px;
+  border: 1px solid #dce7da;
+  border-radius: 12px;
+  background: #fff;
+  color: #255b22;
+  box-shadow: 0 2px 7px rgb(31 41 55 / 4%);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.at-back-button .at-back-icon {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background: #32712e;
+  color: #fff;
+  transition: transform .18s ease;
+}
+.at-back-button .at-back-icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+}
+.at-back-button:hover {
+  border-color: #bfd2bc;
+  background: #f3f8f0;
+  transform: translateY(-1px);
+}
+.at-back-button:hover .at-back-icon {
+  transform: translateX(-2px);
+}
+.at-back-button:focus-visible {
+  outline: 3px solid #a5c99e;
+  outline-offset: 3px;
+}
+.at-back-button[hidden],
+.at-back-row[hidden] {
+  display: none !important;
+}
+.at-back-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.at-back-row > .at-back-button {
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-back-button,
+  .at-back-button .at-back-icon {
+    transition: none;
+  }
+}

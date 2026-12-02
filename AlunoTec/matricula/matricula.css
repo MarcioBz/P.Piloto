@@ -938,3 +938,15 @@ body[data-app-page="enrollment"] .enrollment-dialog :focus-visible {
     font-size: 11px;
   }
 }
+/* A ação de cadastrar polo fica acima do título, alinhada ao conteúdo. */
+body[data-app-page="enrollment"] .enrollment-polo-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 24px 24px 0;
+}
+
+@media (max-width: 780px) {
+  body[data-app-page="enrollment"] .enrollment-polo-toolbar {
+    padding: 18px 16px 0;
+  }
+}

@@ -15,25 +15,27 @@
     <meta name="theme-color" content="#174523" />
     <title>Frequência | AlunoTec</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
-    <link rel="stylesheet" href="frequencia.css" />
+    <link rel="stylesheet" href="frequencia.css?v=20261202-cards" />
     <link rel="stylesheet" href="../shared/class-groups.css" />
 
-    <link rel="stylesheet" href="../shared/responsive-shell.css" />
+    <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
+    <link rel="stylesheet" href="../shared/navigation-skeleton.css">
+    <script src="../shared/navigation-skeleton.js"></script>
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js" defer></script>
+    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
-    <script src="../shared/calendar.js" defer></script>
+    <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/teacher-service-config.js" defer></script>
     <script src="../shared/teacher-service.js" defer></script>
     <script src="../shared/attendance-core.js" defer></script>
     <script src="../shared/attendance-sync.js" defer></script>
     <script src="frequencia.js" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
-    <link rel="stylesheet" href="../shared/calendar.css">
+    <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/summary-cards.css">
 </head>
   <body data-app-page="frequency">
@@ -214,33 +216,39 @@
             </article>
           </section>
 
+          <!-- O retorno fica entre os indicadores e a escolha do tipo de turma. -->
+          <button id="attendanceBackToClasses" class="attendance-back-button at-back-button" type="button" hidden>
+            <span class="at-back-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+            </span>
+            <span>Voltar para turmas</span>
+          </button>
+
           <!-- =====================================================
                CONTROLES E LISTA DA CHAMADA
                Turma, data, turno, presença dos alunos e botão para salvar.
           ===================================================== -->
-          <section class="panel attendance-panel">
+          <section class="panel attendance-type-panel" aria-labelledby="attendanceTypeTitle">
             <div class="panel-heading">
               <div class="heading-icon">
                 <svg><use href="#i-users"></use></svg>
               </div>
               <div>
-                <h2>Chamada de frequência</h2>
+                <h2 id="attendanceTypeTitle">Chamada de frequência</h2>
                 <p>
-                  Selecione a turma, a data e o turno para registrar a
-                  frequência.
+                  Escolha Base Comum ou Eletivas para ver as turmas.
                 </p>
               </div>
-              <span id="savedStatus" class="saved-status" hidden
-                ><svg><use href="#i-check"></use></svg>Chamada salva</span
-              >
             </div>
             <div class="attendance-class-types" role="group" aria-label="Tipo de turma">
               <button type="button" class="attendance-class-type is-active" data-class-type="base" aria-pressed="true" aria-controls="attendanceClassBrowser">Base Comum <span id="baseClassCount">0</span></button>
               <button type="button" class="attendance-class-type" data-class-type="electives" aria-pressed="false" aria-controls="attendanceClassBrowser">Eletivas <span id="electiveClassCount">0</span></button>
-              <button id="attendanceBackToClasses" class="attendance-back-button" type="button" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Voltar às turmas
-              </button>
+
             </div>
+          </section>
+
+          <!-- As turmas e a chamada ficam em um cartão próprio, abaixo do tipo. -->
+          <section class="panel attendance-panel" aria-label="Turmas e chamada de frequência">
             <section id="attendanceClassBrowser" class="attendance-class-browser" aria-labelledby="attendanceClassesTitle">
               <h3 id="attendanceClassesTitle">Turmas da Base Comum</h3>
               <p>Selecione uma turma para registrar a frequência.</p>
@@ -249,6 +257,9 @@
             <div id="attendanceCallPanel" class="attendance-call-panel" hidden>
               <div class="attendance-selected-class">
                 <div><h3 id="attendanceSelectedClassTitle"></h3><p id="attendanceSelectedClassSubtitle"></p></div>
+                <span id="savedStatus" class="saved-status" hidden>
+                  <svg><use href="#i-check"></use></svg>Chamada salva
+                </span>
               </div>
             <div class="toolbar">
               <label class="field attendance-native-class" hidden

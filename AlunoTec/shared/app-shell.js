@@ -149,7 +149,7 @@
       }
       const active = item.id === page || page === "teacher";
       links.push(
-        `<a class="nav-link${active ? " active" : ""}" href="../${item.href}"${active ? ' aria-current="page"' : ""}>${icon(item.icon)}<span>${item.label}</span></a>`,
+        `<a class="nav-link${active ? " active" : ""}" data-app-page-link="${page === "teacher" ? "teacher" : item.id}" href="../${item.href}"${active ? ' aria-current="page"' : ""}>${icon(item.icon)}<span>${item.label}</span></a>`,
       );
     });
 
@@ -884,4 +884,7 @@
     },
     getYear: () => yearInput.value,
   };
+
+  // O skeleton usa este shell já montado, sem recriar menu ou topbar.
+  window.AlunoTecNavigationSkeleton?.mount(main);
 })();

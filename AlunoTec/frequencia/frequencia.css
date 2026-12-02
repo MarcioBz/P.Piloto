@@ -1394,3 +1394,28 @@ td {
   flex-wrap: wrap;
   gap: 5px 7px;
 }
+
+/* O tipo de turma tem seu próprio cartão, seguindo a apresentação de Alunos. */
+.attendance-type-panel {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+}
+.attendance-type-panel .panel-heading {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.attendance-type-panel .attendance-class-types {
+  margin-top: 20px;
+}
+.attendance-panel .attendance-class-browser {
+  padding-top: 4px;
+}
+.attendance-panel .attendance-selected-class {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .attendance-type-panel {
+    padding: 18px 16px;
+  }
+}

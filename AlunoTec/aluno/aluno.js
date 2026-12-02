@@ -397,7 +397,7 @@
   }
 
   function enhanceAllSelects(root = document) {
-    const selector = root === document ? ".students-browser select, #dialogBox select" : "select";
+    const selector = root === document ? ".students-browser select, #statusFilter, #dialogBox select" : "select";
     $$(selector, root).forEach(enhanceSelect);
   }
 

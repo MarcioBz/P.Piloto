@@ -28,7 +28,7 @@ As imagens e a marca já pertenciam ao projeto. O formulário institucional e os
 
 Usar neste dispositivo mantém a entrada local de edição. Convidado mantém a visualização local. Esses modos não criam uma conta online. O indicador Online representa a conectividade informada pelo navegador.
 
-Os acessos por e-mail, institucional e código de professor continuam dependendo do serviço autenticado da escola. Esta alteração visual não ativa nem simula esse serviço. Quando não há configuração, os controles correspondentes permanecem bloqueados e o acesso local segue disponível. O rótulo do botão principal mantém o texto da imagem, acompanhado do aviso de indisponibilidade existente.
+Os acessos por e-mail, institucional e código de professor continuam dependendo do serviço autenticado da escola. Esta alteração visual não ativa nem simula esse serviço. Quando não há configuração, o acesso online continua indisponível e o acesso local segue disponível. O campo do professor permite digitar os cinco dígitos; ao tentar entrar, a interface explica que o serviço de autenticação precisa ser configurado, sem validar códigos no navegador. O rótulo do botão principal mantém o texto da imagem, acompanhado do aviso de indisponibilidade existente.
 
 ## Validação
 
@@ -55,3 +55,9 @@ O quadro de encaixe só é ativado após a medição e é recalculado ao redimen
 Arquivos desta correção: `index.html`, `login/login.css`, novo `login/fit.js`, novo `tests/login-fit.cjs`, este documento e os hashes em `tests/preserved-files.json`. Os demais scripts e páginas permanecem iguais à entrega anterior.
 
 `node tests/login-fit.cjs`: oito verificações aprovadas com medidas controladas. Incluem janelas de 1920 × 938, 1536 × 750, 1366 × 625 e 1280 × 580, rodapé excedente, novos avisos, ampliação da janela e preservação da rolagem acessível. Essas medidas são cenários de teste do algoritmo; não representam uma renderização do navegador do usuário.
+
+## Correção do campo do código do professor
+
+O campo estava desativado junto com a autenticação ainda não configurada. Agora recebe foco ao abrir o pop-up e permite digitar os cinco dígitos, preservando zeros iniciais. O botão valida o formato e, sem provedor, mostra a pendência de configuração. Não consulta códigos em armazenamento local, não cria sessão e não libera as turmas sem autenticação real. Fechar o pop-up continua limpando o código. Durante uma tentativa real de login, o campo e o botão ficam bloqueados somente até a resposta do serviço.
+
+Arquivos desta correção: `login/teacher-login.js`, `index.html` (versão do script para evitar cache antigo), a regressão existente em `tests/login.cjs`, este documento e os hashes correspondentes em `tests/preserved-files.json`. O design do login, seu encaixe e o símbolo de Matrícula permanecem preservados.

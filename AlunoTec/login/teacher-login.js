@@ -22,17 +22,19 @@
 
   notice.textContent = service.enabled
     ? "Use o código fornecido pela secretaria. As turmas são verificadas pelo serviço da escola."
-    : "Acesso ainda não ativado. A escola precisa conectar seu serviço de autenticação e banco compartilhado.";
+    : "Digite seu código individual de 5 dígitos. A entrada só será liberada após a escola ativar a autenticação e o banco compartilhado.";
 
-  code.disabled = !service.enabled;
-  button.disabled = !service.enabled;
+  // O campo permanece utilizável enquanto a integração é preparada.
+  // Digitar um código não autentica o professor nem libera suas turmas.
+  code.disabled = false;
+  button.disabled = false;
 
   openButton.addEventListener("click", () => {
     if (dialog.open) return;
     error.hidden = true;
     dialog.showModal();
     openButton.setAttribute("aria-expanded", "true");
-    (service.enabled ? code : closeButton).focus();
+    code.focus();
   });
 
   function close() {
@@ -66,9 +68,13 @@
     openButton.focus();
   });
 
+  code.addEventListener("input", () => {
+    if (!busy) error.hidden = true;
+  });
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (busy || !service.enabled) return;
+    if (busy) return;
 
     if (!/^\d{5}$/.test(code.value)) {
       error.textContent = "Digite os 5 dígitos do código individual.";
@@ -77,7 +83,16 @@
       return;
     }
 
+    // Sem provedor real, explica a pendência sem validar códigos locais,
+    // criar sessão ou redirecionar para dados privados do professor.
+    if (!service.enabled) {
+      error.textContent = "Não é possível validar o código ainda. O serviço de autenticação da escola precisa ser configurado para liberar a entrada.";
+      error.hidden = false;
+      return;
+    }
+
     busy = true;
+    code.disabled = true;
     button.disabled = true;
     error.hidden = true;
     form.setAttribute("aria-busy", "true");
@@ -92,7 +107,8 @@
       error.hidden = false;
     } finally {
       busy = false;
-      button.disabled = !service.enabled;
+      code.disabled = false;
+      button.disabled = false;
       form.setAttribute("aria-busy", "false");
     }
   });

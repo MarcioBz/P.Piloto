@@ -7,22 +7,25 @@
     <title>Matrícula | AlunoTec</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png">
     <link rel="stylesheet" href="../shared/responsive-shell.css">
+    <link rel="stylesheet" href="../shared/navigation-skeleton.css">
+    <script src="../shared/navigation-skeleton.js"></script>
     <link rel="stylesheet" href="../shared/profile.css">
     <link rel="stylesheet" href="../shared/app-extra.css">
-    <link rel="stylesheet" href="../shared/calendar.css">
+    <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css">
     <link rel="stylesheet" href="../shared/enrollment-picker.css">
-    <link rel="stylesheet" href="matricula.css">
+    <link rel="stylesheet" href="matricula.css?v=20261202-banner">
+    <link rel="stylesheet" href="../shared/banner.css">
     <link rel="stylesheet" href="print.css" media="print">
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js" defer></script>
+    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
     <script src="../shared/enrollment-store.js" defer></script>
     <script src="../shared/enrollment-service-config.js" defer></script>
     <script src="../shared/enrollment-service.js" defer></script>
     <script src="../shared/enrollment-picker.js" defer></script>
-    <script src="../shared/calendar.js" defer></script>
+    <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/select.js" defer></script>
     <script src="fields.js" defer></script>
     <script src="print.js" defer></script>
@@ -38,23 +41,24 @@
           <a href="../index.html">Voltar à entrada</a>
         </section>
         <div id="enrollmentContent" hidden>
-          <section class="enrollment-hero" aria-labelledby="enrollmentTitle">
-            <div class="enrollment-hero-copy">
-              <span class="enrollment-hero-icon">
-                <svg aria-hidden="true">
-                  <use href="#at-icon-calendar"></use>
+          <!-- Reutiliza o banner e o símbolo de Matrícula da navegação. -->
+          <section class="shared-banner enrollment-banner" aria-labelledby="enrollmentTitle">
+            <div class="hero-copy">
+              <span class="shared-banner-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <use href="#at-icon-enrollment"></use>
                 </svg>
               </span>
-              <div>
-                <p class="enrollment-eyebrow">GESTÃO ESCOLAR</p>
+              <div class="shared-banner-copy">
                 <h1 id="enrollmentTitle">Matrícula</h1>
-                <p>Cadastre polos e organize as matrículas dos alunos do ano letivo.</p>
+                <h2>Cadastre polos e organize as matrículas</h2>
+                <p>Acompanhe os alunos matriculados no ano letivo.</p>
               </div>
             </div>
-            <button class="enrollment-primary" id="newPoloButton" type="button">
-              <svg aria-hidden="true">
-                <use href="#at-icon-building"></use>
-              </svg>Cadastrar novo polo</button>
+            <div class="hero-quote">
+              <blockquote>“Cada matrícula é o começo de uma história de oportunidades.”</blockquote>
+              <span aria-hidden="true"></span>
+            </div>
           </section>
           <p id="enrollmentFeedback" class="enrollment-feedback" role="status"></p>
           <div id="enrollmentCatalog">
@@ -105,6 +109,13 @@
               </article>
             </section>
             <section class="enrollment-panel" id="poloOverview" aria-labelledby="poloListTitle">
+              <!-- A ação de cadastro fica acima do título da lista de polos. -->
+              <div class="enrollment-polo-toolbar">
+                <button class="enrollment-primary" id="newPoloButton" type="button">
+                  <svg aria-hidden="true">
+                    <use href="#at-icon-building"></use>
+                  </svg>Cadastrar novo polo</button>
+              </div>
               <header class="enrollment-panel-heading">
                 <div>
                   <h2 id="poloListTitle">Polos</h2>

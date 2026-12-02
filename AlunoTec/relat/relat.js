@@ -226,6 +226,60 @@
     }) };
   }
 
+  /* Os dois formatos usam o mesmo modelo: a tela desenha SVG e o PDF,
+     vetores. Os valores e as lacunas entre períodos são preservados. */
+  function evolutionLayout(model, width = 760, height = 245) {
+    const left = 40;
+    const right = width - 20;
+    const top = 20;
+    const bottom = height - 40;
+    const points = model.points.map((point, index) => ({
+      ...point,
+      x: model.points.length === 1 ? (left + right) / 2 : left + index / (model.points.length - 1) * (right - left),
+    }));
+    const series = model.series.map(item => {
+      const segments = [];
+      let segment = [];
+      for (const point of points) {
+        const value = point.values[item.key];
+        if (value === null || value === undefined) {
+          if (segment.length) segments.push(segment);
+          segment = [];
+        } else {
+          if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("O gráfico contém percentual inválido.");
+          segment.push({ ...point, y: bottom - value / 100 * (bottom - top) });
+        }
+      }
+      if (segment.length) segments.push(segment);
+      return { ...item, segments };
+    });
+    const tickCount = Math.min(points.length, Math.max(2, Math.min(7, Math.floor((right - left) / 45) + 1)));
+    const tickIndexes = new Set(Array.from({ length: tickCount }, (_, index) =>
+      tickCount === 1 ? 0 : Math.round(index * (points.length - 1) / (tickCount - 1))));
+    const ticks = points.filter((_, index) => tickIndexes.has(index)).map(point => ({
+      x: point.x,
+      label: model.unit === "month" ? new Intl.DateTimeFormat("pt-BR", { month: "short" }).format(dateObject(`${point.key}-01`)) : br(point.key).slice(0, 5),
+    }));
+    return { left, right, top, bottom, points, series, ticks };
+  }
+
+  function reportCharts(rows, filters, { view = "overview", mode = "default" } = {}) {
+    if (!rows.length || (view === "student" && mode === "default")) return [];
+    const charts = [{
+      type: "evolution",
+      title: "Evolução da frequência",
+      start: filters.start,
+      end: filters.end,
+      ...frequencyEvolution(rows, filters),
+    }];
+    // Sala e sistema exibem somente a evolução; as demais opções também
+    // possuem a distribuição de presenças, faltas e justificadas.
+    if (!(mode === "default" && ["room", "system"].includes(view))) {
+      charts.push({ type: "distribution", title: "Situação Geral", summary: totals(rows), series: FREQUENCY_SERIES });
+    }
+    return charts;
+  }
+
   function dateRangeError(start, end, year) {
     if (!start || !end) return "Escolha a data inicial e a data final.";
     if (!validDate(start) || !validDate(end)) return "Escolha datas válidas.";
@@ -352,7 +406,7 @@
         title.split(/\s+/).some(word => measure(word, fontSize, true) > 90))) fontSize -= .5;
     return { lines: wrap(title, 90, fontSize, true), fontSize, lineHeight: fontSize + 2 };
   }
-  function pdf(table, meta, paper) {
+  function pdf(table, meta, paper, charts = []) {
     const escape = value => String(value ?? "").replace(/[\r\n\t]/g, " ")
       .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
     const { measure, wrap } = reportTextMetrics;
@@ -373,7 +427,7 @@
     function text(page, value, x, y, size = 8, bold = false, color = "0.12 0.22 0.15") {
       page.commands.push(`${color} rg BT /${bold ? "F2" : "F1"} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${escape(value)}) Tj ET`);
     }
-    function startPage() {
+    function startPage(includeTableHeader = true) {
       const page = { commands: [], y: 710 };
       if (paper) page.commands.push(`q ${pageWidth} 0 0 ${pageHeight} 0 0 cm /Paper Do Q`);
       const title = reportTitleLayout(meta.reportTitle || table.title);
@@ -392,11 +446,13 @@
       block(table.title, 14, true);
       block(meta.filters, 8);
       block(meta.summary, 8);
-      page.bodyTop = page.y - headerHeight;
+      page.bodyTop = page.y - (includeTableHeader ? headerHeight : 0);
       if (page.bodyTop < bodyBottom + 30) throw new Error("Os títulos ou filtros são extensos demais para o cabeçalho do PDF.");
-      page.commands.push(`0.91 0.96 0.91 rg ${margin} ${page.bodyTop.toFixed(2)} ${contentWidth} ${headerHeight} re f`);
-      headings.forEach((lines, column) => lines.forEach((line, index) =>
-        text(page, line, positions[column] + 6, page.y - 12 - index * 10, 8, true)));
+      if (includeTableHeader) {
+        page.commands.push(`0.91 0.96 0.91 rg ${margin} ${page.bodyTop.toFixed(2)} ${contentWidth} ${headerHeight} re f`);
+        headings.forEach((lines, column) => lines.forEach((line, index) =>
+          text(page, line, positions[column] + 6, page.y - 12 - index * 10, 8, true)));
+      }
       page.y = page.bodyTop;
       pages.push(page);
       return page;
@@ -429,6 +485,124 @@
       if (page.y < bodyBottom) { page = startPage(); page.y -= 16; }
       text(page, line, 34, page.y, 7, false, "0.35 0.43 0.37"); page.y -= 10;
     });
+    // Comandos vetoriais mantêm os gráficos nítidos sem capturas de tela,
+    // bibliotecas externas ou acesso à internet.
+    const number = value => {
+      if (!Number.isFinite(value)) throw new Error("O gráfico contém uma coordenada inválida.");
+      return value.toFixed(2);
+    };
+    const rgb = color => {
+      if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error("Cor de gráfico inválida.");
+      return [1, 3, 5].map(index => (parseInt(color.slice(index, index + 2), 16) / 255).toFixed(4)).join(" ");
+    };
+    function arc(cx, cy, radius, start, end) {
+      const count = Math.max(1, Math.ceil(Math.abs(end - start) / (Math.PI / 2)));
+      const delta = (end - start) / count;
+      const point = angle => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      const first = point(start);
+      const commands = [`${number(first[0])} ${number(first[1])} m`];
+      for (let index = 0; index < count; index++) {
+        const a = start + delta * index;
+        const b = a + delta;
+        const p0 = point(a);
+        const p1 = point(b);
+        const k = 4 / 3 * Math.tan(delta / 4) * radius;
+        commands.push([
+          p0[0] - k * Math.sin(a), p0[1] + k * Math.cos(a),
+          p1[0] + k * Math.sin(b), p1[1] - k * Math.cos(b),
+          p1[0], p1[1],
+        ].map(number).join(" ") + " c");
+      }
+      return commands.join("\n");
+    }
+    function centeredText(page, value, x, y, size, bold = false, color) {
+      text(page, value, x - measure(value, size, bold) / 2, y, size, bold, color);
+    }
+    function drawEvolution(page, chart) {
+      if (!validDate(chart.start) || !validDate(chart.end) || !chart.points?.length || !chart.series?.length) {
+        throw new Error("Os dados do gráfico de evolução estão incompletos.");
+      }
+      const layout = evolutionLayout(chart, contentWidth, 200);
+      const topY = page.y;
+      const plotTop = topY - 52;
+      text(page, chart.title, margin, topY - 12, 11, true);
+      const cadence = { day: "por dia", week: "por semana", month: "por mês" }[chart.unit] || "";
+      text(page, `${br(chart.start)} a ${br(chart.end)} | Percentuais ${cadence}`, margin, topY - 28, 8);
+      page.commands.push("q", "[] 0 d", "1 J", "1 j");
+      layout.series.forEach((item, index) => {
+        const x = margin + index * contentWidth / layout.series.length;
+        const dash = String(item.dash || "").trim();
+        if (dash && !/^\d+(?: \d+)*$/.test(dash)) throw new Error("Traçado de gráfico inválido.");
+        page.commands.push(`${rgb(item.color)} RG 1.8 w [${dash}] 0 d ${number(x)} ${number(topY - 42)} m ${number(x + 18)} ${number(topY - 42)} l S`);
+        text(page, item.label, x + 24, topY - 45, 8);
+      });
+      page.commands.push("[] 0 d");
+      for (const value of [0, 25, 50, 75, 100]) {
+        const y = plotTop - (layout.bottom - value / 100 * (layout.bottom - layout.top));
+        page.commands.push(`0.88 0.92 0.88 RG .5 w ${number(margin + layout.left)} ${number(y)} m ${number(margin + layout.right)} ${number(y)} l S`);
+        const label = `${value}%`;
+        text(page, label, margin + layout.left - measure(label, 7) - 7, y - 2.4, 7, false, "0.45 0.52 0.46");
+      }
+      for (const item of layout.series) {
+        page.commands.push(`${rgb(item.color)} RG 1.8 w [${item.dash || ""}] 0 d`);
+        for (const segment of item.segments) {
+          if (segment.length > 1) {
+            const path = segment.map((point, index) => `${number(margin + point.x)} ${number(plotTop - point.y)} ${index ? "l" : "m"}`).join(" ");
+            page.commands.push(`${path} S`);
+          }
+        }
+        page.commands.push("[] 0 d");
+        for (const point of item.segments.flat()) {
+          page.commands.push(`1 1 1 rg ${rgb(item.color)} RG 1.4 w ${arc(margin + point.x, plotTop - point.y, 2.6, 0, Math.PI * 2)} h B`);
+        }
+      }
+      for (const tick of layout.ticks) centeredText(page, tick.label, margin + tick.x, plotTop - 186, 7, false, "0.42 0.49 0.43");
+      page.commands.push("Q");
+      page.y -= 260;
+    }
+    function drawDistribution(page, chart) {
+      const summary = chart.summary;
+      if (!summary || !Number.isFinite(summary.records) || summary.records < 0 || !chart.series?.length) throw new Error("Os dados do gráfico de situação estão incompletos.");
+      const topY = page.y;
+      text(page, chart.title, margin, topY - 12, 11, true);
+      text(page, `${integer(summary.records)} registro(s) no período aplicado`, margin, topY - 28, 8);
+      const cx = margin + 72;
+      const cy = topY - 103;
+      const radius = 45;
+      page.commands.push("q", "[] 0 d", "0 J", `0.92 0.95 0.92 RG 20 w ${arc(cx, cy, radius, 0, Math.PI * 2)} S`);
+      let angle = Math.PI / 2;
+      chart.series.forEach((item, index) => {
+        const count = summary[item.key];
+        if (!Number.isFinite(count) || count < 0 || count > summary.records) throw new Error("O gráfico contém uma contagem inválida.");
+        const fraction = summary.records ? count / summary.records : 0;
+        const end = angle - fraction * Math.PI * 2;
+        if (fraction) page.commands.push(`${rgb(item.color)} RG 20 w ${arc(cx, cy, radius, angle, end)} S`);
+        angle = end;
+        const x = margin + 154;
+        const y = topY - 55 - index * 34;
+        page.commands.push(`${rgb(item.color)} rg ${number(x)} ${number(y - 1)} 8 8 re f`);
+        text(page, item.label, x + 16, y, 9, true);
+        text(page, `${integer(count)} (${summary.records ? percent(fraction * 100) : "—"})`, x + 16, y - 13, 8);
+      });
+      centeredText(page, percent(summary.rate), cx, cy + 1, 16, true);
+      centeredText(page, "Frequência", cx, cy - 14, 7.5);
+      page.commands.push("Q");
+      page.y -= 184;
+    }
+    if (charts.length) {
+      // Os gráficos recebem uma área própria após a tabela, com o mesmo
+      // timbre e metadados. Uma figura nunca é dividida entre páginas.
+      page = startPage(false);
+      for (const chart of charts) {
+        const height = chart.type === "evolution" ? 260 : chart.type === "distribution" ? 184 : 0;
+        if (!height) throw new Error("Tipo de gráfico não suportado.");
+        if (height > page.bodyTop - bodyBottom) throw new Error("Os filtros são extensos demais para acomodar o gráfico no PDF.");
+        if (page.y - height < bodyBottom) page = startPage(false);
+        if (chart.type === "evolution") drawEvolution(page, chart);
+        else drawDistribution(page, chart);
+        page.y -= 16;
+      }
+    }
     const objects = [null, "", "<< /Type /Catalog /Pages 1 0 R >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
@@ -565,7 +739,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { prepareData, filterRows, totals, completedSchoolDays, grouped, periodRange, previousRange,
-      classChoices, activeElectives, reportClasses, reportRange, absenceClasses, frequencyEvolution, dateRangeError, calendarMonthDays, reportTable, letterheadTitle, reportTitleLayout, pdf, xlsx, studentCatalog, individualSelection };
+      classChoices, activeElectives, reportClasses, reportRange, absenceClasses, frequencyEvolution, evolutionLayout, reportCharts, dateRangeError, calendarMonthDays, reportTable, letterheadTitle, reportTitleLayout, pdf, xlsx, studentCatalog, individualSelection };
     return;
   }
 
@@ -851,28 +1025,16 @@
       `<li style="--series-color:${color}">${label}</li>`).join("");
     if (!rows.length) { $("line-chart").innerHTML = '<div class="rp-chart-empty">O gráfico aparecerá quando houver chamadas neste período.</div>'; return; }
     const width = Math.max(220, Math.min(960, $("line-chart").clientWidth || 760));
-    const height = 245, left = 40, right = width - 20, top = 20, bottom = 205;
-    const points = model.points.map((point, index) => ({ ...point,
-      x: model.points.length === 1 ? (left + right) / 2 : left + index / (model.points.length - 1) * (right - left) }));
+    const height = 245;
+    const { left, right, top, bottom, points, series, ticks } = evolutionLayout(model, width, height);
     const path = segment => segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
     const grid = [0, 25, 50, 75, 100].map(value => { const y = bottom - value / 100 * (bottom - top); return `<path d="M${left} ${y}H${right}" stroke="#edf1ec" stroke-width="1"/><text x="${left - 7}" y="${y + 4}" fill="#849185" text-anchor="end" font-size="10">${value}%</text>`; }).join("");
-    const plots = model.series.map(({ key, label, color, dash }) => {
-      const segments = []; let segment = [];
-      points.forEach(point => {
-        if (point.values[key] == null) {
-          if (segment.length) segments.push(segment);
-          segment = [];
-        } else segment.push({ ...point, y: bottom - point.values[key] / 100 * (bottom - top) });
-      });
-      if (segment.length) segments.push(segment);
+    const plots = series.map(({ key, label, color, dash, segments }) => {
       const lines = segments.filter(s => s.length > 1).map(s => `<path d="${path(s)}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
       const dots = segments.flat().map(point => `<circle cx="${point.x}" cy="${point.y}" r="4" fill="#fff" stroke="${color}" stroke-width="2.5"><title>${escapeHTML(point.key)} · ${label}: ${integer(point.counts[key])} (${percent(point.values[key])})</title></circle>`).join("");
       return `<g data-rp-series="${key}">${lines}${dots}</g>`;
     }).join("");
-    const tickCount = Math.min(points.length, Math.max(2, Math.min(7, Math.floor((right - left) / 45) + 1)));
-    const tickIndexes = new Set(Array.from({ length: tickCount }, (_, index) =>
-      tickCount === 1 ? 0 : Math.round(index * (points.length - 1) / (tickCount - 1))));
-    const labels = points.filter((_, index) => tickIndexes.has(index)).map(point => `<text x="${point.x}" y="231" text-anchor="middle" fill="#78877b" font-size="10">${escapeHTML(model.unit === "month" ? new Intl.DateTimeFormat("pt-BR", { month: "short" }).format(dateObject(`${point.key}-01`)) : br(point.key).slice(0, 5))}</text>`).join("");
+    const labels = ticks.map(tick => `<text x="${tick.x}" y="231" text-anchor="middle" fill="#78877b" font-size="10">${escapeHTML(tick.label)}</text>`).join("");
     const description = points.filter(point => point.records).map(point => `${point.key}: ${model.series.map(({ key, label }) => `${label} ${percent(point.values[key])}`).join(", ")}`).join("; ");
     $("line-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="rp-chart-title rp-chart-desc"><title id="rp-chart-title">Evolução da frequência</title><desc id="rp-chart-desc">${escapeHTML(description)}. Períodos sem chamada ficam sem percentual.</desc>${grid}${plots}${labels}</svg>`;
   }
@@ -1070,7 +1232,8 @@
     return artwork;
   }
   $("pdf").addEventListener("click", () => {
-    exportWithFeedback(() => download(pdf(state.table, metadata(), window.AlunoTecReportPaper), "application/pdf", "pdf"),
+    exportWithFeedback(() => download(pdf(state.table, metadata(), window.AlunoTecReportPaper,
+      reportCharts(state.rows, state.applied, { view: state.view, mode: state.mode })), "application/pdf", "pdf"),
       "PDF do relatório aplicado gerado.");
   });
   $("excel").addEventListener("click", () => {

@@ -25,6 +25,10 @@ for group, label in [
     ('teacherElectivesChanges', 'Eletivas'),
     ('loginViewChanges', 'login restaurado'),
     ('navigationIconChanges', 'símbolo da Matrícula'),
+    ('navigationSkeletonChanges', 'skeleton da navegação'),
+    ('compactCalendarChanges', 'calendários compactos e cartão da Frequência'),
+    ('returnAndChartChanges', 'retornos, filtro de situação e gráficos no PDF'),
+    ('frequencyEnrollmentViewChanges', 'posição do retorno e visual da Matrícula'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():

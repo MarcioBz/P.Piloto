@@ -10,19 +10,14 @@
     "RELATORIOS-TIMBRADOS.md": "e16e8d0bebfbdfdc5c61268e9e47870d42a3d1fdf0c9cfa81830a057fe16f0e2",
     "TURMAS-POR-SERIE.md": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc",
     "admin/dashboard.css": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
-    "admin/dashboard.html": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
     "admin/dashboard.js": "8a5bb0e03f27dc52092325b8f7ef223c6bc6dbca2873963348203e8fe8738e5a",
     "aluno/aluno.css": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
-    "aluno/aluno.html": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
-    "aluno/aluno.js": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
     "assets/icons/icone.png": "ecd79121b9cf7665747f3568e3349000921e5bb632021cd62785c168f051829c",
     "assets/images/dashboard-sala.png": "483490c60bf40b7cf70d858c3664f02f8e202cdd99219a60d8fbb1256819a050",
     "assets/images/logo-alunotec.png": "bb4cdb792175dc4ce8fcd4698d60983de49a42c1fecef8b0c8138f4248a595f0",
     "assets/images/logo-alunotec1.png": "101342be94fe9daca5611762e9f8385a48d87e6140593a983f86950b100be490",
-    "config/backup.html": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
     "config/backup.js": "c32ac183f6d3c5630a9e69a4bbe711c02bc2bc280c780deab2037e979561e189",
     "config/config-local.js": "6f8aff7edc6af66eef2b0ba59faf6dc0b06d4ad321a66def21c17dd8f63b2452",
-    "config/config.html": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
     "config/config.js": "61297b4deab031a5014a21bbf87fd29df3d055d7f56b8dcdecde5a090f120d58",
     "config/teachers.css": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
     "config/teachers.js": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
@@ -41,28 +36,19 @@
     "docs/MATRICULA-TESTES.md": "68bbef3f5551d608f333238be9c92901a0d466cfb4ca7c182de91456c60ec953",
     "docs/REVISAO_TECNICA.md": "879f822436c34c7ef7d623827bb9d6c9310c3e53f01eae233b340b27f0f3b5a7",
     "eletivas/eletivas.css": "36f3de8b9d669760bb69803d8117e80ea0204432c5dc524d665e4ec39afb1092",
-    "eletivas/eletivas.html": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
     "eletivas/eletivas.js": "92bd7599414d48d83134cd8d32822e72b208fa8dfd6e6f6cab93968f9850b65d",
-    "frequencia/frequencia.css": "36979f22212eac8582b90b8046388f4083e1e02dbff422fb88534e6700184ffa",
-    "inst/inst.html": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
     "inst/inst.js": "80f48fd96cd9a045f833e6f4043e129cdb5fdf150505d474a059acfe5944a0fc",
     "matricula/fields.js": "2127aec38d7dbfe25fa74154b6c21a4b81eb0b03d5d81f5a3b7d1e5f4388cd24",
-    "matricula/matricula.css": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
-    "matricula/matricula.html": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
     "matricula/matricula.js": "a1ec06c5a35fd501c82d8f79df7cb8d38bc185932e4812856f613b2a172b401c",
     "matricula/print.css": "e971ea8b581cb3f040abe9d982b8ea168cd7bb352be29e5a5cb5d5542f9c7571",
     "matricula/print.js": "be2fbdfa9881f1c30875f231e7fd90ee57adaed07e7195807279e6504a675d89",
     "relat/relat.css": "c0712a5ab99b5f9d75993f7b60b824bb9888c982d362cdec895dd63e1c232863",
-    "relat/relat.html": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
-    "relat/relat.js": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
     "relat/timbre.js": "f14c1d75a871561a78bb44737503398190a381469c628388ab7b7306034b9559",
     "servidor-local.py": "bf27705300c871592483be2e40a3956a99281e847baff036cd162d926adf0cbd",
     "shared/access.js": "1c2da8801c9eb6645f84cfa9304f9f5e6cf44b0204796617470b0b6e8a211db6",
     "shared/app-extra.css": "ebd21f84eeea16089deaaba182ba12919ef193cf79a57b93f0197be9b8f39baf",
     "shared/banner.css": "337338d27e1afdfd595e387a8402ba39ff0eccfb893d4e3f3262d07e76c4c7ee",
     "shared/banner.js": "6753c0006da14a61780eb71616a200607680d321ceaad343870ee951dff476cb",
-    "shared/calendar.css": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
-    "shared/calendar.js": "b4564f416f0565716680a9b5c957820914d520125074fc023cd3c0fd9b602057",
     "shared/class-groups.css": "926ead2d5498b2be645806b208605c225bcff13967bcb5aee508adae39af9838",
     "shared/enrollment-picker.css": "dd7ff5bae2d4329e9e5b7cd53661cb1877e62b0687eea2e9f18b2ae4322b4986",
     "shared/enrollment-picker.js": "7401acb45c965abb6f15bc3bae3315e3fa3f99a292b29de0b7c672a9804e3b8c",
@@ -72,7 +58,6 @@
     "shared/management.css": "6e7c6810de061578830c2d6a9a12fa36c13accd8c76ea44c58701f2e64be69d4",
     "shared/profile.css": "e7e4b6c5184f230e9875fe78019646557dcb6f5229f2641eb7fe6667334c61f0",
     "shared/profile.js": "6919b6c3c3725af667beaf03d5f75f653ccb2b2c32e86dfe577e5377e461a1fa",
-    "shared/responsive-shell.css": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
     "shared/select.css": "2d86232b063426cc8aba4cd17aa0ef9257958b1f9816e43d5ad89c13e2ef6ff0",
     "shared/select.js": "2c5de83f9d1b32d1d88ecbbf19f7d6e989f6df655418ec4a50dcc54ca2161c80",
     "shared/student-links.css": "d22e9c9433f8c418c8b0de10b9146d419ec09f0d105d155c748d6732be8d1766",
@@ -81,15 +66,14 @@
     "shared/teachers-store.js": "e3c6e1fdc4957ce33d2d51d936fce7cb54d162abbc443ef3338008d3d33a44cc",
     "shared/utils.js": "9f0311abea0834968e46952d3d9ca79b9faf31c618d59d857e578dac8a4d672a",
     "tests/enrollment.cjs": "96263c2e4b40700500eb985ab5fb4d93d02cf9868cf4f0923a06043947ac0cfb",
-    "turmas/index.html": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
     "turmas/script.js": "1c27c5ce7057483f5694f579283bf9003fa298bbf391563a64a657258d1fbaeb",
     "turmas/style.css": "37965032130bbe30e97be7201bae5341eee4749c196b02ed377f59cf4557dc68"
   },
   "teacherElectivesChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
-      "sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
-      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas."
+      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
     },
     "frequencia/frequencia.js": {
       "previous_sha256": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
@@ -98,8 +82,8 @@
     },
     "professores/area.html": {
       "previous_sha256": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
-      "sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
-      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor."
+      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
+      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência."
     },
     "professores/area.css": {
       "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
@@ -144,7 +128,7 @@
   },
   "loginViewChanges": {
     "index.html": {
-      "sha256": "2d58f50bd07943adf37159bd5434fb009ff7cc140c465cbdd5205304e9e4e35c",
+      "sha256": "b044f2412f152733f28ff17fe4a8e5528a9d952f576f95a0c2995b66868e487b",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
       "previous_sha256": "5eb6ab0905411a7e943df5573d486d240a14def75f4c37499aab84c76ddb6660"
     },
@@ -164,8 +148,8 @@
       "previous_sha256": "70a4d184b3cf728fa35e7164ccd7d3c10d8cbdd0a161a56e9e7f97a470e06ab9"
     },
     "login/teacher-login.js": {
-      "sha256": "fc1aede1353ed9a8df437e8b09fe629b72dbf9e5ec5446e5737b98121b8e69db",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "sha256": "cb9f10b3f56c56fe43728004670fd37671a6db82a7a60b5ea3d2b6fe1b531386",
+      "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação.",
       "previous_sha256": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb"
     },
     "login/fit.js": {
@@ -181,16 +165,16 @@
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
     "docs/LOGIN-REFERENCIA.md": {
-      "sha256": "b7cebf32462854de58026823a9c71f5ef44cd2be9da20e9f4aadf0f78671173a",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+      "sha256": "c6f2482c40ce159983ceea4835ad66795b8cf8d031886c4f582583f4c7c61bef",
+      "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação."
     },
     "docs/RECUPERACAO-SENHA.md": {
       "sha256": "7fe4eca6197f2273973d0240e795c13688129b3aa3911a0f57033ef79ae3b392",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
     "tests/login.cjs": {
-      "sha256": "a1bd6bfdbc28fcaefefea0914a93b1152cb4ce6dd457f5a60c2e33214df7f442",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+      "sha256": "0352f10890e8b7ac02673de9d138883cec2ccec2d19ae30f0259ea0553546b15",
+      "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação."
     },
     "tests/login-fit.cjs": {
       "sha256": "f5a9a47b2584aeb422de13743bb1d80e9dc0cc9537907a3162657726f061ef05",
@@ -200,8 +184,235 @@
   "navigationIconChanges": {
     "shared/app-shell.js": {
       "previous_sha256": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
-      "sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
-      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar."
+      "sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
+      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar. Integra o skeleton compartilhado mantendo os recursos desta etapa."
     }
+  },
+  "teacherCodeInputCorrection": {
+    "base": "AlunoTec-Consolidado.zip — versão 2",
+    "base_sha256": "2b731dff24d9253532c7be7a7ae837004edb7b5230106ba00064d92d54a69550",
+    "reason": "Permite digitar o código do professor e explica a indisponibilidade do serviço ao tentar entrar."
+  },
+  "navigationSkeletonChanges": {
+    "admin/dashboard.html": {
+      "previous_sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
+      "sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
+      "sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão."
+    },
+    "config/backup.html": {
+      "previous_sha256": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
+      "sha256": "65e98f510d38eee42828e52121a17df49e8ae2eb988790481254d7f83ed0d8a4",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "config/config.html": {
+      "previous_sha256": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
+      "sha256": "d764dac0f184ab29e42c33f09ad6b1c40e8bae4da9a91790244176293ffd4f44",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "eletivas/eletivas.html": {
+      "previous_sha256": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
+      "sha256": "a742d24aab1f6442fc8a6dd0da4fce6cbfe2c06963a3647756bfe75fd7641321",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
+      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+    },
+    "inst/inst.html": {
+      "previous_sha256": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
+      "sha256": "1f8c06cc2dcabf1bfe4b6dff1da0c797c78121de29bf888567f153cd4a988715",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
+      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+    },
+    "professores/area.html": {
+      "previous_sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
+      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
+      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios."
+    },
+    "shared/app-shell.js": {
+      "previous_sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
+      "sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
+      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente."
+    },
+    "shared/navigation-skeleton.js": {
+      "sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+    },
+    "shared/navigation-skeleton.css": {
+      "sha256": "3d01ea905802ba23dd857f1a93afee40d00e9493d9d5f80320ee7f827513c38a",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+    },
+    "tests/navigation-skeleton.cjs": {
+      "sha256": "92cf3b2a0b038236a89147bfbdfde7dbd928072c33a4302acf8885ac072f6796",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+    },
+    "docs/SKELETON-NAVEGACAO.md": {
+      "sha256": "735b4756fc480b1f024b1aa8774a1268fca7eff83c5ae2c4e2b8a9630569c1f0",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+    }
+  },
+  "navigationSkeletonBaseline": {
+    "name": "AlunoTec-Consolidado-Corrigido.zip — versão 3",
+    "sha256": "6dccb47cf1c5d41028af0f8e40dd4c1c25acbb9fce912e108529911c188a639f"
+  },
+  "compactCalendarChanges": {
+    "frequencia/frequencia.css": {
+      "previous_sha256": "36979f22212eac8582b90b8046388f4083e1e02dbff422fb88534e6700184ffa",
+      "sha256": "cf902c4f526f536a0f640bba2e85fb8bfd9bc141c5d7cf50a26ccdd4226c9e5a",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "fdad4e3db9a4cbe33287d9a5c84c299502d74323bfc7d64a26026ff020346959",
+      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "49b0f304b06567e6dc80701fdf49f5040d68d8db36dd02f75512c28074c03cb3",
+      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+    },
+    "professores/area.html": {
+      "previous_sha256": "dd69c8f1c421e6414b7fb5eb62ab5e9e40d44d023cddef7986372d99f393cb05",
+      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "d76d655aa4efa500e6733e442ba9857169f5e8d058c65f4020060ab50288cb81",
+      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios."
+    },
+    "shared/calendar.css": {
+      "previous_sha256": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
+      "sha256": "b3cc6051199f110366912960907ee4a06aa5330b0bc66e0273181d243cd9de32",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
+    },
+    "shared/calendar.js": {
+      "previous_sha256": "b4564f416f0565716680a9b5c957820914d520125074fc023cd3c0fd9b602057",
+      "sha256": "88a3b96dca736e3260551266a376b7ce8a8af89ae88e85d20a970fe9d5451703",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "986e90c9484107e6b4058cd2b7ca8b69c66f7d8d466f00b4d9373654e9c91246",
+      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente."
+    },
+    "tests/calendar.cjs": {
+      "sha256": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
+      "reason": "Documentação e regressões da atualização dos calendários."
+    },
+    "tests/helpers/calendar-dom.cjs": {
+      "sha256": "7e7c6aca8e4fe8290568cf78745dde0583648eb91d96b3400fc2c5ac7255c330",
+      "reason": "Documentação e regressões da atualização dos calendários."
+    },
+    "docs/CALENDARIOS-COMPACTOS.md": {
+      "sha256": "2d43cdc6b23b9caca7ed7bd7075541f8e6f27e5d5e9bd476fd0e8c096f6a7424",
+      "reason": "Documentação e regressões da atualização dos calendários."
+    }
+  },
+  "compactCalendarBaseline": {
+    "name": "AlunoTec-Skeleton.zip — versão 4",
+    "sha256": "6a03d452807cbdcb42a23d506e771314e38a36acbdbb988ccd270c6c2c04200d"
+  },
+  "returnAndChartChanges": {
+    "frequencia/frequencia.html": {
+      "previous_sha256": "eea92adf402ea17a284af4b85eec77dbf224721ab67392da76eed044ffaaeb9c",
+      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "deab15abe73ea2f69821517788409039b35d21270ef7f84d3e94c5601e987f08",
+      "sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
+      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão."
+    },
+    "aluno/aluno.js": {
+      "previous_sha256": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
+      "sha256": "b27d7d6a6905deb453b5c3e2c8ac5139a0f3dd604cb8eaf42e50682b294c57d6",
+      "reason": "Inclui o filtro de situação no seletor personalizado existente."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "bb211f73c94226adf35a8a9710eb30f1c4fa8a19c137460c1af233d25d3dff59",
+      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
+      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente."
+    },
+    "shared/responsive-shell.css": {
+      "previous_sha256": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
+      "sha256": "bb7e7270bb09182fd2442899526170c7490c5c1d2aca132beb60fd03aba70ec2",
+      "reason": "Padroniza o retorno de Frequência, Alunos e Turmas e o espaçamento do cartão seguinte."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "06d04880a322c689e4f0aa91f7caa815b32cd740af5ebffc0ebfad7c470a81b8",
+      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
+      "reason": "Atualiza a referência do script da exportação de relatórios."
+    },
+    "relat/relat.js": {
+      "previous_sha256": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
+      "sha256": "555521f36dc94b9ae93a178770ab7d23263e11c85b998b1739a6678231e46128",
+      "reason": "Inclui gráficos vetoriais no PDF com o mesmo modelo e filtros aplicados na tela."
+    },
+    "tests/reports-pdf.cjs": {
+      "sha256": "d5cd90a05556ed4d5936187961a40b51e535002c45fd2de9f17298d1187abfdb",
+      "reason": "Valida gráficos, filtros, exportação pelo botão, vetores, paginação e integridade do PDF."
+    },
+    "tests/helpers/report-data.cjs": {
+      "sha256": "d91ce8e3f8ec3f607ee951b7f399d00722a8a4bd0c131c98637cd21af95f9219",
+      "reason": "Fornece somente dados fictícios para a verificação dos relatórios."
+    },
+    "docs/RETORNOS-FILTROS-E-PDF.md": {
+      "sha256": "58408472a3072366df799e0ea9e9ffa9100108a03e7cc59379abb83db3eeb20e",
+      "reason": "Documenta o escopo, os arquivos e a validação desta entrega. Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+    }
+  },
+  "returnAndChartBase": {
+    "file": "AlunoTec-Calendarios-Atualizados.zip",
+    "version": 5,
+    "sha256": "ac0c2ac8f47f4e41ab9a4c008ba703800badc0fb7f5919e08a3d26678db8818a",
+    "reason": "Continua a versão dos calendários compactos já entregue ao usuário."
+  },
+  "frequencyEnrollmentViewChanges": {
+    "frequencia/frequencia.html": {
+      "previous_sha256": "4643659adb71be01dd4c8a091a2b8eb0e4acea8c817a54f8daecec74599ee1e2",
+      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "4114a829bd1532f0c1c287323c9aecd9c3b9a17f7467a596d07df859d4eb5bda",
+      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
+      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+    },
+    "matricula/matricula.css": {
+      "previous_sha256": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
+      "sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
+      "reason": "Acrescenta apenas o espaçamento da ação acima do título Polos, preservando todo o CSS anterior."
+    },
+    "docs/RETORNOS-FILTROS-E-PDF.md": {
+      "previous_sha256": "715aa702ac870fd704df6ce71d5e85ced5866fc01b81bb7254a53b0a4b52f57a",
+      "sha256": "58408472a3072366df799e0ea9e9ffa9100108a03e7cc59379abb83db3eeb20e",
+      "reason": "Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+    }
+  },
+  "frequencyEnrollmentViewBase": {
+    "file": "AlunoTec-Retornos-e-PDF.zip",
+    "version": 6,
+    "sha256": "80b725135a6a16f5ee2ed60ab334c6d26a6eaf7873ad14277f426a50509806c9"
   }
 }

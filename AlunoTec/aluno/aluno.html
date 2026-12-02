@@ -18,15 +18,17 @@
     <link rel="stylesheet" href="aluno.css" />
     <link rel="stylesheet" href="../shared/class-groups.css" />
 
-    <link rel="stylesheet" href="../shared/responsive-shell.css" />
+    <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
+    <link rel="stylesheet" href="../shared/navigation-skeleton.css">
+    <script src="../shared/navigation-skeleton.js"></script>
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js" defer></script>
+    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
-    <script src="aluno.js" defer></script>
+    <script src="aluno.js?v=20261202-filtros" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
       <link rel="stylesheet" href="../shared/summary-cards.css">
 </head>
@@ -223,10 +225,10 @@
           </article>
         </section>
 
-        <div class="students-back-row" id="studentsBackBar" hidden>
-          <button class="students-back-button" id="backToClasses" type="button">
-            <svg aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-            Voltar para turmas
+        <div class="students-back-row at-back-row" id="studentsBackBar" hidden>
+          <button class="students-back-button at-back-button" id="backToClasses" type="button">
+            <span class="at-back-icon"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg></span>
+            <span>Voltar para turmas</span>
           </button>
         </div>
 
