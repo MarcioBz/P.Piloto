@@ -45,6 +45,11 @@
     scheduled = 0;
     reset();
 
+    // A ampliação escolhida para leitura não deve ser anulada pelo encaixe.
+    // Nesse modo, os campos maiores continuam acessíveis por rolagem.
+    const textSize = Number(document.documentElement?.dataset.atTextSize || 100);
+    if (textSize > 100) return;
+
     const width = window.innerWidth;
     const height = window.innerHeight;
 
@@ -88,6 +93,7 @@
 
   window.addEventListener("resize", scheduleFit);
   window.addEventListener("load", scheduleFit);
+  window.addEventListener("alunotec:accessibility-change", scheduleFit);
   document.addEventListener("DOMContentLoaded", scheduleFit);
   document.fonts?.ready.then(scheduleFit, scheduleFit);
 

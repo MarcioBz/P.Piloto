@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../login/fit.js'), 'utf8');
 
-function setup(width, height, naturalHeight, footerHeight = naturalHeight) {
+function setup(width, height, naturalHeight, footerHeight = naturalHeight, textSize = 100) {
   const properties = new Map();
   const classes = new Set();
   const queue = new Map();
@@ -49,6 +49,7 @@ function setup(width, height, naturalHeight, footerHeight = naturalHeight) {
     addEventListener: (name, callback) => events.set(name, callback),
   };
   const document = {
+    documentElement: { dataset: { atTextSize: String(textSize) } },
     getElementById: () => viewport,
     addEventListener: (name, callback) => events.set(name, callback),
   };
@@ -70,7 +71,7 @@ function setup(width, height, naturalHeight, footerHeight = naturalHeight) {
   };
   flush();
   return {
-    window, properties, classes, measurements, events, flush,
+    window, document, properties, classes, measurements, events, flush,
     scale,
     contentBottom: () => Math.max(visualHeight(measurements.naturalHeight), visualHeight(measurements.footerHeight)),
     mutate: () => mutationCallback(),
@@ -119,4 +120,21 @@ const shortWindow = setup(1366, 500, 1100);
 assert.equal(shortWindow.classes.has('is-fitted'), false);
 assert.equal(shortWindow.properties.size, 0);
 console.log('PASS Celulares e conteúdo que não cabe com leitura confortável continuam acessíveis por rolagem.');
-console.log('8 verificações do encaixe aprovadas.');
+
+const enlarged = setup(1366, 625, 900, 900, 150);
+assert.equal(enlarged.classes.has('is-fitted'), false);
+assert.equal(enlarged.properties.size, 0);
+enlarged.window.innerWidth = 1536;
+enlarged.events.get('resize')();
+enlarged.flush();
+assert.equal(enlarged.classes.has('is-fitted'), false);
+console.log('PASS Acessibilidade mantém o texto ampliado mesmo após redimensionar a janela.');
+enlarged.document.documentElement.dataset.atTextSize = '100';
+enlarged.measurements.naturalHeight = 768;
+enlarged.measurements.footerHeight = 768;
+enlarged.events.get('alunotec:accessibility-change')();
+enlarged.flush();
+assert.equal(enlarged.classes.has('is-fitted'), true);
+assert(enlarged.scale() < 1);
+console.log('PASS Restaurar o texto padrão recupera o encaixe original do login.');
+console.log('10 verificações do encaixe aprovadas.');

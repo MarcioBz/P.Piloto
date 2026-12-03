@@ -67,8 +67,8 @@
   "teacherElectivesChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "frequencia/frequencia.js": {
       "previous_sha256": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
@@ -77,8 +77,8 @@
     },
     "professores/area.html": {
       "previous_sha256": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
-      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
-      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "professores/area.css": {
       "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
@@ -123,8 +123,8 @@
   },
   "loginViewChanges": {
     "index.html": {
-      "sha256": "b044f2412f152733f28ff17fe4a8e5528a9d952f576f95a0c2995b66868e487b",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
+      "sha256": "b6d003179da35ee610d867a0101176c50b1e8c8db678f0b2eaad4c53ab97d6a5",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo.",
       "previous_sha256": "5eb6ab0905411a7e943df5573d486d240a14def75f4c37499aab84c76ddb6660"
     },
     "login/login.css": {
@@ -148,8 +148,8 @@
       "previous_sha256": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb"
     },
     "login/fit.js": {
-      "sha256": "3d61bc5b338f4778ec96512d239a73bb56318eb1351e0554a5ed5e1f18e837b1",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+      "sha256": "ff06afe13744f5e63380091c73206d1835ab7e042c8d2351aacd458926f8b306",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação. Preserva a ampliação de leitura e recupera o encaixe ao restaurar o tamanho padrão."
     },
     "login/recovery.css": {
       "sha256": "ebbb1f17d38a46ce7955ebc174bd1ee1c663d0d796d1456a6ee4203a77563c06",
@@ -172,8 +172,8 @@
       "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação."
     },
     "tests/login-fit.cjs": {
-      "sha256": "f5a9a47b2584aeb422de13743bb1d80e9dc0cc9537907a3162657726f061ef05",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
+      "sha256": "fce987ae4eb4c5cb620d0e1b3f3c4cc148015710974dd65a60b838baf1b094c1",
+      "reason": "Restaura a versão já entregue do login e seus testes/documentação. Acrescenta a conferência da ampliação acessível e da restauração do encaixe padrão."
     }
   },
   "navigationIconChanges": {
@@ -191,53 +191,53 @@
   "navigationSkeletonChanges": {
     "admin/dashboard.html": {
       "previous_sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
-      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "aluno/aluno.html": {
       "previous_sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
-      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "config/backup.html": {
       "previous_sha256": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
-      "sha256": "65e98f510d38eee42828e52121a17df49e8ae2eb988790481254d7f83ed0d8a4",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "3c6676a1391cfea3c1e0c74fe40d0a4e2a9babe710f61fff00b4c63aec7160a4",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "config/config.html": {
       "previous_sha256": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
-      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "eletivas/eletivas.html": {
       "previous_sha256": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
-      "sha256": "a742d24aab1f6442fc8a6dd0da4fce6cbfe2c06963a3647756bfe75fd7641321",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "b851ac73b089a71fa51ef6d065f55b30b343c95590c8b142ba039c157ffa097e",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "frequencia/frequencia.html": {
       "previous_sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "inst/inst.html": {
       "previous_sha256": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
-      "sha256": "1f8c06cc2dcabf1bfe4b6dff1da0c797c78121de29bf888567f153cd4a988715",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "233a4bb2f0b604c1e77cbc5023c1341a60e0569e3cfa3b918f114fac25923072",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.html": {
       "previous_sha256": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "professores/area.html": {
       "previous_sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
-      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "relat/relat.html": {
       "previous_sha256": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
-      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "shared/app-shell.js": {
       "previous_sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
@@ -246,24 +246,24 @@
     },
     "turmas/index.html": {
       "previous_sha256": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
-      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "shared/navigation-skeleton.js": {
-      "sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+      "sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
     },
     "shared/navigation-skeleton.css": {
-      "sha256": "3d01ea905802ba23dd857f1a93afee40d00e9493d9d5f80320ee7f827513c38a",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Acrescenta o skeleton responsivo de ano, notificações, conexão e perfil, mantendo a barra existente e respeitando movimento reduzido. Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
     },
     "tests/navigation-skeleton.cjs": {
-      "sha256": "92cf3b2a0b038236a89147bfbdfde7dbd928072c33a4302acf8885ac072f6796",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+      "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Amplia a conferência para 12 cenários, incluindo ciclo da barra, controles reais preservados e troca durante a saída suave. Amplia a verificação para 18 cenários, com sessão, armazenamento bloqueado, preservação dos itens e restauração do destaque. Confere a redução de animações do painel, preservando os 18 cenários anteriores."
     },
     "docs/SKELETON-NAVEGACAO.md": {
-      "sha256": "735b4756fc480b1f024b1aa8774a1268fca7eff83c5ae2c4e2b8a9630569c1f0",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação."
+      "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
+      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Documenta a cobertura da barra superior, sincronização com o conteúdo e resultados da verificação atual. Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
     }
   },
   "navigationSkeletonBaseline": {
@@ -278,23 +278,23 @@
     },
     "frequencia/frequencia.html": {
       "previous_sha256": "fdad4e3db9a4cbe33287d9a5c84c299502d74323bfc7d64a26026ff020346959",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.html": {
       "previous_sha256": "49b0f304b06567e6dc80701fdf49f5040d68d8db36dd02f75512c28074c03cb3",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "professores/area.html": {
       "previous_sha256": "dd69c8f1c421e6414b7fb5eb62ab5e9e40d44d023cddef7986372d99f393cb05",
-      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "relat/relat.html": {
       "previous_sha256": "d76d655aa4efa500e6733e442ba9857169f5e8d058c65f4020060ab50288cb81",
-      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "shared/calendar.css": {
       "previous_sha256": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
@@ -308,8 +308,8 @@
     },
     "turmas/index.html": {
       "previous_sha256": "986e90c9484107e6b4058cd2b7ca8b69c66f7d8d466f00b4d9373654e9c91246",
-      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "tests/calendar.cjs": {
       "sha256": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
@@ -331,13 +331,13 @@
   "returnAndChartChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "eea92adf402ea17a284af4b85eec77dbf224721ab67392da76eed044ffaaeb9c",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "aluno/aluno.html": {
       "previous_sha256": "deab15abe73ea2f69821517788409039b35d21270ef7f84d3e94c5601e987f08",
-      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
-      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "aluno/aluno.js": {
       "previous_sha256": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
@@ -346,8 +346,8 @@
     },
     "turmas/index.html": {
       "previous_sha256": "bb211f73c94226adf35a8a9710eb30f1c4fa8a19c137460c1af233d25d3dff59",
-      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
-      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "shared/responsive-shell.css": {
       "previous_sha256": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
@@ -356,8 +356,8 @@
     },
     "relat/relat.html": {
       "previous_sha256": "06d04880a322c689e4f0aa91f7caa815b32cd740af5ebffc0ebfad7c470a81b8",
-      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
-      "reason": "Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "relat/relat.js": {
       "previous_sha256": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
@@ -386,13 +386,13 @@
   "frequencyEnrollmentViewChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "4643659adb71be01dd4c8a091a2b8eb0e4acea8c817a54f8daecec74599ee1e2",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.html": {
       "previous_sha256": "4114a829bd1532f0c1c287323c9aecd9c3b9a17f7467a596d07df859d4eb5bda",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
@@ -413,8 +413,8 @@
   "dashboardSummaryChanges": {
     "admin/dashboard.html": {
       "previous_sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
-      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
-      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "docs/CARTOES-PADRONIZADOS.md": {
       "previous_sha256": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
@@ -430,8 +430,8 @@
   "enrollmentFormVisualChanges": {
     "matricula/matricula.html": {
       "previous_sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
@@ -451,8 +451,8 @@
   "teacherDraftPoloChanges": {
     "config/config.html": {
       "previous_sha256": "d764dac0f184ab29e42c33f09ad6b1c40e8bae4da9a91790244176293ffd4f44",
-      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
-      "reason": "Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "config/teachers.js": {
       "previous_sha256": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
@@ -466,8 +466,8 @@
     },
     "matricula/matricula.html": {
       "previous_sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
@@ -509,8 +509,8 @@
     },
     "admin/dashboard.html": {
       "previous_sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
-      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
-      "reason": "Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "admin/dashboard.css": {
       "previous_sha256": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
@@ -519,8 +519,8 @@
     },
     "aluno/aluno.html": {
       "previous_sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
-      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
-      "reason": "Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "aluno/aluno.css": {
       "previous_sha256": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
@@ -534,18 +534,18 @@
     },
     "frequencia/frequencia.html": {
       "previous_sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "reason": "Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "turmas/index.html": {
       "previous_sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
-      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
-      "reason": "Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.html": {
       "previous_sha256": "15e1ddb80f27d82c9fdd73e3fb2c0521a73400a50cbb5b317b06b3dfb3b48b63",
-      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "reason": "Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "074d5dc93f6c8d2d75f99ea3c65d6c0c6cc4cb84891c0e470fbb05db158c39a2",
@@ -554,18 +554,18 @@
     },
     "config/config.html": {
       "previous_sha256": "5d840b6c3a6956c8aea88a8b1c6e31e9e3399b0c2592a59793ac619e829a3836",
-      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
-      "reason": "Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "professores/area.html": {
       "previous_sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
-      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
-      "reason": "Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "relat/relat.html": {
       "previous_sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
-      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
-      "reason": "Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
     },
     "docs/INDICADORES-E-CABECALHOS.md": {
       "sha256": "de91b0998832e8b3f2448c20b5d04f088a453e6b7e8baf547f1f6cb399e3ec1a",
@@ -591,5 +591,281 @@
     "file": "AlunoTec-Professores-e-Polos.zip",
     "version": 11,
     "sha256": "b2138e2c71d1be8afee96602a0805ddb7a821ab4e571c88fc12d17edf667039f"
+  },
+  "topbarSkeletonChanges": {
+    "shared/navigation-skeleton.js": {
+      "previous_sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
+      "sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
+      "reason": "Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
+    },
+    "shared/navigation-skeleton.css": {
+      "previous_sha256": "3d01ea905802ba23dd857f1a93afee40d00e9493d9d5f80320ee7f827513c38a",
+      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
+      "reason": "Acrescenta o skeleton responsivo de ano, notificações, conexão e perfil, mantendo a barra existente e respeitando movimento reduzido. Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
+    },
+    "tests/navigation-skeleton.cjs": {
+      "previous_sha256": "92cf3b2a0b038236a89147bfbdfde7dbd928072c33a4302acf8885ac072f6796",
+      "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
+      "reason": "Amplia a conferência para 12 cenários, incluindo ciclo da barra, controles reais preservados e troca durante a saída suave. Amplia a verificação para 18 cenários, com sessão, armazenamento bloqueado, preservação dos itens e restauração do destaque. Confere a redução de animações do painel, preservando os 18 cenários anteriores."
+    },
+    "docs/SKELETON-NAVEGACAO.md": {
+      "previous_sha256": "735b4756fc480b1f024b1aa8774a1268fca7eff83c5ae2c4e2b8a9630569c1f0",
+      "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
+      "reason": "Documenta a cobertura da barra superior, sincronização com o conteúdo e resultados da verificação atual. Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
+    },
+    "inst/inst.html": {
+      "previous_sha256": "1f8c06cc2dcabf1bfe4b6dff1da0c797c78121de29bf888567f153cd4a988715",
+      "sha256": "233a4bb2f0b604c1e77cbc5023c1341a60e0569e3cfa3b918f114fac25923072",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "eletivas/eletivas.html": {
+      "previous_sha256": "a742d24aab1f6442fc8a6dd0da4fce6cbfe2c06963a3647756bfe75fd7641321",
+      "sha256": "b851ac73b089a71fa51ef6d065f55b30b343c95590c8b142ba039c157ffa097e",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "admin/dashboard.html": {
+      "previous_sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "professores/area.html": {
+      "previous_sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/backup.html": {
+      "previous_sha256": "65e98f510d38eee42828e52121a17df49e8ae2eb988790481254d7f83ed0d8a4",
+      "sha256": "3c6676a1391cfea3c1e0c74fe40d0a4e2a9babe710f61fff00b4c63aec7160a4",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/config.html": {
+      "previous_sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    }
+  },
+  "topbarSkeletonBase": {
+    "file": "AlunoTec-Icones-e-Cabecalhos.zip",
+    "version": 12,
+    "sha256": "1f340f528440b15f787911d29d6cac1b8343812c1f6f6276cbdfc3839fe546b0"
+  },
+  "sidebarIntroChanges": {
+    "admin/dashboard.html": {
+      "previous_sha256": "e3ab74e3eaf46eda30b0537ec495f35d95983d84eca40f59a3034e022532a4f3",
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "a0744332081bf25296fbed8ab097b9907fa35d0785db2b6861ec57812bc76aff",
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/backup.html": {
+      "previous_sha256": "ae617f0a73b4ef5c996a671993332fa759ce529a0897a7826254338bd87a6461",
+      "sha256": "3c6676a1391cfea3c1e0c74fe40d0a4e2a9babe710f61fff00b4c63aec7160a4",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/config.html": {
+      "previous_sha256": "f77d3960186cd08466f5e657ffde37bc540b620293a6b3dcaa08c3cd36af4f79",
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "docs/SKELETON-NAVEGACAO.md": {
+      "previous_sha256": "3a30c52f0a25c038834604849add41b0f25339c1ae546e3833c756a46b72f145",
+      "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
+      "reason": "Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
+    },
+    "eletivas/eletivas.html": {
+      "previous_sha256": "190473a4e37aa536ac77ecd73fafb8c02073f1e828f04dd28979912ca2ac8276",
+      "sha256": "b851ac73b089a71fa51ef6d065f55b30b343c95590c8b142ba039c157ffa097e",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "2aec3c335c29f2c841e3f7cc13af361e1b6abe559be385d0f4091e9ce50b4567",
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "inst/inst.html": {
+      "previous_sha256": "007a613dc3fe7799f0fc0a14a003055645dc940cf36bc70a0d7a173a557f147b",
+      "sha256": "233a4bb2f0b604c1e77cbc5023c1341a60e0569e3cfa3b918f114fac25923072",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "0cccfa72718793e4310a7fb969e1085a4436d5915b92cd05a2a8e1061bbb6d0d",
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "professores/area.html": {
+      "previous_sha256": "3d6e7f69e41c6133d5f2d67a57f99be61b36598ed80ad217c8f5899096c90bdd",
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "280ef73fea5b7e07742dbdba2bc35753e8c3f98804ae8805d055259c5000b1ab",
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "shared/navigation-skeleton.css": {
+      "previous_sha256": "0ce156d3c94f1c629988ebbe79cff6b6c0a33fac78ba3d60089b8d4bcf246c5a",
+      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
+      "reason": "Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
+    },
+    "shared/navigation-skeleton.js": {
+      "previous_sha256": "9618edba917cbb841f3eedf3c2001041eddd33214fd1b5369b360934e049b103",
+      "sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
+      "reason": "Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
+    },
+    "tests/navigation-skeleton.cjs": {
+      "previous_sha256": "75b606d4cfba331ecf538f1eebe2e9bdd238e494a1740f04bf75608b9e4cb2d1",
+      "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
+      "reason": "Amplia a verificação para 18 cenários, com sessão, armazenamento bloqueado, preservação dos itens e restauração do destaque. Confere a redução de animações do painel, preservando os 18 cenários anteriores."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "f33a3a65328340f120290bad6f34d8d03d81df3263989c6aa41dcad5e508c228",
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    }
+  },
+  "sidebarIntroBase": {
+    "file": "AlunoTec-Skeleton-Completo.zip",
+    "version": 13,
+    "sha256": "f35e92ac2c723a05b76da1bca9d981dbb9d5702e1e446fc3c25e1dc32507cc58"
+  },
+  "accessibilityChanges": {
+    "admin/dashboard.html": {
+      "previous_sha256": "33990a86054930d5f627349d32347bb21d8da88ff92194a8e146ed3470563790",
+      "sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "e0b5921b275222d8d749b28118a1bb9166a6685fffd9ebaf3a5f66b35587bc59",
+      "sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/backup.html": {
+      "previous_sha256": "07fdb7bf713ac3e5b36057b253977ed60d79f54111a816f226541568f1c5e643",
+      "sha256": "3c6676a1391cfea3c1e0c74fe40d0a4e2a9babe710f61fff00b4c63aec7160a4",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "config/config.html": {
+      "previous_sha256": "1f2445ee8825771ee6c58545e686b6714db4c7e734c2fb0b748f814f6a47f3bb",
+      "sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "docs/ACESSIBILIDADE.md": {
+      "sha256": "ca50ecf8483ed86399aa070f6b51da0af1ef21f2e64145c4103bae49cfd06299",
+      "reason": "Documenta uso, persistência, escopo, integrações e limites da revisão visual."
+    },
+    "docs/SKELETON-NAVEGACAO.md": {
+      "previous_sha256": "6fec44033e2cd37c1dcc2c4d928197e11b86ef3ae8c8690b8e2e5aa0f34b196b",
+      "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
+      "reason": "Documenta a integração adicional de movimento reduzido com o painel."
+    },
+    "eletivas/eletivas.html": {
+      "previous_sha256": "52861424af50fa1d81dd26e144ead9fcfebc94dc37995867bef5335b2be83c6e",
+      "sha256": "b851ac73b089a71fa51ef6d065f55b30b343c95590c8b142ba039c157ffa097e",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "88b746c3d9062a3f184bc7789dab0fbc39ff680e96fae81495cfb968b2e00c38",
+      "sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "index.html": {
+      "previous_sha256": "b044f2412f152733f28ff17fe4a8e5528a9d952f576f95a0c2995b66868e487b",
+      "sha256": "b6d003179da35ee610d867a0101176c50b1e8c8db678f0b2eaad4c53ab97d6a5",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "inst/inst.html": {
+      "previous_sha256": "ae87870410d1b33536224110136cd23224b25165d3afc1a9d894aff7b557a5a6",
+      "sha256": "233a4bb2f0b604c1e77cbc5023c1341a60e0569e3cfa3b918f114fac25923072",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "login/fit.js": {
+      "previous_sha256": "3d61bc5b338f4778ec96512d239a73bb56318eb1351e0554a5ed5e1f18e837b1",
+      "sha256": "ff06afe13744f5e63380091c73206d1835ab7e042c8d2351aacd458926f8b306",
+      "reason": "Preserva a ampliação de leitura e recupera o encaixe ao restaurar o tamanho padrão."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "2dfea9e84d9324e6c52cd96e9bead0df62f0f24cd22f7415a5968dd7c691ae7c",
+      "sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "professores/area.html": {
+      "previous_sha256": "f444837d50801834180f3b60ddcdffbd1edf2bb698fcaa9f87f66380b8d0ca22",
+      "sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "b44e3a4e1d2a8fcc720c947df311672fc6f427bc8f67aeccff7a3947f724e1b9",
+      "sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    },
+    "shared/accessibility.css": {
+      "sha256": "4d1f11d33c539d98e8937d759da9816281d0003d409dae9a0fc40ae9da097293",
+      "reason": "Aplica painel verde, foco visível e ajustes opcionais limitados à tela, preservando as pinturas dos gráficos."
+    },
+    "shared/accessibility.js": {
+      "sha256": "0bcc1e4b4ecf6a804a13cf8c59dd41dc1c1f2b42aee84dd7a97f1aacc2ff6a26",
+      "reason": "Acrescenta preferências de leitura opcionais, persistência isolada, diálogo nativo, foco, atalho ao conteúdo e ampliação sem fatores acumulados."
+    },
+    "shared/navigation-skeleton.js": {
+      "previous_sha256": "255d61b34a60ae9c6c6c4bf27c86177e9b2ec07bc07701deb963964f76936a70",
+      "sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
+      "reason": "Respeita também a redução de animações escolhida no painel de acessibilidade."
+    },
+    "tests/accessibility.cjs": {
+      "sha256": "2af1263f215955461eeddfb7a050bf58a943baa1ce892bab7b2c44a416692f1f",
+      "reason": "Confere oito cenários de controles, persistência, armazenamento bloqueado, foco e ampliação dinâmica."
+    },
+    "tests/helpers/accessibility-dom.cjs": {
+      "sha256": "b10775f5a5b22dd1ff34bc5c09eeca56b1b62be157efbb8a812eeb09eb5ac371",
+      "reason": "Fornece DOM e medidas controlados para testar o componente real sem dados escolares."
+    },
+    "tests/login-fit.cjs": {
+      "previous_sha256": "f5a9a47b2584aeb422de13743bb1d80e9dc0cc9537907a3162657726f061ef05",
+      "sha256": "fce987ae4eb4c5cb620d0e1b3f3c4cc148015710974dd65a60b838baf1b094c1",
+      "reason": "Acrescenta a conferência da ampliação acessível e da restauração do encaixe padrão."
+    },
+    "tests/navigation-skeleton.cjs": {
+      "previous_sha256": "0e98bfecaa38935c3cac642e6abbe0f45a658725bdce1c6bdbd7596bb73a55fa",
+      "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
+      "reason": "Confere a redução de animações do painel, preservando os 18 cenários anteriores."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "2b7d5a679e2c13aa8f5011f024ce35c15ea2797eafc5bbdf38a8dd6276548766",
+      "sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
+      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo."
+    }
+  },
+  "accessibilityBase": {
+    "file": "AlunoTec-Skeleton-Lateral-Inicial.zip",
+    "version": 14,
+    "sha256": "58dee4804daa45262d424c861bb60a08739b6582ab96ebac581869baeae80955"
   }
 }

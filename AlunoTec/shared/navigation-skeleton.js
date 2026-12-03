@@ -1,18 +1,27 @@
 /* ==========================================================
    TRANSIÇÃO ENTRE ABAS
-   Apresenta blocos de carregamento apenas na área de conteúdo.
+   Apresenta blocos no conteúdo e na barra superior; a lateral só na abertura.
    Os links continuam usando a navegação normal do navegador.
 ========================================================== */
 (() => {
   "use strict";
 
   const root = document.documentElement;
-  const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  const reducedMotion = () => root.dataset.atReducedMotion === "true" ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
   const minimumVisible = () => reducedMotion() ? 0 : 180;
   const catalogPages = new Set(["classes", "electives", "enrollment", "teacher"]);
   const formPages = new Set(["institution", "settings"]);
+  const sidebarIntroKey = "alunotec_sidebar_intro_v1";
   let main = null;
   let layer = null;
+  let topbarLayer = null;
+  let sidebarLayer = null;
+  let sidebarHost = null;
+  let previousSidebarBusy = null;
+  let sidebarIntroNeeded = false;
+  let pendingLink = null;
+  let pendingSidebar = null;
   let announcement = null;
   let previousBusy = null;
   let phase = "boot";
@@ -25,6 +34,15 @@
   // Este arquivo é carregado no head das páginas internas. A classe evita
   // mostrar o conteúdo anterior à montagem do shell, sem alterar seu espaço.
   root.classList.add("at-page-loading");
+
+  // A única informação consultada é uma marca visual da sessão desta aba.
+  // Se o navegador bloquear esse armazenamento, a lateral segue disponível.
+  try {
+    sidebarIntroNeeded = window.sessionStorage.getItem(sidebarIntroKey) !== "1";
+  } catch {
+    sidebarIntroNeeded = false;
+  }
+  if (sidebarIntroNeeded) root.classList.add("at-sidebar-loading");
 
   function placeholder(className = "") {
     return `<span class="at-skeleton-block ${className}"></span>`;
@@ -78,6 +96,130 @@
       </div>`;
   }
 
+  function createTopbarLayer() {
+    const topbar = main?.querySelector(":scope > .topbar");
+    if (!topbar) return;
+    if (!topbarLayer) {
+      topbarLayer = document.createElement("div");
+      topbarLayer.id = "at-topbar-skeleton";
+      topbarLayer.className = "at-topbar-skeleton";
+      topbarLayer.setAttribute("aria-hidden", "true");
+      // O desenho é temporário: os controles reais não são substituídos.
+      topbarLayer.innerHTML = `
+        <div class="at-skeleton-topbar-left">
+          ${placeholder("at-skeleton-topbar-mobile-menu")}
+          <div class="at-skeleton-topbar-year">
+            ${placeholder("at-skeleton-topbar-year-icon")}
+            <div class="at-skeleton-topbar-copy">
+              ${placeholder("at-skeleton-topbar-year-label")}
+              ${placeholder("at-skeleton-topbar-year-value")}
+            </div>
+            ${placeholder("at-skeleton-topbar-menu")}
+          </div>
+        </div>
+        <div class="at-skeleton-topbar-right">
+          ${placeholder("at-skeleton-topbar-notification")}
+          <div class="at-skeleton-topbar-connection">
+            ${placeholder("at-skeleton-topbar-connection-icon")}
+            <div class="at-skeleton-topbar-copy">
+              ${placeholder("at-skeleton-topbar-status")}
+              ${placeholder("at-skeleton-topbar-detail")}
+            </div>
+          </div>
+          <div class="at-skeleton-topbar-profile">
+            ${placeholder("at-skeleton-topbar-avatar")}
+            <div class="at-skeleton-topbar-copy at-skeleton-topbar-name">
+              ${placeholder("at-skeleton-topbar-status")}
+              ${placeholder("at-skeleton-topbar-detail")}
+            </div>
+            ${placeholder("at-skeleton-topbar-menu")}
+          </div>
+        </div>`;
+      topbar.append(topbarLayer);
+    }
+    topbarLayer.dataset.state = "loading";
+  }
+
+  function createSidebarLayer() {
+    if (!sidebarIntroNeeded) return;
+    const sidebar = document.getElementById("sidebar");
+    if (!sidebar) return;
+    sidebarIntroNeeded = false;
+    try {
+      window.sessionStorage.setItem(sidebarIntroKey, "1");
+    } catch {
+      root.classList.remove("at-sidebar-loading");
+      return;
+    }
+
+    sidebarHost = sidebar;
+    previousSidebarBusy = sidebar.getAttribute("aria-busy");
+    sidebar.setAttribute("aria-busy", "true");
+    sidebarLayer = document.createElement("div");
+    sidebarLayer.id = "at-sidebar-skeleton";
+    sidebarLayer.className = "at-sidebar-skeleton";
+    sidebarLayer.dataset.state = "loading";
+    sidebarLayer.setAttribute("aria-hidden", "true");
+
+    // Espelha apenas a quantidade e os tipos de linhas do menu permitido.
+    // Nenhum nome, destino, permissão ou controle real é copiado ou alterado.
+    const rows = Array.from(sidebar.querySelectorAll(
+      ".sidebar-nav > .nav-link, .sidebar-nav > .nav-title, .sidebar-nav > .nav-separator"
+    )).map(item => {
+      if (item.classList.contains("nav-separator")) {
+        return '<div class="at-skeleton-sidebar-separator"></div>';
+      }
+      if (item.classList.contains("nav-title")) {
+        return `<div class="at-skeleton-sidebar-heading">${placeholder("at-skeleton-sidebar-label")}</div>`;
+      }
+      return `<div class="at-skeleton-sidebar-row">
+        ${placeholder("at-skeleton-sidebar-icon")}
+        ${placeholder("at-skeleton-sidebar-text")}
+      </div>`;
+    }).join("");
+    sidebarLayer.innerHTML = `
+      <div class="at-skeleton-sidebar-brand">${placeholder("at-skeleton-sidebar-logo")}</div>
+      <div class="at-skeleton-sidebar-nav">${rows}</div>
+      <div class="at-skeleton-sidebar-footer">
+        ${placeholder("at-skeleton-sidebar-text")}
+        ${placeholder("at-skeleton-sidebar-label")}
+      </div>`;
+    sidebar.append(sidebarLayer);
+    root.classList.add("at-sidebar-loading");
+  }
+
+  function revealSidebar() {
+    root.classList.remove("at-sidebar-loading");
+    if (!sidebarHost) return;
+    if (previousSidebarBusy === null) sidebarHost.removeAttribute("aria-busy");
+    else sidebarHost.setAttribute("aria-busy", previousSidebarBusy);
+    sidebarHost = null;
+    previousSidebarBusy = null;
+  }
+
+  function removeSidebarLayer() {
+    revealSidebar();
+    sidebarLayer?.remove();
+    sidebarLayer = null;
+  }
+
+  function clearPendingSelection() {
+    pendingLink?.classList.remove("at-nav-pending");
+    pendingSidebar?.classList.remove("at-nav-switching");
+    pendingLink = null;
+    pendingSidebar = null;
+  }
+
+  function setPendingSelection(link) {
+    clearPendingSelection();
+    pendingLink = link;
+    pendingSidebar = link.closest("#sidebar");
+    // O destaque é temporário. A página atual e aria-current ficam intactos
+    // para poder restaurar o menu se a navegação for cancelada.
+    pendingLink.classList.add("at-nav-pending");
+    pendingSidebar?.classList.add("at-nav-switching");
+  }
+
   function positionLayer() {
     if (!layer || !main) return;
     const bounds = main.getBoundingClientRect();
@@ -107,19 +249,29 @@
     sequence++;
     phase = "idle";
     root.classList.remove("at-page-loading");
+    revealSidebar();
+    clearPendingSelection();
     if (main) {
       if (previousBusy === null) main.removeAttribute("aria-busy");
       else main.setAttribute("aria-busy", previousBusy);
     }
-    if (layer) {
+    if (layer || topbarLayer || sidebarLayer) {
       const leavingLayer = layer;
+      const leavingTopbar = topbarLayer;
+      const leavingSidebar = sidebarLayer;
       const remove = () => {
-        leavingLayer.remove();
+        leavingLayer?.remove();
+        leavingTopbar?.remove();
+        leavingSidebar?.remove();
         if (layer === leavingLayer) layer = null;
+        if (topbarLayer === leavingTopbar) topbarLayer = null;
+        if (sidebarLayer === leavingSidebar) sidebarLayer = null;
       };
       if (immediate || reducedMotion()) remove();
       else {
-        layer.dataset.state = "leaving";
+        if (leavingLayer) leavingLayer.dataset.state = "leaving";
+        if (leavingTopbar) leavingTopbar.dataset.state = "leaving";
+        if (leavingSidebar) leavingSidebar.dataset.state = "leaving";
         removeTimer = setTimeout(remove, 140);
       }
     }
@@ -136,6 +288,9 @@
     shownAt = Date.now();
     sequence++;
     createLayer(page);
+    createTopbarLayer();
+    if (nextPhase === "incoming") createSidebarLayer();
+    else removeSidebarLayer();
     positionLayer();
     main.setAttribute("aria-busy", "true");
     root.classList.add("at-page-loading");
@@ -183,6 +338,8 @@
       destination.origin !== location.origin ||
       (destination.pathname === location.pathname && destination.search === location.search)) return;
     mount();
+    if (!main) return;
+    setPendingSelection(link);
     start(link.dataset.appPageLink || "", link.textContent.trim(), "outgoing");
     // O clique não é cancelado: histórico, novas abas e beforeunload seguem nativos.
   });

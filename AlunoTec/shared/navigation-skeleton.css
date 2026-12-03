@@ -1,7 +1,15 @@
-/* Skeleton das páginas internas; o menu e a topbar continuam no lugar. */
+/* Skeleton das páginas internas; menu e barra superior mantêm sua estrutura. */
 html.at-page-loading body[data-app-page] > main,
 html.at-page-loading .app > .main > :not(.topbar) {
   visibility: hidden;
+}
+
+/* Os controles mantêm o espaço e o estado. Só o desenho de carregamento
+   fica visível, inclusive quando um menu da barra estava aberto. */
+html.at-page-loading body[data-app-page] .topbar > :not(.at-topbar-skeleton),
+html.at-page-loading body[data-app-page] .topbar > :not(.at-topbar-skeleton) * {
+  visibility: hidden !important;
+  pointer-events: none;
 }
 .at-navigation-skeleton {
   position: fixed;
@@ -280,12 +288,310 @@ html.at-page-loading .app > .main > :not(.topbar) {
     width: 38%;
   }
 }
+/* Camada encaixada na barra real, sem mudar posição, altura ou navegação. */
+.at-topbar-skeleton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  gap: 20px;
+  padding: inherit;
+  overflow: hidden;
+  border-bottom: 1px solid #e7eeea;
+  background: #fff;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 140ms ease;
+}
+.at-topbar-skeleton[data-state="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.at-skeleton-topbar-left,
+.at-skeleton-topbar-right,
+.at-skeleton-topbar-profile {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+.at-skeleton-topbar-right {
+  margin-left: auto;
+}
+.at-skeleton-topbar-year,
+.at-skeleton-topbar-connection {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 8px 10px;
+  gap: 10px;
+  border: 1px solid #e3ebe0;
+  border-radius: 14px;
+  background: #f7faf5;
+}
+.at-skeleton-topbar-year {
+  width: 168px;
+}
+.at-skeleton-topbar-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+.at-skeleton-topbar-year-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.at-skeleton-topbar-year-label {
+  width: 52px;
+  height: 7px;
+}
+.at-skeleton-topbar-year-value {
+  width: 40px;
+  height: 15px;
+}
+.at-skeleton-topbar-menu {
+  width: 14px;
+  height: 12px;
+  border-radius: 3px;
+}
+.at-skeleton-topbar-notification {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+}
+.at-skeleton-topbar-connection {
+  width: min(260px, 25vw);
+  min-width: 160px;
+  background: #f0f7ee;
+}
+.at-skeleton-topbar-connection-icon {
+  width: 20px;
+  height: 20px;
+}
+.at-skeleton-topbar-status {
+  width: 64%;
+  height: 10px;
+}
+.at-skeleton-topbar-detail {
+  width: 95%;
+  height: 7px;
+}
+.at-skeleton-topbar-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.at-skeleton-topbar-name {
+  flex: 0 0 92px;
+  width: 92px;
+}
+.at-skeleton-topbar-mobile-menu {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+@media (max-width: 1000px) {
+  .at-skeleton-topbar-mobile-menu {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .at-skeleton-topbar-connection {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .at-topbar-skeleton {
+    gap: 12px;
+  }
+  .at-skeleton-topbar-left,
+  .at-skeleton-topbar-right,
+  .at-skeleton-topbar-profile {
+    gap: 6px;
+  }
+  .at-skeleton-topbar-year {
+    width: 122px;
+    height: 46px;
+    padding: 6px;
+    gap: 6px;
+  }
+  .at-skeleton-topbar-year-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .at-skeleton-topbar-year-label {
+    width: 40px;
+  }
+  .at-skeleton-topbar-year-value {
+    width: 34px;
+  }
+  .at-skeleton-topbar-notification {
+    width: 38px;
+    height: 38px;
+  }
+  .at-skeleton-topbar-avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .at-skeleton-topbar-name,
+  .at-skeleton-topbar-profile > .at-skeleton-topbar-menu {
+    display: none;
+  }
+}
+
+/* A lateral recebe a cobertura somente na primeira montagem da sessão.
+   Os elementos reais continuam no lugar e não são recriados. */
+html.at-sidebar-loading #sidebar > :not(.at-sidebar-skeleton),
+html.at-sidebar-loading #sidebar > :not(.at-sidebar-skeleton) * {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.at-sidebar-skeleton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: inherit;
+  overflow: hidden;
+  background: inherit;
+  opacity: 1;
+  transition: opacity 140ms ease;
+}
+.at-sidebar-skeleton[data-state="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.at-sidebar-skeleton .at-skeleton-block {
+  background: rgb(255 255 255 / 12%);
+}
+.at-sidebar-skeleton .at-skeleton-block::after {
+  background: linear-gradient(100deg, transparent 15%, rgb(255 255 255 / 18%) 50%, transparent 85%);
+}
+.at-skeleton-sidebar-brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 70px;
+  margin-bottom: 22px;
+  padding: 8px 10px;
+}
+.at-skeleton-sidebar-logo {
+  width: min(156px, 100%);
+  height: 42px;
+  border-radius: 10px;
+}
+.at-skeleton-sidebar-nav {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 5px;
+}
+.at-skeleton-sidebar-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 45px;
+  padding: 0 14px;
+  gap: 13px;
+}
+.at-skeleton-sidebar-icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+}
+.at-skeleton-sidebar-text {
+  width: 55%;
+  height: 10px;
+}
+.at-skeleton-sidebar-row:nth-child(even) .at-skeleton-sidebar-text {
+  width: 65%;
+}
+.at-skeleton-sidebar-heading {
+  margin-bottom: 5px;
+  padding: 0 13px;
+}
+.at-skeleton-sidebar-label {
+  width: 42%;
+  height: 8px;
+}
+.at-skeleton-sidebar-separator {
+  height: 1px;
+  margin: 16px 8px 14px;
+  background: rgb(255 255 255 / 12%);
+}
+.at-skeleton-sidebar-footer {
+  display: grid;
+  flex-shrink: 0;
+  margin-top: 24px;
+  padding: 12px 13px 6px;
+  gap: 10px;
+}
+
+/* A troca destaca o destino sem deslocar ou reconstruir o menu.
+   A seleção real é definida pelo shell ao abrir a página correspondente. */
+#sidebar .nav-link.at-nav-pending {
+  background: rgb(255 255 255 / 13%);
+  color: #fff;
+  font-weight: 700;
+}
+#sidebar .nav-link.at-nav-pending::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: -15px;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: #8fc58c;
+  content: "";
+}
+html:not(.at-sidebar-loading) #sidebar .nav-link.active::before,
+#sidebar .nav-link.at-nav-pending::before {
+  transform-origin: center;
+  animation: at-nav-marker-enter 180ms ease-out both;
+}
+#sidebar.at-nav-switching .nav-link.active:not(.at-nav-pending) {
+  background: transparent;
+  color: rgb(255 255 255 / 72%);
+}
+#sidebar.at-nav-switching .nav-link.active:not(.at-nav-pending)::before {
+  opacity: 0;
+  animation: none;
+}
+@keyframes at-nav-marker-enter {
+  from {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* As regras ficam depois das camadas para respeitar a preferência. */
 @media (prefers-reduced-motion: reduce) {
-  .at-navigation-skeleton {
+  .at-navigation-skeleton,
+  .at-topbar-skeleton,
+  .at-sidebar-skeleton,
+  #sidebar .nav-link {
     transition: none;
   }
   .at-skeleton-block::after {
     display: none;
+    animation: none;
+  }
+  html:not(.at-sidebar-loading) #sidebar .nav-link.active::before,
+  #sidebar .nav-link.at-nav-pending::before {
     animation: none;
   }
 }

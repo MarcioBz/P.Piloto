@@ -33,6 +33,9 @@ for group, label in [
     ('enrollmentFormVisualChanges', 'visual dos pop-ups e fichas da Matrícula'),
     ('teacherDraftPoloChanges', 'proteção do formulário de professor e ajustes dos polos'),
     ('indicatorRefinementChanges', 'ícones dos indicadores, cabeçalhos e pesquisa'),
+    ('topbarSkeletonChanges', 'skeleton da barra superior'),
+    ('sidebarIntroChanges', 'apresentação inicial da lateral e transição da seleção'),
+    ('accessibilityChanges', 'painel de acessibilidade e integrações de leitura'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():
