@@ -21,7 +21,7 @@
 
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
 
-    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="dashboard.css?v=20261203-paineis" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css">
@@ -29,12 +29,13 @@
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="dashboard.js" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
       <link rel="stylesheet" href="../shared/summary-cards.css">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
 
   <body data-app-page="dashboard">
@@ -285,11 +286,7 @@
 
             <div class="stats-grid">
               <article class="stat-card stat-total">
-                <span class="stat-icon">
-                  <svg>
-                    <use href="#icon-students"></use>
-                  </svg>
-                </span>
+                <span class="stat-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span>
 
                 <div class="stat-content">
                   <span> Total de alunos </span>
@@ -299,11 +296,7 @@
 
               </article>
               <article class="stat-card stat-present">
-                <span class="stat-icon">
-                  <svg aria-hidden="true">
-                    <use href="#icon-presence"></use>
-                  </svg>
-                </span>
+                <span class="stat-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-present"></use></svg></span>
 
                 <div class="stat-content">
                   <span>Presentes</span>
@@ -311,11 +304,7 @@
                 </div>
               </article>
               <article class="stat-card stat-absent">
-                <span class="stat-icon">
-                  <svg aria-hidden="true">
-                    <use href="#icon-absent"></use>
-                  </svg>
-                </span>
+                <span class="stat-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-absent"></use></svg></span>
 
                 <div class="stat-content">
                   <span>Ausentes</span>
@@ -323,11 +312,7 @@
                 </div>
               </article>
               <article class="stat-card stat-frequency">
-                <span class="stat-icon">
-                  <svg aria-hidden="true">
-                    <use href="#icon-attendance-rate"></use>
-                  </svg>
-                </span>
+                <span class="stat-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-rate"></use></svg></span>
 
                 <div class="stat-content">
                   <span>Frequência geral</span>

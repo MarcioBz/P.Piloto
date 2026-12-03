@@ -938,16 +938,22 @@ body[data-app-page="enrollment"] .enrollment-dialog :focus-visible {
     font-size: 11px;
   }
 }
-/* A ação de cadastrar polo fica acima do título, alinhada ao conteúdo. */
-body[data-app-page="enrollment"] .enrollment-polo-toolbar {
-  display: flex;
-  align-items: center;
-  padding: 24px 24px 0;
+/* À direita do título, a ação fica acima do selo do ano letivo. */
+body[data-app-page="enrollment"] #poloOverview > .enrollment-panel-heading {
+  align-items: flex-start;
 }
 
-@media (max-width: 780px) {
+body[data-app-page="enrollment"] .enrollment-polo-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
   body[data-app-page="enrollment"] .enrollment-polo-toolbar {
-    padding: 18px 16px 0;
+    align-items: flex-start;
   }
 }
 /* Os diálogos são filhos do body, fora de .app. A fonte precisa alcançar

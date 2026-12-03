@@ -14,11 +14,11 @@
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css">
     <link rel="stylesheet" href="../shared/enrollment-picker.css">
-    <link rel="stylesheet" href="matricula.css?v=20261203-formularios">
+    <link rel="stylesheet" href="matricula.css?v=20261203-cabecalho">
     <link rel="stylesheet" href="../shared/banner.css">
     <link rel="stylesheet" href="print.css" media="print">
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
     <script src="../shared/enrollment-store.js" defer></script>
@@ -31,6 +31,7 @@
     <script src="print.js" defer></script>
     <script src="matricula.js" defer></script>
       <link rel="stylesheet" href="../shared/summary-cards.css">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
   <body data-app-page="enrollment">
     <main class="main">
@@ -64,44 +65,28 @@
           <div id="enrollmentCatalog">
             <section class="enrollment-summary" aria-label="Resumo das matrículas">
               <article class="enrollment-metric">
-                <span class="enrollment-metric-icon ">
-                  <svg aria-hidden="true">
-                    <use href="#at-icon-building"></use>
-                  </svg>
-                </span>
+                <span class="enrollment-metric-icon  at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-campus"></use></svg></span>
                 <span>
                   <small>Polos cadastrados</small>
                   <strong id="poloCount">0</strong>
                 </span>
               </article>
               <article class="enrollment-metric">
-                <span class="enrollment-metric-icon ">
-                  <svg aria-hidden="true">
-                    <use href="#at-icon-users"></use>
-                  </svg>
-                </span>
+                <span class="enrollment-metric-icon  at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span>
                 <span>
                   <small>Alunos matriculados</small>
                   <strong id="enrollmentCount">0</strong>
                 </span>
               </article>
               <article class="enrollment-metric">
-                <span class="enrollment-metric-icon ">
-                  <svg aria-hidden="true">
-                    <path d="m5 12 4 4 10-10"></path>
-                  </svg>
-                </span>
+                <span class="enrollment-metric-icon  at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-linked"></use></svg></span>
                 <span>
                   <small>Vinculados a turmas</small>
                   <strong id="linkedCount">0</strong>
                 </span>
               </article>
               <article class="enrollment-metric">
-                <span class="enrollment-metric-icon is-blue">
-                  <svg aria-hidden="true">
-                    <use href="#at-icon-calendar"></use>
-                  </svg>
-                </span>
+                <span class="enrollment-metric-icon is-blue at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-waiting"></use></svg></span>
                 <span>
                   <small>Aguardando turma</small>
                   <strong id="unlinkedCount">0</strong>
@@ -109,19 +94,19 @@
               </article>
             </section>
             <section class="enrollment-panel" id="poloOverview" aria-labelledby="poloListTitle">
-              <!-- A ação de cadastro fica acima do título da lista de polos. -->
-              <div class="enrollment-polo-toolbar">
-                <button class="enrollment-primary" id="newPoloButton" type="button">
-                  <svg aria-hidden="true">
-                    <use href="#at-icon-building"></use>
-                  </svg>Cadastrar novo polo</button>
-              </div>
               <header class="enrollment-panel-heading">
                 <div>
                   <h2 id="poloListTitle">Polos</h2>
                   <p>Escolha um polo para consultar e cadastrar matrículas.</p>
                 </div>
-                <span id="catalogYear" class="enrollment-chip"></span>
+                <!-- À direita, o botão fica acima do selo do ano letivo. -->
+                <div class="enrollment-polo-toolbar">
+                  <button class="enrollment-primary" id="newPoloButton" type="button">
+                    <svg aria-hidden="true">
+                      <use href="#at-icon-building"></use>
+                    </svg>Cadastrar novo polo</button>
+                  <span id="catalogYear" class="enrollment-chip"></span>
+                </div>
               </header>
               <div id="poloCards" class="enrollment-polo-grid"></div>
               <p id="poloEmpty" class="enrollment-empty" hidden>Nenhum polo cadastrado. Use Cadastrar novo polo para começar.</p>

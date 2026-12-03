@@ -15,7 +15,7 @@
     <meta name="theme-color" content="#183f1c" />
     <title>Alunos | AlunoTec</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
-    <link rel="stylesheet" href="aluno.css" />
+    <link rel="stylesheet" href="aluno.css?v=20261203-pesquisa" />
     <link rel="stylesheet" href="../shared/class-groups.css" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
@@ -24,13 +24,14 @@
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
-    <script src="aluno.js?v=20261202-filtros" defer></script>
+    <script src="aluno.js?v=20261203-pesquisa" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
       <link rel="stylesheet" href="../shared/summary-cards.css">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
   <body data-app-page="students">
     <!-- =====================================================
@@ -185,17 +186,15 @@
         ===================================================== -->
         <section class="summary-grid">
           <article class="summary-card">
-            <span class="summary-icon green"
-              ><svg><use href="#i-users"></use></svg></span
-            ><span
+            <span class="summary-icon green at-metric-icon"
+              ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span><span
               ><small>Total de alunos</small
               ><strong id="totalCount">0</strong></span
             >
           </article>
           <article class="summary-card">
-            <span class="summary-icon green"
-              ><svg><use href="#i-check"></use></svg></span
-            ><span
+            <span class="summary-icon green at-metric-icon"
+              ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-active"></use></svg></span><span
               ><small>Ativos</small
               ><strong
                 ><b id="activeCount">0</b></strong
@@ -203,9 +202,8 @@
             >
           </article>
           <article class="summary-card">
-            <span class="summary-icon red"
-              ><svg><use href="#i-x"></use></svg></span
-            ><span
+            <span class="summary-icon red at-metric-icon"
+              ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-inactive"></use></svg></span><span
               ><small>Inativos</small
               ><strong
                 ><b id="inactiveCount">0</b
@@ -214,9 +212,8 @@
             >
           </article>
           <article class="summary-card">
-            <span class="summary-icon blue"
-              ><svg><use href="#i-transfer"></use></svg></span
-            ><span
+            <span class="summary-icon blue at-metric-icon"
+              ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-transfer"></use></svg></span><span
               ><small>Remanejados</small
               ><strong
                 ><b id="movedCount">0</b></strong
@@ -234,7 +231,7 @@
 
         <!-- =====================================================
              LISTA E FILTROS
-             Pesquisa por nome, ano letivo, tipos de turma, cartões e listas controlados por aluno.js.
+             Pesquisa por nome e tipo de turma; o ano segue o controle da barra superior.
         ===================================================== -->
         <section class="student-panel students-browser" id="studentsBrowser" aria-labelledby="studentsBrowserTitle">
           <div class="panel-heading">
@@ -254,10 +251,6 @@
                 <input id="searchInput" type="search" autocomplete="off"
                   aria-label="Pesquisar pelo nome do aluno"
                   placeholder="Digite o nome do aluno..." />
-              </label>
-              <label class="field">
-                <small>Ano letivo</small>
-                <select id="listYearFilter" aria-label="Ano letivo da lista"></select>
               </label>
             </div>
           </div>

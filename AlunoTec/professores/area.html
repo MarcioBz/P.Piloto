@@ -18,13 +18,14 @@
     <script src="../shared/teacher-service-config.js" defer></script>
     <script src="../shared/teacher-service.js" defer></script>
     <script src="../shared/attendance-core.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/select.js" defer></script>
     <script src="records.js" defer></script>
     <script src="area.js" defer></script>
-  </head>
+      <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
+</head>
   <body data-app-page="teacher">
     <!-- Os botões de chamada reutilizam os mesmos símbolos da Frequência. -->
     <svg class="portal-symbols" aria-hidden="true">
@@ -44,10 +45,10 @@
       </section>
       <div id="teacherPortal" hidden>
         <section class="portal-metrics" aria-label="Indicadores das minhas eletivas">
-          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-users"/></svg></span><div><small>Turmas vinculadas</small><strong id="portalClassCount">0</strong></div></article>
-          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-capelo"/></svg></span><div><small>Alunos no total</small><strong id="portalStudentCount">0</strong></div></article>
-          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-calendar"/></svg></span><div><small>Bimestre atual</small><strong id="portalBimesterMetric">—</strong></div></article>
-          <article class="portal-metric"><span><svg class="at-icon" aria-hidden="true"><use href="#at-icon-book"/></svg></span><div><small>Disciplina / Matéria</small><strong id="portalSubjectMetric">—</strong></div></article>
+          <article class="portal-metric"><span class="at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-linked"></use></svg></span><div><small>Turmas vinculadas</small><strong id="portalClassCount">0</strong></div></article>
+          <article class="portal-metric"><span class="at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span><div><small>Alunos no total</small><strong id="portalStudentCount">0</strong></div></article>
+          <article class="portal-metric"><span class="at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-calendar"></use></svg></span><div><small>Bimestre atual</small><strong id="portalBimesterMetric">—</strong></div></article>
+          <article class="portal-metric"><span class="at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-subjects"></use></svg></span><div><small>Disciplina / Matéria</small><strong id="portalSubjectMetric">—</strong></div></article>
         </section>
         <section class="management-card" aria-labelledby="portalListTitle">
           <div class="portal-heading">

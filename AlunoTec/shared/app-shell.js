@@ -96,6 +96,59 @@
     logout: '<path d="M10 17l5-5-5-5M15 12H3M21 3v18"/>',
     support:
       '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2ZM20 13h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17 19a5 5 0 0 1-5 3h-1"/>',
+    /* Símbolos exclusivos dos indicadores; não substituem os da navegação. */
+    "metric-students":
+      '<circle cx="9" cy="8" r="3.25" fill="currentColor" opacity=".12" stroke="none"/>' +
+      '<circle cx="9" cy="8" r="3.25"/><path d="M3 21v-2.5a6 6 0 0 1 12 0V21M17 5a3 3 0 0 1 0 6M18 15a4 4 0 0 1 4 4v2"/>',
+    "metric-present":
+      '<rect x="3" y="5" width="18" height="5" rx="2" fill="currentColor" opacity=".12" stroke="none"/>' +
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18m-13 5 3 3 5-5"/>',
+    "metric-absent":
+      '<rect x="3" y="5" width="18" height="5" rx="2" fill="currentColor" opacity=".12" stroke="none"/>' +
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18m-12 4 6 5m0-5-6 5"/>',
+    "metric-rate":
+      '<path d="M4.93 19.07a10 10 0 1 1 14.14 0L12 13Z" fill="currentColor" opacity=".08" stroke="none"/>' +
+      '<path d="M4.93 19.07a10 10 0 1 1 14.14 0M5 12h2M7 6l1.5 1.5M12 3v2M17 6l-1.5 1.5M19 12h2M8 20h8M13 12l4-4"/><circle cx="12" cy="13" r="1.5"/>',
+    "metric-justified":
+      '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" fill="currentColor" opacity=".08" stroke="none"/>' +
+      '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 8h2m-2 8 2.5 2.5 5-5"/>',
+    "metric-classes":
+      '<rect x="4" y="6" width="14" height="15" rx="2" fill="currentColor" opacity=".1" stroke="none"/>' +
+      '<rect x="4" y="6" width="14" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12M8 10h6M8 14h6M8 18h3"/>',
+    "metric-base-students":
+      '<rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" opacity=".08" stroke="none"/>' +
+      '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17a4 4 0 0 1 8 0M4 18h2"/>',
+    "metric-elective-students":
+      '<path d="m2 6 10-4 10 4-10 4Z" fill="currentColor" opacity=".14" stroke="none"/>' +
+      '<path d="m2 6 10-4 10 4-10 4ZM7 8.5V12a5 5 0 0 0 10 0V8.5M22 6v6M4 22v-2a4 4 0 0 1 4-4M20 22v-2a4 4 0 0 0-4-4"/>',
+    "metric-electives":
+      '<path d="m2 8 10-5 10 5-10 5Z" fill="currentColor" opacity=".14" stroke="none"/>' +
+      '<path d="m2 8 10-5 10 5-10 5ZM6 10v6c3 3 9 3 12 0v-6M22 8v8"/><circle cx="22" cy="18" r="1" fill="currentColor" stroke="none"/>',
+    "metric-active":
+      '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z" fill="currentColor" opacity=".1" stroke="none"/>' +
+      '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Zm-4 9 3 3 5-6"/>',
+    "metric-inactive":
+      '<circle cx="8" cy="7" r="3" fill="currentColor" opacity=".12" stroke="none"/>' +
+      '<circle cx="8" cy="7" r="3"/><path d="M2 21v-2a6 6 0 0 1 10-4.5"/><circle cx="18" cy="17" r="4"/><path d="M16 17h4"/>',
+    "metric-transfer":
+      '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/><circle cx="4" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="20" cy="16" r="1" fill="currentColor" stroke="none"/>',
+    "metric-teachers":
+      '<rect x="3" y="3" width="18" height="13" rx="2" fill="currentColor" opacity=".1" stroke="none"/>' +
+      '<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M2 16h20M8 16l-3 5M16 16l3 5M7 7h8M7 10h5"/><rect x="15" y="12" width="3" height="2" rx=".5"/>',
+    "metric-subjects":
+      '<path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1Z" fill="currentColor" opacity=".1" stroke="none"/>' +
+      '<path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15M6 8h3M6 12h3M15 8h3M15 12h3"/>',
+    "metric-campus":
+      '<path d="m3 10 9-7 9 7Z" fill="currentColor" opacity=".14" stroke="none"/>' +
+      '<path d="m3 10 9-7 9 7M5 9v12h14V9M2 21h20M10 21v-5h4v5M8 12h.01M16 12h.01"/>',
+    "metric-linked":
+      '<path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l2-2"/>',
+    "metric-waiting":
+      '<circle cx="12" cy="12" r="9" fill="currentColor" opacity=".08" stroke="none"/>' +
+      '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M12 3v1M21 12h-1M12 21v-1M3 12h1"/>',
+    "metric-calendar":
+      '<rect x="3" y="5" width="18" height="5" rx="2" fill="currentColor" opacity=".12" stroke="none"/>' +
+      '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
   };
 
   function icon(name, className = "") {

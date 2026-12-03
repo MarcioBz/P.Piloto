@@ -58,3 +58,16 @@
 .teacher-dialog button:focus-visible,.teacher-pages button:focus-visible,.teacher-icon-button:focus-visible{outline:3px solid #8ab394;outline-offset:2px}.teacher-dialog button:disabled{opacity:.5;cursor:wait}
 @media(max-width:1250px){.teacher-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-toolbar h2{flex:1 1 100%;margin-bottom:5px}}
 @media(max-width:600px){.teacher-metrics{gap:10px}.teacher-metric{gap:9px;padding:14px 10px}.teacher-metric-icon{width:38px;height:38px;flex-basis:38px}.teacher-metric-icon svg{width:23px;height:23px}.teacher-metric strong{font-size:25px}.teacher-metric span{font-size:10px}.teacher-list{padding:16px}.teacher-toolbar>label{flex:1 1 130px}.teacher-search{max-width:none}.teacher-toolbar #newTeacher{width:100%}.teacher-toolbar select{min-width:0}.teacher-form-grid{grid-template-columns:minmax(0,1fr)}.teacher-dialog-heading{padding:17px 20px}.teacher-dialog-heading h2{font-size:18px}#teacherForm{padding:20px}.teacher-class-options{grid-template-columns:minmax(0,1fr)}.teacher-assignment-year{display:none}.teacher-view-content dl{grid-template-columns:minmax(0,1fr)}}
+/* A confirmação de descarte reutiliza o modal existente e acomoda as ações
+   em linhas separadas quando a tela é estreita. */
+@media (max-width: 600px) {
+  #teacherDiscard .teacher-dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  #teacherDiscard .management-button {
+    flex: 1 1 160px;
+    min-width: 0;
+    white-space: normal;
+  }
+}

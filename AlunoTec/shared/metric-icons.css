@@ -1,0 +1,41 @@
+/* Emblemas dos indicadores: a mesma escala e acabamento em todas as abas.
+   Os desenhos vêm da biblioteca SVG existente; navegação e banners não mudam. */
+body[data-app-page] .app .at-metric-icon {
+  display: grid;
+  flex: 0 0 46px;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #dce9d7;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f4f9ef, #e6f0df);
+  color: #34723b;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 2px 4px rgb(40 81 38 / 4%);
+}
+
+body[data-app-page] .app .at-metric-icon .at-metric-glyph {
+  display: block;
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  body[data-app-page] .app .at-metric-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  body[data-app-page] .app .at-metric-icon .at-metric-glyph {
+    width: 23px;
+    height: 23px;
+  }
+}

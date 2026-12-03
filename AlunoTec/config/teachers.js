@@ -87,6 +87,45 @@
     $("teacherPrev").disabled = state.page <= 1; $("teacherNext").disabled = state.page >= pages;
   }
   function formError(message) { $("teacherFormError").textContent = message; $("teacherFormError").hidden = !message; }
+  /* Compara os dados editáveis com a abertura do formulário. Trocar apenas
+     o semestre visível não é uma alteração; os vínculos dos dois são avaliados. */
+  function teacherFormSnapshot() {
+    if (!state.draft) return "";
+    return JSON.stringify({
+      name: $("teacherName").value,
+      subject: $("teacherSubject").value,
+      status: $("teacherStatus").value,
+      terms: {
+        "1": [...state.draft.terms["1"]].sort(),
+        "2": [...state.draft.terms["2"]].sort(),
+      },
+    });
+  }
+  let discardFocus = null;
+  function closeTeacherForm() {
+    setClassPickerOpen(false);
+    $("teacherDiscard").close();
+    $("teacherDialog").close();
+    state.draft = null;
+    discardFocus = null;
+  }
+  function keepTeacherDraft() {
+    $("teacherDiscard").close();
+    if ($("teacherDialog").open) (discardFocus || $("teacherName")).focus();
+    discardFocus = null;
+  }
+  function requestTeacherFormClose() {
+    if (state.busy || !$("teacherDialog").open) return;
+    if (state.draft && teacherFormSnapshot() !== state.draft.initialSnapshot) {
+      if (!$("teacherDiscard").open) {
+        discardFocus = document.activeElement;
+        $("teacherDiscard").showModal();
+        $("keepTeacherDraft").focus();
+      }
+      return;
+    }
+    closeTeacherForm();
+  }
   function openForm(id = "") {
     if (!state.allowed || state.busy) return;
     const teacher = id ? state.data.teachers.find(item => item.id === id) : null;
@@ -104,7 +143,11 @@
     $("teacherFormYear").textContent = y;
     $("teacherFormInfo").textContent = service.enabled ? "O mesmo código individual permanece no 1º e no 2º semestre. Alterar os vínculos não gera outro código." :
       "O mesmo código será preservado entre os semestres. Neste modo, ele identifica o cadastro e ainda não permite login; a autenticação será feita pelo serviço da escola.";
-    setClassPickerOpen(false); renderOptions(); $("teacherDialog").showModal(); $("teacherName").focus();
+    setClassPickerOpen(false);
+    renderOptions();
+    state.draft.initialSnapshot = teacherFormSnapshot();
+    $("teacherDialog").showModal();
+    $("teacherName").focus();
   }
   function renderTags() {
     const draft = state.draft, ids = new Set(draft.terms[draft.term]);
@@ -157,7 +200,20 @@
     const rect = picker.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setClassPickerOpen(false, true);
   });
-  $("teacherDialog").addEventListener("close", () => setClassPickerOpen(false));
+  $("teacherDialog").addEventListener("close", () => {
+    setClassPickerOpen(false);
+    if (!$("teacherDialog").open) {
+      $("teacherDiscard").close();
+      discardFocus = null;
+    }
+  });
+  $("teacherDiscard").addEventListener("cancel", event => {
+    event.preventDefault();
+    keepTeacherDraft();
+  });
+  $("discardTeacherDraft").addEventListener("click", () => {
+    if (!state.busy) closeTeacherForm();
+  });
   $("teacherClassOptions").addEventListener("change", event => {
     if (!state.draft || event.target.type !== "checkbox") return;
     const ids = new Set(state.draft.terms[state.draft.term]);
@@ -229,11 +285,23 @@
     } catch (error) { $("teacherConfirmError").textContent = error.message; $("teacherConfirmError").hidden = false; }
     finally { state.busy = false; $("confirmTeacherAction").disabled = false; }
   });
-  document.querySelectorAll("[data-close-teacher]").forEach(button => button.addEventListener("click", () => { if (!state.busy) $(button.dataset.closeTeacher).close(); }));
+  document.querySelectorAll("[data-close-teacher]").forEach(button => button.addEventListener("click", () => {
+    if (state.busy) return;
+    const id = button.dataset.closeTeacher;
+    if (id === "teacherDialog") requestTeacherFormClose();
+    else if (id === "teacherDiscard") keepTeacherDraft();
+    else $(id).close();
+  }));
   for (const id of ["teacherDialog", "teacherView", "teacherConfirm"]) {
-    $(id).addEventListener("cancel", event => { if (state.busy) event.preventDefault(); });
+    $(id).addEventListener("cancel", event => {
+      if (id === "teacherDialog") {
+        event.preventDefault();
+        requestTeacherFormClose();
+      } else if (state.busy) event.preventDefault();
+    });
     $(id).addEventListener("click", event => {
-      if (event.target !== $(id) || state.busy) return;
+      // O fundo do cadastro nunca descarta o formulário, mesmo sem alterações.
+      if (id === "teacherDialog" || event.target !== $(id) || state.busy) return;
       const rect = $(id).getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) $(id).close();
     });
   }

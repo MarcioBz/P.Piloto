@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
     <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
     <script src="../shared/banner.js" defer></script>
     <script src="../shared/profile.js" defer></script>
     <script src="../shared/utils.js" defer></script>
@@ -37,6 +37,7 @@
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/summary-cards.css">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
   <body data-app-page="frequency">
     <!-- =====================================================
@@ -175,40 +176,36 @@
           ===================================================== -->
           <section class="stats-grid" aria-label="Resumo da chamada">
             <article class="stat-card">
-              <span class="stat-icon green"
-                ><svg><use href="#i-users"></use></svg
-              ></span>
+              <span class="stat-icon green at-metric-icon"
+                ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span>
               <div>
                 <small>Total de alunos</small><strong id="totalCount">0</strong>
               </div>
             </article>
             <article class="stat-card">
-              <span class="stat-icon green"
-                ><svg><use href="#i-check"></use></svg
-              ></span>
+              <span class="stat-icon green at-metric-icon"
+                ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-present"></use></svg></span>
               <div>
                 <small>Presentes</small><strong id="presentCount">0</strong>
               </div>
             </article>
             <article class="stat-card">
-              <span class="stat-icon red"
-                ><svg><use href="#i-x"></use></svg
-              ></span>
+              <span class="stat-icon red at-metric-icon"
+                ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-absent"></use></svg></span>
               <div>
                 <small>Ausentes</small><strong id="absentCount">0</strong>
               </div>
             </article>
             <article class="stat-card">
-              <span class="stat-icon blue"
-                ><svg><use href="#i-file"></use></svg
-              ></span>
+              <span class="stat-icon blue at-metric-icon"
+                ><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-justified"></use></svg></span>
               <div>
                 <small>Justificados</small
                 ><strong id="justifiedCount">0</strong>
               </div>
             </article>
             <article class="stat-card">
-              <span class="stat-icon blue">%</span>
+              <span class="stat-icon blue at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-rate"></use></svg></span>
               <div>
                 <small>Frequência geral</small
                 ><strong id="attendanceRate">0%</strong>

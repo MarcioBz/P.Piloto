@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="relat.css">
   <link rel="stylesheet" href="../shared/class-groups.css">
   <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
   <script src="../shared/banner.js" defer></script>
   <script src="../shared/profile.js" defer></script>
   <script src="../shared/utils.js" defer></script>
@@ -28,6 +28,7 @@
   <script src="relat.js?v=20261202-pdf-graficos" defer></script>
     <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
 <body data-app-page="reports">
   <main class="management-main reports-main">
@@ -184,11 +185,11 @@
           <div id="rp-student-field" class="rp-field rp-student-field" hidden><label for="rp-student">Aluno</label><select id="rp-student" data-rp-select><option value="">Selecione um aluno</option></select></div>
         </div>
         <div id="rp-student-summary" class="rp-student-summary" hidden></div>
-      <div id="rp-metrics" class="rp-metrics"><article class="rp-metric rp-green"><span class="rp-metric-icon"><span class="rp-icon" data-rp-icon="users" aria-hidden="true"></span></span><div><h2>Frequência Média</h2><strong id="rp-rate">—</strong><p id="rp-rate-note">Presenças / registros válidos</p></div></article>
-<article class="rp-metric rp-blue"><span class="rp-metric-icon"><span class="rp-icon" data-rp-icon="user" aria-hidden="true"></span></span><div><h2>Alunos Acompanhados</h2><strong id="rp-students">—</strong><p id="rp-students-note">Alunos distintos com chamada</p></div></article>
-<article class="rp-metric rp-purple"><span class="rp-metric-icon"><span class="rp-icon" data-rp-icon="cap" aria-hidden="true"></span></span><div><h2>Turmas Monitoradas</h2><strong id="rp-classes">—</strong><p id="rp-classes-note">Turmas com chamada no período</p></div></article>
-<article class="rp-metric rp-red"><span class="rp-metric-icon"><span class="rp-icon" data-rp-icon="calendar" aria-hidden="true"></span></span><div><h2>Faltas no Período</h2><strong id="rp-absences">—</strong><p id="rp-absences-note">Registros de ausência</p></div></article>
-<article class="rp-metric rp-gold"><span class="rp-metric-icon"><span class="rp-icon" data-rp-icon="layers" aria-hidden="true"></span></span><div><h2>Eletivas Ativas</h2><strong id="rp-electives">—</strong><p id="rp-electives-note">Cadastradas no ano letivo</p></div></article></div>
+      <div id="rp-metrics" class="rp-metrics"><article class="rp-metric rp-green"><span class="rp-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-rate"></use></svg></span><div><h2>Frequência Média</h2><strong id="rp-rate">—</strong><p id="rp-rate-note">Presenças / registros válidos</p></div></article>
+<article class="rp-metric rp-blue"><span class="rp-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-students"></use></svg></span><div><h2>Alunos Acompanhados</h2><strong id="rp-students">—</strong><p id="rp-students-note">Alunos distintos com chamada</p></div></article>
+<article class="rp-metric rp-purple"><span class="rp-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-classes"></use></svg></span><div><h2>Turmas Monitoradas</h2><strong id="rp-classes">—</strong><p id="rp-classes-note">Turmas com chamada no período</p></div></article>
+<article class="rp-metric rp-red"><span class="rp-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-absent"></use></svg></span><div><h2>Faltas no Período</h2><strong id="rp-absences">—</strong><p id="rp-absences-note">Registros de ausência</p></div></article>
+<article class="rp-metric rp-gold"><span class="rp-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-electives"></use></svg></span><div><h2>Eletivas Ativas</h2><strong id="rp-electives">—</strong><p id="rp-electives-note">Cadastradas no ano letivo</p></div></article></div>
 
         <div class="rp-table-wrap"><table class="rp-table"><caption id="rp-table-caption" class="rp-sr-only">Resultados do relatório</caption><thead id="rp-table-head"></thead><tbody id="rp-table-body"></tbody></table></div>
         <div id="rp-empty" class="rp-empty" hidden><span class="rp-icon" data-rp-icon="clipboard" aria-hidden="true"></span> <h3>Nenhuma chamada neste período</h3><p>Confira o ano letivo ou registre a frequência da turma para consultar os resultados.</p><a href="../frequencia/frequencia.html">Ir para Frequência →</a></div>

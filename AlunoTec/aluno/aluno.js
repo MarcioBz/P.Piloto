@@ -406,21 +406,9 @@
      Monta as opções de filtro, calcula contagens e renderiza a lista de estudantes.
   ========================================================== */
   function fillFilters() {
-    const currentYear = selectedSchoolYear();
-    const data = readClasses();
-    const available = window.AlunoTecShell?.getYears?.() ||
-      [...new Set([...data.base, ...data.electives].map(classSchoolYear))]
-        .sort((a, b) => Number(b) - Number(a));
-    const years = available.length ? available.map(String) : [currentYear];
-    const year = years.includes(currentYear) ? currentYear : years[0];
-    const options = years.map((value) =>
-      `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
-    const list = $("#listYearFilter");
-    if (list.innerHTML !== options) list.innerHTML = options;
-    list.value = year;
-    window.AlunoTecShell?.setYears(years, year);
+    // A lista usa o ano global, sem outro seletor dentro da pesquisa.
     enhanceAllSelects();
-    return year;
+    return selectedSchoolYear();
   }
 
   function isActive(student) {
@@ -893,16 +881,6 @@
   });
 
   $("#searchInput").addEventListener("input", render);
-  $("#listYearFilter").addEventListener("change", () => {
-    const year = $("#listYearFilter").value;
-    openedClassId = "";
-    if (window.AlunoTecShell?.setYears) {
-      window.AlunoTecShell.setYears(window.AlunoTecShell.getYears(), year, true);
-    } else {
-      localStorage.setItem("alunotecSchoolYear", year);
-    }
-    render();
-  });
   document.addEventListener("alunotec:yearchange", render);
   $("#statusFilter").addEventListener("change", render);
 

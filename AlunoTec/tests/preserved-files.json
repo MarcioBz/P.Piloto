@@ -9,9 +9,7 @@
     "README.md": "28f3f0345b62639fa1a6f483c0f501b0c39800e3c171cb83fc65a328fb97dc11",
     "RELATORIOS-TIMBRADOS.md": "e16e8d0bebfbdfdc5c61268e9e47870d42a3d1fdf0c9cfa81830a057fe16f0e2",
     "TURMAS-POR-SERIE.md": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc",
-    "admin/dashboard.css": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
     "admin/dashboard.js": "8a5bb0e03f27dc52092325b8f7ef223c6bc6dbca2873963348203e8fe8738e5a",
-    "aluno/aluno.css": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
     "assets/icons/icone.png": "ecd79121b9cf7665747f3568e3349000921e5bb632021cd62785c168f051829c",
     "assets/images/dashboard-sala.png": "483490c60bf40b7cf70d858c3664f02f8e202cdd99219a60d8fbb1256819a050",
     "assets/images/logo-alunotec.png": "bb4cdb792175dc4ce8fcd4698d60983de49a42c1fecef8b0c8138f4248a595f0",
@@ -19,8 +17,6 @@
     "config/backup.js": "c32ac183f6d3c5630a9e69a4bbe711c02bc2bc280c780deab2037e979561e189",
     "config/config-local.js": "6f8aff7edc6af66eef2b0ba59faf6dc0b06d4ad321a66def21c17dd8f63b2452",
     "config/config.js": "61297b4deab031a5014a21bbf87fd29df3d055d7f56b8dcdecde5a090f120d58",
-    "config/teachers.css": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
-    "config/teachers.js": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
     "database/enrollment-schema.sql": "60a3cba39b55c2b40a1ffcab6f9855af029ad3686e77980d68814b3973ab4dc9",
     "docs/AJUSTES-VISUAIS.md": "673a67734bffd3d452a9b098952dd7c1b7f0d34a8d76f1a52cb47521a5a6d231",
     "docs/ARQUITETURA-PROFESSORES.md": "9871969dd64a8e9ed9a849a95f8492ca8a507889c66386188dec645a6a9fa0d9",
@@ -71,8 +67,8 @@
   "teacherElectivesChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
-      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
     },
     "frequencia/frequencia.js": {
       "previous_sha256": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
@@ -81,8 +77,8 @@
     },
     "professores/area.html": {
       "previous_sha256": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
-      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
-      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência."
+      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
+      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
     },
     "professores/area.css": {
       "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
@@ -183,8 +179,8 @@
   "navigationIconChanges": {
     "shared/app-shell.js": {
       "previous_sha256": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
-      "sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
-      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar. Integra o skeleton compartilhado mantendo os recursos desta etapa."
+      "sha256": "60dde08269300f6b3f74545c899d55dea9f5d88513447e18723d977f6501d6c8",
+      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar. Integra o skeleton compartilhado mantendo os recursos desta etapa. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores."
     }
   },
   "teacherCodeInputCorrection": {
@@ -195,13 +191,13 @@
   "navigationSkeletonChanges": {
     "admin/dashboard.html": {
       "previous_sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
-      "sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes."
+      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
     },
     "aluno/aluno.html": {
       "previous_sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
-      "sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão."
+      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
     },
     "config/backup.html": {
       "previous_sha256": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
@@ -210,8 +206,8 @@
     },
     "config/config.html": {
       "previous_sha256": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
-      "sha256": "d764dac0f184ab29e42c33f09ad6b1c40e8bae4da9a91790244176293ffd4f44",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
     },
     "eletivas/eletivas.html": {
       "previous_sha256": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
@@ -220,8 +216,8 @@
     },
     "frequencia/frequencia.html": {
       "previous_sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
-      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
     },
     "inst/inst.html": {
       "previous_sha256": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
@@ -230,28 +226,28 @@
     },
     "matricula/matricula.html": {
       "previous_sha256": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
-      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
     },
     "professores/area.html": {
       "previous_sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
-      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência."
+      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
     },
     "relat/relat.html": {
       "previous_sha256": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
-      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios."
+      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
     },
     "shared/app-shell.js": {
       "previous_sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
-      "sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "60dde08269300f6b3f74545c899d55dea9f5d88513447e18723d977f6501d6c8",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores."
     },
     "turmas/index.html": {
       "previous_sha256": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
-      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente."
+      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
     },
     "shared/navigation-skeleton.js": {
       "sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
@@ -282,23 +278,23 @@
     },
     "frequencia/frequencia.html": {
       "previous_sha256": "fdad4e3db9a4cbe33287d9a5c84c299502d74323bfc7d64a26026ff020346959",
-      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
     },
     "matricula/matricula.html": {
       "previous_sha256": "49b0f304b06567e6dc80701fdf49f5040d68d8db36dd02f75512c28074c03cb3",
-      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
     },
     "professores/area.html": {
       "previous_sha256": "dd69c8f1c421e6414b7fb5eb62ab5e9e40d44d023cddef7986372d99f393cb05",
-      "sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
+      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
     },
     "relat/relat.html": {
       "previous_sha256": "d76d655aa4efa500e6733e442ba9857169f5e8d058c65f4020060ab50288cb81",
-      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios."
+      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
     },
     "shared/calendar.css": {
       "previous_sha256": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
@@ -312,8 +308,8 @@
     },
     "turmas/index.html": {
       "previous_sha256": "986e90c9484107e6b4058cd2b7ca8b69c66f7d8d466f00b4d9373654e9c91246",
-      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente."
+      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
     },
     "tests/calendar.cjs": {
       "sha256": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
@@ -335,23 +331,23 @@
   "returnAndChartChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "eea92adf402ea17a284af4b85eec77dbf224721ab67392da76eed044ffaaeb9c",
-      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
     },
     "aluno/aluno.html": {
       "previous_sha256": "deab15abe73ea2f69821517788409039b35d21270ef7f84d3e94c5601e987f08",
-      "sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
-      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão."
+      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
+      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
     },
     "aluno/aluno.js": {
       "previous_sha256": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
-      "sha256": "b27d7d6a6905deb453b5c3e2c8ac5139a0f3dd604cb8eaf42e50682b294c57d6",
-      "reason": "Inclui o filtro de situação no seletor personalizado existente."
+      "sha256": "5c15c1128169aac62c9c7b222887638c1b0b0b78ff17f44e3e642526b456157e",
+      "reason": "Inclui o filtro de situação no seletor personalizado existente. Remove a montagem e a escuta do seletor local de ano, mantendo a lista vinculada ao ano da barra superior."
     },
     "turmas/index.html": {
       "previous_sha256": "bb211f73c94226adf35a8a9710eb30f1c4fa8a19c137460c1af233d25d3dff59",
-      "sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
-      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente."
+      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
+      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
     },
     "shared/responsive-shell.css": {
       "previous_sha256": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
@@ -360,8 +356,8 @@
     },
     "relat/relat.html": {
       "previous_sha256": "06d04880a322c689e4f0aa91f7caa815b32cd740af5ebffc0ebfad7c470a81b8",
-      "sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
-      "reason": "Atualiza a referência do script da exportação de relatórios."
+      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
+      "reason": "Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
     },
     "relat/relat.js": {
       "previous_sha256": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
@@ -377,8 +373,8 @@
       "reason": "Fornece somente dados fictícios para a verificação dos relatórios."
     },
     "docs/RETORNOS-FILTROS-E-PDF.md": {
-      "sha256": "58408472a3072366df799e0ea9e9ffa9100108a03e7cc59379abb83db3eeb20e",
-      "reason": "Documenta o escopo, os arquivos e a validação desta entrega. Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+      "sha256": "d1e268570a48d9ba7a7b0dc535b935f864b9ef794c7dd02dc7d9be0e8658492b",
+      "reason": "Documenta o escopo, os arquivos e a validação desta entrega. Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Atualiza a documentação com a ordem vigente do título e botão de polos. Atualiza a posição vigente do botão e selo de ano no cabeçalho de polos."
     }
   },
   "returnAndChartBase": {
@@ -390,23 +386,23 @@
   "frequencyEnrollmentViewChanges": {
     "frequencia/frequencia.html": {
       "previous_sha256": "4643659adb71be01dd4c8a091a2b8eb0e4acea8c817a54f8daecec74599ee1e2",
-      "sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário."
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
     },
     "matricula/matricula.html": {
       "previous_sha256": "4114a829bd1532f0c1c287323c9aecd9c3b9a17f7467a596d07df859d4eb5bda",
-      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
-      "sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
-      "reason": "Acrescenta apenas o espaçamento da ação acima do título Polos, preservando todo o CSS anterior. Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela."
+      "sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394",
+      "reason": "Acrescenta apenas o espaçamento da ação acima do título Polos, preservando todo o CSS anterior. Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela. Ajusta o espaçamento do botão de cadastro posicionado abaixo do título Polos. Organiza o cabeçalho dos polos com ação e selo alinhados à direita e adaptação para celular."
     },
     "docs/RETORNOS-FILTROS-E-PDF.md": {
       "previous_sha256": "715aa702ac870fd704df6ce71d5e85ced5866fc01b81bb7254a53b0a4b52f57a",
-      "sha256": "58408472a3072366df799e0ea9e9ffa9100108a03e7cc59379abb83db3eeb20e",
-      "reason": "Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+      "sha256": "d1e268570a48d9ba7a7b0dc535b935f864b9ef794c7dd02dc7d9be0e8658492b",
+      "reason": "Atualiza a documentação com a posição solicitada e o visual da Matrícula. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Atualiza a documentação com a ordem vigente do título e botão de polos. Atualiza a posição vigente do botão e selo de ano no cabeçalho de polos."
     }
   },
   "frequencyEnrollmentViewBase": {
@@ -417,13 +413,13 @@
   "dashboardSummaryChanges": {
     "admin/dashboard.html": {
       "previous_sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
-      "sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
-      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes."
+      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
+      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
     },
     "docs/CARTOES-PADRONIZADOS.md": {
       "previous_sha256": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
-      "sha256": "1b6c5075b8fab87c8b42b9f2950ba225dd6d9283ac276549e895c6d4d1891c27",
-      "reason": "Registra a recuperação dos três cartões e a validação dos valores do painel."
+      "sha256": "5499bd0462de4c6c9d2053bf635c5ecac9516c3a3d732c5c61575fd1d7a71e4f",
+      "reason": "Registra a recuperação dos três cartões e a validação dos valores do painel. Registra o refinamento atual dos emblemas dos indicadores."
     }
   },
   "dashboardSummaryBase": {
@@ -434,13 +430,13 @@
   "enrollmentFormVisualChanges": {
     "matricula/matricula.html": {
       "previous_sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
     },
     "matricula/matricula.css": {
       "previous_sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
-      "sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
-      "reason": "Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela."
+      "sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394",
+      "reason": "Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela. Ajusta o espaçamento do botão de cadastro posicionado abaixo do título Polos. Organiza o cabeçalho dos polos com ação e selo alinhados à direita e adaptação para celular."
     },
     "docs/MATRICULA-VISUAL-FORMULARIOS.md": {
       "sha256": "90d3f517fc0ac6050748f9f8fb9070602af08b42190f71737d0113ada8cf4d07",
@@ -451,5 +447,149 @@
     "file": "AlunoTec-Inicio-Cartoes-Restaurados.zip",
     "version": 9,
     "sha256": "73f1f69b8f18f49f569a7cc44bc1fc9cb9127b3748e720db55d0ac78cdf298fa"
+  },
+  "teacherDraftPoloChanges": {
+    "config/config.html": {
+      "previous_sha256": "d764dac0f184ab29e42c33f09ad6b1c40e8bae4da9a91790244176293ffd4f44",
+      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
+      "reason": "Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
+    },
+    "config/teachers.js": {
+      "previous_sha256": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
+      "sha256": "fd3cc8f897692a72afd2586cb0185239ded8e164a81258fd4967e18766c5f181",
+      "reason": "Impede fechamento pelo fundo e confirma o descarte de alterações ao cancelar, usar o X ou Esc, preservando os vínculos dos dois semestres."
+    },
+    "config/teachers.css": {
+      "previous_sha256": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
+      "sha256": "ce3bcd2d43a8c7e7a5e2dcc0679092a249677e8299bf8678463271c8dc7f251b",
+      "reason": "Adapta somente as ações da nova confirmação de descarte para telas estreitas."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+    },
+    "matricula/matricula.css": {
+      "previous_sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
+      "sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394",
+      "reason": "Ajusta o espaçamento do botão de cadastro posicionado abaixo do título Polos. Organiza o cabeçalho dos polos com ação e selo alinhados à direita e adaptação para celular."
+    },
+    "docs/RETORNOS-FILTROS-E-PDF.md": {
+      "previous_sha256": "58408472a3072366df799e0ea9e9ffa9100108a03e7cc59379abb83db3eeb20e",
+      "sha256": "d1e268570a48d9ba7a7b0dc535b935f864b9ef794c7dd02dc7d9be0e8658492b",
+      "reason": "Atualiza a documentação com a ordem vigente do título e botão de polos. Atualiza a posição vigente do botão e selo de ano no cabeçalho de polos."
+    },
+    "docs/PROFESSORES-RASCUNHO-E-POLOS.md": {
+      "sha256": "c89e77f673864871ec018196989bf6e22436e48f72640d82f77cb2ac0f9f2148",
+      "reason": "Documenta a proteção do rascunho, os ajustes dos indicadores e polos e os testes realizados. Atualiza a documentação do acabamento dos ícones e posição das ações dos polos."
+    },
+    "tests/teacher-form.cjs": {
+      "sha256": "f379d93def09eebd65897d4ef54361f3f33dd90798064852dfcbd5d0108d208c",
+      "reason": "Valida o fluxo real de cancelar, continuar, descartar e salvar o cadastro sem perda acidental de dados."
+    },
+    "tests/helpers/teachers-dom.cjs": {
+      "sha256": "8668c2367db82c15592131731322a3fc692bfc3d2eb0cb815b2db7cfe2cf7e52",
+      "reason": "Fornece um DOM controlado e dados fictícios para executar o controlador e o cadastro local reais nos testes."
+    }
+  },
+  "teacherDraftPoloBase": {
+    "file": "AlunoTec-Matricula-Formularios-Padronizados.zip",
+    "version": 10,
+    "sha256": "46bef5e1b3c46de575660d00026a2b47b4df40599349dad953fc1cc6b0974224"
+  },
+  "indicatorRefinementChanges": {
+    "shared/app-shell.js": {
+      "previous_sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
+      "sha256": "60dde08269300f6b3f74545c899d55dea9f5d88513447e18723d977f6501d6c8",
+      "reason": "Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores."
+    },
+    "shared/metric-icons.css": {
+      "sha256": "3282a2b02d95197cbc136eaa62de149ff155fe6f1c85222a8e27bf656f9084a0",
+      "reason": "Padroniza tamanho, traço, fundo e acabamento dos emblemas dos indicadores, de forma discreta e responsiva."
+    },
+    "admin/dashboard.html": {
+      "previous_sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
+      "sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
+      "reason": "Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes."
+    },
+    "admin/dashboard.css": {
+      "previous_sha256": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
+      "sha256": "5f24eb29fe1b26aea3e76fd58f2d1eda27743e9c172ef20fdd604203522e2e05",
+      "reason": "Unifica os títulos, subtítulos e seletores de Frequência de hoje e Situação das turmas, com adaptação à largura do cartão."
+    },
+    "aluno/aluno.html": {
+      "previous_sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
+      "sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
+      "reason": "Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa."
+    },
+    "aluno/aluno.css": {
+      "previous_sha256": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
+      "sha256": "9809ab52a1806a4fc13fbeec1a214251f0d0aef66de6d22f5f044f1e329b6f6c",
+      "reason": "Amplia a pesquisa para uma coluna e aproxima o campo do título ao remover o espaço do seletor de ano."
+    },
+    "aluno/aluno.js": {
+      "previous_sha256": "b27d7d6a6905deb453b5c3e2c8ac5139a0f3dd604cb8eaf42e50682b294c57d6",
+      "sha256": "5c15c1128169aac62c9c7b222887638c1b0b0b78ff17f44e3e642526b456157e",
+      "reason": "Remove a montagem e a escuta do seletor local de ano, mantendo a lista vinculada ao ano da barra superior."
+    },
+    "frequencia/frequencia.html": {
+      "previous_sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
+      "sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
+      "reason": "Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens."
+    },
+    "turmas/index.html": {
+      "previous_sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
+      "sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
+      "reason": "Atualiza somente os emblemas dos quatro indicadores e suas referências visuais."
+    },
+    "matricula/matricula.html": {
+      "previous_sha256": "15e1ddb80f27d82c9fdd73e3fb2c0521a73400a50cbb5b317b06b3dfb3b48b63",
+      "sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
+      "reason": "Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo."
+    },
+    "matricula/matricula.css": {
+      "previous_sha256": "074d5dc93f6c8d2d75f99ea3c65d6c0c6cc4cb84891c0e470fbb05db158c39a2",
+      "sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394",
+      "reason": "Organiza o cabeçalho dos polos com ação e selo alinhados à direita e adaptação para celular."
+    },
+    "config/config.html": {
+      "previous_sha256": "5d840b6c3a6956c8aea88a8b1c6e31e9e3399b0c2592a59793ac619e829a3836",
+      "sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
+      "reason": "Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor."
+    },
+    "professores/area.html": {
+      "previous_sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
+      "sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
+      "reason": "Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor."
+    },
+    "relat/relat.html": {
+      "previous_sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
+      "sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
+      "reason": "Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação."
+    },
+    "docs/INDICADORES-E-CABECALHOS.md": {
+      "sha256": "de91b0998832e8b3f2448c20b5d04f088a453e6b7e8baf547f1f6cb399e3ec1a",
+      "reason": "Documenta a família de símbolos, os ajustes de cabeçalho e pesquisa e os testes realizados."
+    },
+    "docs/RETORNOS-FILTROS-E-PDF.md": {
+      "previous_sha256": "2eb3e71f11f0c68193b0aaad1513a3017f749994397d1eb6c7c7be31f1381c38",
+      "sha256": "d1e268570a48d9ba7a7b0dc535b935f864b9ef794c7dd02dc7d9be0e8658492b",
+      "reason": "Atualiza a posição vigente do botão e selo de ano no cabeçalho de polos."
+    },
+    "docs/PROFESSORES-RASCUNHO-E-POLOS.md": {
+      "previous_sha256": "3ef8860a4397c70f31ca1fe4ffab257b8531ef21dadbe1f40f5a396920f31018",
+      "sha256": "c89e77f673864871ec018196989bf6e22436e48f72640d82f77cb2ac0f9f2148",
+      "reason": "Atualiza a documentação do acabamento dos ícones e posição das ações dos polos."
+    },
+    "docs/CARTOES-PADRONIZADOS.md": {
+      "previous_sha256": "1b6c5075b8fab87c8b42b9f2950ba225dd6d9283ac276549e895c6d4d1891c27",
+      "sha256": "5499bd0462de4c6c9d2053bf635c5ecac9516c3a3d732c5c61575fd1d7a71e4f",
+      "reason": "Registra o refinamento atual dos emblemas dos indicadores."
+    }
+  },
+  "indicatorRefinementBase": {
+    "file": "AlunoTec-Professores-e-Polos.zip",
+    "version": 11,
+    "sha256": "b2138e2c71d1be8afee96602a0805ddb7a821ab4e571c88fc12d17edf667039f"
   }
 }

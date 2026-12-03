@@ -9,7 +9,7 @@
 - Relatórios: o download em PDF inclui os gráficos disponíveis na opção escolhida, mesmo quando o painel de análise está recolhido. Realidade de sala e de sistema incluem a evolução da frequência; as outras opções com análise incluem também Situação Geral. O relatório individual permanece sem gráfico, como na tela.
 - Matrícula: o cabeçalho utiliza o mesmo `shared/banner.css` das outras abas, com a imagem de sala, o degradê verde, a tipografia e o tamanho de ícone compartilhados. O símbolo é a ficha de cadastro já usada no menu.
 - A frase do banner de Matrícula é “Cada matrícula é o começo de uma história de oportunidades.” e usa o mesmo componente `hero-quote` das outras abas, incluindo a linha decorativa e a adaptação para telas menores.
-- O botão Cadastrar novo polo fica acima do título Polos, alinhado à esquerda dentro do cartão da lista. Seu identificador e a abertura do formulário de cadastro permanecem os mesmos.
+- O título Polos fica à esquerda. Cadastrar novo polo está à direita, acima do selo de ano letivo. Seu identificador e a abertura do formulário de cadastro permanecem os mesmos.
 
 ## Exportação
 
@@ -46,6 +46,6 @@ Os dados fictícios existem apenas nos testes. Esta alteração não grava, migr
 
 ## Ajuste posterior de posicionamento e Matrícula
 
-Esta etapa corrige a posição do retorno da Frequência para o espaço entre os indicadores e Chamada de frequência, padroniza o cabeçalho da Matrícula e coloca Cadastrar novo polo acima de Polos. Somente `frequencia/frequencia.html`, `matricula/matricula.html` e um complemento ao final de `matricula/matricula.css` foram alterados na aplicação, em relação ao ZIP AlunoTec-Retornos-e-PDF (versão 6).
+Esta etapa corrige a posição do retorno da Frequência para o espaço entre os indicadores e Chamada de frequência e padroniza o cabeçalho da Matrícula. O cabeçalho dos polos passou a apresentar o título à esquerda e a ação de cadastro acima do selo de ano, à direita. Os ajustes posteriores estão descritos em `PROFESSORES-RASCUNHO-E-POLOS.md` e `INDICADORES-E-CABECALHOS.md`.
 
 Foram repetidos os 19 testes de integridade da matrícula e a conferência de IDs, referências e sintaxe das 12 páginas e 38 arquivos JavaScript. Também foram conferidas a ordem e a hierarquia dos elementos no HTML, a preservação dos identificadores e a reutilização do banner existente. Não foi executada navegação visual no navegador nesta etapa.

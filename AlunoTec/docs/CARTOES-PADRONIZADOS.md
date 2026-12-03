@@ -29,3 +29,7 @@ A prévia no navegador não foi executada nesta revisão. As grades responsivas 
 Somente o HTML de `admin/dashboard.html` foi alterado na aplicação para reinserir os três cartões no Resumo de hoje. Os IDs `presentStudents`, `absentStudents` e `generalFrequency` voltam a receber os dados da função `updateSummary()` existente. Os símbolos, o JavaScript, os cálculos e os estilos compartilhados permanecem os mesmos.
 
 A conferência utiliza as funções reais de leitura e atualização do painel com dados fictícios: totais de chamadas, separação por ano letivo, exclusão de turmas inativas e ausência de chamadas. Também foram verificados os identificadores dos cartões, as referências de arquivos e a preservação dos demais módulos.
+
+## Refinamento dos ícones — 03/12/2026
+
+Os emblemas dos indicadores receberam uma família de desenhos SVG e acabamento comum, mantendo o tamanho discreto e os dados dos cartões. Os detalhes atuais estão em `INDICADORES-E-CABECALHOS.md`; os símbolos da navegação e dos banners permanecem os anteriores.

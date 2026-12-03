@@ -8,15 +8,16 @@
     <link rel="stylesheet" href="../shared/navigation-skeleton.css">
     <script src="../shared/navigation-skeleton.js"></script>
   <link rel="stylesheet" href="../shared/profile.css"><link rel="stylesheet" href="../shared/banner.css">
-  <link rel="stylesheet" href="../shared/app-extra.css"><link rel="stylesheet" href="teachers.css">
-  <script src="../shared/access.js" defer></script><script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+  <link rel="stylesheet" href="../shared/app-extra.css"><link rel="stylesheet" href="teachers.css?v=20261203-rascunho">
+  <script src="../shared/access.js" defer></script><script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
   <script src="../shared/banner.js" defer></script><script src="../shared/profile.js" defer></script>
   <script src="../shared/utils.js" defer></script><script src="../shared/teachers-store.js" defer></script>
   <script src="../shared/teacher-service-config.js" defer></script><script src="../shared/teacher-service.js" defer></script>
   <script src="../shared/select.js" defer></script>
-  <script src="teachers.js" defer></script>
+  <script src="teachers.js?v=20261203-rascunho" defer></script>
   <link rel="stylesheet" href="../shared/select.css">
     <link rel="stylesheet" href="../shared/summary-cards.css">
+    <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
 </head>
 <body data-app-page="teachers">
 <main class="management-main teachers-page">
@@ -24,10 +25,10 @@
   <section id="teacherGuard" class="management-card teacher-guard" aria-live="polite"><h2 id="teacherGuardTitle">Verificando o acesso</h2><p id="teacherGuardText">Aguarde a leitura do cadastro.</p><a class="management-button secondary" href="../index.html">Ir para a entrada</a></section>
   <div id="teacherContent" hidden>
     <section class="teacher-metrics" aria-label="Resumo dos professores">
-      <article class="teacher-metric blue"><span class="teacher-metric-icon" data-teacher-icon="teacher"></span><div><strong id="teacherCount">0</strong><span>Professores cadastrados</span></div></article>
-      <article class="teacher-metric green"><span class="teacher-metric-icon" data-teacher-icon="cap"></span><div><strong id="teacherActive">0</strong><span>Professores ativos</span></div></article>
-      <article class="teacher-metric amber"><span class="teacher-metric-icon" data-teacher-icon="inactive"></span><div><strong id="teacherInactive">0</strong><span>Professores inativos</span></div></article>
-      <article class="teacher-metric purple"><span class="teacher-metric-icon" data-teacher-icon="layers"></span><div><strong id="teacherSubjects">0</strong><span>Disciplinas cadastradas</span></div></article>
+      <article class="teacher-metric blue"><span class="teacher-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-teachers"></use></svg></span><div><strong id="teacherCount">0</strong><span>Professores cadastrados</span></div></article>
+      <article class="teacher-metric green"><span class="teacher-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-active"></use></svg></span><div><strong id="teacherActive">0</strong><span>Professores ativos</span></div></article>
+      <article class="teacher-metric amber"><span class="teacher-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-inactive"></use></svg></span><div><strong id="teacherInactive">0</strong><span>Professores inativos</span></div></article>
+      <article class="teacher-metric purple"><span class="teacher-metric-icon at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-subjects"></use></svg></span><div><strong id="teacherSubjects">0</strong><span>Disciplinas cadastradas</span></div></article>
     </section>
     <p id="teacherMode" class="teacher-mode"></p>
     <section class="management-card teacher-list" aria-labelledby="teacherListTitle">
@@ -90,4 +91,17 @@
 </dialog>
 <dialog id="teacherView" class="teacher-dialog teacher-view" aria-labelledby="teacherViewTitle"><header class="teacher-dialog-heading"><h2 id="teacherViewTitle">Cadastro do professor</h2><button type="button" class="teacher-dialog-close" aria-label="Fechar consulta de professor" data-close-teacher="teacherView">×</button></header><div class="teacher-view-content" id="teacherViewContent"></div><div class="teacher-dialog-actions"><button type="button" class="management-button secondary" data-close-teacher="teacherView">Fechar</button></div></dialog>
 <dialog id="teacherConfirm" class="teacher-dialog teacher-confirm" aria-labelledby="teacherConfirmTitle"><header class="teacher-dialog-heading"><h2 id="teacherConfirmTitle"></h2><button type="button" class="teacher-dialog-close" aria-label="Fechar confirmação" data-close-teacher="teacherConfirm">×</button></header><div class="teacher-confirm-content"><p id="teacherConfirmText"></p><p id="teacherConfirmError" class="teacher-error" role="alert" hidden></p></div><div class="teacher-dialog-actions"><button type="button" class="management-button secondary" id="cancelTeacherConfirm" data-close-teacher="teacherConfirm">Cancelar</button><button type="button" class="management-button" id="confirmTeacherAction">Confirmar</button></div></dialog>
+<dialog id="teacherDiscard" class="teacher-dialog teacher-confirm" aria-labelledby="teacherDiscardTitle" aria-describedby="teacherDiscardText">
+  <header class="teacher-dialog-heading">
+    <h2 id="teacherDiscardTitle">Descartar alterações?</h2>
+    <button type="button" class="teacher-dialog-close" aria-label="Continuar preenchendo" data-close-teacher="teacherDiscard">×</button>
+  </header>
+  <div class="teacher-confirm-content">
+    <p id="teacherDiscardText">Todo o preenchimento não salvo, incluindo alterações nos vínculos de eletivas, será perdido se você sair agora.</p>
+  </div>
+  <div class="teacher-dialog-actions">
+    <button type="button" class="management-button secondary" id="keepTeacherDraft" data-close-teacher="teacherDiscard">Continuar preenchendo</button>
+    <button type="button" class="management-button danger" id="discardTeacherDraft">Descartar e sair</button>
+  </div>
+</dialog>
 </body></html>

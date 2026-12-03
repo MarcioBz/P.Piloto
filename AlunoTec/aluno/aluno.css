@@ -1250,7 +1250,7 @@ body[data-app-page="students"] .summary-icon {
 }
 
 .students-browser .panel-heading {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .students-browser .panel-title h2 {
@@ -1267,7 +1267,7 @@ body[data-app-page="students"] .summary-icon {
 
 .students-search-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   gap: 16px;
   margin-bottom: 0;
@@ -1305,17 +1305,6 @@ body[data-app-page="students"] .summary-icon {
 
 .students-search-controls .search-field input::placeholder {
   color: #7f8981;
-}
-
-.students-search-controls .field {
-  min-width: 0;
-  gap: 8px;
-}
-
-.students-search-controls .field > small {
-  color: #718075;
-  font-size: 13px;
-  font-weight: 500;
 }
 
 .students-browser .custom-select > .select-trigger {
