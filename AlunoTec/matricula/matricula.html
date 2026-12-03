@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css">
     <link rel="stylesheet" href="../shared/enrollment-picker.css">
-    <link rel="stylesheet" href="matricula.css?v=20261202-banner">
+    <link rel="stylesheet" href="matricula.css?v=20261203-formularios">
     <link rel="stylesheet" href="../shared/banner.css">
     <link rel="stylesheet" href="print.css" media="print">
     <script src="../shared/access.js" defer></script>
@@ -188,15 +188,17 @@
       <section id="enrollmentEditor" class="enrollment-editor">
         <form id="enrollmentForm" class="enrollment-dialog-card">
           <button type="button" class="enrollment-dialog-close" id="closeEnrollmentDialog" aria-label="Fechar matrícula">×</button>
-          <div class="enrollment-editor-intro">
+          <header class="enrollment-editor-intro enrollment-modal-heading">
             <span class="enrollment-dialog-icon">
               <svg aria-hidden="true">
                 <use href="#at-icon-users"></use>
               </svg>
             </span>
-            <h2 id="enrollmentEditorTitle">Nova matrícula</h2>
-            <p class="enrollment-dialog-intro" id="enrollmentEditorContext"></p>
-          </div>
+            <div>
+              <h2 id="enrollmentEditorTitle">Nova matrícula</h2>
+              <p class="enrollment-dialog-intro" id="enrollmentEditorContext"></p>
+            </div>
+          </header>
           <div class="enrollment-identity" id="enrollmentIdentity">
             <div>
               <strong id="selectedIdentity">Novo aluno</strong>
@@ -223,7 +225,12 @@
     </dialog>
     <dialog id="poloDialog" class="enrollment-dialog" aria-labelledby="poloDialogTitle">
       <form id="poloForm" class="enrollment-dialog-card">
-        <h2 id="poloDialogTitle">Cadastrar novo polo</h2>
+        <header class="enrollment-modal-heading">
+          <span class="enrollment-dialog-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#at-icon-building"></use></svg>
+          </span>
+          <h2 id="poloDialogTitle">Cadastrar novo polo</h2>
+        </header>
         <button type="button" class="enrollment-dialog-close" data-close-enrollment="poloDialog" aria-label="Fechar">×</button>
         <div class="enrollment-dialog-body">
           <label class="enrollment-form-field enrollment-field" for="poloName">Nome do polo<input id="poloName" type="text" maxlength="160" required>
@@ -238,7 +245,12 @@
     </dialog>
     <dialog id="removePoloDialog" class="enrollment-dialog" aria-labelledby="removePoloTitle">
       <form id="removePoloForm" novalidate class="enrollment-dialog-card">
-        <h2 id="removePoloTitle">Excluir polo</h2>
+        <header class="enrollment-modal-heading">
+          <span class="enrollment-dialog-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#at-icon-building"></use></svg>
+          </span>
+          <h2 id="removePoloTitle">Excluir polo</h2>
+        </header>
         <button type="button" class="enrollment-dialog-close" data-close-enrollment="removePoloDialog" aria-label="Fechar">×</button>
         <div class="enrollment-dialog-body">
           <p id="removePoloText"></p>
@@ -254,7 +266,12 @@
     </dialog>
     <dialog id="enrollmentConfirm" class="enrollment-dialog" aria-labelledby="enrollmentConfirmTitle">
       <div class="enrollment-dialog-card">
-        <h2 id="enrollmentConfirmTitle">Confirmar</h2>
+        <header class="enrollment-modal-heading">
+          <span class="enrollment-dialog-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#at-icon-enrollment"></use></svg>
+          </span>
+          <h2 id="enrollmentConfirmTitle">Confirmar</h2>
+        </header>
         <div class="enrollment-dialog-body">
           <p id="enrollmentConfirmText"></p>
         </div>

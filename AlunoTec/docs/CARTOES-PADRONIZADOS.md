@@ -6,7 +6,7 @@ Os cartões de Turmas, mostrados na imagem 1, foram usados como referência para
 - Blocos verdes claros com ícones verdes, preservando cada símbolo original.
 - Rótulo acima do número, com a mesma tipografia e espaçamento da referência.
 - Os cartões de Professores mantêm o quadro, o capelo e os demais símbolos.
-- No resumo do Início, os cartões de presentes, ausentes e frequência geral foram retirados, inclusive suas porcentagens e formas decorativas. Permanece Total de alunos. Os registros de frequência e os gráficos existentes foram preservados.
+- No resumo do Início, os cartões de Presentes, Ausentes e Frequência geral foram recuperados em 03/12/2026, a pedido do usuário. Eles aparecem ao lado de Total de alunos com o padrão visual atual, utilizando os valores já calculados pelo painel. Os registros de frequência e os gráficos existentes foram preservados.
 
 ## Arquivos desta alteração
 
@@ -23,3 +23,9 @@ Os scripts, os símbolos, os cadastros e as integrações não foram alterados n
 A revisão compara o pacote anterior com esta entrega: os símbolos das cinco telas foram preservados, assim como os scripts, as informações dos cartões restantes e os elementos fora do resumo do Início. As referências de arquivos e os IDs são verificados com `python3 tests/verify-files.py`; o escopo com `python3 tests/scope.py`.
 
 A prévia no navegador não foi executada nesta revisão. As grades responsivas existentes foram mantidas e os blocos recebem dimensões menores em telas de celular.
+
+## Recuperação dos cartões — 03/12/2026
+
+Somente o HTML de `admin/dashboard.html` foi alterado na aplicação para reinserir os três cartões no Resumo de hoje. Os IDs `presentStudents`, `absentStudents` e `generalFrequency` voltam a receber os dados da função `updateSummary()` existente. Os símbolos, o JavaScript, os cálculos e os estilos compartilhados permanecem os mesmos.
+
+A conferência utiliza as funções reais de leitura e atualização do painel com dados fictícios: totais de chamadas, separação por ano letivo, exclusão de turmas inativas e ausência de chamadas. Também foram verificados os identificadores dos cartões, as referências de arquivos e a preservação dos demais módulos.

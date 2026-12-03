@@ -28,7 +28,6 @@
     "docs/ARQUIVOS-PROFESSORES.md": "b5f70b32a8d7f032f2d18eb7d3490b79250c4af98ec8fccc7bc95eb5dda37bf0",
     "docs/AUTENTICACAO-PROFESSORES.md": "ae95673b8cbcb37fcdadb73686f0b3ae77f3727301e93190ebd8eb611bc7a79e",
     "docs/CAMPOS-MATRICULA.csv": "207d88d9d7f6c36668adf3ed6ff1dd5d9cdb6780119168e70d22f7fbd6f1b562",
-    "docs/CARTOES-PADRONIZADOS.md": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
     "docs/CONTRATOS_DE_DADOS.md": "e88d85a78c1dcbc39a02d789decca83e93f92e623f80443ff9501c8db252abc9",
     "docs/MATRICULA-API.md": "c08e45119aa4993f2ef5e1f800eb8d49f0bfe8f0236825d5b27c005aa7e3704e",
     "docs/MATRICULA-ARQUIVOS.md": "fe1b366d55d8b0e81ab4d5eaed2ad1c0293cb002ccc67468870af75f5a26268c",
@@ -196,8 +195,8 @@
   "navigationSkeletonChanges": {
     "admin/dashboard.html": {
       "previous_sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
-      "sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes."
+      "sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes."
     },
     "aluno/aluno.html": {
       "previous_sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
@@ -231,8 +230,8 @@
     },
     "matricula/matricula.html": {
       "previous_sha256": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
-      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
+      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
     },
     "professores/area.html": {
       "previous_sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
@@ -288,8 +287,8 @@
     },
     "matricula/matricula.html": {
       "previous_sha256": "49b0f304b06567e6dc80701fdf49f5040d68d8db36dd02f75512c28074c03cb3",
-      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
+      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
     },
     "professores/area.html": {
       "previous_sha256": "dd69c8f1c421e6414b7fb5eb62ab5e9e40d44d023cddef7986372d99f393cb05",
@@ -396,13 +395,13 @@
     },
     "matricula/matricula.html": {
       "previous_sha256": "4114a829bd1532f0c1c287323c9aecd9c3b9a17f7467a596d07df859d4eb5bda",
-      "sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado."
+      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
+      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
     },
     "matricula/matricula.css": {
       "previous_sha256": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
-      "sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
-      "reason": "Acrescenta apenas o espaçamento da ação acima do título Polos, preservando todo o CSS anterior."
+      "sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
+      "reason": "Acrescenta apenas o espaçamento da ação acima do título Polos, preservando todo o CSS anterior. Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela."
     },
     "docs/RETORNOS-FILTROS-E-PDF.md": {
       "previous_sha256": "715aa702ac870fd704df6ce71d5e85ced5866fc01b81bb7254a53b0a4b52f57a",
@@ -414,5 +413,43 @@
     "file": "AlunoTec-Retornos-e-PDF.zip",
     "version": 6,
     "sha256": "80b725135a6a16f5ee2ed60ab334c6d26a6eaf7873ad14277f426a50509806c9"
+  },
+  "dashboardSummaryChanges": {
+    "admin/dashboard.html": {
+      "previous_sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
+      "sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
+      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes."
+    },
+    "docs/CARTOES-PADRONIZADOS.md": {
+      "previous_sha256": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
+      "sha256": "1b6c5075b8fab87c8b42b9f2950ba225dd6d9283ac276549e895c6d4d1891c27",
+      "reason": "Registra a recuperação dos três cartões e a validação dos valores do painel."
+    }
+  },
+  "dashboardSummaryBase": {
+    "file": "AlunoTec-Matricula-com-Frase.zip",
+    "version": 8,
+    "sha256": "d06a54efe557482514d70c78be757a09297bf8412586758fd0b70948493d0687"
+  },
+  "enrollmentFormVisualChanges": {
+    "matricula/matricula.html": {
+      "previous_sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
+      "sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
+      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas."
+    },
+    "matricula/matricula.css": {
+      "previous_sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
+      "sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
+      "reason": "Corrige a fonte fora de .app, o foco duplicado da pesquisa e o visual de todos os grupos das fichas, somente em tela."
+    },
+    "docs/MATRICULA-VISUAL-FORMULARIOS.md": {
+      "sha256": "90d3f517fc0ac6050748f9f8fb9070602af08b42190f71737d0113ada8cf4d07",
+      "reason": "Documenta as causas, os ajustes visuais, o escopo preservado e os resultados das verificações."
+    }
+  },
+  "enrollmentFormVisualBase": {
+    "file": "AlunoTec-Inicio-Cartoes-Restaurados.zip",
+    "version": 9,
+    "sha256": "73f1f69b8f18f49f569a7cc44bc1fc9cb9127b3748e720db55d0ac78cdf298fa"
   }
 }

@@ -280,7 +280,7 @@
 
             <!-- =====================================================
                  CARDS
-                 Total de alunos, sem indicadores de presenças, faltas ou porcentagens.
+                 Total de alunos, presentes, ausentes e frequência geral.
             ===================================================== -->
 
             <div class="stats-grid">
@@ -297,6 +297,42 @@
                   <strong id="totalStudents"> 0 </strong>
                 </div>
 
+              </article>
+              <article class="stat-card stat-present">
+                <span class="stat-icon">
+                  <svg aria-hidden="true">
+                    <use href="#icon-presence"></use>
+                  </svg>
+                </span>
+
+                <div class="stat-content">
+                  <span>Presentes</span>
+                  <strong id="presentStudents">0</strong>
+                </div>
+              </article>
+              <article class="stat-card stat-absent">
+                <span class="stat-icon">
+                  <svg aria-hidden="true">
+                    <use href="#icon-absent"></use>
+                  </svg>
+                </span>
+
+                <div class="stat-content">
+                  <span>Ausentes</span>
+                  <strong id="absentStudents">0</strong>
+                </div>
+              </article>
+              <article class="stat-card stat-frequency">
+                <span class="stat-icon">
+                  <svg aria-hidden="true">
+                    <use href="#icon-attendance-rate"></use>
+                  </svg>
+                </span>
+
+                <div class="stat-content">
+                  <span>Frequência geral</span>
+                  <strong id="generalFrequency">0%</strong>
+                </div>
               </article>
             </div>
           </section>

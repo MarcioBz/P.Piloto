@@ -950,3 +950,210 @@ body[data-app-page="enrollment"] .enrollment-polo-toolbar {
     padding: 18px 16px 0;
   }
 }
+/* Os diálogos são filhos do body, fora de .app. A fonte precisa alcançar
+   também esses elementos, sem alterar a tipografia das fichas impressas. */
+@media screen {
+  body[data-app-page="enrollment"] {
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog {
+    --enrollment-dialog-space: 24px;
+    max-height: calc(100dvh - 28px);
+    background: #fff;
+    color: #294535;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog-card {
+    gap: 18px;
+    padding: var(--enrollment-dialog-space);
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog .enrollment-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    margin: calc(-1 * var(--enrollment-dialog-space)) calc(-1 * var(--enrollment-dialog-space)) 0;
+    padding: 20px 66px 20px var(--enrollment-dialog-space);
+    background: linear-gradient(110deg, #214f28, #32712e);
+    color: #fff;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading > div {
+    min-width: 0;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading .enrollment-dialog-icon {
+    flex: 0 0 48px;
+    border: 1px solid rgb(255 255 255 / 25%);
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading .enrollment-dialog-intro {
+    margin: 5px 0 0;
+    color: rgb(255 255 255 / 82%);
+    font-size: 12px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog-close {
+    z-index: 2;
+    top: 18px;
+    right: 18px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 25%);
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog-close:hover {
+    background: rgb(255 255 255 / 26%);
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog-actions {
+    flex-wrap: wrap;
+    padding-top: 16px;
+    margin-top: 0;
+    border-top: 1px solid #e4ece2;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog .enrollment-secondary {
+    background: #f7faf5;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-primary:disabled,
+  body[data-app-page="enrollment"] .enrollment-secondary:disabled {
+    opacity: 0.5;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  /* Cada grupo da ficha mantém suas perguntas e passa a ter um cartão. */
+  body[data-app-page="enrollment"] .enrollment-form-section,
+  body[data-app-page="enrollment"] .enrollment-health-question {
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e9de;
+    border-radius: 13px;
+    background: #fff;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-form-section h3,
+  body[data-app-page="enrollment"] .enrollment-health-question h3 {
+    padding: 13px 18px;
+    margin: -18px -18px 18px;
+    border-bottom: 1px solid #e1e9de;
+    border-radius: 13px 13px 0 0;
+    background: #f1f7ee;
+    color: #2d5b32;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-field > span,
+  body[data-app-page="enrollment"] .enrollment-field legend {
+    line-height: 1.55;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-field input:not([type="radio"]):not([type="checkbox"]),
+  body[data-app-page="enrollment"] .enrollment-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d8e5d5;
+    border-radius: 11px;
+    background: #fbfdfb;
+    color: #294535;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-field textarea {
+    min-height: 88px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-field input:not([type="radio"]):not([type="checkbox"]):focus,
+  body[data-app-page="enrollment"] .enrollment-field textarea:focus {
+    border-color: #5f9455;
+    outline: 0;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(95 148 85 / 14%);
+  }
+
+  body[data-app-page="enrollment"] .enrollment-choice:hover {
+    border-color: #b9d0b3;
+    background: #f2f8ee;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-help {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  /* O foco pertence à caixa de pesquisa. O input interno fica sem
+     outra borda ou contorno, mantendo uma indicação de foco única. */
+  body[data-app-page="enrollment"] .enrollment-search:focus-within {
+    border-color: #5f9455;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgb(95 148 85 / 14%);
+  }
+
+  body[data-app-page="enrollment"] .enrollment-search input,
+  body[data-app-page="enrollment"] .enrollment-search input:focus,
+  body[data-app-page="enrollment"] .enrollment-search input:focus-visible {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  body[data-app-page="enrollment"] .enrollment-dialog {
+    --enrollment-dialog-space: 18px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading h2 {
+    font-size: 18px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-modal-heading .enrollment-dialog-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-dialog-actions > button {
+    flex: 1 1 150px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-form-section,
+  body[data-app-page="enrollment"] .enrollment-health-question {
+    padding: 14px;
+  }
+
+  body[data-app-page="enrollment"] .enrollment-form-section h3,
+  body[data-app-page="enrollment"] .enrollment-health-question h3 {
+    padding: 12px 14px;
+    margin: -14px -14px 16px;
+  }
+}

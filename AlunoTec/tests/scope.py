@@ -29,6 +29,8 @@ for group, label in [
     ('compactCalendarChanges', 'calendários compactos e cartão da Frequência'),
     ('returnAndChartChanges', 'retornos, filtro de situação e gráficos no PDF'),
     ('frequencyEnrollmentViewChanges', 'posição do retorno e visual da Matrícula'),
+    ('dashboardSummaryChanges', 'cartões recuperados no Início'),
+    ('enrollmentFormVisualChanges', 'visual dos pop-ups e fichas da Matrícula'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():
