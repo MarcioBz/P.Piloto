@@ -15,21 +15,24 @@
     <title>AlunoTec | Instituição</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
     <link rel="stylesheet" href="../shared/management.css" />
+    <link rel="stylesheet" href="inst.css?v=20261204-integracao" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261201-skeleton" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
+    <script src="../shared/access.js?v=20261204-integracao" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
     <script src="../shared/banner.js" defer></script>
-    <script src="../shared/profile.js" defer></script>
-    <script src="inst.js" defer></script>
+    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
+    <script src="inst.js?v=20261204-integracao" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
-  </head>
+      <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+</head>
   <body data-app-page="institution">
     <!-- =====================================================
      NAVEGAÇÃO COMPARTILHADA
@@ -39,130 +42,44 @@
          DADOS DA INSTITUIÇÃO
          O formulário abaixo é carregado e salvo pelo arquivo inst.js.
     ===================================================== -->
-    <main class="management-main">
+    <main class="management-main institution-admin">
       <div class="management-heading">
         <p>Administração</p>
         <h1>Instituição</h1>
-        <div class="lead">
-          Mantenha os dados de identificação da escola usados pela equipe.
-        </div>
+        <div class="lead">Cadastre o nome e o INEP para gerar o acesso do agente educacional.</div>
       </div>
       <section class="management-card" aria-labelledby="institutionTitle">
-        <h2 id="institutionTitle">Dados da escola</h2>
+        <h2 id="institutionTitle">Cadastrar escola</h2>
         <form id="institutionForm">
           <div class="management-form-grid">
-            <!-- =====================================================
-                 IDENTIFICAÇÃO DA ESCOLA
-                 Nome e código INEP usados para identificar a instituição.
-            ===================================================== -->
-            <label class="management-field management-span-2" for="schoolName"
-              >Nome da instituição
-              <input
-                id="schoolName"
-                name="schoolName"
-                maxlength="120"
-                required
-                autocomplete="organization"
-              />
+            <label class="management-field management-span-2" for="schoolName">Nome da escola
+              <input id="schoolName" name="schoolName" maxlength="160" required autocomplete="organization" />
             </label>
-            <label class="management-field" for="schoolInep"
-              >Código INEP
-              <input
-                id="schoolInep"
-                name="schoolInep"
-                inputmode="numeric"
-                pattern="[0-9]{8}"
-                maxlength="8"
-                title="Informe os 8 números do código INEP"
-              />
-            </label>
-            <!-- =====================================================
-                 CONTATO E LOCALIZAÇÃO
-                 Telefone, e-mail, endereço, município e unidade federativa.
-            ===================================================== -->
-            <label class="management-field" for="schoolPhone"
-              >Telefone
-              <input
-                id="schoolPhone"
-                name="schoolPhone"
-                type="tel"
-                maxlength="30"
-                autocomplete="tel"
-              />
-            </label>
-            <label class="management-field management-span-2" for="schoolEmail"
-              >E-mail institucional
-              <input
-                id="schoolEmail"
-                name="schoolEmail"
-                type="email"
-                maxlength="160"
-                autocomplete="email"
-              />
-            </label>
-            <label
-              class="management-field management-span-2"
-              for="schoolAddress"
-              >Endereço
-              <input
-                id="schoolAddress"
-                name="schoolAddress"
-                maxlength="180"
-                autocomplete="street-address"
-              />
-            </label>
-            <label class="management-field" for="schoolCity"
-              >Município
-              <input
-                id="schoolCity"
-                name="schoolCity"
-                maxlength="100"
-                autocomplete="address-level2"
-              />
-            </label>
-            <label class="management-field" for="schoolState"
-              >UF
-              <input
-                id="schoolState"
-                name="schoolState"
-                maxlength="2"
-                pattern="[A-Za-z]{2}"
-                title="Informe a sigla de dois caracteres"
-                autocomplete="address-level1"
-              />
+            <label class="management-field" for="schoolInep">Código INEP (8 dígitos)
+              <input id="schoolInep" name="schoolInep" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required />
             </label>
           </div>
-          <!-- =====================================================
-               AÇÕES E RETORNO
-               Salvar os dados, limpar os campos e mostrar o status da operação.
-          ===================================================== -->
           <div class="management-actions">
-            <button class="management-button" type="submit">Salvar dados</button
-            ><button
-              class="management-button secondary"
-              id="clearInstitution"
-              type="button"
-            >
-              Limpar formulário
-            </button>
+            <button class="management-button" type="submit">Cadastrar e gerar código do agente</button>
+            <button class="management-button secondary" id="clearInstitution" type="reset">Limpar</button>
           </div>
-          <p
-            class="management-status"
-            id="institutionStatus"
-            role="status"
-            aria-live="polite"
-          ></p>
+          <p class="management-status" id="institutionStatus" role="status" aria-live="polite"></p>
+          <section id="agentCodeCard" class="agent-code-card" hidden aria-live="polite">
+            <strong>Código de acesso do agente educacional</strong>
+            <p id="agentCodeSchool"></p>
+            <output id="agentAccessCode" aria-label="Código de cinco dígitos"></output>
+            <p>Entregue este código ao agente da escola e guarde-o em local seguro. Ele aparece apenas nesta confirmação.</p>
+            <button id="copyAgentCode" class="management-button secondary" type="button">Copiar código</button>
+          </section>
         </form>
       </section>
-      <!-- =====================================================
-           AVISO DE ARMAZENAMENTO
-           Explica onde os dados desta tela ficam salvos.
-      ===================================================== -->
-      <p class="management-note">
-        Essas informações são salvas somente no armazenamento local deste
-        navegador. A autenticação institucional precisa ser conectada
-        separadamente a um serviço seguro.
-      </p>
+      <section class="management-card" aria-labelledby="registeredSchoolsTitle">
+        <h2 id="registeredSchoolsTitle">Escolas cadastradas</h2>
+        <p id="institutionListStatus" role="status"></p>
+        <div id="institutionList" class="institution-list"></div>
+      </section>
     </main>
+  
+    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
   </body>
 </html>

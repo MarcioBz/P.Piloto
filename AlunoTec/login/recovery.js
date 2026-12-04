@@ -6,6 +6,7 @@
 (() => {
   "use strict";
 
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const trigger = $("forgotPassword");
   const dialog = $("passwordRecoveryDialog");
@@ -26,12 +27,14 @@
   let accountEmail = "";
   let challengeId = "";
 
+  // provider: Executa provider.
   function provider() {
     const auth = window.AlunoTecAuth;
     return typeof auth?.forgotPassword === "function" &&
       typeof auth?.resetPassword === "function" ? auth : null;
   }
 
+  // updateAvailability: Atualiza availability.
   function updateAvailability() {
     const available = Boolean(provider());
     const notice = $("passwordRecoveryAvailability");
@@ -43,23 +46,27 @@
     $("changeRecoveryEmail").disabled = busy;
   }
 
+  // showError: Exibe erro.
   function showError(text = "") {
     error.textContent = text;
     error.hidden = !text;
   }
 
+  // showStep: Exibe step.
   function showStep(step) {
     requestForm.hidden = step !== "email";
     resetForm.hidden = step !== "code";
     $("passwordRecoverySuccess").hidden = step !== "success";
   }
 
+  // clearSecrets: Limpa secrets.
   function clearSecrets() {
     codeInput.value = "";
     passwordInput.value = "";
     confirmInput.value = "";
   }
 
+  // clearState: Limpa estado.
   function clearState() {
     generation++;
     busy = false;
@@ -74,6 +81,7 @@
     updateAvailability();
   }
 
+  // setBusy: Define busy.
   function setBusy(value) {
     busy = value;
     for (const input of inputs) input.disabled = value;
@@ -84,8 +92,10 @@
     updateAvailability();
   }
 
+  // active: Executa active.
   const active = token => dialog.open && token === generation;
 
+  // open: Abre a etapa correspondente.
   function open() {
     if (dialog.open) return;
     clearState();

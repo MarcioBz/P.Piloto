@@ -4,6 +4,7 @@
   "use strict";
   const root = typeof window === "undefined" ? globalThis : window;
   const schema = root.AlunoTecEnrollmentFields || (typeof require === "function" ? require("./fields.js") : null);
+  // esc: Executa esc.
   const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -11,9 +12,12 @@
     '"': "&quot;",
     "'": "&#39;",
   })[character]);
+  // get: Busca a etapa correspondente.
   const get = (record, path) => path.split(".").reduce((value, key) => value?.[key], record);
+  // dateBR: Executa data br.
   const dateBR = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") ? value.split("-").reverse().join("/") : "____/____/________";
 
+  // choices: Executa choices.
   function choices(field, value) {
     return field.options.map(([key, label]) => {
       const selected = field.type === "multiple" ? Array.isArray(value) && value.includes(key) : value === key;
@@ -21,6 +25,7 @@
     }).join(" ");
   }
 
+  // output: Executa output.
   function output(field, record, withLabel = true) {
     const value = get(record, field.path);
     const content = ["radio", "multiple"].includes(field.type) ? choices(field, value) :
@@ -39,6 +44,7 @@
     ]);
     const rows = [];
     let pair = [];
+    // flush: Executa flush.
     const flush = () => {
       if (!pair.length) return;
       rows.push(`<tr>${pair.map(field => `<td>${output(field, record)}</td>`).join("")}${pair.length === 1 ? "<td></td>" : ""}</tr>`);
@@ -57,14 +63,17 @@
     return `<table class="fp-fields" width="100%"><colgroup><col width="50%"><col width="50%"></colgroup><tbody>${rows.join("")}</tbody></table>`;
   }
 
+  // header: Executa header.
   function header(title) {
     return `<div class="fp-header"><table class="fp-institution-marks"><tbody><tr><td><strong>CROATÁ</strong></td><td>Secretaria de Educação</td><td>PAIC Integral</td><td>Escola em Tempo Integral</td></tr></tbody></table><p>Prefeitura Municipal de Croatá</p><strong>Secretaria de Educação</strong><h1>${esc(title)}</h1></div>`;
   }
 
+  // footer: Executa footer.
   function footer() {
     return '<div class="fp-footer">SECRETARIA DE EDUCAÇÃO — AVENIDA SÃO FRANCISCO, 72 APTº 101/102 — CENTRO — CROATÁ-CE</div>';
   }
 
+  // render: Monta a etapa correspondente.
   function render(enrollment, student) {
     const record = {
       year: enrollment.year,
@@ -81,6 +90,7 @@
     return `<section class="fp-sheet fp-enrollment">${header("FICHA DE MATRÍCULA – ENSINO FUNDAMENTAL")}${fields}${grades}${footer()}</section><section class="fp-sheet fp-health">${header("FICHA DE SAÚDE")}<p class="fp-student-reference"><strong>Aluno(a):</strong> ${esc(student.personal.name)} · <strong>Ano letivo:</strong> ${esc(enrollment.year)}</p><table class="fp-health-table" width="100%"><colgroup><col width="34%"><col width="24%"><col width="42%"></colgroup><thead><tr><th>PERGUNTA</th><th>RESPOSTA<br>(SIM/NÃO)</th><th>DETALHES/COMENTÁRIOS</th></tr></thead><tbody>${healthRows}</tbody></table><div class="fp-observations"><strong>OBSERVAÇÕES ADICIONAIS</strong><p>${esc(enrollment.health.observations || "__________________________________________")}</p></div>${signatures}${footer()}</section>`;
   }
 
+  // print: Executa print.
   function print(enrollment, student) {
     const host = document.getElementById("enrollmentPrint");
     host.innerHTML = render(enrollment, student);

@@ -3,24 +3,35 @@
 (() => {
   "use strict";
 
+  // pad: Executa pad.
   const pad = value => String(value).padStart(2, "0");
+  // iso: Executa iso.
   const iso = date => `${String(date.getFullYear()).padStart(4, "0")}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  // dateObject: Executa data object.
   const dateObject = value => new Date(`${value}T12:00:00`);
+  // validDate: Valida data.
   const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value)) &&
     Number(String(value).slice(0, 4)) >= 1 && !Number.isNaN(dateObject(value).getTime()) && iso(dateObject(value)) === value;
+  // validMonth: Valida month.
   const validMonth = value => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(value)) && Number(String(value).slice(0, 4)) >= 1;
+  // normalize: Normaliza a etapa correspondente.
   const normalize = value => String(value ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\./g, "");
   const months = Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat("pt-BR", { month: "long" }).format(new Date(2024, index, 1, 12)));
+  // within: Executa within.
   const within = (value, min, max) => (!min || value >= min) && (!max || value <= max);
+  // today: Obtém a etapa correspondente.
   const today = () => {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit",
     }).formatToParts(new Date());
+    // part: Executa part.
     const part = key => parts.find(item => item.type === key).value;
     return `${part("year")}-${part("month")}-${part("day")}`;
   };
+  // br: Executa br.
   const br = value => validDate(value) ? value.split("-").reverse().join("/") : "Selecione uma data";
 
+  // parseMonth: Converte month.
   function parseMonth(value) {
     const input = normalize(value);
     if (/^\d{1,2}$/.test(input)) return Number(input) >= 1 && Number(input) <= 12 ? Number(input) : null;
@@ -30,6 +41,7 @@
     return matches.length === 1 ? matches[0].number : null;
   }
 
+  // periodFor: Executa period for.
   function periodFor(year, month, { min = "", max = "" } = {}, clampMonth = false) {
     const y = String(year).trim();
     const m = parseMonth(month);
@@ -43,6 +55,7 @@
     return within(result, lower, upper) ? result : null;
   }
 
+  // yearOptions: Executa ano letivo options.
   function yearOptions(selectedYear, { min = "", max = "" } = {}, query = "", referenceYear = Number(today().slice(0, 4))) {
     const lower = validMonth(min.slice(0, 7)) ? Number(min.slice(0, 4)) : 1;
     const upper = validMonth(max.slice(0, 7)) ? Number(max.slice(0, 4)) : 9999;
@@ -75,6 +88,7 @@
     return years;
   }
 
+  // monthDays: Executa month days.
   function monthDays(month, min = "", max = "") {
     if (!validMonth(month)) return [];
     const first = dateObject(`${month}-01`);
@@ -92,6 +106,7 @@
     return;
   }
 
+  // icon: Executa icon.
   const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name === "calendar" ? '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>' : name === "close" ? '<path d="m6 6 12 12M18 6 6 18"/>' : name === "down" ? '<path d="m6 9 6 6 6-6"/>' : '<path d="m9 6 6 6-6 6"/>'}</svg>`;
   let dialog;
   let current = null;
@@ -101,6 +116,7 @@
   const dirtyFields = new Set();
   const bindings = new Map();
 
+  // fieldMarkup: Executa campo markup.
   function fieldMarkup(kind, label) {
     return `<div class="at-calendar-combo" data-at-period-field="${kind}">
       <label class="at-calendar-sr" for="at-calendar-${kind}-input">${label}</label>
@@ -115,6 +131,7 @@
     </div>`;
   }
 
+  // ensureDialog: Executa ensure diálogo.
   function ensureDialog() {
     if (dialog) return;
     dialog = document.createElement("dialog");
@@ -205,6 +222,7 @@
     dialog.querySelector(".at-calendar-grid").addEventListener("keydown", keyboard);
   }
 
+  // closePickers: Fecha pickers.
   function closePickers() {
     picker = null;
     activeOption = null;
@@ -215,6 +233,7 @@
     }
   }
 
+  // openPicker: Abre picker.
   function openPicker(kind, selectText = true) {
     if (!current || picker === kind) return;
     closePickers();
@@ -227,6 +246,7 @@
     if (selectText) field.input.select();
   }
 
+  // renderOptions: Monta options.
   function renderOptions(kind, query = "") {
     const field = fields[kind];
     const monthNumber = parseMonth(query);
@@ -260,6 +280,7 @@
     }
   }
 
+  // setActive: Define active.
   function setActive(option, kind) {
     activeOption = option;
     fields[kind].menu.querySelectorAll("[data-at-period-value]").forEach(item => item.classList.toggle("is-active", item === option));
@@ -269,6 +290,7 @@
     } else fields[kind].input.removeAttribute("aria-activedescendant");
   }
 
+  // pickerKeyboard: Executa picker keyboard.
   function pickerKeyboard(event, kind) {
     if (event.key === "Escape" && picker === kind) {
       event.preventDefault();
@@ -296,6 +318,7 @@
     setActive(options[next], kind);
   }
 
+  // applyOption: Executa apply option.
   function applyOption(option) {
     const kind = option.dataset.atPeriodKind;
     fields[kind].input.value = kind === "month" ? months[Number(option.dataset.atPeriodValue) - 1] : option.dataset.atPeriodValue;
@@ -303,6 +326,7 @@
     commitField(kind);
   }
 
+  // commitField: Executa commit campo.
   function commitField(kind) {
     if (!current || !dirtyFields.has(kind)) return;
     const year = kind === "year" ? fields.year.input.value.trim() : current.month.slice(0, 4);
@@ -323,16 +347,20 @@
     render();
   }
 
+  // close: Fecha a etapa correspondente.
   function close() {
     closePickers();
     if (dialog?.open) dialog.close();
   }
 
+  // limits: Executa limits.
   function limits(config) {
+    // adapt: Executa adapt.
     const adapt = value => config.mode !== "month" || !value ? value || "" : value.slice(0, 7);
     return { min: adapt(config.min), max: adapt(config.max) };
   }
 
+  // open: Abre a etapa correspondente.
   function open(config) {
     ensureDialog();
     if (dialog.open) close();
@@ -352,6 +380,7 @@
     focusDay();
   }
 
+  // viewFocus: Executa view focus.
   function viewFocus() {
     if (current.mode === "month") return current.month;
     const cells = monthDays(current.month, current.min, current.max);
@@ -359,11 +388,13 @@
       cells.find(cell => !cell.outside && !cell.disabled)?.value || `${current.month}-01`;
   }
 
+  // focusDay: Foca day.
   function focusDay() {
     const buttons = [...dialog.querySelectorAll("[data-at-date]:not(:disabled)")];
     (buttons.find(item => item.dataset.atDate === current.focus) || buttons.find(item => item.getAttribute("aria-pressed") === "true") || buttons[0])?.focus();
   }
 
+  // move: Move a etapa correspondente.
   function move(amount, focus = false) {
     const date = dateObject(`${current.month}-01`);
     date.setMonth(date.getMonth() + amount * (current.mode === "month" ? 12 : 1));
@@ -375,6 +406,7 @@
     if (focus) focusDay();
   }
 
+  // select: Seleciona a etapa correspondente.
   function select(value) {
     if (!current) return;
     const valid = current.mode === "month" ? validMonth : validDate;
@@ -384,6 +416,7 @@
     callback?.(value);
   }
 
+  // render: Monta a etapa correspondente.
   function render() {
     const c = current;
     const isMonth = c.mode === "month";
@@ -444,6 +477,7 @@
     dialog.querySelector("[data-at-today]").disabled = !within(isMonth ? currentDate.slice(0, 7) : currentDate, c.min, c.max);
   }
 
+  // keyboard: Executa keyboard.
   function keyboard(event) {
     const button = event.target.closest("[data-at-date]");
     if (!button || !current) return;
@@ -468,6 +502,7 @@
     render();
     focusDay();
   }
+  // bind: Executa bind.
   function bind(config) {
     const input = config.input;
     if (!input || bindings.has(input)) return bindings.get(input);
@@ -484,10 +519,12 @@
     button.innerHTML = icon("calendar"); button.append(value);
     button.setAttribute("aria-haspopup", "dialog"); button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "at-calendar-dialog");
     input.hidden = true; input.tabIndex = -1;
+    // update: Atualiza a etapa correspondente.
     const update = () => {
       value.textContent = mode === "month" ? /^\d{4}-\d{2}$/.test(input.value) ? `${months[Number(input.value.slice(5)) - 1]} de ${input.value.slice(0, 4)}` : "Selecione o mês" : br(input.value);
       button.disabled = input.disabled;
     };
+    // show: Exibe a etapa correspondente.
     const show = () => open({ ...config, mode, trigger: button, value: input.value, min: input.min || config.min, max: input.max || config.max,
       onSelect: selected => { input.value = selected; input.setCustomValidity(""); update(); input.dispatchEvent(new Event("input", { bubbles: true })); input.dispatchEvent(new Event("change", { bubbles: true })); config.onSelect?.(selected); } });
     button.addEventListener("click", show);
@@ -496,6 +533,7 @@
     input.form?.addEventListener("reset", () => queueMicrotask(update));
     const binding = { update, show, input, button }; bindings.set(input, binding); update(); return binding;
   }
+  // refresh: Atualiza a etapa correspondente.
   const refresh = () => bindings.forEach(binding => binding.update());
   window.AlunoTecCalendar = { open, close, bind, refresh, monthDays };
   document.addEventListener("DOMContentLoaded", () => {

@@ -7,7 +7,9 @@
     "alunotec_frequencia_alertas_v1", "alunotec_frequencia_alertas_ocultos_v1", "alunotec_institution_v1", "alunotec_professores_v1", "alunotec_matriculas_v1",
   ]);
   const root = typeof window === "undefined" ? globalThis : window;
+  // object: Executa object.
   const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  // validateBackup: Valida cópia de segurança.
   function validateBackup(value) {
     if (!object(value) || value.application !== "AlunoTec" || ![1, 2].includes(value.formatVersion) ||
       !object(value.localStorage)) throw new Error("Selecione uma cópia JSON válida do AlunoTec.");
@@ -73,6 +75,7 @@
     return { application: "AlunoTec", formatVersion: value.formatVersion,
       exportedAt: value.exportedAt || "", localStorage: data, attachments };
   }
+  // openDB: Abre db.
   function openDB(name, store) {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(name, 1);
@@ -81,6 +84,7 @@
       request.onsuccess = () => resolve(request.result);
     });
   }
+  // storedAttachments: Executa stored attachments.
   async function storedAttachments() {
     const db = await openDB("alunotec-anexos-frequencia", "atestados");
     return new Promise((resolve, reject) => {
@@ -90,12 +94,14 @@
       tx.onerror = () => { db.close(); reject(tx.error); };
     });
   }
+  // base64: Executa base 64.
   function base64(bytes) {
     let binary = "";
     for (let offset = 0; offset < bytes.length; offset += 32768)
       binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
     return btoa(binary);
   }
+  // buildBackup: Monta cópia de segurança.
   async function buildBackup() {
     const data = {};
     keys.forEach(key => { const value = localStorage.getItem(key); if (value !== null) data[key] = value; });
@@ -106,6 +112,7 @@
     return { application: "AlunoTec", formatVersion: 2, exportedAt: new Date().toISOString(),
       localStorage: data, attachments };
   }
+  // putAttachments: Executa put attachments.
   async function putAttachments(files) {
     if (!files.length) return;
     const db = await openDB("alunotec-anexos-frequencia", "atestados");
@@ -119,6 +126,7 @@
       tx.onerror = () => { db.close(); reject(tx.error); };
     });
   }
+  // undoData: Executa undo dados.
   async function undoData(value) {
     const db = await openDB("alunotec-backup-recovery", "copies");
     return new Promise((resolve, reject) => {
@@ -129,10 +137,12 @@
       tx.onerror = () => { db.close(); reject(tx.error); };
     });
   }
+  // replaceData: Executa replace dados.
   function replaceData(data, preserveMissingTeachers = false) {
     keys.forEach(key => { if (!(preserveMissingTeachers && ["alunotec_professores_v1", "alunotec_matriculas_v1"].includes(key) && !(key in data))) localStorage.removeItem(key); });
     keys.forEach(key => { if (key in data) localStorage.setItem(key, data[key]); });
   }
+  // restoreBackup: Restaura cópia de segurança.
   async function restoreBackup(value) {
     const valid = validateBackup(value), before = await buildBackup();
     const previousSync = localStorage.getItem("alunotec_turmas_pending_sync_v1");

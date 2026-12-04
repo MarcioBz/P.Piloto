@@ -5,24 +5,30 @@
   const core = typeof module !== "undefined" && module.exports
     ? require("./attendance-core.js") : window.AlunoTecAttendance;
 
+  // create: Cria a etapa correspondente.
   function create({ service, storage, lock, notify = () => {}, operationId }) {
     let remote = false;
     const operations = new Map();
+    // read: Lê a etapa correspondente.
     const read = () => {
       const raw = storage.getItem(core.storageKey);
       return raw === null ? {} : core.validateDocument(JSON.parse(raw));
     };
+    // write: Grava a etapa correspondente.
     const write = data => {
       storage.setItem(core.storageKey, JSON.stringify(data));
       notify();
     };
+    // failure: Executa failure.
     const failure = (message, code) => {
       const error = new Error(message);
       error.code = code;
       throw error;
     };
+    // serial: Executa serial.
     const serial = task => lock ? lock(task) : task();
 
+    // authorize: Executa authorize.
     async function authorize() {
       if (!service.enabled) { remote = false; return null; }
       const session = await service.session();
@@ -33,6 +39,7 @@
       return session;
     }
 
+    // pull: Executa pull.
     async function pull(year) {
       await authorize();
       if (!remote) return { shared: false, changed: false, conflicts: [] };
@@ -55,6 +62,7 @@
       });
     }
 
+    // commit: Executa commit.
     async function commit(previous, next) {
       core.validateDocument(previous);
       core.validateDocument(next);

@@ -6,8 +6,8 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = ['shared/access.js', 'login/login.js', 'login/teacher-login.js', 'login/recovery.js'];
-const adminEmail = fs.readFileSync(path.join(root, 'login/login.js'), 'utf8')
-  .match(/const ADMIN_EMAIL = "([^"]+)"/)[1];
+// O login agora delega ao servidor; o teste não lê credenciais de produção.
+const adminEmail = 'administrador-teste@example.invalid';
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function setup({ external = false, teacherEnabled = false, teacherLogin, recoverySend, recoveryReset } = {}) {
@@ -196,7 +196,7 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   await online.get('loginForm').emit('submit');
   await flush();
   assert.equal(online.calls[0].type, 'login');
-  assert.equal(online.calls[0].payload.requestedRole, 'SUPER_ADMIN');
+  assert.equal(online.calls[0].payload.requestedRole, 'ADMINISTRADOR');
   assert.equal(online.get('loginButtonText').textContent, 'Entrar no AlunoTec');
   await online.get('institutionalLogin').click();
   assert.equal(online.get('institutionalModal').classList.contains('active'), true);

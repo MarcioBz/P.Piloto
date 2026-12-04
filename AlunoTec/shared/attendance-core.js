@@ -7,19 +7,25 @@
   "use strict";
   const statuses = Object.freeze(["presente", "ausente", "justificado"]);
   const storageKey = "alunotec_frequencia_v1";
+  // text: Executa text.
   const text = value => String(value ?? "");
+  // clone: Executa clone.
   const clone = value => JSON.parse(JSON.stringify(value));
+  // object: Executa object.
   const object = value => value && typeof value === "object" && !Array.isArray(value);
+  // escapeHTML: Protege html.
   const escapeHTML = value => text(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[char]);
 
+  // fail: Interrompe a etapa correspondente.
   function fail(message, code = "INVALID_ATTENDANCE") {
     const error = new Error(message);
     error.code = code;
     throw error;
   }
 
+  // validDate: Valida data.
   function validDate(value, year) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(text(value))) return false;
     if (year && value.slice(0, 4) !== text(year)) return false;
@@ -28,10 +34,12 @@
       `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}` === value;
   }
 
+  // key: Executa chave.
   function key({ year, classId, date, shift }) {
     return `${year}|${classId}|${date}|${shift || "Todos"}`;
   }
 
+  // validateCall: Valida chamada.
   function validateCall(value, { remote = false } = {}) {
     if (!object(value) || !/^\d{4}$/.test(text(value.year)) ||
       !text(value.classId) || !validDate(value.date, value.year) ||
@@ -56,11 +64,13 @@
     return value;
   }
 
+  // validateDocument: Valida document.
   function validateDocument(value) {
     if (!object(value)) fail("O histórico de frequência está inválido. Nenhum dado foi substituído.");
     return value;
   }
 
+  // createCall: Cria chamada.
   function createCall(input) {
     if (!Array.isArray(input.roster) || !input.roster.length) fail("Não há alunos para registrar.");
     const previous = input.previous || {};
@@ -99,13 +109,16 @@
     return validateCall(call);
   }
 
+  // draftFor: Executa draft for.
   function draftFor(roster, call) {
     return Object.fromEntries(roster.map(student => [text(student.id),
       clone(call?.students?.[student.id] || { status: "" })]));
   }
 
+  // summary: Executa resumo.
   function summary(records) {
     const list = Array.isArray(records) ? records : Object.values(records || {});
+    // count: Executa contagem.
     const count = status => list.filter(record => record?.status === status).length;
     const present = count("presente");
     const absent = count("ausente");
@@ -114,24 +127,29 @@
     return { present, absent, justified, total, rate: total ? present / total * 100 : 0 };
   }
 
+  // statusButton: Executa situação botão.
   function statusButton(studentId, status, label, current, locked = "") {
     if (!statuses.includes(status)) fail("Status de frequência inválido.");
     const icon = status === "presente" ? "i-check" : status === "ausente" ? "i-x" : "i-file";
     return `<button type="button" class="status-button ${current === status ? "selected" : ""}" data-status="${status}" data-student="${escapeHTML(studentId)}" ${locked ? "disabled" : ""}><svg aria-hidden="true"><use href="#${icon}"></use></svg>${escapeHTML(label)}</button>`;
   }
 
+  // teacherMayEdit: Executa professor may edit.
   function teacherMayEdit(call, teacherId) {
     return !call || (call.source === "teacher" && call.protectedByAgent !== true &&
       text(call.teacherId) === text(teacherId) && call.canEdit !== false);
   }
 
+  // stable: Executa stable.
   function stable(value) {
     if (Array.isArray(value)) return value.map(stable);
     if (!object(value)) return value;
     return Object.fromEntries(Object.keys(value).sort().map(name => [name, stable(value[name])]));
   }
+  // equal: Executa equal.
   const equal = (a, b) => JSON.stringify(stable(a ?? null)) === JSON.stringify(stable(b ?? null));
 
+  // mergeShared: Combina shared.
   function mergeShared(local, incoming) {
     const result = clone(validateDocument(local));
     const conflicts = [];

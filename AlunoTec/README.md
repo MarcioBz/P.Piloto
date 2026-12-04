@@ -1,15 +1,16 @@
 # AlunoTec — versão local revisada
 
-Sistema escolar em HTML, CSS e JavaScript. Esta versão funciona neste dispositivo, com dados salvos pelo navegador. As contas online e o compartilhamento entre computadores aguardam a criação e integração do Supabase.
+Sistema escolar em HTML, CSS e JavaScript. O modo local continua disponível e guarda dados no navegador. O pacote também inclui um backend Node.js com banco SQLite para criar uma cópia compartilhada dos dados entre navegadores que acessem o mesmo servidor.
 
 ## Como abrir
 
 1. Faça uma cópia da sua pasta atual e exporte os dados em **Configurações → Cópia de segurança**.
-2. Copie os arquivos da pasta `AlunoTec` deste pacote para a sua pasta `AlunoTec`, mantendo as subpastas.
-3. No VS Code, abra `index.html` com o Live Server. Continue usando o mesmo endereço e a mesma porta do projeto anterior.
-4. Na entrada, clique em **Usar neste dispositivo**. **Visualizar neste dispositivo** abre os cadastros com os comandos de alteração desabilitados.
+2. Extraia o pacote completo mantendo as subpastas.
+3. No Windows, execute `INICIAR.bat` e abra **http://127.0.0.1:3000**. A conta administrativa inicial já está configurada em `backend/.env`.
+4. Entre com a conta administrativa, abra **Instituição** e cadastre a escola pelo nome e INEP. Entregue o código de cinco dígitos gerado ao agente educacional.
+5. Em **Professores**, cadastre as eletivas e atribuições. Cada professor recebe um código individual de cinco dígitos para usar no botão **Professor** do login.
 
-Se você já tem Python 3, também pode executar `INICIAR.bat` no Windows ou `python3 servidor-local.py` no terminal. Depois abra **http://127.0.0.1:5500/index.html**. Não há instalação de pacotes nem etapa de build.
+Para usar o backend com banco de dados, configure `backend/.env` e execute `INICIAR.bat` no Windows. Depois abra **http://127.0.0.1:3000**. Veja [backend/README.md](backend/README.md) para preparar a conta administrativa e sincronizar os dados. Para abrir apenas em modo local, continue usando Live Server ou `python3 servidor-local.py`.
 
 O navegador separa dados por endereço e porta. `file://`, `localhost:5500` e `127.0.0.1:5500` usam armazenamentos diferentes. Se trocar o endereço, exporte os dados no anterior e restaure o JSON no novo. Copiar os códigos pelo GitHub não transfere os cadastros escolares.
 
@@ -30,9 +31,9 @@ A página Eletivas consulta vínculos e leva ao cadastro correspondente em Turma
 
 Cadastro e consulta de turmas/alunos, eletivas, remanejamentos, chamada, anexos, painel, relatórios PDF/XLSX, identificação da escola, perfil local, notificações e backup/restauração.
 
-A visualização local é uma conveniência da interface. Não é uma barreira de segurança: os arquivos e dados deste navegador continuam acessíveis a quem usa o computador. Não há autenticação real, autorização no servidor ou sincronização entre dispositivos nesta entrega.
+O modo local é uma conveniência da interface e não protege dados contra outras pessoas que usam o mesmo navegador. No modo de servidor, o backend autentica administradores, escolas e professores, aplica permissões às APIs e sincroniza os dados da escola. Os arquivos estáticos do site não são um serviço hospedado na internet; para outros dispositivos, hospede o backend com HTTPS.
 
-Para uso compartilhado será necessário integrar autenticação, tabelas relacionais, regras por escola/perfil e armazenamento de anexos no Supabase. Preencher apenas a URL e a chave pública no código antigo de Turmas não conecta todas as abas nem cria essas regras.
+O banco SQLite e a API Node.js atendem o uso inicial do site. O portal remoto protege os registros do professor. Os anexos locais continuam no navegador e entram na cópia JSON; o backend ainda não armazena anexos no servidor.
 
 ## Arquivos e validação
 
@@ -40,6 +41,7 @@ Para uso compartilhado será necessário integrar autenticação, tabelas relaci
 - `admin/`, `aluno/`, `turmas/`, `frequencia/`, `eletivas/`, `relat/`, `inst/`, `config/`: páginas e suas funções.
 - `docs/REVISAO_TECNICA.md`: correções, verificações e limites da revisão.
 - `docs/CONTRATOS_DE_DADOS.md`: campos e chaves compartilhados.
+- `docs/GUIA-DO-CODIGO.md`: mapa dos módulos e comentários das funções.
 
 Os cadastros usados nos testes são fictícios e ficaram apenas no navegador de teste. O pacote não carrega alunos ou chamadas de demonstração.
 
@@ -53,3 +55,4 @@ Esta revisão recupera o padrão visual original da Matrícula, com cartões de 
 A documentação de uso, dados e impressão está em [docs/MATRICULA-IMPLEMENTACAO.md](docs/MATRICULA-IMPLEMENTACAO.md). Os arquivos e os resultados de validação estão em [docs/MATRICULA-ARQUIVOS.md](docs/MATRICULA-ARQUIVOS.md) e [docs/MATRICULA-TESTES.md](docs/MATRICULA-TESTES.md).
 
 O armazenamento local funciona sem banco remoto. A proposta SQL e o adaptador de sincronização vêm preparados e desativados; a ativação depende do servidor autenticado descrito em [docs/MATRICULA-API.md](docs/MATRICULA-API.md).
+

@@ -1,0 +1,12 @@
+{
+  "name": "alunotec-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API Node.js e banco SQLite do AlunoTec",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

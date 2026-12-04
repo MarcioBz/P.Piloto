@@ -2,10 +2,15 @@
 (() => {
   "use strict";
   const key = "alunotec_professores_v1";
+  // clone: Executa clone.
   const clone = value => JSON.parse(JSON.stringify(value));
+  // empty: Executa empty.
   const empty = () => ({ version: 1, revision: 0, teachers: [], revokedCodes: [] });
+  // object: Executa object.
   const object = value => value && typeof value === "object" && !Array.isArray(value);
+  // codeValid: Executa código valid.
   const codeValid = value => typeof value === "string" && /^\d{5}$/.test(value);
+  // validate: Valida a etapa correspondente.
   function validate(value) {
     if (!object(value) || value.version !== 1 || !Number.isSafeInteger(value.revision) || value.revision < 0 ||
       !Array.isArray(value.teachers) || !Array.isArray(value.revokedCodes)) throw new Error("O cadastro de professores está inválido. Restaure uma cópia de segurança antes de alterar os dados.");
@@ -25,6 +30,7 @@
     }
     return clone(value);
   }
+  // generateCode: Gera código.
   function generateCode(data, rng = globalThis.crypto) {
     if (!rng?.getRandomValues) throw new Error("Abra o projeto pelo servidor local para gerar os códigos.");
     const used = new Set([...data.revokedCodes, ...data.teachers.map(item => item.code)]);
@@ -39,10 +45,14 @@
     }
     throw new Error("Não foi possível gerar um código livre. Tente novamente.");
   }
+  // classYear: Executa turma ano letivo.
   const classYear = item => String(item.year || item.date?.slice(0, 4) || new Date().getFullYear());
+  // electivesForYear: Executa electives for ano letivo.
   const electivesForYear = (classes, year) => (Array.isArray(classes?.electives) ? classes.electives : [])
     .filter(item => item && item.id != null && classYear(item) === String(year));
+  // activeClass: Executa active turma.
   const activeClass = item => !String(item.status || "").toLocaleLowerCase("pt-BR").startsWith("inativ");
+  // save: Salva a etapa correspondente.
   function save(data, input, classes, options = {}) {
     const next = validate(data), existing = input.id ? next.teachers.find(item => item.id === input.id) : null;
     if (input.id && !existing) throw new Error("O professor foi excluído em outra janela. Atualize a lista.");
@@ -71,6 +81,7 @@
     if (existing) next.teachers[next.teachers.indexOf(existing)] = teacher; else next.teachers.push(teacher);
     next.revision++; return { data: validate(next), teacher: clone(teacher) };
   }
+  // setStatus: Define situação.
   function setStatus(data, id, status) {
     const next = validate(data), teacher = next.teachers.find(item => item.id === id);
     if (!teacher) throw new Error("Professor não encontrado.");
@@ -78,6 +89,7 @@
     teacher.status = status; teacher.updatedAt = new Date().toISOString(); next.revision++;
     return validate(next);
   }
+  // remove: Remove a etapa correspondente.
   function remove(data, id) {
     const next = validate(data), teacher = next.teachers.find(item => item.id === id);
     if (!teacher) throw new Error("Professor não encontrado.");
@@ -87,10 +99,12 @@
   }
   const api = { key, empty, validate, generateCode, electivesForYear, activeClass, save, setStatus, remove };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+  // read: Lê a etapa correspondente.
   function read() {
     const raw = localStorage.getItem(key);
     return raw === null ? empty() : validate(JSON.parse(raw));
   }
+  // mutate: Executa mutate.
   async function mutate(task) {
     if (!navigator.locks?.request) throw new Error("Para cadastrar professores, abra o AlunoTec pelo INICIAR.bat ou por localhost/HTTPS em um navegador atualizado.");
     return navigator.locks.request(key, () => {

@@ -1,16 +1,15 @@
 @echo off
-cd /d "%~dp0"
-where py >nul 2>nul
-if not errorlevel 1 (
-  py -3 servidor-local.py
+cd /d "%~dp0backend"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Node.js nao encontrado. Instale Node.js 22.13 ou superior.
   pause
-  exit /b
+  exit /b 1
 )
-where python >nul 2>nul
-if not errorlevel 1 (
-  python servidor-local.py
+if not exist ".env" (
+  echo Configure backend\.env usando backend\.env.example antes de iniciar.
   pause
-  exit /b
+  exit /b 1
 )
-echo Python 3 nao encontrado. Abra index.html com o Live Server no VS Code.
+node server.js
 pause

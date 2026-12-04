@@ -21,11 +21,9 @@
   let busy = false;
 
   notice.textContent = service.enabled
-    ? "Use o código fornecido pela secretaria. As turmas são verificadas pelo serviço da escola."
-    : "Digite seu código individual de 5 dígitos. A entrada só será liberada após a escola ativar a autenticação e o banco compartilhado.";
+    ? "Use o código de 5 dígitos cadastrado pela administração. As turmas vinculadas são conferidas pelo servidor."
+    : "Digite o código individual de 5 dígitos fornecido pela administração da escola.";
 
-  // O campo permanece utilizável enquanto a integração é preparada.
-  // Digitar um código não autentica o professor nem libera suas turmas.
   code.disabled = false;
   button.disabled = false;
 
@@ -37,6 +35,7 @@
     code.focus();
   });
 
+  // close: Fecha a etapa correspondente.
   function close() {
     if (!busy && dialog.open) dialog.close();
   }
@@ -83,8 +82,6 @@
       return;
     }
 
-    // Sem provedor real, explica a pendência sem validar códigos locais,
-    // criar sessão ou redirecionar para dados privados do professor.
     if (!service.enabled) {
       error.textContent = "Não é possível validar o código ainda. O serviço de autenticação da escola precisa ser configurado para liberar a entrada.";
       error.hidden = false;

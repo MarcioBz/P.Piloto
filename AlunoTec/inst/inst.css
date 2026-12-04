@@ -1,0 +1,80 @@
+/* Reutiliza o banner verde, com altura suficiente para o texto e o ícone. */
+.app .institution-admin .shared-banner {
+  height: auto;
+  min-height: 210px;
+  max-height: none;
+}
+.app .institution-admin .shared-banner .shared-banner-copy {
+  min-width: 0;
+}
+.institution-admin .agent-code-card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #a9d5b5;
+  border-radius: 14px;
+  background: #f1f8f2;
+  color: #214d2b;
+}
+.institution-admin .agent-code-card[hidden] {
+  display: none;
+}
+.institution-admin .agent-code-card strong {
+  font-size: 16px;
+}
+.institution-admin .agent-code-card output {
+  display: block;
+  width: max-content;
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+.institution-admin .agent-code-card p {
+  max-width: 620px;
+  line-height: 1.6;
+}
+.institution-list {
+  display: grid;
+  gap: 12px;
+}
+.institution-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  gap: 14px;
+  border: 1px solid #dce7dd;
+  border-radius: 12px;
+}
+.institution-row p {
+  margin: 5px 0 0;
+  color: #5b7161;
+}
+.institution-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.institution-row-actions button {
+  font: inherit;
+  font-size: 13px;
+}
+.institution-row-actions button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 600px) {
+  .institution-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .institution-row-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .institution-row-actions button {
+    min-height: 44px;
+  }
+}

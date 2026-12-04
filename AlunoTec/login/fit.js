@@ -18,6 +18,7 @@
   ];
   let scheduled = 0;
 
+  // reset: Reinicia a etapa correspondente.
   function reset() {
     viewport.classList.remove("is-fitted");
     for (const property of properties) {
@@ -41,6 +42,7 @@
     return bottom - bounds.top;
   }
 
+  // fit: Executa fit.
   function fit() {
     scheduled = 0;
     reset();
@@ -86,6 +88,7 @@
     if (!fits && contentHeight() > height + 0.25) reset();
   }
 
+  // scheduleFit: Agenda fit.
   function scheduleFit() {
     if (scheduled) return;
     scheduled = window.requestAnimationFrame(fit);

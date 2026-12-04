@@ -16,6 +16,7 @@
   const yearSelect = document.getElementById("schoolYear");
   const yearStatus = document.getElementById("yearStatus");
   const backupStatus = document.getElementById("backupStatus");
+  // refreshYearOptions: Atualiza ano letivo options.
   function refreshYearOptions(preferredYear = "") {
     const currentYear = new Date().getFullYear();
     const years = window.AlunoTecShell?.getYears?.() || [String(currentYear)];

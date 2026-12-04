@@ -11,6 +11,7 @@
   const repository = window.AlunoTecEnrollment;
   const esc = window.AlunoTecUtils.escapeHTML;
 
+  // ensureDialog: Executa ensure diálogo.
   function ensureDialog() {
     if (dialog) return;
     dialog = document.createElement("dialog");
@@ -87,6 +88,7 @@
     });
   }
 
+  // candidates: Executa candidates.
   function candidates() {
     if (config.mode === "identity") {
       return [
@@ -113,6 +115,7 @@
     }));
   }
 
+  // render: Monta a etapa correspondente.
   function render() {
     const options = dialog.querySelector(".en-pick-options");
     const identity = config.mode === "identity";
@@ -143,6 +146,7 @@
     preview.textContent = selected ? `${selected.name} · Telefone do responsável: ${selected.phone || "não informado"}` : "";
   }
 
+  // open: Abre a etapa correspondente.
   function open(options) {
     const session = window.AlunoTecAccess?.session();
     if (session?.mode !== "local" || session.role !== "LOCAL") throw new Error("Abra o modo local de edição para selecionar alunos.");

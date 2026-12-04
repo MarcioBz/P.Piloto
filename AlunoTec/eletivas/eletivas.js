@@ -1,17 +1,23 @@
 (() => {
   "use strict";
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const esc = window.AlunoTecUtils.escapeHTML;
+  // norm: Executa norm.
   const norm = text => String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let openedId = "";
+  // data: Executa dados.
   function data() {
     try { return JSON.parse(localStorage.getItem("alunotec_turmas_v2") || "{}"); }
     catch { return {}; }
   }
+  // selectedYear: Executa selected ano letivo.
   function selectedYear() {
     return String(window.AlunoTecShell?.getYear() || localStorage.getItem("alunotecSchoolYear") || new Date().getFullYear());
   }
+  // classYear: Executa turma ano letivo.
   function classYear(item) { return String(item.year || item.date?.slice(0, 4) || new Date().getFullYear()); }
+  // render: Monta a etapa correspondente.
   function render() {
     const year = selectedYear(), raw = data();
     const years = window.AlunoTecShell?.getYears() || [year];

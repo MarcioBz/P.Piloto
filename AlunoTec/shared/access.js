@@ -4,11 +4,41 @@
   const scriptURL = document.currentScript?.src || location.href;
   const baseURL = new URL("../", scriptURL);
   const sessionKey = "alunotecSession";
+  let verifiedRole = "";
+  let verifiedId = "";
+
+  async function verifyServerSession() {
+    verifiedRole = "";
+    verifiedId = "";
+    const response = await fetch("/api/session", { credentials: "same-origin", cache: "no-store" });
+    const verified = await response.json();
+    if (response.ok && verified.authenticated === true) {
+      verifiedRole = verified.role;
+      verifiedId = String(verified.profile?.id || verified.user?.id || "");
+    }
+    return verified;
+  }
+
+  function canManageEnrollment() {
+    const active = session();
+    if (active?.mode === "local" && active.role === "LOCAL") return true;
+    return active?.mode === "server" && active.role === "ADMINISTRADOR" &&
+      verifiedRole === "ADMINISTRADOR" && Boolean(verifiedId) &&
+      String(active.profile?.id || "") === verifiedId;
+  }
+  // session: Executa sessão.
   function session() {
     try { return JSON.parse(sessionStorage.getItem(sessionKey) || "null"); }
     catch { return null; }
   }
-  const canEdit = () => session()?.role !== "CONVIDADO";
+  /** Aplica permissões de edição conforme a sessão e a página aberta. */
+  const canEdit = () => {
+    const active = session();
+    if (active?.role === "CONVIDADO" || active?.role === "PROFESSOR") return false;
+    if (active?.role === "AGENTE_EDUCACIONAL") return document.body.dataset.appPage === "frequency";
+    return true;
+  };
+  // enter: Inicia a etapa correspondente.
   function enter(role) {
     sessionStorage.setItem(sessionKey, JSON.stringify({
       mode: "local", role, name: role === "CONVIDADO" ? "Visitante local" : "Operador local",
@@ -25,7 +55,10 @@
       forgotPassword: async () => { throw new Error("A recuperação de senha ficará disponível quando o serviço de contas estiver configurado."); },
     });
   }
-  window.AlunoTecAccess = Object.freeze({ canEdit, session, enterLocal: () => enter("LOCAL") });
+  window.AlunoTecAccess = Object.freeze({ canEdit, session, canManageEnrollment, verifyServerSession, enterLocal: () => enter("LOCAL") });
+  // Turmas e o seletor de alunos também reutilizam o repositório de matrículas.
+  // Verifica a conta antes das interações desses módulos, sem mudar o modo local.
+  if (session()?.mode === "server") verifyServerSession().catch(() => {});
 
   const mutations = [
     "#newButton", "a[data-mutation]", "#addStudentButton", "#importStudentsButton", "#studentImportInput",
@@ -35,6 +68,7 @@
     "#markAllButton", "#saveButton", "#saveJustificationButton", "#restoreBackup", "#undoRestore",
     "#institutionForm button", "#institutionForm input", "#institutionForm select",
   ].join(",");
+  // applyReadonly: Executa apply readonly.
   function applyReadonly() {
     if (canEdit()) return;
     document.querySelectorAll(mutations).forEach(control => {
@@ -55,6 +89,7 @@
     }
   }, true);
 
+  // help: Executa help.
   function help() {
     let dialog = document.getElementById("at-help-dialog");
     if (!dialog) {
@@ -82,7 +117,19 @@
   document.addEventListener("click", event => {
     if (event.target.closest(".support-card")) help();
   });
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (document.body.dataset.appPage && !session() && location.protocol !== "file:") {
+      try {
+        const response=await fetch("/api/session",{credentials:"same-origin",cache:"no-store"});
+        const server=await response.json();
+        if(server.authenticated===true){
+          const profile=server.profile||{};
+          sessionStorage.setItem(sessionKey,JSON.stringify({mode:"server",role:server.role,name:profile.name||"Usuário",
+            profile,institutionId:server.institutionId||null,startedAt:new Date().toISOString()}));
+          location.reload();return;
+        }
+      } catch { /* O servidor opcional pode estar indisponível no modo local. */ }
+    }
     const localButton = document.getElementById("localLogin");
     localButton?.addEventListener("click", () => enter("LOCAL"));
     if (!document.body.dataset.appPage && !externalAuth) {
@@ -100,13 +147,19 @@
         document.querySelector(".sidebar-bottom")?.prepend(badge);
         return;
       }
-      if (!externalAuth || session()?.mode === "local") {
+      const active=session();
+      if(active?.mode==="server"){
+        const label=active.role==="AGENTE_EDUCACIONAL"?"Agente educacional":active.role==="ADMINISTRADOR"?"Administração":"Perfil";
+        document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(item=>item.textContent=label);
+      } else if (!externalAuth || active?.mode === "local") {
         document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(label => {
           label.textContent = canEdit() ? "Perfil local" : "Visualização local";
         });
       }
       const badge = document.createElement("p"); badge.className = "at-mode-badge";
-      badge.textContent = canEdit() ? "Modo local · dados neste navegador" : "Visualização local · somente leitura";
+      badge.textContent = active?.mode === "server"
+        ? `Modo compartilhado · ${active.role === "AGENTE_EDUCACIONAL" ? "dados da escola no servidor" : "conta autenticada"}`
+        : canEdit() ? "Modo local · dados neste navegador" : "Visualização local · somente leitura";
       document.querySelector(".sidebar-bottom")?.prepend(badge);
       if (!canEdit()) {
         const banner = document.createElement("div"); banner.className = "at-readonly-notice";
@@ -114,6 +167,9 @@
         document.querySelector(".topbar")?.after(banner);
         applyReadonly();
         new MutationObserver(applyReadonly).observe(document.body, { childList: true, subtree: true });
+      }
+      if(active?.role==="AGENTE_EDUCACIONAL"){
+        document.querySelectorAll('.sidebar a[href*="/inst/"], .sidebar a[href*="/config/"]').forEach(link=>link.closest("li")?.remove()||link.remove());
       }
     }
   });

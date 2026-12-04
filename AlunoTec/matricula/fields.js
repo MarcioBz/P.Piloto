@@ -5,19 +5,25 @@
   "use strict";
   const root = typeof window === "undefined" ? globalThis : window;
   const yesNo = [["sim", "Sim"], ["nao", "Não"]];
+  // field: Executa campo.
   const field = (scope, key, label, type = "text", extra = {}) => ({
     path: `${scope}.${key}`,
     label,
     type,
     ...extra,
   });
+  // personal: Executa personal.
   const personal = (key, label, type, extra) => field("personal", key, label, type, extra);
+  // registration: Executa registration.
   const registration = (key, label, type, extra) => field("registration", key, label, type, extra);
+  // health: Executa health.
   const health = (key, label, type, extra) => field("health", key, label, type, extra);
+  // choice: Executa choice.
   const choice = (scope, key, label, extra = {}) => field(scope, key, label, "radio", {
     options: yesNo,
     ...extra,
   });
+  // multiple: Executa multiple.
   const multiple = (scope, key, label, options) => field(scope, key, label, "multiple", {
     options: options.map(value => [value, value]),
   });

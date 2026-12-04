@@ -4,6 +4,7 @@
   "use strict";
   const root = typeof window === "undefined" ? globalThis : window;
 
+  // createService: Cria service.
   function createService(options) {
     const config = options.config;
     const enabled = config.enabled === true;
@@ -12,6 +13,7 @@
     let timer;
     const managers = new Set(["ADMIN", "ADMINISTRADOR", "SUPER_ADMIN", "SECRETARIA", "ADMINISTRATIVO"]);
 
+    // status: Executa situação.
     function status(value) {
       if (value) {
         message = value;
@@ -20,6 +22,7 @@
       return message;
     }
 
+    // request: Executa solicitação.
     async function request(path, csrf = "", body = null) {
       const base = new URL(config.basePath || "/api/alunotec", options.origin);
       if (base.origin !== options.origin || !["https:", "http:"].includes(base.protocol)) throw new Error("Configure uma API da mesma origem do AlunoTec.");
@@ -45,6 +48,7 @@
       return result;
     }
 
+    // sync: Sincroniza a etapa correspondente.
     async function sync() {
       if (!enabled || busy || !options.canUse()) return false;
       if (!options.online()) {
@@ -97,6 +101,7 @@
       }
     }
 
+    // schedule: Agenda a etapa correspondente.
     function schedule() {
       if (!enabled) return;
       clearTimeout(timer);

@@ -5,10 +5,14 @@
   "use strict";
   const root = typeof window === "undefined" ? globalThis : window;
   const compare = new Intl.Collator("pt-BR", { numeric: true, sensitivity: "base" }).compare;
+  // norm: Executa norm.
   const norm = value => String(value ?? "").normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/\s+/g, " ").trim();
+  // text: Executa text.
   const text = value => String(value ?? "");
+  // yearOf: Executa ano letivo of.
   const yearOf = item => text(item?.year || item?.date?.slice?.(0, 4) || new Date().getFullYear());
+  // dateKey: Executa data chave.
   const dateKey = value => {
     const raw = text(value);
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
@@ -16,16 +20,20 @@
     if (Number.isNaN(date.getTime())) return "";
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza",
       year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+    // part: Executa part.
     const part = name => parts.find(item => item.type === name)?.value || "";
     return `${part("year")}-${part("month")}-${part("day")}`;
   };
+  // escapeHTML: Protege html.
   function escapeHTML(value) {
     return text(value).replace(/[&<>"']/g, char =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   }
+  // decodeStudentCSV: Executa decode aluno csv.
   function decodeStudentCSV(buffer) {
     const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
     let content;
+    // decode: Executa decode.
     const decode = encoding => new TextDecoder(encoding, { fatal: true }).decode(bytes);
     if (bytes[0] === 0xff && bytes[1] === 0xfe) content = decode("utf-16le");
     else if (bytes[0] === 0xfe && bytes[1] === 0xff) content = decode("utf-16be");
@@ -41,6 +49,7 @@
       throw new Error("O CSV já contém caracteres ilegíveis (�). Corrija os nomes no arquivo original e salve novamente como CSV UTF-8.");
     return content;
   }
+  // parseStudentCSV: Converte aluno csv.
   function parseStudentCSV(value) {
     const input = text(value).replace(/^\uFEFF/, "");
     let quoted = false, commas = 0, semicolons = 0;
@@ -52,6 +61,7 @@
     }
     const separator = semicolons >= commas ? ';' : ',';
     const rows = []; let row = [], cell = ""; quoted = false;
+    // finishRow: Executa finish linha.
     function finishRow() {
       row.push(cell.trim());
       if (row.some(Boolean)) rows.push(row);
@@ -81,10 +91,12 @@
         whatsapp: values[phoneColumn] || "",
         status: norm(values[statusColumn]) === "inativo" ? "Inativo" : "Ativo" }));
   }
+  // sorted: Executa sorted.
   function sorted(students, name = item => item.name || item.studentName || "") {
     return [...students].sort((a, b) => compare(text(name(a)), text(name(b))) ||
       compare(text(a.id || a.studentId || a.key), text(b.id || b.studentId || b.key)));
   }
+  // groupClassesByGrade: Executa group classes by nota.
   function groupClassesByGrade(classes) {
     const groups = new Map();
     classes.forEach(item => {
@@ -102,6 +114,7 @@
     return [...groups.values()].sort((a, b) => a.order - b.order || compare(a.label, b.label))
       .map(group => ({ ...group, items: [...group.items].sort((a, b) => compare(text(a.name), text(b.name)) || compare(text(a.id), text(b.id))) }));
   }
+  // renderClassGroups: Monta turma groups.
   function renderClassGroups(classes, renderCard, gridClass) {
     const groups = groupClassesByGrade(classes);
     if (!groups.length) return "";
@@ -111,6 +124,7 @@
       <div class="${escapeHTML(gridClass)} at-grade-cards">${group.items.map(renderCard).join("")}</div>
     </section>`).join("");
   }
+  // flatten: Executa flatten.
   function flatten(raw) {
     if (Array.isArray(raw)) return raw.filter(item => item && typeof item === "object");
     if (!raw || typeof raw !== "object") return [];
@@ -120,6 +134,7 @@
     return Object.values(raw).flatMap(value => Array.isArray(value) ? flatten(value) :
       value && typeof value === "object" ? [value] : []);
   }
+  // movement: Executa movement.
   function movement(raw, defaultType = "base") {
     return {
       ...raw,
@@ -131,6 +146,7 @@
       cancelled: raw.status === "Cancelado" || raw.cancelled === true,
     };
   }
+  // createIndex: Cria index.
   function createIndex(data, rawMovements = [], year = new Date().getFullYear()) {
     year = text(year);
     const classes = ["base", "electives"].flatMap(type =>
@@ -145,6 +161,7 @@
     const entities = new Map();
     const byId = new Map();
     const baseNames = new Map();
+    // attach: Executa attach.
     const attach = (key, record) => {
       if (!entities.has(key)) entities.set(key, { key, records: [] });
       const entity = entities.get(key);
@@ -183,6 +200,7 @@
       return movement(item, type);
     }).filter(item => byClass.has(item.sourceClassId) || byClass.has(item.destinationClassId) ||
       item.day.startsWith(`${year}-`));
+    // describe: Executa describe.
     function describe(student = {}, options = {}) {
       const id = text(student.id ?? student.studentId);
       const entity = byId.get(id) || byId.get(text(student.originStudentId)) || (() => {
@@ -205,6 +223,7 @@
         seen.add(key); return true;
       }).sort((a, b) => text(a.date || a.day).localeCompare(text(b.date || b.day)));
       const date = options.date || "9999-12-31";
+      // classRef: Executa turma ref.
       const classRef = (classId, fallback) => ({ id: text(classId),
         name: text(byClass.get(text(classId))?.name || fallback || "") });
       const firstBase = base[0];
@@ -258,6 +277,7 @@
   }
 
   let cached;
+  // getIndex: Busca index.
   function getIndex(options = {}) {
     let raw = "{}", remaps = "[]", year = text(options.year || options.date?.slice(0, 4) || new Date().getFullYear());
     try {
@@ -273,7 +293,9 @@
     cached = { raw, remaps, year, index: createIndex(data, movements, year) };
     return cached.index;
   }
+  // info: Executa info.
   const info = (student, options = {}) => getIndex(options).describe(student, options);
+  // detailsText: Executa details text.
   function detailsText(value) {
     const parts = [`Eletiva${value.electives.length > 1 ? "s" : ""}: ${value.electives.map(item => item.name).join(", ") || "nenhuma vinculada"}`,
       `Origem: ${value.origin.name || "não identificada"}`];
@@ -281,6 +303,7 @@
     else if (value.electiveRemapped) parts.push("Eletiva remanejada");
     return parts.join(" · ");
   }
+  // label: Executa label.
   function label(student, options = {}) {
     const value = info(student, options);
     return `<span class="at-student-label"><span class="at-student-label-name">${escapeHTML(value.name)}</span>
@@ -292,6 +315,7 @@
           value.electiveRemapped ? '<span class="at-student-remapped">Eletiva remanejada</span>' : ""}
       </span></span>`;
   }
+  // transferred: Executa transferred.
   function transferred(student, source, destination, options = {}) {
     const type = options.type === "electives" ? "elective" : options.type || "base";
     const date = options.date || new Date().toISOString();
@@ -308,6 +332,7 @@
     }
     return next;
   }
+  // electiveCopy: Executa elective copy.
   function electiveCopy(student, source) {
     const value = info(student, { year: yearOf(source), classId: source.id });
     return { ...student, originStudentId: text(student.originStudentId || student.id),

@@ -1,0 +1,69 @@
+/* Liga os formulários de entrada à sessão autenticada do servidor Node.js. */
+(() => {
+  "use strict";
+
+  const script = document.currentScript;
+  const root = new URL("../", script.src);
+  const rules = window.AlunoTecBackendState;
+  const dataKey = rules.isSharedKey;
+
+  /** Faz uma chamada autenticada à API e apresenta a mensagem segura do servidor. */
+  async function request(path, options = {}) {
+    const response = await fetch(path, { credentials:"same-origin", cache:"no-store", ...options,
+      headers:{ "Content-Type":"application/json", ...(options.headers || {}) } });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || "O servidor não concluiu o acesso.");
+    return result;
+  }
+
+  /** Abre a página inicial para o papel recebido na autenticação. */
+  async function enter(result, target) {
+    const session = await request("/api/session");
+    const profile = session.profile || result.user || {};
+    sessionStorage.setItem("alunotecSession", JSON.stringify({ mode:"server", role:session.role,
+      name:profile.name || profile.email || "Usuário", profile, institutionId:session.institutionId || null,
+      startedAt:new Date().toISOString() }));
+    const scope = rules.scopeFor(session);
+    const previousScope = sessionStorage.getItem("alunotec_active_scope");
+    const remote = await request("/api/state");
+    let synchronize = remote.revision === 0 && (!previousScope || previousScope === scope);
+    if (remote.revision > 0 && confirm("Deseja carregar os dados da escola neste dispositivo? Os cadastros locais serão substituídos. Nome, foto e preferências pessoais serão mantidos.")) {
+      rules.replaceState(localStorage, remote.state);
+      synchronize = true;
+    }
+    // Uma troca de escola não apaga nem envia silenciosamente o cache anterior.
+    const user = session.user || profile;
+    sessionStorage.setItem(rules.metadataKey(user, scope, "revision"), String(remote.revision));
+    sessionStorage.setItem(rules.metadataKey(user, scope, "sync"), String(synchronize));
+    sessionStorage.setItem("alunotec_active_scope",String(scope));
+    location.href = new URL(target, root).href;
+  }
+
+  /** Autentica a conta administrativa pelo e-mail e senha cadastrados no backend. */
+  async function login({ email, password }) {
+    const result = await request("/api/auth/login", { method:"POST", body:JSON.stringify({ email,password }) });
+    await enter(result,"admin/dashboard.html");
+  }
+
+  /** Valida o INEP e o código que a administração gerou no cadastro da escola. */
+  async function institutionalLogin({ inep, password, code }) {
+    const result = await request("/api/institution/login", { method:"POST", body:JSON.stringify({ inep,code:code || password }) });
+    await enter(result,"admin/dashboard.html");
+  }
+
+  /** Valida o código individual do professor e abre a área de trabalho vinculada. */
+  async function teacherLogin(code) {
+    const result = await request("/api/teacher/login", { method:"POST", body:JSON.stringify({ code }) });
+    await enter(result,"professores/area.html");
+    return result;
+  }
+
+  /** Mantém o modo de visitante local sem conceder acesso ao banco compartilhado. */
+  async function guestLogin() {
+    sessionStorage.setItem("alunotecSession",JSON.stringify({mode:"local",role:"CONVIDADO",name:"Visitante local"}));
+    location.href = new URL("admin/dashboard.html",root).href;
+  }
+
+  window.AlunoTecAuth = Object.freeze({ login,institutionalLogin,teacherLogin,guestLogin,
+    forgotPassword:async () => { throw new Error("A recuperação de senha por e-mail ainda precisa de um provedor de envio configurado."); } });
+})();

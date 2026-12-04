@@ -36,6 +36,8 @@ for group, label in [
     ('topbarSkeletonChanges', 'skeleton da barra superior'),
     ('sidebarIntroChanges', 'apresentação inicial da lateral e transição da seleção'),
     ('accessibilityChanges', 'painel de acessibilidade e integrações de leitura'),
+    ('backendIntakeChanges', 'backend recebido como nova base'),
+    ('backendInterfaceChanges', 'integração das telas com o backend'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():

@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ACTIVITY_KEY = "alunotec_turmas_activity_v1";
 
     let internetClock = null;
+    // internetTimeReady: Executa internet time ready.
     const internetTimeReady = (async () => {
         try {
             const response = await fetch("https://worldtimeapi.org/api/timezone/America/Sao_Paulo", {cache: "no-store", signal: AbortSignal.timeout(5000)});
@@ -43,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     })();
 
+    // automaticCreationDate: Executa automatic creation data.
     async function automaticCreationDate() {
         await internetTimeReady;
         const current = internetClock
@@ -50,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : new Date();
         if (!internetClock) showToast("Sem acesso ao horário da internet: usada a data do dispositivo.", "warning");
         const parts = new Intl.DateTimeFormat("en-US", {timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(current);
+        // value: Executa value.
         const value = (type) => parts.find(part => part.type === type).value;
         return value("year") + "-" + value("month") + "-" + value("day");
     }
@@ -79,14 +82,22 @@ document.addEventListener("DOMContentLoaded", () => {
        Reúne formatação, validação e funções auxiliares compartilhadas pelas operações da tela.
     ========================================================== */
 
+  // $: Executa a etapa correspondente.
     const $ = (selector) => document.querySelector(selector);
+  // $$: Executa a etapa correspondente.
     const $$ = (selector) => [...document.querySelectorAll(selector)];
 
+    // byId: Executa by id.
     const byId = (id) => document.getElementById(id);
 
     let internetReachable = null;
+    // getSupabaseSession: Busca supabase sessão.
     function getSupabaseSession(){try{return JSON.parse(localStorage.getItem(SUPABASE_SESSION_KEY)||"null")}catch{return null}}
+    // isBackendSession: Detecta se a sessão atual usa a API Node do AlunoTec.
+    function isBackendSession(){try{return JSON.parse(sessionStorage.getItem("alunotecSession")||"null")?.mode==="server"}catch{return false}}
+    // supabaseIsConfigured: Executa supabase is configured.
     function supabaseIsConfigured(){try{const url=new URL(SUPABASE_URL);return url.protocol==="https:"&&url.hostname.endsWith(".supabase.co")&&!!SUPABASE_ANON_KEY}catch{return false}}
+    // updateConnectionStatus: Atualiza connection situação.
     function updateConnectionStatus(){
         const title=byId("connectionTitle"),text=byId("connectionSubtitle"),badge=byId("connectionStatus");
         if(!title||!text)return;
@@ -94,9 +105,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const checking=navigator.onLine&&internetReachable===null;
         const pending=!!localStorage.getItem(PENDING_SYNC_KEY);
         const session=getSupabaseSession();
+        const backendSession=isBackendSession();
         title.textContent=online?"Online":checking?"Verificando":"Offline";
         if(checking)text.textContent="Verificando acesso à internet…";
-        else if(!online)text.textContent=pending?"Alterações guardadas neste dispositivo":"Trabalhando offline";
+        else if(!online)text.textContent=backendSession?"Alterações guardadas aqui; envio pendente até a conexão voltar":pending?"Alterações guardadas neste dispositivo":"Trabalhando offline";
+        else if(backendSession)text.textContent=window.AlunoTecBackendClient?.status()||"Conectado ao banco AlunoTec";
         else if(!supabaseIsConfigured())text.textContent=pending?"Salvo neste dispositivo • Supabase pendente":"Servidor de sincronização não configurado";
         else if(!session)text.textContent="Conecte a conta para sincronizar";
         else if(localStorage.getItem(SYNC_STATE_KEY)==="error")text.textContent="Sincronização com erro • clique para tentar";
@@ -105,17 +118,19 @@ document.addEventListener("DOMContentLoaded", () => {
         badge?.classList.toggle("offline",!online&&!checking);
         badge?.classList.toggle("checking",checking);
     }
+    // checkInternetConnection: Confere internet connection.
     async function checkInternetConnection(){
         if(!navigator.onLine){internetReachable=false;updateConnectionStatus();return;}
         internetReachable=null;updateConnectionStatus();
         try{await fetch("https://www.gstatic.com/generate_204",{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(5000)});internetReachable=true;}catch{internetReachable=false;}
         updateConnectionStatus();
-        if(internetReachable)syncWithSupabase();
+        if(internetReachable){if(isBackendSession())window.AlunoTecBackendClient?.syncNow();else syncWithSupabase();}
     }
     window.addEventListener("online",checkInternetConnection);
     window.addEventListener("offline",()=>{internetReachable=false;updateConnectionStatus();});
     checkInternetConnection();
 
+    // generateId: Gera id.
     function generateId(prefix = "id") {
         return `${prefix}_${Date.now()}_${Math.random()
             .toString(36)
@@ -124,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const escapeHTML = window.AlunoTecUtils.escapeHTML;
 
+    // normalizeText: Normaliza text.
     function normalizeText(value = "") {
         return String(value)
             .normalize("NFD")
@@ -132,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .trim();
     }
 
+    // formatDateBR: Formata data br.
     function formatDateBR(dateString) {
         if (!dateString) return "—";
 
@@ -142,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${day}/${month}/${year}`;
     }
 
+    // dateToInputValue: Executa data to campo value.
     function dateToInputValue(date) {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -150,6 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${year}-${month}-${day}`;
     }
 
+    // formatWhatsapp: Formata whatsapp.
     function formatWhatsapp(value = "") {
         const digits = String(value).replace(/\D/g, "").slice(0, 11);
 
@@ -168,6 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
     }
 
+    // whatsappURL: Executa whatsapp endereço.
     function whatsappURL(value = "") {
         const digits = String(value).replace(/\D/g, "");
 
@@ -180,6 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `https://wa.me/${number}`;
     }
 
+    // getActiveStudents: Busca active students.
     function getActiveStudents(item) {
         if (!item || !Array.isArray(item.students)) return [];
 
@@ -194,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Lê e grava turmas, estudantes e eletivas no armazenamento local, aplicando a estrutura de dados atual.
     ========================================================== */
 
+    // loadData: Carrega dados.
     function loadData() {
 
         try {
@@ -243,6 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // normalizeSavedData: Normaliza saved dados.
     function normalizeSavedData() {
 
         ["base", "electives"].forEach((type) => {
@@ -277,11 +300,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activityDialog=null;
     const activityBell=byId("activityBell");
+    // readActivities: Lê activities.
     function readActivities(){try{const x=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}}
+    // updateActivityBell: Atualiza activity bell.
     function updateActivityBell(){if(window.AlunoTecNotifications){window.AlunoTecNotifications.update();return}if(!activityBell)return;const count=byId("activityBellCount");const unread=readActivities().filter(x=>!x.read).length;if(count){count.textContent=unread>99?"99+":String(unread);count.hidden=!unread}activityBell.classList.toggle("has-activity",unread>0);activityBell.setAttribute("aria-label",unread?"Notificações das turmas: "+unread+" não lidas":"Notificações das turmas")}
+    // recordActivity: Registra activity.
     function recordActivity(message){const items=readActivities();items.unshift({id:generateId("notice"),message,date:new Date().toISOString(),read:false});localStorage.setItem(ACTIVITY_KEY,JSON.stringify(items.slice(0,100)));updateActivityBell()}
+    // describeChanges: Executa describe changes.
     function describeChanges(before,after){
         const messages=[],classes=new Map(),students=new Map();
+        // collect: Executa collect.
         const collect=data=>{const c=new Map(),s=new Map();["base","electives"].forEach(type=>(data?.[type]||[]).forEach(item=>{c.set(item.id,{...item,_type:type});(item.students||[]).forEach(st=>s.set(st.id,{student:st,classId:item.id,className:item.name}))}));return{classes:c,students:s}};
         const old=collect(before),now=collect(after),label=type=>type==="base"?"turma da Base Comum":"Eletiva";
         for(const [id,item] of now.classes){const prev=old.classes.get(id);if(!prev)messages.push(label(item._type)+" criada: "+item.name+".");else{const clean=x=>{x={...x};delete x.students;delete x._type;return JSON.stringify(x)};if(clean(prev)!==clean(item))messages.push(label(item._type)+" alterada: "+item.name+".")}}
@@ -292,6 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return messages;
     }
 
+    // openSupabaseLogin: Abre supabase acesso.
     function openSupabaseLogin(){
         if(!supabaseIsConfigured()){appDialog({title:"Supabase ainda não configurado",type:"warning",message:"O modo offline já guarda as alterações neste dispositivo. Para ativar a sincronização, crie o projeto Supabase, execute o arquivo supabase-schema.sql e informe aqui a URL e a chave pública do projeto no início do script.js."});return}
         const dialog=document.createElement("dialog");dialog.className="alunotec-notice sync-login-dialog";
@@ -311,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.append(dialog);dialog.showModal();form.elements.email.focus();
     }
 
+    // refreshSupabaseSession: Atualiza supabase sessão.
     async function refreshSupabaseSession(){
         let session=getSupabaseSession();if(!session)return null;
         if(session.expires_at>Date.now()+60000)return session;
@@ -321,6 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify(session));return session;
     }
 
+    // syncWithSupabase: Sincroniza with supabase.
     async function syncWithSupabase(){
         if(syncInProgress||!navigator.onLine||internetReachable!==true||!supabaseIsConfigured())return;
         syncInProgress=true;updateConnectionStatus();
@@ -352,6 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
         finally{syncInProgress=false;updateConnectionStatus()}
     }
 
+    // saveData: Salva dados.
     function saveData(){
         let before=null;try{before=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch{}
         // Atualiza somente a projeção de nome e telefone dos alunos com cadastro único.
@@ -587,6 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let toastTimer = null;
 
+    // appDialog: Executa app diálogo.
     function appDialog({title,message,type="success",confirmation=false,confirmText="Entendi",icon=""}){
         return new Promise(resolve=>{
             const dialog=document.createElement("dialog");dialog.className="alunotec-notice "+type;
@@ -594,6 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dialog.innerHTML='<div class="notice-symbol">'+(icon||fallback)+'</div><h2></h2><p></p><div class="notice-actions"></div>';
             dialog.querySelector("h2").textContent=title||"AlunoTec";dialog.querySelector("p").textContent=message;
             const actions=dialog.querySelector(".notice-actions");let closed=false,timer;
+            // finish: Executa finish.
             const finish=value=>{if(closed)return;closed=true;clearTimeout(timer);dialog.close();dialog.remove();resolve(value)};
             if(confirmation){const cancel=document.createElement("button");cancel.type="button";cancel.className="notice-cancel";cancel.textContent="Cancelar";cancel.onclick=()=>finish(false);actions.append(cancel)}
             const ok=document.createElement("button");ok.type="button";ok.className="notice-confirm";ok.textContent=confirmText;ok.onclick=()=>finish(true);actions.append(ok);
@@ -601,6 +635,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if(!confirmation)timer=setTimeout(()=>finish(true),type==="success"?3200:5500);
         });
     }
+    // showToast: Exibe toast.
     function showToast(message,type="success"){appDialog({title:type==="success"?"Tudo certo!":type==="error"?"Não foi possível concluir":"Atenção",message,type})}
 
 
@@ -610,6 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Sincroniza os seletores visuais com seus campos nativos e opções de escolha.
     ========================================================== */
 
+    // setCustomSelectValue: Define custom select value.
     function setCustomSelectValue(
         selectId,
         value,
@@ -669,6 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // initializeCustomSelects: Inicializa custom selects.
     function initializeCustomSelects() {
 
         $$(".custom-select").forEach((select) => {
@@ -802,6 +839,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Preenche e aplica o filtro de ano letivo aos registros da página.
     ========================================================== */
 
+    // updateYearFilter: Atualiza ano letivo filtro.
     function updateYearFilter() {
 
         if (!filterYearOptions) return;
@@ -875,6 +913,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Calcula totais que aparecem nos cartões e nas guias da tela.
     ========================================================== */
 
+    // updateSummary: Atualiza resumo.
     function updateSummary() {
 
         const selectedYear =
@@ -943,6 +982,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Aplica pesquisa e filtros de turma ou estudante sem alterar os dados armazenados.
     ========================================================== */
 
+    // getFilteredItems: Busca filtered items.
     function getFilteredItems(type) {
 
         const source =
@@ -1020,6 +1060,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Define os símbolos usados nos comandos de editar, abrir, transferir e remover.
     ========================================================== */
 
+    // actionButtons: Executa action buttons.
     function actionButtons(type, id) {
 
         return `
@@ -1077,6 +1118,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Implementa as operações compartilhadas de criação e atualização de turmas regulares.
     ========================================================== */
 
+    // renderBaseTable: Monta base tabela.
     function renderBaseTable() {
 
         if (!baseTableBody) return;
@@ -1179,6 +1221,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Implementa as operações e regras específicas de cadastro e edição das eletivas.
     ========================================================== */
 
+    // renderElectivesTable: Monta electives tabela.
     function renderElectivesTable() {
 
         if (!electivesTableBody) return;
@@ -1281,6 +1324,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Atualiza tabelas, indicadores e detalhes depois de mudanças nos dados.
     ========================================================== */
 
+    // renderTables: Monta tables.
     function renderTables() {
 
         updateYearFilter();
@@ -1300,6 +1344,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Alterna entre as visões de turmas regulares e eletivas e atualiza os itens exibidos.
     ========================================================== */
 
+    // changeTab: Executa change tab.
     function changeTab(tab) {
 
         state.activeTab = tab;
@@ -1379,6 +1424,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Limpa e abre o formulário para criar uma nova turma ou eletiva.
     ========================================================== */
 
+    // resetBaseForm: Reinicia base formulário.
     function resetBaseForm() {
 
         baseForm?.reset();
@@ -1420,6 +1466,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // resetElectiveForm: Reinicia elective formulário.
     function resetElectiveForm() {
 
         electiveForm?.reset();
@@ -1455,6 +1502,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // openCreateModal: Abre create janela.
     function openCreateModal(type) {
 
         closeAllDropdowns();
@@ -1552,6 +1600,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Preenche o formulário com os dados da turma regular selecionada.
     ========================================================== */
 
+    // editBase: Executa edit base.
     function editBase(id) {
 
         const item =
@@ -1639,6 +1688,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Preenche o formulário com os dados da eletiva selecionada.
     ========================================================== */
 
+    // editElective: Executa edit elective.
     function editElective(id) {
 
         const item =
@@ -1986,6 +2036,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Confirma e remove o registro selecionado, preservando as regras de vínculo dos estudantes.
     ========================================================== */
 
+    // deleteItem: Exclui item.
     async function deleteItem(type, id) {
 
         const collection =
@@ -2055,6 +2106,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Conecta comandos exibidos em cada linha das listas de turmas e eletivas.
     ========================================================== */
 
+    // handleTableAction: Trata tabela action.
     function handleTableAction(event) {
 
         const button =
@@ -2119,6 +2171,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Controla abertura, fechamento, validação e envio dos formulários principais.
     ========================================================== */
 
+    // closeMainModal: Fecha main janela.
     function closeMainModal() {
 
         modalOverlay?.classList.remove(
@@ -2162,6 +2215,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Encontra a turma selecionada no armazenamento para montar sua área de detalhes.
     ========================================================== */
 
+    // getOpenedClass: Busca opened turma.
     function getOpenedClass() {
 
         if (
@@ -2189,8 +2243,10 @@ document.addEventListener("DOMContentLoaded", () => {
        Abre a visualização de uma turma a partir da linha ou do nome selecionado.
     ========================================================== */
 
+    // openClassDetails: Abre turma details.
     function openClassDetails(type,id){const url=new URL(location.href);url.searchParams.set("turma",id);url.searchParams.set("tipo",type);history.pushState({turmas:true},"",url.href);showClassInCurrentTab(type,id)}
 
+    // showClassInCurrentTab: Exibe turma in current tab.
     function showClassInCurrentTab(type, id) {
         state.openedClassType = type;
         state.openedClassId = id;
@@ -2223,6 +2279,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({top: 0, behavior: "smooth"});
     }
 
+    // showClassesView: Exibe classes view.
     function showClassesView() {
         state.openedClassId=null;state.openedClassType=null;const url=new URL(location.href);url.searchParams.delete("turma");url.searchParams.delete("tipo");history.replaceState(null,"",url.href);document.title="Turmas | AlunoTec";
 
@@ -2248,6 +2305,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Prepara os elementos da tela com informações completas de uma turma selecionada.
     ========================================================== */
 
+    // renderOpenedClass: Monta opened turma.
     function renderOpenedClass() {
 
         const item =
@@ -2317,6 +2375,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Renderiza a relação de estudantes e suas informações na tela de detalhes da turma.
     ========================================================== */
 
+    // renderStudents: Monta students.
     function renderStudents() {
 
         const item =
@@ -2561,6 +2620,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Declara os campos e controles usados para cadastrar ou editar estudantes.
     ========================================================== */
 
+    // openStudentModal: Abre aluno janela.
     function openStudentModal(studentId = null) {
 
         const item =
@@ -2649,6 +2709,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // closeStudentModal: Fecha aluno janela.
     function closeStudentModal() {
 
         studentModalOverlay
@@ -2937,6 +2998,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
+    // updateStudentStatus: Atualiza aluno situação.
     function updateStudentStatus(
         studentId,
         status
@@ -2967,6 +3029,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    // removeStudent: Remove aluno.
     async function removeStudent(studentId) {
 
         const item =
@@ -3009,6 +3072,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Prepara os dados necessários para transferir estudantes entre turmas.
     ========================================================== */
 
+    // openTransferModal: Abre transfer janela.
     function openTransferModal(
         studentId
     ) {
@@ -3081,6 +3145,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ?.classList.add("open");
     }
 
+    // closeTransferModal: Fecha transfer janela.
     function closeTransferModal() {
 
         transferModalOverlay
@@ -3198,16 +3263,19 @@ document.addEventListener("DOMContentLoaded", () => {
        Inclui o estudante em uma eletiva sem removê-lo da turma regular.
     ========================================================== */
 
+    // chooseElective: Executa choose elective.
     async function chooseElective(electives){
         return new Promise(resolve=>{
             const dialog=document.createElement("dialog");dialog.className="alunotec-notice selector-dialog";
             dialog.innerHTML='<div class="notice-symbol">↗</div><h2>Escolha a Eletiva</h2><div class="selector-list"></div><div class="notice-actions"><button type="button" class="notice-cancel">Cancelar</button></div>';
             const list=dialog.querySelector(".selector-list");let closed=false;
+            // finish: Executa finish.
             const finish=value=>{if(closed)return;closed=true;dialog.close();dialog.remove();resolve(value)};
             electives.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="select-option";button.textContent=item.name;button.onclick=()=>finish(item);list.append(button)});
             dialog.querySelector(".notice-cancel").onclick=()=>finish(null);dialog.addEventListener("cancel",e=>{e.preventDefault();finish(null)});document.body.append(dialog);dialog.showModal();
         });
     }
+    // copyStudentToElective: Copia aluno to elective.
     async function copyStudentToElective(
         studentId
     ) {
@@ -3496,6 +3564,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Dezembro"
     ];
 
+    // initializeCalendar: Inicializa calendário.
     function initializeCalendar(config) {
         window.AlunoTecCalendar.bind({
             input: byId(config.input),
@@ -3569,6 +3638,7 @@ document.addEventListener("DOMContentLoaded", () => {
        Fecha seletores personalizados abertos ao clicar fora ou iniciar outra ação.
     ========================================================== */
 
+    // closeAllDropdowns: Fecha all dropdowns.
     function closeAllDropdowns() {
 
         $$(".custom-select.open")
@@ -3776,12 +3846,13 @@ document.addEventListener("DOMContentLoaded", () => {
     updateYearFilter();
     renderTables();
 
-    byId("connectionStatus")?.addEventListener("click",()=>{if(!navigator.onLine){showToast("Sem internet. As alterações ficam guardadas neste dispositivo.","warning");return}if(!supabaseIsConfigured()||!getSupabaseSession())openSupabaseLogin();else syncWithSupabase()});
+    byId("connectionStatus")?.addEventListener("click",()=>{if(!navigator.onLine){showToast("Sem internet. As alterações ficam guardadas neste dispositivo.","warning");return}if(isBackendSession()){window.AlunoTecBackendClient?.syncNow();showToast("A sincronização com o banco AlunoTec foi solicitada.");return}if(!supabaseIsConfigured()||!getSupabaseSession())openSupabaseLogin();else syncWithSupabase()});
     if (!window.AlunoTecNotifications) activityBell?.addEventListener("click",()=>{
         if(activityDialog){activityDialog.close();activityDialog.remove();activityDialog=null;activityBell.setAttribute("aria-expanded","false");return}
         const items=readActivities().map(item=>({...item,read:true}));localStorage.setItem(ACTIVITY_KEY,JSON.stringify(items));updateActivityBell();
         activityDialog=document.createElement("dialog");activityDialog.className="alunotec-notice activity-dialog";activityDialog.innerHTML='<div class="activity-heading"><div class="notice-symbol"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div><div><h2>Atividades das turmas</h2><p>Alterações recentes</p></div></div><div class="activity-list"></div><div class="notice-actions"><button type="button" class="notice-clear">Limpar notificações</button></div>';
         const list=activityDialog.querySelector(".activity-list");
+        // render: Monta a etapa correspondente.
         const render=()=>{const data=readActivities();list.innerHTML=data.length?data.map(item=>'<article class="activity-item"><span class="activity-dot"></span><div><p>'+escapeHTML(item.message)+'</p><time>'+new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(new Date(item.date))+'</time></div></article>').join(""):'<p class="activity-empty">Nenhuma notificação por enquanto.</p>'};
         render();activityDialog.querySelector(".notice-clear").onclick=()=>{localStorage.setItem(ACTIVITY_KEY,"[]");render();updateActivityBell()};
         activityDialog.addEventListener("cancel",e=>e.preventDefault());

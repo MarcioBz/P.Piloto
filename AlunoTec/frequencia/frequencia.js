@@ -20,6 +20,7 @@
     dismissedAlerts: "alunotec_frequencia_alertas_ocultos_v1",
   };
 
+  // $: Executa a etapa correspondente.
   const $ = (id) => document.getElementById(id);
   const attendanceCore = window.AlunoTecAttendance;
   const attendanceSync = window.AlunoTecAttendanceSync;
@@ -40,6 +41,7 @@
     numeric: true,
   });
 
+  // read: Lê a etapa correspondente.
   const read = (key, fallback) => {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -47,30 +49,37 @@
       return fallback;
     }
   };
+  // write: Grava a etapa correspondente.
   const write = (key, value) =>
     localStorage.setItem(key, JSON.stringify(value));
+  // uid: Executa uid.
   const uid = () =>
     `freq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const esc = window.AlunoTecUtils.escapeHTML;
+  // normalize: Normaliza a etapa correspondente.
   const normalize = (value) =>
     String(value ?? "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .trim();
+  // isoDate: Executa iso data.
   const isoDate = (date) =>
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  // today: Obtém a etapa correspondente.
   const today = () => isoDate(new Date());
 
   /* ==========================================================
      DATAS, AVISOS E DADOS LOCAIS
      Centraliza formatação de datas, avisos e leitura dos registros salvos usados pela chamada.
   ========================================================== */
+  // dateBR: Executa data br.
   function dateBR(value) {
     if (!value) return "";
     const [year, month, day] = value.split("-");
     return `${day}/${month}/${year}`;
   }
+  // toast: Executa toast.
   function toast(message) {
     $("toast").textContent = message;
     $("toast").classList.add("show");
@@ -78,10 +87,12 @@
     toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
   }
 
+  // calls: Executa calls.
   function calls() {
     const data = read(KEYS.attendance, {});
     return data && typeof data === "object" ? data : {};
   }
+  // loadClasses: Carrega classes.
   function loadClasses() {
     const data = read(KEYS.classes, {});
     return ["base", "electives"].flatMap((type) => (Array.isArray(data?.[type]) ? data[type] : [])
@@ -93,17 +104,20 @@
         students: Array.isArray(c.students) ? c.students : [],
       })));
   }
+  // availableClasses: Executa available classes.
   function availableClasses(year, type = classType) {
     return classes.filter((c) => c.type === type && classSchoolYear(c) === String(year) &&
       !normalize(c.status).startsWith("inativ"))
       .sort((a, b) => collator.compare(a.name || "", b.name || ""));
   }
+  // callClassType: Executa chamada turma type.
   function callClassType(call) {
     if (call.type === "elective" || call.type === "electives") return "electives";
     if (call.type === "base") return "base";
     return classes.find((item) => item.id === String(call.classId) &&
       (!call.year || classSchoolYear(item) === String(call.year)))?.type || "base";
   }
+  // classSchoolYear: Executa turma escola ano letivo.
   function classSchoolYear(classItem) {
     return String(
       window.AlunoTecShell?.getClassYear?.(
@@ -115,6 +129,7 @@
         new Date().getFullYear(),
     );
   }
+  // attendanceSchoolYear: Executa frequência escola ano letivo.
   function attendanceSchoolYear(call) {
     if (/^\d{4}$/.test(String(call?.year || ""))) return String(call.year);
     const dateYear = String(call?.date || "").slice(0, 4);
@@ -134,6 +149,7 @@
             "",
         );
   }
+  // flattenRemaps: Executa flatten remaps.
   function flattenRemaps() {
     const raw = read(KEYS.remaps, []);
     if (Array.isArray(raw)) return raw;
@@ -156,6 +172,7 @@
           : [],
     );
   }
+  // movementDateKey: Executa movement data chave.
   function movementDateKey(value) {
     const raw = String(value ?? "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
@@ -167,10 +184,12 @@
       month: "2-digit",
       day: "2-digit",
     }).formatToParts(date);
+    // part: Executa part.
     const part = (type) =>
       parts.find((item) => item.type === type)?.value || "";
     return `${part("year")}-${part("month")}-${part("day")}`;
   }
+  // movementFields: Executa movement campos.
   function movementFields(item) {
     return {
       studentId: String(
@@ -196,6 +215,7 @@
       cancelled: item.status === "Cancelado" || item.cancelled === true || item.active === false,
     };
   }
+  // effectiveClassFor: Executa effective turma for.
   function effectiveClassFor(student, source, date) {
     const links = window.AlunoTecStudents?.info(student, {
       classId: source.id, year: classSchoolYear(source), date,
@@ -254,6 +274,7 @@
      FILTROS
      Sincroniza seletores personalizados com os campos nativos correspondentes.
   ========================================================== */
+  // setupCustomSelect: Executa setup custom select.
   function setupCustomSelect(select) {
     if (select.dataset.customReady) return;
     select.dataset.customReady = "true";
@@ -294,6 +315,7 @@
     refreshCustomSelect(select);
   }
 
+  // refreshCustomSelect: Atualiza custom select.
   function refreshCustomSelect(select) {
     if (!select?.dataset.customReady) return;
     const wrap = select.parentElement;
@@ -314,17 +336,21 @@
      TURMA E LISTA
      Localiza a turma, a chamada do dia e os estudantes que devem aparecer na tabela.
   ========================================================== */
+  // selectedClass: Executa selected turma.
   function selectedClass() {
     return classes.find((c) => c.id === $("classSelect").value && c.type === classType &&
       classSchoolYear(c) === localStorage.getItem(KEYS.year));
   }
+  // callId: Executa chamada id.
   function callId(classId, date, shift) {
     return attendanceCore.key({ year: localStorage.getItem(KEYS.year), classId, date, shift });
   }
 
+  // isAttendanceDate: Confere frequência data.
   function isAttendanceDate(value, year = localStorage.getItem(KEYS.year)) {
     return attendanceCore.validDate(value, year);
   }
+  // attendanceDateForYear: Executa frequência data for ano letivo.
   function attendanceDateForYear(year) {
     year = String(year);
     if (today().slice(0, 4) === year) return today();
@@ -332,12 +358,14 @@
       isAttendanceDate(call?.date, year)).map(call => call.date).sort();
     return recorded.at(-1) || `${year}-01-01`;
   }
+  // syncAttendanceDate: Sincroniza frequência data.
   function syncAttendanceDate() {
     const year = localStorage.getItem(KEYS.year);
     if (!isAttendanceDate($("attendanceDate").value, year)) $("attendanceDate").value = attendanceDateForYear(year);
     $("dateDisplay").textContent = dateBR($("attendanceDate").value);
   }
 
+  // getRoster: Busca roster.
   function getRoster(classItem, date) {
     if (!classItem) return [];
     const students = [];
@@ -366,6 +394,7 @@
     ].sort((a, b) => collator.compare(a.name || "", b.name || ""));
   }
 
+  // monthlyAbsences: Executa monthly absences.
   function monthlyAbsences(studentId, date, classItem = selectedClass()) {
     const month = date.slice(0, 7);
     let absent = 0,
@@ -389,10 +418,12 @@
      CHAMADA
      Renderiza os estudantes e liga os controles para marcar presença, ausência ou justificativa.
   ========================================================== */
+  // attendanceIdentity: Executa frequência identity.
   function attendanceIdentity(student, classItem, date) {
     const links = window.AlunoTecStudents?.info(student, {
       classId: classItem.id, year: classSchoolYear(classItem), date,
     });
+    // badge: Executa badge.
     const badge = value => `<span class="attendance-link-badge">${esc(value)}</span>`;
     const originName = student.originClassName || links?.origin.name;
     const electives = [...new Set((links?.electives || []).map(item => item.name).filter(Boolean))];
@@ -403,6 +434,7 @@
     };
   }
 
+  // render: Monta a etapa correspondente.
   function render() {
     classes = loadClasses();
     const classItem = selectedClass();
@@ -487,6 +519,7 @@
     updateStats();
   }
 
+  // statusButton: Executa situação botão.
   function statusButton(studentId, status, label, current, locked = "") {
     return attendanceCore.statusButton(studentId, status, label, current, locked);
   }
@@ -495,6 +528,7 @@
      RESUMO E ALERTAS
      Calcula os indicadores e identifica datas ou registros que precisam de atenção.
   ========================================================== */
+  // updateStats: Atualiza stats.
   function updateStats() {
     const statuses = roster.map((student) => draft[student.id]?.status);
     const total = roster.length;
@@ -508,6 +542,7 @@
       : "0%";
   }
 
+  // registeredDates: Executa registered dates.
   function registeredDates() {
     const classItem = selectedClass();
     if (!classItem) return new Map();
@@ -550,12 +585,14 @@
     return statuses;
   }
 
+  // weekStart: Executa week start.
   function weekStart(value) {
     const date = new Date(`${value}T12:00:00`);
     date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
     return isoDate(date);
   }
 
+  // calculateAlerts: Calcula alerts.
   function calculateAlerts(selectedYear = localStorage.getItem(KEYS.year)) {
     const students = new Map();
     const currentWeek = weekStart(today());
@@ -648,6 +685,7 @@
      NOTIFICAÇÕES E ANEXOS
      Apresenta avisos, prioridades e documentos associados às chamadas.
   ========================================================== */
+  // clearNotifications: Limpa notifications.
   function clearNotifications() {
     const alerts = read(KEYS.alerts, []);
     const dismissed = new Set(read(KEYS.dismissedAlerts, []));
@@ -669,6 +707,7 @@
     toast("Notificações limpas.");
   }
 
+  // retrieveAttachment: Executa retrieve attachment.
   function retrieveAttachment(id) {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open("alunotec-anexos-frequencia", 1);
@@ -695,6 +734,7 @@
     });
   }
 
+  // openAttachment: Abre attachment.
   async function openAttachment(button) {
     try {
       const file = await retrieveAttachment(button.dataset.viewAttachment);
@@ -738,6 +778,7 @@
      CALENDÁRIO
      Seleciona o período, navega entre meses e apresenta os dias com registros.
   ========================================================== */
+  // fillFutureCertificateDays: Executa fill future certificate days.
   async function fillFutureCertificateDays(
     studentId,
     startDate,
@@ -813,6 +854,7 @@
     return filled;
   }
 
+  // populateYears: Executa populate years.
   function populateYears() {
     classes = loadClasses();
     const years = window.AlunoTecShell?.getYears?.() || [
@@ -852,6 +894,7 @@
     syncAttendanceDate();
   }
 
+  // renderClassBrowser: Monta turma browser.
   function renderClassBrowser(classItem) {
     const year = localStorage.getItem(KEYS.year);
     $("attendanceClassBrowser").hidden = Boolean(classItem);
@@ -895,6 +938,7 @@
     }
   }
 
+  // editSnapshot: Executa edit snapshot.
   function editSnapshot(key) {
     const previous = calls();
     if (key === loadedCallKey) {
@@ -904,6 +948,7 @@
     return previous;
   }
 
+  // saveStudentEdit: Salva aluno edit.
   async function saveStudentEdit(studentId) {
     if (saving) return;
     const classItem = selectedClass();
@@ -940,6 +985,7 @@
     }
   }
 
+  // saveCall: Salva chamada.
   async function saveCall() {
     if (saving) return;
     const classItem = selectedClass();
@@ -983,6 +1029,7 @@
      HISTÓRICO, JUSTIFICATIVAS E CONEXÃO
      Consulta registros anteriores, controla justificativas e reflete o estado da rede.
   ========================================================== */
+  // addActivity: Adiciona activity.
   function addActivity(message) {
     const activities = read(KEYS.activities, []);
     activities.unshift({
@@ -995,6 +1042,7 @@
     write(KEYS.activities, activities.slice(0, 100));
   }
 
+  // refreshAlerts: Atualiza alerts.
   function refreshAlerts() {
     const previous = new Map(
       read(KEYS.alerts, []).map((alert) => [alert.signature, alert]),
@@ -1021,6 +1069,7 @@
     updateBell();
   }
 
+  // updateBell: Atualiza bell.
   function updateBell() {
     if (window.AlunoTecNotifications) { window.AlunoTecNotifications.update(); return; }
     const selectedYear = String(localStorage.getItem(KEYS.year) || "");
@@ -1042,6 +1091,7 @@
     );
   }
 
+  // openNotifications: Abre notifications.
   function openNotifications() {
     refreshAlerts();
     const selectedYear = String(localStorage.getItem(KEYS.year) || "");
@@ -1093,6 +1143,7 @@
      ARQUIVOS DE JUSTIFICATIVA
      Armazena e abre anexos relacionados à justificativa de ausência.
   ========================================================== */
+  // storeAttachment: Armazena attachment.
   function storeAttachment(id, file) {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open("alunotec-anexos-frequencia", 1);
@@ -1115,6 +1166,7 @@
     });
   }
 
+  // saveJustification: Salva justification.
   async function saveJustification() {
     const studentId = $("justificationDialog").dataset.studentId;
     const days = Number($("certificateDays").value);
@@ -1178,14 +1230,17 @@
      CONEXÃO
      Verifica eventos de rede e atualiza o indicador visível na página.
   ========================================================== */
+  // checkConnection: Confere connection.
   async function checkConnection() {
     const title = $("connectionTitle"),
       text = $("connectionSubtitle"),
       status = $("connectionStatus");
+    let serverMode=false;
+    try{serverMode=JSON.parse(sessionStorage.getItem("alunotecSession")||"null")?.mode==="server";}catch{}
     status.classList.add("checking");
     if (!navigator.onLine) {
       title.textContent = "Offline";
-      text.textContent = "Dados salvos neste dispositivo";
+      text.textContent = serverMode ? "Alterações salvas aqui; serão sincronizadas quando a internet voltar" : "Dados salvos neste dispositivo";
       status.classList.remove("checking");
       status.classList.add("offline");
       return;
@@ -1199,11 +1254,11 @@
         signal: AbortSignal.timeout(4500),
       });
       title.textContent = "Online";
-      text.textContent = "Salvo neste dispositivo • Supabase pendente";
+      text.textContent = serverMode ? (window.AlunoTecBackendClient?.status() || "Internet disponível • banco AlunoTec") : "Salvo neste dispositivo • Supabase pendente";
       status.classList.remove("offline", "checking");
     } catch {
       title.textContent = "Offline";
-      text.textContent = "Dados salvos neste dispositivo";
+      text.textContent = serverMode ? "Sem internet; as alterações serão enviadas quando a conexão voltar" : "Dados salvos neste dispositivo";
       status.classList.remove("checking");
       status.classList.add("offline");
     }
@@ -1213,6 +1268,7 @@
      INICIALIZAÇÃO E EVENTOS
      Prepara campos, renderização inicial e ações dos filtros, botões e menus.
   ========================================================== */
+  // hasUnsavedAttendance: Verifica unsaved frequência.
   function hasUnsavedAttendance() {
     if (saving || editingRows.size || dirtyRows.size) return true;
     const classItem = selectedClass();
@@ -1222,6 +1278,7 @@
       !attendanceCore.equal(record, saved?.students?.[id] || { status: "" }));
   }
 
+  // pullSharedAttendance: Executa pull shared frequência.
   async function pullSharedAttendance() {
     if (syncing || document.hidden || hasUnsavedAttendance()) return;
     syncing = true;
@@ -1245,6 +1302,7 @@
     }
   }
 
+  // initialize: Inicializa a etapa correspondente.
   async function initialize() {
     // Em instalação conectada, confirma o perfil antes de ler a lista local.
     try {
@@ -1496,6 +1554,7 @@
      FILTRO FINAL
      Remove combinações inválidas quando o usuário muda a turma ou a data.
   ========================================================== */
+  // resetForFilterChange: Reinicia for filtro change.
   function resetForFilterChange() {
     editingRows.clear();
     dirtyRows.clear();

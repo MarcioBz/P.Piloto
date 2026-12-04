@@ -3,11 +3,13 @@
 (() => {
   "use strict";
 
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const repository = window.AlunoTecEnrollment;
   const model = window.AlunoTecEnrollmentModel;
   const schema = window.AlunoTecEnrollmentFields;
   const esc = window.AlunoTecUtils.escapeHTML;
+  // clone: Executa clone.
   const clone = value => JSON.parse(JSON.stringify(value));
   const state = {
     document: null,
@@ -19,30 +21,38 @@
     busy: false,
     part: "registration",
   };
+  // year: Executa ano letivo.
   const year = () => String(window.AlunoTecShell?.getYear?.() || new Date().getFullYear());
+  // today: Obtém a etapa correspondente.
   const today = () => new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Fortaleza",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+  // valueAt: Executa value at.
   const valueAt = (data, path) => path.split(".").reduce((value, key) => value?.[key], data);
+  // formInputs: Executa formulário inputs.
   const formInputs = path => [...$("enrollmentForm").querySelectorAll(`[name="${path}"]`)];
 
+  // feedback: Executa feedback.
   function feedback(message) {
     $("enrollmentFeedback").textContent = message;
   }
 
+  // error: Executa erro.
   function error(id, message = "") {
     $(id).textContent = message;
     $(id).hidden = !message;
   }
 
+  // label: Executa label.
   function label(field) {
     return field.label.replace("{year}", state.form?.year || year())
       .replace("{nextYear}", String(Number(state.form?.year || year()) + 1));
   }
 
+  // control: Executa control.
   function control(field) {
     const id = `mf-${field.path.replaceAll(".", "-")}`;
     const required = field.required ? " required" : "";
@@ -61,6 +71,7 @@
     return `<label class="enrollment-form-field enrollment-field${wide}" for="${id}"><span>${esc(label(field))}</span><input id="${id}" name="${field.path}" type="${field.type || "text"}"${attributes}${max}${required}>${help}</label>`;
   }
 
+  // buildForm: Monta formulário.
   function buildForm() {
     $("registrationPanel").innerHTML = schema.registrationSections.map(section => `<section class="enrollment-form-section"><h3>${esc(section.title)}</h3><div class="enrollment-form-grid">${section.fields.map(control).join("")}</div></section>`).join("");
     $("healthPanel").innerHTML = schema.healthQuestions.map(question => `<section class="enrollment-health-question"><h3>${question.number}. ${esc(question.question)}</h3><div class="enrollment-form-grid">${[question.answer, ...question.details].map(control).join("")}</div></section>`).join("") +
@@ -70,6 +81,7 @@
     });
   }
 
+  // fillForm: Executa fill formulário.
   function fillForm(data) {
     for (const field of schema.fields) {
       const value = valueAt(data, field.path);
@@ -86,6 +98,7 @@
     window.AlunoTecCalendar.refresh();
   }
 
+  // collectForm: Executa collect formulário.
   function collectForm() {
     const data = clone(state.form.values);
     for (const field of schema.fields) {
@@ -100,6 +113,7 @@
     return data;
   }
 
+  // showPart: Exibe part.
   function showPart(part, focus = false) {
     state.part = part;
     for (const name of ["registration", "health"]) {
@@ -111,6 +125,7 @@
     if (focus) $(part + "Tab").focus();
   }
 
+  // confirmAction: Confirma action.
   function confirmAction(message, title = "Confirmar", buttonText = "Continuar") {
     const dialog = $("enrollmentConfirm");
     $("enrollmentConfirmTitle").textContent = title;
@@ -125,12 +140,14 @@
     });
   }
 
+  // linkedClasses: Executa linked classes.
   function linkedClasses(studentId, selectedYear) {
     const classes = repository.readClasses();
     return [...classes.base, ...classes.electives].filter(item => String(item.year || item.date?.slice(0, 4)) === selectedYear &&
       (item.students || []).some(student => model.rosterId(student) === studentId));
   }
 
+  // populateClassFilter: Executa populate turma filtro.
   function populateClassFilter() {
     const classes = repository.readClasses();
     const selection = $("enrollmentClassFilter").value;
@@ -188,6 +205,7 @@
     };
   }
 
+  // renderCatalog: Monta catalog.
   function renderCatalog() {
     state.document = repository.read();
     const data = state.document;
@@ -220,6 +238,7 @@
     renderSyncStatus();
   }
 
+  // renderPolo: Monta polo.
   function renderPolo(polo) {
     $("poloTitle").textContent = polo.name;
     $("poloDescription").textContent = `Matrículas do ano letivo ${year()}`;
@@ -251,6 +270,7 @@
     $("enrollmentRows").closest("table").hidden = !list.length;
   }
 
+  // showPolo: Exibe polo.
   function showPolo(id) {
     if ($("enrollmentDialog").open) $("enrollmentDialog").close();
     state.poloId = id;
@@ -261,12 +281,14 @@
     renderCatalog();
   }
 
+  // requestCloseEditor: Executa solicitação close editor.
   async function requestCloseEditor() {
     if (state.busy) return;
     if (state.dirty && !await confirmAction("As alterações ainda não foram salvas. Voltar ao polo e descartar o preenchimento?", "Alterações não salvas", "Descartar e voltar")) return;
     showPolo(state.poloId);
   }
 
+  // openEnrollment: Abre enrollment.
   function openEnrollment(enrollmentId = "") {
     const data = repository.read();
     const enrollment = enrollmentId ? data.enrollments.find(item => item.id === enrollmentId) : null;
@@ -309,6 +331,7 @@
     formInputs("personal.name")[0]?.focus();
   }
 
+  // chooseExisting: Executa choose existing.
   function chooseExisting() {
     window.AlunoTecEnrollmentPicker.open({
       mode: "identity",
@@ -334,6 +357,7 @@
     });
   }
 
+  // saveForm: Salva formulário.
   async function saveForm(event) {
     event.preventDefault();
     if (state.busy || !state.form || !$("enrollmentForm").reportValidity()) return;
@@ -364,6 +388,7 @@
     }
   }
 
+  // setBusy: Define busy.
   function setBusy(value) {
     state.busy = value;
     $("saveEnrollmentButton").disabled = value;
@@ -372,6 +397,7 @@
     });
   }
 
+  // printEnrollment: Executa print enrollment.
   function printEnrollment(id) {
     if (state.form?.id === id && state.dirty) {
       error("enrollmentFormError", "Salve as alterações antes de imprimir as fichas atualizadas.");
@@ -384,6 +410,7 @@
     window.AlunoTecEnrollmentPrint.print(enrollment, student);
   }
 
+  // openPoloDialog: Abre polo diálogo.
   function openPoloDialog(id = "") {
     state.editingPolo = id ? repository.read().polos.find(item => item.id === id) : null;
     $("poloDialogTitle").textContent = id ? "Editar polo" : "Cadastrar novo polo";
@@ -393,6 +420,7 @@
     $("poloName").focus();
   }
 
+  // openRemovePolo: Abre remove polo.
   function openRemovePolo(id) {
     const data = repository.read();
     const polo = data.polos.find(item => item.id === id);
@@ -411,8 +439,12 @@
     $("removePoloDialog").showModal();
   }
 
+  // renderSyncStatus: Monta sync situação.
   function renderSyncStatus() {
-    $("enrollmentSyncStatus").textContent = window.AlunoTecEnrollmentService?.status() || "Matrículas salvas neste navegador. A integração compartilhada ainda não foi configurada.";
+    const active = window.AlunoTecAccess?.session();
+    $("enrollmentSyncStatus").textContent = active?.mode === "server"
+      ? (window.AlunoTecBackendClient?.status() || "Matrículas salvas neste dispositivo. Preparando a cópia da escola.")
+      : (window.AlunoTecEnrollmentService?.status() || "Matrículas salvas neste navegador.");
   }
 
   $("poloForm").addEventListener("submit", async event => {
@@ -541,24 +573,40 @@
   });
   window.addEventListener("alunotec:enrollmentchange", renderSyncStatus);
   window.addEventListener("alunotec:enrollmentsync", renderSyncStatus);
+  window.addEventListener("alunotec:backend-status", renderSyncStatus);
 
-  // A entrada local explícita é necessária; não se simula uma conta autenticada.
-  const session = window.AlunoTecAccess?.session();
-  if (session?.mode !== "local" || session.role !== "LOCAL") {
-    $("enrollmentGuardText").textContent = "Abra a entrada local de edição para gerenciar matrículas e fichas de saúde neste dispositivo.";
-    return;
+  // O administrador online usa o mesmo cadastro, com sua sessão verificada
+  // pelo servidor. Visitantes, professores e agentes continuam sem edição.
+  async function initialize() {
+    const session = window.AlunoTecAccess?.session();
+    const local = session?.mode === "local" && session.role === "LOCAL";
+    let allowed = local;
+    if (session?.mode === "server") {
+      try {
+        await window.AlunoTecAccess.verifyServerSession();
+        allowed = window.AlunoTecAccess.canManageEnrollment();
+      } catch {
+        $("enrollmentGuardText").textContent = "Não foi possível verificar sua conta. Confira se o servidor está aberto e tente entrar novamente.";
+        return;
+      }
+    }
+    if (!allowed) {
+      $("enrollmentGuardText").textContent = "Entre com a conta administrativa para gerenciar matrículas. A entrada local continua disponível para trabalhar somente neste dispositivo.";
+      return;
+    }
+    try {
+      repository.recover();
+      buildForm();
+      ["poloDestination", "enrollmentClassFilter", "enrollmentStatusFilter"].forEach(id => {
+        window.AlunoTecSelect.enhance($(id));
+      });
+      renderCatalog();
+      $("enrollmentGuard").hidden = true;
+      $("enrollmentContent").hidden = false;
+      window.AlunoTecEnrollmentService?.schedule();
+    } catch (problem) {
+      $("enrollmentGuardText").textContent = problem.message;
+    }
   }
-  try {
-    repository.recover();
-    buildForm();
-    ["poloDestination", "enrollmentClassFilter", "enrollmentStatusFilter"].forEach(id => {
-      window.AlunoTecSelect.enhance($(id));
-    });
-    renderCatalog();
-    $("enrollmentGuard").hidden = true;
-    $("enrollmentContent").hidden = false;
-    window.AlunoTecEnrollmentService?.schedule();
-  } catch (problem) {
-    $("enrollmentGuardText").textContent = problem.message;
-  }
+  initialize();
 })();

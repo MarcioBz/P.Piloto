@@ -20,7 +20,9 @@
     sensitivity: "base",
   });
 
+  // $: Executa a etapa correspondente.
   const $ = (selector, root = document) => root.querySelector(selector);
+  // $$: Executa a etapa correspondente.
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   let activeType = "base";
@@ -36,6 +38,7 @@
   ========================================================== */
   const escapeHtml = window.AlunoTecUtils.escapeHTML;
 
+  // normalizeName: Normaliza name.
   function normalizeName(value) {
     return String(value || "")
       .normalize("NFD")
@@ -49,6 +52,7 @@
      DADOS LOCAIS
      Lê e agrupa turmas e estudantes armazenados no navegador para uso na tela.
   ========================================================== */
+  // readClasses: Lê classes.
   function readClasses() {
     try {
       const data = JSON.parse(localStorage.getItem(TURMAS_KEY) || "{}");
@@ -62,6 +66,7 @@
     }
   }
 
+  // readMovements: Lê movements.
   function readMovements() {
     try {
       const data = JSON.parse(localStorage.getItem(MOVEMENTS_KEY) || "[]");
@@ -71,6 +76,7 @@
     }
   }
 
+  // readActivities: Lê activities.
   function readActivities() {
     try {
       const data = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "[]");
@@ -80,6 +86,7 @@
     }
   }
 
+  // selectedSchoolYear: Executa selected escola ano letivo.
   function selectedSchoolYear() {
     return String(
       window.AlunoTecShell?.getYear?.() ||
@@ -88,6 +95,7 @@
     );
   }
 
+  // classSchoolYear: Executa turma escola ano letivo.
   function classSchoolYear(classItem) {
     return String(
       window.AlunoTecShell?.getClassYear?.(
@@ -100,6 +108,7 @@
     );
   }
 
+  // allClasses: Executa all classes.
   function allClasses(year = selectedSchoolYear()) {
     const data = readClasses();
     return [
@@ -108,6 +117,7 @@
     ].filter((item) => classSchoolYear(item) === String(year));
   }
 
+  // findClass: Localiza turma.
   function findClass(id, data = readClasses()) {
     for (const type of ["base", "electives"]) {
       const item = data[type].find((entry) => String(entry.id) === String(id));
@@ -116,6 +126,7 @@
     return null;
   }
 
+  // getStudentGroups: Busca aluno groups.
   function getStudentGroups(year = selectedSchoolYear()) {
     const groups = new Map();
     const records = [];
@@ -139,6 +150,7 @@
       });
     }
 
+    // addRecord: Adiciona registro.
     function addRecord(key, record) {
       if (!groups.has(key)) {
         groups.set(key, { key, name: record.name, baseRecords: [], electiveRecords: [], movements: [] });
@@ -230,6 +242,7 @@
      AVISOS E ATIVIDADES
      Cria mensagens temporárias e organiza atividades recentes compartilhadas com a página.
   ========================================================== */
+  // showToast: Exibe toast.
   function showToast(message) {
     const toast = $("#toast");
     toast.textContent = message;
@@ -238,6 +251,7 @@
     toastTimer = setTimeout(() => toast.classList.remove("visible"), 3000);
   }
 
+  // recordActivity: Registra activity.
   function recordActivity(message) {
     const activities = readActivities();
     activities.unshift({
@@ -253,11 +267,13 @@
     updateBell();
   }
 
+  // formatDate: Formata data.
   function formatDate(value) {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("pt-BR");
   }
 
+  // localDateKey: Executa local data chave.
   function localDateKey(value) {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
@@ -267,10 +283,12 @@
       month: "2-digit",
       day: "2-digit",
     }).formatToParts(date);
+    // part: Executa part.
     const part = (type) => parts.find((item) => item.type === type).value;
     return `${part("year")}-${part("month")}-${part("day")}`;
   }
 
+  // todayKey: Obtém chave.
   function todayKey() {
     return localDateKey(new Date());
   }
@@ -279,6 +297,7 @@
      FILTROS
      Sincroniza controles personalizados com seus campos originais e preserva os valores selecionados.
   ========================================================== */
+  // enhanceSelect: Executa enhance select.
   function enhanceSelect(select) {
     if (select.dataset.enhanced === "true") {
       refreshSelect(select);
@@ -368,6 +387,7 @@
     refreshSelect(select);
   }
 
+  // refreshSelect: Atualiza select.
   function refreshSelect(select) {
     const custom = select._customSelect;
     if (!custom) return;
@@ -389,6 +409,7 @@
       .join("");
   }
 
+  // closeSelectMenus: Fecha select menus.
   function closeSelectMenus() {
     $$(".custom-select.open").forEach((wrapper) => {
       wrapper.classList.remove("open");
@@ -396,6 +417,7 @@
     });
   }
 
+  // enhanceAllSelects: Executa enhance all selects.
   function enhanceAllSelects(root = document) {
     const selector = root === document ? ".students-browser select, #statusFilter, #dialogBox select" : "select";
     $$(selector, root).forEach(enhanceSelect);
@@ -405,16 +427,19 @@
      LISTA E RESUMO
      Monta as opções de filtro, calcula contagens e renderiza a lista de estudantes.
   ========================================================== */
+  // fillFilters: Executa fill filters.
   function fillFilters() {
     // A lista usa o ano global, sem outro seletor dentro da pesquisa.
     enhanceAllSelects();
     return selectedSchoolYear();
   }
 
+  // isActive: Confere active.
   function isActive(student) {
     return student.status !== "Inativo";
   }
 
+  // updateSummary: Atualiza resumo.
   function updateSummary(students) {
     const active = students.filter(isActive).length;
     $("#totalCount").textContent = students.length;
@@ -423,14 +448,17 @@
     $("#movedCount").textContent = students.filter((student) => student.moved).length;
   }
 
+  // plural: Executa plural.
   function plural(count, singular, pluralForm) {
     return `${count} ${count === 1 ? singular : pluralForm}`;
   }
 
+  // recordsForType: Executa records for type.
   function recordsForType(student, type = activeType) {
     return type === "base" ? student.baseRecords : student.electiveRecords;
   }
 
+  // selectRows: Seleciona rows.
   function selectRows(students, { type = activeType, classId = openedClassId,
     term = "", status = "" } = {}) {
     const nameTerm = normalizeName(term);
@@ -447,10 +475,12 @@
     });
   }
 
+  // renderClasses: Monta classes.
   function renderClasses(classes) {
     $("#classesTitle").textContent = activeType === "base" ? "Turmas da Base Comum" : "Turmas Eletivas";
     $("#classCountLabel").textContent = plural(classes.length, "turma", "turmas");
     $("#classCards").innerHTML = classes.length ? window.AlunoTecUtils.renderClassGroups(classes, (item) => {
+      // count: Executa contagem.
       const count = (Array.isArray(item.students) ? item.students : []).filter((student) =>
         normalizeName(student.name)).length;
       const info = [item.grade, item.shift, plural(count, "aluno", "alunos")].filter(Boolean).join(" · ");
@@ -469,6 +499,7 @@
     </div>`;
   }
 
+  // render: Monta a etapa correspondente.
   function render() {
     const year = fillFilters();
     if (lastRenderedYear && lastRenderedYear !== year) {
@@ -558,6 +589,7 @@
      DETALHES E REMANEJAMENTOS
      Abre os detalhes e executa o fluxo de movimentação do estudante entre turmas.
   ========================================================== */
+  // showDialog: Exibe diálogo.
   function showDialog(content, variant = "") {
     const dialog = $("#appDialog");
     const box = $("#dialogBox");
@@ -574,6 +606,7 @@
     dialog.showModal();
   }
 
+  // showStudent: Exibe aluno.
   function showStudent(student) {
     const nameParts = String(student.name || "").trim().split(/\s+/).filter(Boolean);
     const initials = [nameParts[0], nameParts.length > 1 ? nameParts.at(-1) : ""]
@@ -651,6 +684,7 @@
       </footer>`, "student-profile");
   }
 
+  // showTransfer: Exibe transfer.
   function showTransfer(student) {
     const data = readClasses();
     const origin = [...student.baseRecords, ...student.electiveRecords].find((record) =>
@@ -718,6 +752,7 @@
       </form>`, "student-transfer");
   }
 
+  // handleTransfer: Trata transfer.
   function handleTransfer(event) {
     if (event.target.id !== "transferForm") return;
     event.preventDefault();
@@ -779,6 +814,7 @@
      NOTIFICAÇÕES E CONEXÃO
      Atualiza avisos recentes e o indicador de disponibilidade da rede.
   ========================================================== */
+  // showNotifications: Exibe notifications.
   function showNotifications() {
     const items = readActivities()
       .filter(
@@ -807,6 +843,7 @@
     $("#notificationDialog").showModal();
   }
 
+  // updateBell: Atualiza bell.
   function updateBell() {
     if (window.AlunoTecNotifications) { window.AlunoTecNotifications.update(); return; }
     const count = readActivities().filter(
@@ -816,6 +853,7 @@
     $("#activityBellCount").hidden = count === 0;
   }
 
+  // updateConnectionStatus: Atualiza connection situação.
   function updateConnectionStatus() {
     const button = $("#connectionStatus");
     const checking = navigator.onLine && internetReachable === null;
@@ -835,6 +873,7 @@
         : "Alterações salvas neste dispositivo";
   }
 
+  // checkInternetConnection: Confere internet connection.
   async function checkInternetConnection() {
     if (!navigator.onLine) {
       internetReachable = false;

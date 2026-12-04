@@ -4,11 +4,15 @@
   "use strict";
   const attendance = typeof module !== "undefined" && module.exports
     ? require("../shared/attendance-core.js") : window.AlunoTecAttendance;
+  // text: Executa text.
   const text = value => String(value ?? "").trim();
+  // number: Executa number.
   const number = value => Number(value);
   const periods = [1, 2, 3, 4];
+  // fail: Interrompe a etapa correspondente.
   const fail = message => { throw new Error(message); };
 
+  // scope: Define a etapa correspondente.
   function scope(value) {
     const result = {
       year: text(value.year),
@@ -21,6 +25,7 @@
     return result;
   }
 
+  // checkRecord: Confere registro.
   function checkRecord(record, selected, teacherId) {
     if (!record || text(record.classId) !== selected.classId ||
       text(record.year) !== selected.year || number(record.bimester) !== selected.bimester ||
@@ -30,6 +35,7 @@
     }
   }
 
+  // validateWorkbook: Valida workbook.
   function validateWorkbook(data, selected, teacherId) {
     selected = scope(selected);
     if (!data || text(data.class?.id) !== selected.classId ||
@@ -79,6 +85,7 @@
     return data;
   }
 
+  // numericGrade: Executa numeric nota.
   function numericGrade(value) {
     if (value === null || value === undefined || text(value) === "") return null;
     const raw = text(value).replace(",", ".");
@@ -88,6 +95,7 @@
     return grade;
   }
 
+  // diaryPayload: Executa diary dados enviados.
   function diaryPayload(selected, values, previous = null) {
     selected = scope(selected);
     if (previous?.canEdit === false) fail("Este registro do diário está bloqueado para edição.");
@@ -111,6 +119,7 @@
     };
   }
 
+  // gradeChanges: Executa nota changes.
   function gradeChanges(selected, teacherId, students, rows, previous, recordedDate) {
     selected = scope(selected);
     if (!attendance.validDate(recordedDate, selected.year)) fail("Escolha uma data de lançamento dentro do ano letivo.");
@@ -147,6 +156,7 @@
     return changes;
   }
 
+  // report: Gera a etapa correspondente.
   function report(data, selected, profile) {
     validateWorkbook(data, selected, profile.id);
     const students = new Map(data.students.map(student => [String(student.id), {

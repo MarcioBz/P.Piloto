@@ -1,7 +1,9 @@
 (() => {
   "use strict";
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id), model = window.AlunoTecTeachers, service = window.AlunoTecTeacherService;
   const esc = window.AlunoTecUtils.escapeHTML;
+  // norm: Executa norm.
   const norm = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const paths = {
     users: '<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a5 5 0 0 1 10 0v3M17 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 4v3"/>',
@@ -16,18 +18,29 @@
     copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>', save: '<path d="M4 3h13l4 4v14H3V3ZM7 3v6h10V3M7 21v-8h10v8"/>'
   };
+  // icon: Executa icon.
   const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name === "teacher" ? '<use href="#at-icon-teacher"></use>' : paths[name] || paths.users}</svg>`;
   document.querySelectorAll("[data-teacher-icon]").forEach(item => { item.innerHTML = icon(item.dataset.teacherIcon); });
   const state = { allowed: false, data: model.empty(), classes: { base: [], electives: [] }, page: 1, pageSize: 8, draft: null, pending: null, busy: false };
+  // year: Executa ano letivo.
   const year = () => String(window.AlunoTecShell?.getYear?.() || localStorage.getItem("alunotecSchoolYear") || new Date().getFullYear());
+  // semester: Executa semestre.
   const semester = () => new Date().getMonth() < 6 ? "1" : "2";
+  // classes: Executa classes.
   const classes = y => model.electivesForYear(state.classes, y);
+  // className: Executa turma name.
   const className = (id, y) => classes(y).find(item => String(item.id) === id)?.name || "Eletiva removida do cadastro";
+  // feedback: Executa feedback.
   function feedback(message) { $("teacherFeedback").textContent = message; }
-  function guard(title, message) {
+  // guard: Executa guard.
+  function guard(title, message, needsInstitution = false) {
     $("teacherGuardTitle").textContent = title; $("teacherGuardText").textContent = message;
+    const link = $("teacherGuardLink");
+    link.href = needsInstitution ? "../inst/inst.html" : "../index.html";
+    link.textContent = needsInstitution ? "Cadastrar instituição" : "Ir para a entrada";
     $("teacherGuard").hidden = false; $("teacherContent").hidden = true;
   }
+  // authorize: Executa authorize.
   async function authorize() {
     if (service.enabled) {
       state.allowed = service.canManage(await service.session());
@@ -41,6 +54,7 @@
       "Cadastro local neste dispositivo. Os códigos ficam reservados para cada professor; o login individual será ativado após conectar a autenticação e o banco compartilhado da escola.";
   }
   let loadVersion = 0;
+  // load: Carrega a etapa correspondente.
   async function load() {
     const version = ++loadVersion;
     try {
@@ -51,9 +65,17 @@
       state.classes = remote ? remote.classes : JSON.parse(localStorage.getItem("alunotec_turmas_v2") || '{"base":[],"electives":[]}');
       if (!state.classes || !Array.isArray(state.classes.electives)) throw new Error("Não foi possível ler o cadastro de turmas de eletivas. Nenhum dado foi alterado.");
       $("teacherGuard").hidden = true; $("teacherContent").hidden = false; render();
-    } catch (error) { state.allowed = false; guard("Cadastro de professores indisponível", error.message); }
+    } catch (error) {
+      state.allowed = false;
+      const needsInstitution = error.status === 404 && /cadastre a escola/i.test(error.message);
+      guard(needsInstitution ? "Cadastre a instituição para continuar" : "Cadastro de professores indisponível",
+        needsInstitution ? "O cadastro da escola é necessário para vincular seus professores e turmas. Conclua essa etapa em Instituição e volte para cadastrar os professores." : error.message,
+        needsInstitution);
+    }
   }
+  // termIds: Executa período ids.
   function termIds(teacher, y, term) { return teacher.assignments[y]?.[term] || []; }
+  // render: Monta a etapa correspondente.
   function render() {
     const all = state.data.teachers, y = year(), term = $("teacherTermFilter").value, status = $("teacherStatusFilter").value, query = norm($("teacherSearch").value.trim());
     $("teacherCount").textContent = all.length;
@@ -86,9 +108,11 @@
     $("teacherPage").textContent = `${state.page} / ${pages}`;
     $("teacherPrev").disabled = state.page <= 1; $("teacherNext").disabled = state.page >= pages;
   }
+  // formError: Executa formulário erro.
   function formError(message) { $("teacherFormError").textContent = message; $("teacherFormError").hidden = !message; }
   /* Compara os dados editáveis com a abertura do formulário. Trocar apenas
      o semestre visível não é uma alteração; os vínculos dos dois são avaliados. */
+  // teacherFormSnapshot: Executa professor formulário snapshot.
   function teacherFormSnapshot() {
     if (!state.draft) return "";
     return JSON.stringify({
@@ -102,6 +126,7 @@
     });
   }
   let discardFocus = null;
+  // closeTeacherForm: Fecha professor formulário.
   function closeTeacherForm() {
     setClassPickerOpen(false);
     $("teacherDiscard").close();
@@ -109,11 +134,13 @@
     state.draft = null;
     discardFocus = null;
   }
+  // keepTeacherDraft: Executa keep professor draft.
   function keepTeacherDraft() {
     $("teacherDiscard").close();
     if ($("teacherDialog").open) (discardFocus || $("teacherName")).focus();
     discardFocus = null;
   }
+  // requestTeacherFormClose: Executa solicitação professor formulário close.
   function requestTeacherFormClose() {
     if (state.busy || !$("teacherDialog").open) return;
     if (state.draft && teacherFormSnapshot() !== state.draft.initialSnapshot) {
@@ -126,6 +153,7 @@
     }
     closeTeacherForm();
   }
+  // openForm: Abre formulário.
   function openForm(id = "") {
     if (!state.allowed || state.busy) return;
     const teacher = id ? state.data.teachers.find(item => item.id === id) : null;
@@ -149,6 +177,7 @@
     $("teacherDialog").showModal();
     $("teacherName").focus();
   }
+  // renderTags: Monta tags.
   function renderTags() {
     const draft = state.draft, ids = new Set(draft.terms[draft.term]);
     $("teacherClassSummary").textContent = ids.size ? `${ids.size} eletiva${ids.size === 1 ? " selecionada" : "s selecionadas"}` : "Selecione as eletivas";
@@ -157,6 +186,7 @@
     $("teacherClassTags").hidden = ids.size === 0;
     $("teacherClassTags").innerHTML = [...ids].map(id => `<button class="teacher-class-tag" type="button" data-remove-class="${esc(id)}" aria-label="Remover vínculo com ${esc(className(id, draft.year))}">${esc(className(id, draft.year))}${icon("close")}</button>`).join("");
   }
+  // renderOptions: Monta options.
   function renderOptions() {
     const draft = state.draft, ids = new Set(draft.terms[draft.term]);
     const options = classes(draft.year).filter(item => model.activeClass(item) || ids.has(String(item.id))).sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }));
@@ -165,6 +195,7 @@
     $("teacherClassOptions").innerHTML = options.map((item, index) => `<label for="teacherElectiveOption${index}"><input id="teacherElectiveOption${index}" type="checkbox" value="${esc(item.id)}" ${ids.has(String(item.id)) ? "checked" : ""} ${!model.activeClass(item) ? "disabled" : ""}><span>${esc(item.name)}${!model.activeClass(item) ? " (inativa)" : ""}</span></label>`).join("") ||
       '<p>Nenhuma eletiva ativa neste ano. Cadastre a turma em <a href="../turmas/index.html?aba=electives&amp;nova=1">Turmas → Eletivas</a> e volte para fazer o vínculo.</p>';
   }
+  // setClassPickerOpen: Define turma picker open.
   function setClassPickerOpen(open, focusToggle = false) {
     const picker = $("teacherClassPanel");
     if (open) {
@@ -177,6 +208,7 @@
     syncClassPickerState();
     if (focusToggle && $("teacherDialog").open) $("teacherClassToggle").focus();
   }
+  // syncClassPickerState: Sincroniza turma picker estado.
   function syncClassPickerState() {
     const open = $("teacherClassPanel").open;
     $("teacherClassToggle").setAttribute("aria-expanded", String(open));
@@ -226,11 +258,13 @@
     state.draft.touched.add(state.draft.term); renderOptions(); $("teacherClassToggle").focus();
   });
   $("teacherTerm").addEventListener("change", () => { if (!state.draft) return; setClassPickerOpen(false); state.draft.term = $("teacherTerm").value; renderOptions(); });
+  // copyCode: Copia código.
   async function copyCode(id) {
     const item = state.data.teachers.find(item => item.id === id); if (!state.allowed || !item) return;
     try { await navigator.clipboard.writeText(item.code); feedback(`Código de ${item.name} copiado.`); }
     catch { feedback("O navegador não permitiu copiar. O código está disponível na coluna Código de acesso e na consulta do cadastro."); }
   }
+  // view: Executa view.
   function view(id) {
     const teacher = state.data.teachers.find(item => item.id === id); if (!teacher || !state.allowed) return;
     $("teacherViewContent").innerHTML = `<dl><div><dt>Nome completo</dt><dd>${esc(teacher.name)}</dd></div><div><dt>Disciplina / Matéria</dt><dd>${esc(teacher.subject)}</dd></div><div><dt>Código individual</dt><dd><span class="teacher-code"><code>${teacher.code}</code><button type="button" data-copy-view="${esc(id)}" aria-label="Copiar código">${icon("copy")}</button></span></dd></div><div><dt>Status</dt><dd>${teacher.status === "active" ? "Ativo" : "Inativo"}</dd></div></dl>` +
@@ -238,6 +272,7 @@
     $("teacherView").showModal();
   }
   $("teacherViewContent").addEventListener("click", event => { const button = event.target.closest("[data-copy-view]"); if (button) copyCode(button.dataset.copyView); });
+  // confirm: Confirma a etapa correspondente.
   function confirm(action, id) {
     const teacher = state.data.teachers.find(item => item.id === id); if (!teacher || !state.allowed) return;
     state.pending = { action, id, status: teacher.status === "active" ? "inactive" : "active" };
@@ -252,6 +287,7 @@
     const id = button.dataset.teacherId, action = button.dataset.teacherAction;
     if (action === "view") view(id); else if (action === "edit") openForm(id); else if (action === "copy") copyCode(id); else confirm(action, id);
   });
+  // mutate: Executa mutate.
   async function mutate(localAction, remoteAction) {
     if (!state.allowed) throw new Error("Você não tem permissão para alterar professores.");
     if (service.enabled) {

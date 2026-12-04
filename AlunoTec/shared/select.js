@@ -3,6 +3,7 @@
 (() => {
   "use strict";
   const registry = new Map();
+  // close: Fecha a etapa correspondente.
   function close(except = null) {
     registry.forEach(custom => {
       if (custom === except) return;
@@ -10,6 +11,7 @@
       custom.button.setAttribute("aria-expanded", "false");
     });
   }
+  // refresh: Atualiza a etapa correspondente.
   function refresh(select) {
     const custom = registry.get(select); if (!custom) return;
     const { prefix, value, button, menu, wrapper } = custom;
@@ -24,6 +26,7 @@
       return row;
     }));
   }
+  // enhance: Executa enhance.
   function enhance(select, { prefix = "at" } = {}) {
     if (!select || registry.has(select)) return registry.get(select);
     const label = document.querySelector(`label[for="${select.id}"]`) || select.closest("label");
@@ -45,7 +48,9 @@
     menu.setAttribute("role", "listbox"); menu.setAttribute("aria-label", labelText); menu.hidden = true;
     button.setAttribute("aria-controls", menu.id); wrapper.append(button, menu);
     const custom = { select, prefix, wrapper, button, value, menu }; registry.set(select, custom);
+    // open: Abre a etapa correspondente.
     function open() { close(custom); refresh(select); menu.hidden = false; wrapper.classList.add("is-open"); button.setAttribute("aria-expanded", "true"); }
+    // options: Executa options.
     function options() { return [...menu.querySelectorAll("button:not(:disabled)")]; }
     button.addEventListener("click", () => { if (menu.hidden) open(); else close(); });
     button.addEventListener("keydown", event => {

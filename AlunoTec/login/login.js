@@ -89,14 +89,8 @@
   let previousButtonStates = new Map();
   const idleLoginText = "Entrar no AlunoTec";
 
-  // O acesso compartilhado mantém os bloqueios das contas ainda não configuradas.
-  // Apenas o rótulo visual é atualizado para o texto da referência.
   document.addEventListener("DOMContentLoaded", () => {
     loginButtonText.textContent = idleLoginText;
-    if (loginButton.disabled) {
-      loginButton.title = "As contas online ainda não estão configuradas.";
-      institutionalButton.title = "O acesso institucional aguarda a configuração das contas.";
-    }
   });
 
   /* ==========================================================
@@ -104,13 +98,12 @@
      Identifica o fluxo de acesso administrativo especial e seus dados de validação.
   ========================================================== */
 
-  const ADMIN_EMAIL = "marcio.bezrrati@gmail.com";
-
   /* ==========================================================
      AUTENTICAÇÃO
      Centraliza a verificação das credenciais e a decisão de qual página abrir após o acesso.
   ========================================================== */
 
+  // getAuthMethod: Busca auth method.
   function getAuthMethod(name) {
     const auth = window.AlunoTecAuth;
 
@@ -128,6 +121,7 @@
      Atualiza o indicador de rede e mantém a resposta coerente com o estado online ou offline.
   ========================================================== */
 
+  // updateConnection: Atualiza connection.
   function updateConnection() {
     const online = navigator.onLine;
 
@@ -145,12 +139,14 @@
      Exibe avisos de validação e retorno sem depender de alertas nativos do navegador.
   ========================================================== */
 
+  // showMessage: Exibe mensagem.
   function showMessage(element, text) {
     element.textContent = text;
 
     element.hidden = false;
   }
 
+  // clearMessage: Limpa mensagem.
   function clearMessage(element) {
     element.textContent = "";
 
@@ -162,6 +158,7 @@
      Controla bloqueio do botão, progresso e disponibilidade dos campos durante uma operação.
   ========================================================== */
 
+  // setBusy: Define busy.
   function setBusy(value) {
     const buttons = [
       loginButton,
@@ -190,6 +187,7 @@
      Executa a ação de acesso escolhida e mantém o tratamento comum de erros e carregamento.
   ========================================================== */
 
+  // runAction: Executa run action.
   async function runAction(action) {
     if (busy) {
       return;
@@ -248,14 +246,6 @@
 
     const username = email.value.trim().toLowerCase();
 
-    if (username !== ADMIN_EMAIL) {
-      showMessage(message, "Este login é exclusivo do administrador.");
-
-      email.focus();
-
-      return;
-    }
-
     runAction(async () => {
       const login = getAuthMethod("login");
 
@@ -269,7 +259,7 @@
 
           remember: remember.checked,
 
-          requestedRole: "SUPER_ADMIN",
+          requestedRole: "ADMINISTRADOR",
         });
       } finally {
         loginButtonText.textContent = idleLoginText;
@@ -282,6 +272,7 @@
      Abre a janela institucional, atualiza o estado acessível e posiciona o primeiro campo.
   ========================================================== */
 
+  // openInstitutionalModal: Abre institutional janela.
   function openInstitutionalModal() {
     clearMessage(institutionalMessage);
 
@@ -301,6 +292,7 @@
      Fecha a janela institucional pelos controles disponíveis e restaura o foco da página.
   ========================================================== */
 
+  // closeInstitutionalModal: Fecha institutional janela.
   function closeInstitutionalModal() {
     institutionalModal.classList.remove("active");
 

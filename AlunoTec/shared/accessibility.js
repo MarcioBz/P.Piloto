@@ -26,6 +26,7 @@
   let trigger;
   let controls;
 
+  // normalize: Normaliza a etapa correspondente.
   function normalize(value) {
     if (!value || typeof value !== "object" || Array.isArray(value) ||
       (value.version !== undefined && value.version !== 1)) return { ...defaults };
@@ -37,6 +38,7 @@
     };
   }
 
+  // readPreferences: Lê preferences.
   function readPreferences() {
     try {
       return normalize(JSON.parse(window.localStorage.getItem(storageKey)));
@@ -45,6 +47,7 @@
     }
   }
 
+  // savePreferences: Salva preferences.
   function savePreferences(reset = false) {
     try {
       if (reset) window.localStorage.removeItem(storageKey);
@@ -55,10 +58,12 @@
     }
   }
 
+  // motionReduced: Executa motion reduced.
   function motionReduced() {
     return preferences.reduceMotion || motionQuery?.matches === true;
   }
 
+  // clearTextMeasurements: Limpa text measurements.
   function clearTextMeasurements() {
     measuredElements.forEach(element => {
       element.removeAttribute("data-at-a11y-font");
@@ -101,11 +106,13 @@
     }
   }
 
+  // scheduleText: Agenda text.
   function scheduleText() {
     if (preferences.textSize === 100 || fontFrame || !document.body) return;
     fontFrame = window.requestAnimationFrame(measureText);
   }
 
+  // renderControls: Monta controls.
   function renderControls() {
     if (!controls) return;
     controls.size.textContent = `${preferences.textSize}%`;
@@ -120,6 +127,7 @@
       : "Suaviza a navegação e desativa o brilho do skeleton.";
   }
 
+  // applyPreferences: Executa apply preferences.
   function applyPreferences() {
     root.dataset.atTextSize = String(preferences.textSize);
     root.dataset.atContrast = String(preferences.contrast);
@@ -131,6 +139,7 @@
     window.dispatchEvent(new CustomEvent("alunotec:accessibility-change"));
   }
 
+  // updatePreferences: Atualiza preferences.
   function updatePreferences(next, reset = false) {
     preferences = normalize(next);
     applyPreferences();
@@ -140,6 +149,7 @@
       : "Preferências aplicadas nesta página. O navegador não permitiu salvá-las.";
   }
 
+  // contentTarget: Executa content target.
   function contentTarget() {
     const candidates = document.querySelectorAll(
       ".app > .main > .content, .app > .main > .page-content, .app > .main > main, .login-section"
@@ -149,6 +159,7 @@
     ) || document.querySelector("main");
   }
 
+  // mount: Executa mount.
   function mount() {
     if (panel || !document.body) return;
 

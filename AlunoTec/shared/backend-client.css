@@ -1,0 +1,50 @@
+/* Ações de cópia integradas à página existente, sem painel flutuante. */
+#alunotecDbPanel[hidden],
+.at-sync-notice[hidden] {
+  display: none !important;
+}
+.at-backend-panel {
+  margin-top: 20px;
+}
+.at-backend-panel .management-actions {
+  flex-wrap: wrap;
+}
+.at-backend-panel .management-status {
+  margin: 14px 0;
+  color: #34583e;
+  line-height: 1.6;
+}
+.at-sync-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px clamp(16px, 2.1vw, 32px) 0;
+  padding: 13px 16px;
+  gap: 16px;
+  border: 1px solid #d9d5ad;
+  border-radius: 12px;
+  background: #fffbea;
+  color: #574f29;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.at-sync-notice a {
+  flex-shrink: 0;
+  color: #245d32;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .at-sync-notice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media print {
+  .at-backend-panel,
+  .at-sync-notice {
+    display: none !important;
+  }
+}

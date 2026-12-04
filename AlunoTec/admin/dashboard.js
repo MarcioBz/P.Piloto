@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const todayActivitiesList = document.getElementById("todayActivitiesList");
   let activityDialog = null;
 
+  // readClassActivities: Lê turma activities.
   function readClassActivities() {
     try {
       const items = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "[]");
@@ -47,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // readAttendanceAlerts: Lê frequência alerts.
   function readAttendanceAlerts() {
     try {
       const items = JSON.parse(
@@ -58,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // activeAttendanceAlerts: Executa active frequência alerts.
   function activeAttendanceAlerts() {
     const selectedYear = String(
       window.AlunoTecShell?.getYear?.() ||
@@ -71,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // updateActivityBell: Atualiza activity bell.
   function updateActivityBell() {
     if (window.AlunoTecNotifications) { window.AlunoTecNotifications.update(); return; }
     if (!activityBell) return;
@@ -96,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // closeActivityDialog: Fecha activity diálogo.
   function closeActivityDialog() {
     if (!activityDialog) return;
     const dialog = activityDialog;
@@ -105,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activityBell?.setAttribute("aria-expanded", "false");
   }
 
+  // renderClassActivities: Monta turma activities.
   function renderClassActivities(list) {
     if (!list) return;
     const activities = readClassActivities();
@@ -158,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // renderTodayActivities: Monta today activities.
   function renderTodayActivities() {
     if (!todayActivitiesList) return;
     const now = new Date();
@@ -197,6 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
       todayActivitiesList.append(row);
     });
   }
+  // openActivityDialog: Abre activity diálogo.
   function openActivityDialog() {
     if (window.AlunoTecNotifications) return;
     if (activityDialog) {
@@ -308,10 +316,12 @@ document.addEventListener("DOMContentLoaded", () => {
      Agrupa conversões, formatações e utilitários compartilhados pelas seções do painel.
   ========================================================== */
 
+  // formatNumber: Formata number.
   function formatNumber(value) {
     return new Intl.NumberFormat("pt-BR").format(value);
   }
 
+  // escapeDashboardHTML: Protege dashboard html.
   function escapeDashboardHTML(value) {
     return String(value ?? "").replace(
       /[&<>"']/g,
@@ -326,6 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // calculatePercent: Calcula percent.
   function calculatePercent(value, total) {
     if (!total) {
       return 0;
@@ -334,6 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return Math.round((value / total) * 100);
   }
 
+  // setText: Define text.
   function setText(id, value) {
     const element = document.getElementById(id);
 
@@ -347,6 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Calcula e apresenta a data usada nos cartões e no resumo do dia.
   ========================================================== */
 
+  // updateCurrentDate: Atualiza current data.
   function updateCurrentDate() {
     if (!todayDate) {
       return;
@@ -374,6 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let internetReachable = null;
 
+  // updateConnectionStatus: Atualiza connection situação.
   function updateConnectionStatus() {
     if (!connectionStatus || !connectionTitle || !connectionSubtitle) return;
     const checking = navigator.onLine && internetReachable === null;
@@ -392,6 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : "Alterações salvas neste dispositivo";
   }
 
+  // checkInternetConnection: Confere internet connection.
   async function checkInternetConnection() {
     if (!navigator.onLine) {
       internetReachable = false;
@@ -426,6 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Exibe o horário da última sincronização registrada pelo sistema.
   ========================================================== */
 
+  // updateLastSync: Atualiza last sync.
   function updateLastSync() {
     const now = new Date();
 
@@ -446,6 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Sincroniza campos nativos ocultos com menus visuais, opções e valor selecionado.
   ========================================================== */
 
+  // closeAllDropdowns: Fecha all dropdowns.
   function closeAllDropdowns(exception = null) {
     document.querySelectorAll(".custom-select.open").forEach((dropdown) => {
       if (dropdown === exception) {
@@ -462,6 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // initializeCustomDropdown: Inicializa custom dropdown.
   function initializeCustomDropdown({
     containerId,
     hiddenInputId,
@@ -594,6 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Carrega, salva e propaga o ano escolhido para os componentes e páginas do sistema.
   ========================================================== */
 
+  // changeSchoolYear: Executa change escola ano letivo.
   function changeSchoolYear(year, text) {
     /*
      * Persiste a seleção no navegador para as páginas atuais.
@@ -618,6 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDashboard();
   }
 
+  // getRegisteredSchoolYears: Busca registered escola years.
   function getRegisteredSchoolYears() {
     try {
       const saved = JSON.parse(
@@ -638,6 +658,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // renderSchoolYearOptions: Monta escola ano letivo options.
   function renderSchoolYearOptions(preferredYear = null) {
     const years = getRegisteredSchoolYears();
     const savedYear =
@@ -658,6 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let attendanceFilter = "all";
 
+  // changeAttendanceFilter: Executa change frequência filtro.
   function changeAttendanceFilter(value, text) {
     attendanceFilter = value;
 
@@ -683,6 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let statusFilter = "all";
 
+  // changeStatusFilter: Executa change situação filtro.
   function changeStatusFilter(value, text) {
     statusFilter = value;
 
@@ -706,6 +729,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Calcula totais e percentuais a partir dos registros de chamada e das turmas.
   ========================================================== */
 
+  // getAllClasses: Busca all classes.
   function getAllClasses() {
     let savedClasses = {};
     let attendance = {};
@@ -723,6 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const year =
       localStorage.getItem("alunotecSchoolYear") ||
       String(new Date().getFullYear());
+    // classYear: Executa turma ano letivo.
     const classYear = (item) =>
       String(
         item?.year || item?.date?.slice?.(0, 4) || new Date().getFullYear(),
@@ -787,6 +812,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
+  // populateDashboardClassOptions: Executa populate dashboard turma options.
   function populateDashboardClassOptions() {
     const classes = getAllClasses();
     [
@@ -843,6 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // getAttendanceData: Busca frequência dados.
   function getAttendanceData(filter) {
     const classes = getAllClasses().filter(
       (item) => filter === "all" || item.id === filter,
@@ -874,6 +901,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Atualiza os números principais apresentados nos cartões do Dashboard.
   ========================================================== */
 
+  // updateSummary: Atualiza resumo.
   function updateSummary() {
     const data = getAttendanceData("all");
 
@@ -899,6 +927,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Converte os dados de presença em segmentos e rótulos para o gráfico.
   ========================================================== */
 
+  // updateAttendancePanel: Atualiza frequência painel.
   function updateAttendancePanel() {
     const data = getAttendanceData(attendanceFilter);
 
@@ -960,6 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Classifica as turmas pelos dados disponíveis para alimentar os indicadores do painel.
   ========================================================== */
 
+  // updateClassesPanel: Atualiza classes painel.
   function updateClassesPanel() {
     let classes;
 
@@ -1019,6 +1049,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Monta as linhas das chamadas recentes e seus estados de processamento.
   ========================================================== */
 
+  // getStatusLabel: Busca situação label.
   function getStatusLabel(status) {
     switch (status) {
       case "completed":
@@ -1041,6 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // updateRecentCalls: Atualiza recent calls.
   function updateRecentCalls() {
     const body = document.getElementById("recentCallsBody");
 
@@ -1131,6 +1163,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Adiciona estilos de contingência para os estados da tabela quando a folha complementar não está disponível.
   ========================================================== */
 
+  // createTableStatusStyles: Cria tabela situação styles.
   function createTableStatusStyles() {
     if (document.getElementById("alunotec-table-status-style")) {
       return;
@@ -1187,6 +1220,7 @@ document.addEventListener("DOMContentLoaded", () => {
      Recalcula os dados e redesenha os cartões, o gráfico e a tabela após mudanças no armazenamento.
   ========================================================== */
 
+  // updateDashboard: Atualiza dashboard.
   function updateDashboard() {
     updateSummary();
 

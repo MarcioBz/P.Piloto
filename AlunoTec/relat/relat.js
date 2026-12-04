@@ -13,33 +13,48 @@
     institution: "alunotec_institution_v1",
   };
   const collator = new Intl.Collator("pt-BR", { numeric: true, sensitivity: "base" });
+  // compare: Executa compare.
   const compare = (a, b) => collator.compare(String(a), String(b));
+  // escapeHTML: Protege html.
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // integer: Executa integer.
   const integer = value => Number(value).toLocaleString("pt-BR");
+  // percent: Executa percent.
   const percent = value => value == null ? "—" : `${Number(value).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  // normalize: Normaliza a etapa correspondente.
   const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
   const FREQUENCY_SERIES = [
     { key: "present", label: "Presenças", color: "#176c32", dash: "" },
     { key: "absent", label: "Faltas", color: "#e34e58", dash: "8 4" },
     { key: "justified", label: "Justificadas", color: "#2f80d0", dash: "3 4" },
   ];
+  // today: Obtém a etapa correspondente.
   function today() {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    // part: Executa part.
     const part = name => parts.find(item => item.type === name).value;
     return `${part("year")}-${part("month")}-${part("day")}`;
   }
+  // iso: Executa iso.
   function iso(date) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   }
+  // dateObject: Executa data object.
   const dateObject = date => new Date(`${date}T12:00:00`);
+  // addDays: Adiciona days.
   const addDays = (date, number) => { const next = dateObject(date); next.setDate(next.getDate() + number); return iso(next); };
+  // monday: Executa monday.
   const monday = date => addDays(date, -((dateObject(date).getDay() + 6) % 7));
+  // br: Executa br.
   const br = date => /^\d{4}-\d{2}-\d{2}$/.test(String(date)) ? date.split("-").reverse().join("/") : "—";
+  // validDate: Valida data.
   const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(String(date)) && !Number.isNaN(dateObject(date).getTime()) && iso(dateObject(date)) === date;
+  // classYear: Executa turma ano letivo.
   function classYear(item) {
     const year = String(item?.year || item?.date?.slice?.(0, 4) || today().slice(0, 4));
     return /^\d{4}$/.test(year) ? year : today().slice(0, 4);
   }
+  // periodRange: Executa period range.
   function periodRange(period, anchor, year) {
     if (period === "year") return { start: `${year}-01-01`, end: `${year}-12-31` };
     const date = dateObject(anchor);
@@ -49,6 +64,7 @@
     end = end > `${year}-12-31` ? `${year}-12-31` : end;
     return { start, end };
   }
+  // flattenMovements: Executa flatten movements.
   function flattenMovements(raw) {
     if (Array.isArray(raw)) return raw;
     if (!raw || typeof raw !== "object") return [];
@@ -57,6 +73,7 @@
     }
     return Object.values(raw).flatMap(item => Array.isArray(item) ? item : item && typeof item === "object" ? [item] : []);
   }
+  // prepareData: Executa prepare dados.
   function prepareData(rawClasses, rawCalls, rawMovements = [], studentAPI) {
     let ignored = 0;
     const classes = ["base", "electives"].flatMap(type => (Array.isArray(rawClasses?.[type]) ? rawClasses[type] : [])
@@ -110,12 +127,14 @@
     });
     return { classes, classById, rows, ignored, movements };
   }
+  // matchesShift: Executa matches shift.
   function matchesShift(row, shift) {
     if (!shift) return true;
     const recorded = normalize(row.shift);
     return recorded === normalize(shift) || ((!recorded || recorded === "todos") &&
       normalize(row.classShift) === normalize(shift));
   }
+  // filterRows: Filtra rows.
   function filterRows(data, filters, view = "overview") {
     return data.rows.filter(row => row.year === filters.year && row.date >= filters.start && row.date <= filters.end &&
       matchesShift(row, filters.shift) &&
@@ -123,16 +142,19 @@
       (view !== "electives" || row.type === "electives") &&
       (view !== "system" || row.type === "base"));
   }
+  // totals: Executa totals.
   function totals(rows) {
     const result = { present: 0, absent: 0, justified: 0, records: rows.length, students: new Set(rows.map(r => r.personId || r.studentId)).size, calls: new Set(rows.map(r => r.callId)).size };
     rows.forEach(row => { result[row.status === "presente" ? "present" : row.status === "ausente" ? "absent" : "justified"]++; });
     result.rate = result.records ? result.present / result.records * 100 : null;
     return result;
   }
+  // completedSchoolDays: Executa completed escola days.
   function completedSchoolDays(rows, referenceDate = today()) {
     return new Set(rows.filter(row => validDate(row.date) && row.date <= referenceDate)
       .map(row => row.date)).size;
   }
+  // grouped: Executa grouped.
   function grouped(rows, keyFn, labelFn) {
     const groups = new Map();
     rows.forEach(row => {
@@ -142,12 +164,15 @@
     });
     return [...groups.values()].map(group => ({ ...group, ...totals(group.rows) }));
   }
+  // previousRange: Executa previous range.
   function previousRange(filters) {
     const duration = Math.round((dateObject(filters.end) - dateObject(filters.start)) / 86400000) + 1;
     return { ...filters, start: addDays(filters.start, -duration), end: addDays(filters.start, -1) };
   }
 
+  // classChoices: Executa turma choices.
   function classChoices(data, year, shift = "", view = "overview") {
+    // allowed: Executa allowed.
     const allowed = type => view === "system" ? type === "base" : view === "electives" ? type === "electives" : true;
     const choices = new Map(data.classes.filter(item => item.year === year && allowed(item.type) &&
       (!shift || !item.shift || normalize(item.shift) === "todos" || normalize(item.shift) === normalize(shift)))
@@ -160,12 +185,14 @@
     return [...choices.entries()].sort((a, b) => compare(a[1], b[1]));
   }
 
+  // activeElectives: Executa active electives.
   function activeElectives(data, filters) {
     return data.classes.filter(item => item.type === "electives" && item.year === filters.year &&
       !normalize(item.status).startsWith("inativ") && (!filters.classId || item.id === filters.classId) &&
       (!filters.shift || !item.shift || normalize(item.shift) === "todos" || normalize(item.shift) === normalize(filters.shift)));
   }
 
+  // reportClasses: Gera classes.
   function reportClasses(data, year, view = "system") {
     const baseRoster = data.classes.filter(item => item.year === year && item.type === "base")
       .flatMap(item => item.students.map((student, index) => ({ student, index, classId: item.id })));
@@ -186,6 +213,7 @@
     });
   }
 
+  // reportRange: Gera range.
   function reportRange(data, year, report = "overview", referenceDate = today()) {
     year = String(year);
     const dates = data.rows.filter(row => row.year === year && row.date.slice(0, 4) === year &&
@@ -196,6 +224,7 @@
       ...periodRange(period, anchor, year) };
   }
 
+  // absenceClasses: Executa absence classes.
   function absenceClasses(data, filters) {
     const people = new Map();
     filterRows(data, { ...filters, classId: "" }, "student").forEach(row => {
@@ -207,9 +236,11 @@
       absentStudents: people.get(item.id)?.size || 0 }));
   }
 
+  // frequencyEvolution: Executa frequency evolution.
   function frequencyEvolution(rows, filters) {
     const duration = (dateObject(filters.end) - dateObject(filters.start)) / 86400000;
     const unit = duration > 62 ? "month" : duration > 14 ? "week" : "day";
+    // keyFor: Executa chave for.
     const keyFor = date => unit === "month" ? date.slice(0, 7) : unit === "week" ? monday(date) : date;
     const groups = new Map(grouped(rows, row => keyFor(row.date), row => row.date).map(item => [item.key, item]));
     const keys = [];
@@ -228,6 +259,7 @@
 
   /* Os dois formatos usam o mesmo modelo: a tela desenha SVG e o PDF,
      vetores. Os valores e as lacunas entre períodos são preservados. */
+  // evolutionLayout: Executa evolution layout.
   function evolutionLayout(model, width = 760, height = 245) {
     const left = 40;
     const right = width - 20;
@@ -263,6 +295,7 @@
     return { left, right, top, bottom, points, series, ticks };
   }
 
+  // reportCharts: Gera charts.
   function reportCharts(rows, filters, { view = "overview", mode = "default" } = {}) {
     if (!rows.length || (view === "student" && mode === "default")) return [];
     const charts = [{
@@ -280,6 +313,7 @@
     return charts;
   }
 
+  // dateRangeError: Executa data range erro.
   function dateRangeError(start, end, year) {
     if (!start || !end) return "Escolha a data inicial e a data final.";
     if (!validDate(start) || !validDate(end)) return "Escolha datas válidas.";
@@ -287,6 +321,7 @@
     return start > end ? "A data final deve ser igual ou posterior à data inicial." : "";
   }
 
+  // calendarMonthDays: Executa calendário month days.
   function calendarMonthDays(month, year) {
     const first = `${month}-01`;
     const offset = (dateObject(first).getDay() + 6) % 7;
@@ -300,6 +335,7 @@
   /* EXPORTAÇÃO | Planilha Office Open XML com texto literal (nenhuma fórmula).
      ZIP sem compressão: assinatura, CRC32 e diretório central compatíveis com XLSX. */
   const encoder = new TextEncoder();
+  // crc32: Executa crc 32.
   function crc32(bytes) {
     let crc = -1;
     for (const byte of bytes) {
@@ -308,12 +344,14 @@
     }
     return (crc ^ -1) >>> 0;
   }
+  // concat: Executa concat.
   function concat(chunks) {
     const result = new Uint8Array(chunks.reduce((sum, chunk) => sum + chunk.length, 0));
     let offset = 0;
     chunks.forEach(chunk => { result.set(chunk, offset); offset += chunk.length; });
     return result;
   }
+  // zip: Executa zip.
   function zip(files) {
     const local = [], central = [];
     let offset = 0;
@@ -332,12 +370,15 @@
     endView.setUint32(0, 0x06054b50, true); endView.setUint16(8, Object.keys(files).length, true); endView.setUint16(10, Object.keys(files).length, true); endView.setUint32(12, directory.length, true); endView.setUint32(16, offset, true);
     return concat([...local, directory, end]);
   }
+  // xml: Executa xml.
   const xml = value => escapeHTML(String(value ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""));
+  // columnName: Executa column name.
   function columnName(index) {
     let name = "";
     do { name = String.fromCharCode(65 + index % 26) + name; index = Math.floor(index / 26) - 1; } while (index >= 0);
     return name;
   }
+  // xlsx: Executa xlsx.
   function xlsx(sheets) {
     const declaration = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
     const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
@@ -359,10 +400,12 @@
 
   /* PDF A4 retrato, com timbre e cabeçalhos repetidos em cada página.
      Helvetica/WinAnsi cobre os caracteres usados em nomes e textos em português. */
+  // latinBytes: Executa latin bytes.
   function latinBytes(text) {
     const special = { "€": 128, "‚": 130, "ƒ": 131, "„": 132, "…": 133, "†": 134, "‡": 135, "ˆ": 136, "‰": 137, "Š": 138, "‹": 139, "Œ": 140, "Ž": 142, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "˜": 152, "™": 153, "š": 154, "›": 155, "œ": 156, "ž": 158, "Ÿ": 159 };
     return Uint8Array.from([...String(text)].map(char => special[char] ?? (char.codePointAt(0) <= 255 ? char.codePointAt(0) : 63)));
   }
+  // letterheadTitle: Executa letterhead title.
   function letterheadTitle(view = "overview", mode = "default") {
     const modes = { period: "Frequência por período", monthly: "Evolução mensal",
       comparison: "Comparativo entre turmas", absences: "Alunos com maior ausência",
@@ -371,15 +414,18 @@
       student: "Relatório individual", weekly: "Resumo semanal", electives: "Acompanhamento das eletivas" };
     return modes[mode] || views[view] || "Relatório";
   }
+  // reportTextMetrics: Gera text metrics.
   const reportTextMetrics = (() => {
     const fontWidths = [
       [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584],
       [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584]
     ];
+    // measure: Mede a etapa correspondente.
     const measure = (value, size, bold = false) => [...String(value)].reduce((sum, char) => {
       const base = char.normalize("NFD").replace(/[\u0300-\u036f]/g, "").charCodeAt(0);
       return sum + (fontWidths[Number(bold)][base - 32] || (char === "—" ? 1000 : 600));
     }, 0) * size / 1000;
+    // wrap: Executa wrap.
     function wrap(value, width, size, bold = false) {
       const words = String(value ?? "—").replace(/\s+/g, " ").trim().split(" ");
       const lines = [];
@@ -398,6 +444,7 @@
     }
     return { measure, wrap };
   })();
+  // reportTitleLayout: Gera title layout.
   function reportTitleLayout(value) {
     const title = String(value || "Relatório");
     const { measure, wrap } = reportTextMetrics;
@@ -406,7 +453,9 @@
         title.split(/\s+/).some(word => measure(word, fontSize, true) > 90))) fontSize -= .5;
     return { lines: wrap(title, 90, fontSize, true), fontSize, lineHeight: fontSize + 2 };
   }
+  // pdf: Executa pdf.
   function pdf(table, meta, paper, charts = []) {
+    // escape: Protege a etapa correspondente.
     const escape = value => String(value ?? "").replace(/[\r\n\t]/g, " ")
       .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
     const { measure, wrap } = reportTextMetrics;
@@ -424,9 +473,11 @@
     const headings = table.headers.map((heading, index) => wrap(heading, widths[index] - 12, 8, true));
     const headerHeight = Math.max(...headings.map(lines => lines.length)) * 10 + 12;
     const pages = [];
+    // text: Executa text.
     function text(page, value, x, y, size = 8, bold = false, color = "0.12 0.22 0.15") {
       page.commands.push(`${color} rg BT /${bold ? "F2" : "F1"} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${escape(value)}) Tj ET`);
     }
+    // startPage: Executa start página.
     function startPage(includeTableHeader = true) {
       const page = { commands: [], y: 710 };
       if (paper) page.commands.push(`q ${pageWidth} 0 0 ${pageHeight} 0 0 cm /Paper Do Q`);
@@ -436,6 +487,7 @@
       const firstBaseline = center + (title.lines.length - 1) * title.lineHeight / 2 - title.fontSize * .2555;
       title.lines.forEach((line, index) =>
         text(page, line, 320, firstBaseline - index * title.lineHeight, title.fontSize, true, "0.02 0.25 0.16"));
+      // block: Executa block.
       const block = (value, size, bold = false, color) => {
         wrap(value, contentWidth, size, bold).forEach(line => {
           text(page, line, margin, page.y, size, bold, color); page.y -= size + 4;
@@ -491,13 +543,16 @@
       if (!Number.isFinite(value)) throw new Error("O gráfico contém uma coordenada inválida.");
       return value.toFixed(2);
     };
+    // rgb: Executa rgb.
     const rgb = color => {
       if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error("Cor de gráfico inválida.");
       return [1, 3, 5].map(index => (parseInt(color.slice(index, index + 2), 16) / 255).toFixed(4)).join(" ");
     };
+    // arc: Executa arc.
     function arc(cx, cy, radius, start, end) {
       const count = Math.max(1, Math.ceil(Math.abs(end - start) / (Math.PI / 2)));
       const delta = (end - start) / count;
+      // point: Executa point.
       const point = angle => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
       const first = point(start);
       const commands = [`${number(first[0])} ${number(first[1])} m`];
@@ -515,9 +570,11 @@
       }
       return commands.join("\n");
     }
+    // centeredText: Executa centered text.
     function centeredText(page, value, x, y, size, bold = false, color) {
       text(page, value, x - measure(value, size, bold) / 2, y, size, bold, color);
     }
+    // drawEvolution: Executa draw evolution.
     function drawEvolution(page, chart) {
       if (!validDate(chart.start) || !validDate(chart.end) || !chart.points?.length || !chart.series?.length) {
         throw new Error("Os dados do gráfico de evolução estão incompletos.");
@@ -560,6 +617,7 @@
       page.commands.push("Q");
       page.y -= 260;
     }
+    // drawDistribution: Executa draw distribution.
     function drawDistribution(page, chart) {
       const summary = chart.summary;
       if (!summary || !Number.isFinite(summary.records) || summary.records < 0 || !chart.series?.length) throw new Error("Os dados do gráfico de situação estão incompletos.");
@@ -671,6 +729,7 @@
     if (["monthly", "period"].includes(mode)) {
       const monthly = mode === "monthly";
       const groups = grouped(rows, row => monthly ? row.date.slice(0, 7) : row.date, row => row.date).sort((a, b) => a.key.localeCompare(b.key));
+      // label: Executa label.
       const label = item => monthly ? new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(dateObject(`${item.key}-01`)) : br(item.key);
       return { ...result, title: monthly ? "Evolução mensal da frequência" : "Frequência por período", headers: [monthly ? "Mês" : "Data", ...headers.slice(1)], rows: groups.map(item => [label(item), item.calls, item.students, item.present, item.absent, item.justified, percent(item.rate)]), note: "Cada linha considera somente chamadas dentro das datas aplicadas. Dias sem chamada não são tratados como falta." };
     }
@@ -706,6 +765,7 @@
       value.ids.forEach(alias => identity.set(alias, value));
     });
     const entries = new Map();
+    // add: Adiciona a etapa correspondente.
     function add(id, name, className) {
       const value = identity.get(String(id)) || { id: String(id), name,
         ids: new Set([String(id)]), classes: [className].filter(Boolean) };
@@ -725,6 +785,7 @@
     })).sort((a, b) => compare(a.name, b.name) || compare(a.id, b.id));
   }
 
+  // individualSelection: Executa individual selection.
   function individualSelection(data, filters, classId = "", studentId = "", studentAPI) {
     const rosterFilters = { ...filters, classId };
     const registered = classId && data.classes.some(item => item.id === classId && item.year === filters.year);
@@ -748,6 +809,7 @@
   if (!root) return;
   if (root.dataset.reportsReady === "true") return;
   root.dataset.reportsReady = "true";
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(`rp-${id}`);
   const icons = {
     grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -772,6 +834,7 @@
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     chevron: '<path d="m9 5 7 7-7 7"/>',
   };
+  // iconHTML: Executa icon html.
   const iconHTML = name => `<span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[name] || icons.file}</svg></span>`;
   root.querySelectorAll("[data-rp-icon]").forEach(element => { element.innerHTML = `<svg viewBox="0 0 24 24">${icons[element.dataset.rpIcon] || icons.file}</svg>`; });
   const viewLabels = { overview: "Visão geral", room: "Realidade de sala", system: "Realidade do sistema", student: "Relatório individual", weekly: "Resumo semanal", electives: "Eletivas" };
@@ -780,12 +843,14 @@
     chartDraft: { start: "", end: "" } };
   const customSelects = window.AlunoTecSelect.registry;
 
+  // read: Lê a etapa correspondente.
   function read(key, fallback) {
     try {
       const value = JSON.parse(localStorage.getItem(key) || "null");
       return value == null ? fallback : value;
     } catch { state.readErrors.add(key); return fallback; }
   }
+  // loadData: Carrega dados.
   function loadData() {
     state.readErrors = new Set();
     const savedClasses = read(KEYS.classes, {}), savedCalls = read(KEYS.calls, {});
@@ -800,44 +865,57 @@
 
   /* Seletores com lista verde, seta animada, Escape e navegação por teclado. */
   function closeSelects(except = null) { window.AlunoTecSelect.close(except); }
+  // enhanceSelect: Executa enhance select.
   function enhanceSelect(select) { return window.AlunoTecSelect.enhance(select, { prefix: "rp" }); }
+  // refreshSelect: Atualiza select.
   function refreshSelect(select) { window.AlunoTecSelect.refresh(select); }
+  // setOptions: Define options.
   function setOptions(select, options, preferred) {
     select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
     if (options.some(([value]) => value === String(preferred))) select.value = String(preferred);
     refreshSelect(select);
   }
+  // selectedYear: Executa selected ano letivo.
   function selectedYear() {
     const year = String(window.AlunoTecShell?.getYear?.() || read(KEYS.year, "") || today().slice(0, 4));
     return /^\d{4}$/.test(year) ? year : today().slice(0, 4);
   }
+  // activeReport: Executa active relatório.
   function activeReport() {
     return state.mode === "default" ? state.view : state.mode;
   }
+  // isClassReport: Confere turma relatório.
   function isClassReport() {
     return (["room", "system", "student"].includes(state.view) && state.mode === "default") || state.mode === "absences";
   }
+  // isIndividualReport: Confere individual relatório.
   function isIndividualReport() {
     return state.view === "student" && state.mode === "default";
   }
+  // isClassChart: Confere turma chart.
   function isClassChart() {
     return state.mode === "default" && ["room", "system"].includes(state.view);
   }
+  // hasDateRange: Verifica data range.
   function hasDateRange() {
     return isClassChart() || isIndividualReport() || state.mode === "comparison";
   }
+  // selectedClassId: Executa selected turma id.
   function selectedClassId() {
     return isIndividualReport() ? state.rosterClassId : state.applied.classId;
   }
+  // chosenClass: Executa chosen turma.
   function chosenClass() {
     return reportClasses(state.data, state.applied.year, state.view)
       .find(item => item.id === selectedClassId());
   }
+  // scrollToSection: Executa scroll to section.
   function scrollToSection(id) {
     const section = $(id);
     section.focus({ preventScroll: true });
     section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   }
+  // syncDateControls: Sincroniza data controls.
   function syncDateControls() {
     const f = state.applied;
     $("period-query").hidden = state.mode !== "period";
@@ -869,7 +947,9 @@
     $("chart-range-error").textContent = error;
     $("chart-range-error").hidden = !error;
   }
+  // closeCalendar: Fecha calendário.
   function closeCalendar() { window.AlunoTecCalendar.close(); }
+  // openCalendar: Abre calendário.
   function openCalendar(field) {
     if (!hasDateRange() || state.stage !== "report") return;
     const year = state.applied.year;
@@ -883,6 +963,7 @@
       onSelect(value) { state.chartDraft[field] = value; updateChartDates(); }
     });
   }
+  // renderClassPicker: Monta turma picker.
   function renderClassPicker() {
     const absences = state.mode === "absences";
     const classes = absences ? absenceClasses(state.data, state.applied) :
@@ -920,6 +1001,7 @@
       "Nenhuma turma da Base Comum neste ano" : "Nenhuma eletiva neste ano";
     $("all-classes").disabled = !classes.length;
   }
+  // showCatalog: Exibe catalog.
   function showCatalog(scroll = true) {
     closeCalendar();
     state.stage = "catalog"; state.pickerOpen = false;
@@ -927,6 +1009,7 @@
     closeSelects(); render();
     if (scroll) scrollToSection("catalog");
   }
+  // chooseReport: Executa choose relatório.
   function chooseReport(action, scroll = true) {
     const actions = ["overview", "room", "system", "student", "weekly", "period", "electives", "comparison", "absences", "monthly", "closing"];
     if (!actions.includes(action)) return;
@@ -946,6 +1029,7 @@
     closeSelects(); syncDateControls(); render();
     if (scroll) scrollToSection(state.pickerOpen ? "class-picker" : "view");
   }
+  // openClassPicker: Abre turma picker.
   function openClassPicker() {
     state.pickerOpen = true; state.stage = "classes";
     $("status").textContent = "";
@@ -953,6 +1037,7 @@
     if (current) state.classType = current.type;
     render(); scrollToSection("class-picker");
   }
+  // selectReportClass: Seleciona relatório turma.
   function selectReportClass(id) {
     if (!isClassReport()) return;
     if (id && !reportClasses(state.data, state.applied.year, state.view).some(item => item.id === id)) {
@@ -969,6 +1054,7 @@
     $("status").textContent = "";
     syncDateControls(); render(); scrollToSection("view");
   }
+  // currentRows: Executa current rows.
   function currentRows() {
     if (isIndividualReport()) {
       const selection = individualSelection(state.data, state.applied, state.rosterClassId,
@@ -982,15 +1068,18 @@
     }
     return filterRows(state.data, state.applied, state.view);
   }
+  // scopedActiveElectives: Executa scoped active electives.
   function scopedActiveElectives() {
     const filters = state.view === "electives" ? state.applied : { ...state.applied, classId: "" };
     return activeElectives(state.data, filters);
   }
+  // changeNote: Executa change note.
   function changeNote(current, previous, name, unit = "") {
     if (current == null || previous == null) return `${name}: sem base no período anterior`;
     const difference = current - previous;
     return `${difference > 0 ? "+" : ""}${difference.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}${unit} em relação ao período anterior`;
   }
+  // renderMetrics: Monta metrics.
   function renderMetrics(rows) {
     const summary = totals(rows), previousFilters = previousRange(state.applied);
     let previous = filterRows(state.data, previousFilters, state.view);
@@ -1007,6 +1096,7 @@
     $("absences-note").textContent = previous.length ? changeNote(summary.absent, before.absent, "Faltas") : "Sem chamadas no período anterior";
     $("electives").textContent = integer(scopedActiveElectives().length);
     $("donut-rate").textContent = percent(summary.rate);
+    // fraction: Executa fraction.
     const fraction = key => summary.records ? summary[key] / summary.records * 100 : 0;
     const present = fraction("present"), absent = fraction("absent");
     $("donut").style.background = summary.records ? `conic-gradient(#176c32 0 ${present}%, #e34e58 ${present}% ${present + absent}%, #2f80d0 ${present + absent}% 100%)` : "#edf1ed";
@@ -1016,6 +1106,7 @@
     $("day-date").textContent = day ? `Último dia com chamada no filtro: ${br(day)}` : "Nenhuma chamada nos filtros aplicados";
     $("day-values").innerHTML = [["users", "Presentes", integer(daySummary.present)], ["close", "Faltas", integer(daySummary.absent)], ["list", "Justificadas", integer(daySummary.justified)], ["check", "Frequência", percent(daySummary.rate)]].map(([icon, label, value]) => `<div class="rp-day-stat">${iconHTML(icon)}<small>${label}</small><strong>${value}</strong></div>`).join("");
   }
+  // renderLine: Monta line.
   function renderLine(rows) {
     const f = state.applied;
     const model = frequencyEvolution(rows, f);
@@ -1027,6 +1118,7 @@
     const width = Math.max(220, Math.min(960, $("line-chart").clientWidth || 760));
     const height = 245;
     const { left, right, top, bottom, points, series, ticks } = evolutionLayout(model, width, height);
+    // path: Executa path.
     const path = segment => segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
     const grid = [0, 25, 50, 75, 100].map(value => { const y = bottom - value / 100 * (bottom - top); return `<path d="M${left} ${y}H${right}" stroke="#edf1ec" stroke-width="1"/><text x="${left - 7}" y="${y + 4}" fill="#849185" text-anchor="end" font-size="10">${value}%</text>`; }).join("");
     const plots = series.map(({ key, label, color, dash, segments }) => {
@@ -1046,6 +1138,7 @@
     if (isIndividualReport()) table.note += " A turma escolhida organiza a lista de alunos; o histórico reúne as chamadas do aluno em todas as turmas dentro do período selecionado.";
     return table;
   }
+  // renderTable: Monta tabela.
   function renderTable(rows) {
     const table = makeTable(rows); state.table = table;
     $("result-title").textContent = table.title;
@@ -1092,6 +1185,7 @@
       `${br(state.applied.start)} a ${br(state.applied.end)}`].filter(Boolean).join(" · ");
     [$("pdf"), $("excel"), $("print-button")].forEach(button => { button.disabled = !table.rows.length; button.title = table.rows.length ? "Exportar relatório aplicado" : "Não há resultados para exportar"; });
   }
+  // render: Monta a etapa correspondente.
   function render() {
     if (!state.applied) return;
     const selectedReport = activeReport();
@@ -1168,11 +1262,13 @@
     const schoolDays = isIndividualReport() ? ` | Dias letivos realizados: ${integer(completedSchoolDays(state.rows))}` : "";
     return { reportTitle: letterheadTitle(state.view, state.mode), school: state.institution?.schoolName || "AlunoTec · Central de Relatórios", filters: `Ano letivo ${f.year} | ${br(f.start)} a ${br(f.end)} | Turno: ${f.shift || "Todos"} | ${scope}`, summary: `${summary.calls} chamada(s) | ${summary.students} aluno(s) | Presenças: ${summary.present} | Faltas: ${summary.absent} | Justificadas: ${summary.justified} | Frequência: ${percent(summary.rate)}${schoolDays}`, generated: `Gerado em ${new Date().toLocaleString("pt-BR")}` };
   }
+  // download: Executa download.
   function download(bytes, type, extension) {
     const link = document.createElement("a"), url = URL.createObjectURL(new Blob([bytes], { type }));
     link.href = url; link.download = `alunotec-${state.view}-${state.applied.start}-${state.applied.end}.${extension}`;
     document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  // exportWithFeedback: Exporta with feedback.
   function exportWithFeedback(action, message) {
     if (!state.table?.rows.length) {
       $("status").textContent = "Não há resultados neste relatório para exportar.";
@@ -1186,6 +1282,7 @@
       $("status").textContent = "Não foi possível gerar o arquivo. Tente novamente.";
     }
   }
+  // buildPrint: Monta print.
   function buildPrint() {
     if (!state.table) { $("print").replaceChildren(); return; }
     const meta = metadata(), table = state.table, print = $("print");
@@ -1330,6 +1427,7 @@
     const opened = [...customSelects.values()].find(custom => custom.wrapper.classList.contains("is-open"));
     if (opened) { closeSelects(); opened.button.focus(); }
   });
+  // refreshFromStorage: Atualiza from armazenamento.
   function refreshFromStorage() {
     const action = activeReport();
     loadData();

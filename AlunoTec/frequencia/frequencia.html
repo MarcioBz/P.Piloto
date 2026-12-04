@@ -23,10 +23,11 @@
     <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
     <link rel="stylesheet" href="../shared/profile.css" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/access.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261203-indicadores" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
+    <script src="../shared/access.js?v=20261204-integracao" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
     <script src="../shared/banner.js" defer></script>
-    <script src="../shared/profile.js" defer></script>
+    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
     <script src="../shared/utils.js" defer></script>
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/teacher-service-config.js" defer></script>
@@ -40,6 +41,7 @@
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
+    <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
 </head>
   <body data-app-page="frequency">
     <!-- =====================================================
@@ -480,5 +482,7 @@
          frequencia.js usa este elemento para confirmar ações e exibir avisos.
     ===================================================== -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  
+    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
   </body>
 </html>

@@ -1,9 +1,12 @@
 (() => {
   "use strict";
+  // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const api = window.AlunoTecBackup;
   let selectedBackup = null;
+  // feedback: Executa feedback.
   function feedback(message) { $("restoreStatus").textContent = message; }
+  // refreshYear: Atualiza ano letivo.
   function refreshYear() {
     window.AlunoTecShell?.setYears([], localStorage.getItem("alunotecSchoolYear"), true);
   }

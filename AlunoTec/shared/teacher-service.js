@@ -5,11 +5,16 @@
   const enabled = config.enabled === true;
   let csrf = "";
   const managerRoles = new Set(["ADMINISTRADOR", "ADMIN", "SUPER_ADMIN", "SECRETARIA", "ADMINISTRATIVO"]);
+  // normalizeRole: Normaliza perfil.
   const normalizeRole = role => String(role || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  // canManage: Verifica a permissão de manage.
   const canManage = session => session?.authenticated === true && managerRoles.has(normalizeRole(session.role));
   const attendanceRoles = new Set([...managerRoles, "AGENTE_EDUCACIONAL"]);
+  // canRecordAttendance: Verifica a permissão de registro frequência.
   const canRecordAttendance = session => session?.authenticated === true && attendanceRoles.has(normalizeRole(session.role));
+  // query: Consulta a etapa correspondente.
   const query = values => "?" + new URLSearchParams(Object.entries(values).filter(([, value]) => value != null && value !== "").map(([key, value]) => [key, String(value)]));
+  // request: Executa solicitação.
   async function request(path, options = {}) {
     if (!enabled) throw new Error("O acesso dos professores ainda depende da configuração do serviço de autenticação da escola.");
     const base = new URL(config.basePath || "/api/alunotec", location.origin);
@@ -29,6 +34,7 @@
       return payload;
     } finally { clearTimeout(timeout); }
   }
+  // session: Executa sessão.
   async function session() {
     const result = await request("/session");
     csrf = typeof result.csrfToken === "string" ? result.csrfToken : "";

@@ -151,6 +151,7 @@
       '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
   };
 
+  // icon: Executa icon.
   function icon(name, className = "") {
     const classes = ["at-icon", className].filter(Boolean).join(" ");
     return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-${name}"></use></svg>`;
@@ -160,6 +161,7 @@
      BIBLIOTECA DE ÍCONES COMPARTILHADA
      Registra uma única coleção SVG para o menu, o topbar e os indicadores comuns.
   ========================================================== */
+  // installIconLibrary: Executa install icon library.
   function installIconLibrary() {
     const namespace = "http://www.w3.org/2000/svg";
     const sprite = document.createElementNS(namespace, "svg");
@@ -181,6 +183,7 @@
 
   installIconLibrary();
 
+  // createSidebar: Cria sidebar.
   function createSidebar() {
     const sidebar = document.createElement("aside");
     sidebar.className = "sidebar";
@@ -246,6 +249,7 @@
     return sidebar;
   }
 
+  // createTopbar: Cria topbar.
   function createTopbar() {
     const header = document.createElement("header");
     header.className = "topbar";
@@ -285,14 +289,14 @@
         </button>
         <div class="profile">
           <button class="profile-button" id="profileButton" type="button" aria-expanded="false" aria-controls="profileDropdown">
-            <span class="avatar">MB</span>
-            <span class="profile-text"><strong>Márcio Bezerra</strong><small>Super Administrador</small></span>
+            <span class="avatar">A</span>
+            <span class="profile-text"><strong>Administrador</strong><small>Administração</small></span>
             ${icon("menu", "profile-menu-icon")}
           </button>
           <div class="profile-dropdown" id="profileDropdown">
             <div class="dropdown-profile">
-              <span class="avatar">MB</span>
-              <div><strong>Márcio Bezerra</strong><small>Super Administrador</small></div>
+              <span class="avatar">A</span>
+              <div><strong>Administrador</strong><small>Administração</small></div>
             </div>
             <div class="dropdown-divider"></div>
             ${page !== "teacher" ? `<a class="at-backup-menu-link" href="../config/backup.html">${icon("settings")}<span>Dados e cópia de segurança</span></a>` : ""}
@@ -372,6 +376,7 @@
   const menuButton = document.getElementById("menuButton");
   const sidebarClose = document.getElementById("sidebarClose");
 
+  // closeSidebar: Fecha sidebar.
   function closeSidebar() {
     const wasOpen = sidebar.classList.contains("open");
     sidebar.classList.remove("open");
@@ -380,6 +385,7 @@
     return wasOpen;
   }
 
+  // openSidebar: Abre sidebar.
   function openSidebar() {
     sidebar.classList.add("open");
     sidebarOverlay.classList.add("active");
@@ -404,8 +410,10 @@
   const studentYearSelect = document.getElementById("yearFilter");
   const schoolYearKey = "alunotecSchoolYear";
   const calendarYearKey = "alunotec_last_calendar_year_v1";
+  // validYear: Valida ano letivo.
   const validYear = value => /^\d{4}$/.test(String(value || ""));
 
+  // normalizeClassYear: Normaliza turma ano letivo.
   function normalizeClassYear(item) {
     const declaredYear = String(item?.year || "").trim();
     if (/^\d{4}$/.test(declaredYear)) return declaredYear;
@@ -418,6 +426,7 @@
     return validYear(savedYear) ? String(savedYear) : String(new Date().getFullYear());
   }
 
+  // getSavedClasses: Busca saved classes.
   function getSavedClasses() {
     if (page === "teacher") return [];
     try {
@@ -443,6 +452,7 @@
     }
   }
 
+  // yearsFromSavedClasses: Executa years from saved classes.
   function yearsFromSavedClasses() {
     const current = new Date().getFullYear();
     const years = new Set(getSavedClasses().map(normalizeClassYear));
@@ -461,6 +471,7 @@
     return [...years].sort((a, b) => Number(b) - Number(a));
   }
 
+  // initialSchoolYear: Executa initial escola ano letivo.
   function initialSchoolYear() {
     const current = String(new Date().getFullYear());
     let saved = "", previousCalendarYear = "";
@@ -474,6 +485,7 @@
     return validYear(saved) ? saved : current;
   }
 
+  // setYears: Define years.
   function setYears(_values, preferredYear, notify = false) {
     // Um ano novo pode ser escolhido antes do cadastro de suas turmas.
     const years = yearsFromSavedClasses();
@@ -524,6 +536,7 @@
     return selected;
   }
 
+  // closeYearMenu: Fecha ano letivo menu.
   function closeYearMenu() {
     yearDropdown.classList.remove("open");
     yearButton.setAttribute("aria-expanded", "false");
@@ -581,6 +594,7 @@
   const profileButton = document.getElementById("profileButton");
   const profileDropdown = document.getElementById("profileDropdown");
 
+  // closeProfile: Fecha perfil.
   function closeProfile() {
     profile.classList.remove("open");
     profileButton.setAttribute("aria-expanded", "false");
@@ -601,6 +615,7 @@
 
   let genericConnectionRequest = 0;
 
+  // updateGenericConnection: Atualiza generic connection.
   async function updateGenericConnection() {
     if (["dashboard", "students", "frequency", "classes"].includes(page)) {
       return;
@@ -674,6 +689,7 @@
     const dismissedKey = "alunotec_frequencia_alertas_ocultos_v1";
     let noticesDialog = null;
 
+    // readNoticeArray: Lê notice array.
     function readNoticeArray(key) {
       if (page === "teacher") return [];
       try {
@@ -682,9 +698,12 @@
       } catch { return []; }
     }
 
+    // noticeState: Executa notice estado.
     function noticeState() {
       const year = String(yearInput.value || new Date().getFullYear());
+      // valid: Valida a etapa correspondente.
       const valid = item => item && typeof item === "object" && !Array.isArray(item);
+      // byDate: Executa by data.
       const byDate = (a, b) => (Date.parse(b.date || b.createdAt) || 0) - (Date.parse(a.date || a.createdAt) || 0);
       const activities = readNoticeArray(activityKey).filter(valid).sort(byDate);
       const alerts = readNoticeArray(alertsKey).filter(item => valid(item) &&
@@ -693,6 +712,7 @@
       return { year, activities, alerts, unread, total: activities.length + alerts.length };
     }
 
+    // noticeDate: Executa notice data.
     function noticeDate(item, dateOnly) {
       const raw = String(item.date || item.createdAt || "");
       const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T12:00:00` : raw);
@@ -701,16 +721,19 @@
         { dateStyle: "short", timeStyle: "short" }).format(date);
     }
 
+    // noticeIdentity: Executa notice identity.
     function noticeIdentity(item) {
       return JSON.stringify(["id", "signature", "year", "date", "createdAt", "message"]
         .map(field => String(item[field] ?? "")));
     }
 
+    // renderNotices: Monta notices.
     function renderNotices(state) {
       if (!noticesDialog?.open) return;
       const list = noticesDialog.querySelector(".at-notifications-list");
       const scrollTop = list.scrollTop;
       list.replaceChildren();
+      // section: Executa section.
       const section = (title, items, alert, emptyText) => {
         const heading = document.createElement("h3");
         heading.className = "at-notifications-section"; heading.textContent = title;
@@ -758,6 +781,7 @@
       list.scrollTop = scrollTop;
     }
 
+    // updateNotices: Atualiza notices.
     function updateNotices() {
       const state = noticeState();
       const count = state.unread > 99 ? "99+" : String(state.unread);
@@ -770,10 +794,12 @@
       return state;
     }
 
+    // feedback: Executa feedback.
     function feedback(message) {
       if (noticesDialog) noticesDialog.querySelector(".at-notifications-feedback").textContent = message;
     }
 
+    // saveNoticeChanges: Salva notice changes.
     function saveNoticeChanges(updates) {
       if (page === "teacher") return false;
       const before = new Map(Object.keys(updates).map(key => [key, localStorage.getItem(key)]));
@@ -791,6 +817,7 @@
       return true;
     }
 
+    // markNoticeRead: Executa mark notice read.
     function markNoticeRead(item, alert = false) {
       const key = alert ? alertsKey : activityKey;
       const identity = noticeIdentity(item);
@@ -812,6 +839,7 @@
       }
     }
 
+    // markNoticesRead: Executa mark notices read.
     function markNoticesRead() {
       const state = noticeState();
       if (!state.unread) return;
@@ -823,6 +851,7 @@
       if (saveNoticeChanges(updates)) feedback("Notificações marcadas como lidas.");
     }
 
+    // clearNotices: Limpa notices.
     function clearNotices() {
       const state = noticeState();
       if (!state.total) return;
@@ -835,6 +864,7 @@
         feedback("Notificações limpas.");
     }
 
+    // openNotices: Abre notices.
     function openNotices() {
       closeYearMenu(); closeProfile();
       if (!noticesDialog) {
@@ -906,16 +936,20 @@
     if (window.innerWidth > 1000) closeSidebar();
   });
 
+  async function closeAccountSession() {
+    const active = window.AlunoTecAccess?.session();
+    if (active?.mode !== "server" && page !== "teacher") return;
+    if (window.AlunoTecBackendClient) await window.AlunoTecBackendClient.logout();
+    else if (window.AlunoTecTeacherService?.enabled) await window.AlunoTecTeacherService.logout();
+  }
+
   document.getElementById("switchAccount").addEventListener("click", async () => {
-    if (page === "teacher" && window.AlunoTecTeacherService?.enabled) {
-      try { await window.AlunoTecTeacherService.logout(); } catch { return; }
-    }
+    try { await closeAccountSession(); } catch { return; }
+    sessionStorage.removeItem("alunotecSession");
     window.location.href = "../index.html";
   });
   document.getElementById("logoutButton").addEventListener("click", async () => {
-    if (window.AlunoTecTeacherService?.enabled) {
-      try { await window.AlunoTecTeacherService.logout(); } catch { return; }
-    }
+    try { await closeAccountSession(); } catch { return; }
     try {
       sessionStorage.removeItem("alunotecSession");
       localStorage.removeItem("alunotec_supabase_session_v1");

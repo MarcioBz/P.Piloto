@@ -10,17 +10,24 @@
   const JOURNAL_KEY = "alunotec_matriculas_transaction_v1";
   const SYNC_KEY = "alunotec_matriculas_sync_v1";
   const CLASSES_PENDING_KEY = "alunotec_turmas_pending_sync_v1";
+  // clone: Executa clone.
   const clone = value => JSON.parse(JSON.stringify(value));
+  // text: Executa text.
   const text = value => String(value ?? "").trim();
+  // normalize: Normaliza a etapa correspondente.
   const normalize = value => text(value)
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-BR")
     .replace(/\s+/g, " ");
+  // digits: Executa digits.
   const digits = value => text(value).replace(/\D/g, "");
+  // object: Executa object.
   const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  // classYear: Executa turma ano letivo.
   const classYear = item => text(item.year || item.date?.slice(0, 4));
 
+  // fail: Interrompe a etapa correspondente.
   function fail(message, code = "INVALID_DATA", details = {}) {
     const error = new Error(message);
     error.code = code;
@@ -28,6 +35,7 @@
     throw error;
   }
 
+  // empty: Executa empty.
   function empty() {
     return {
       version: 1,
@@ -38,12 +46,14 @@
     };
   }
 
+  // validDate: Valida data.
   function validDate(value) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(text(value))) return false;
     const date = new Date(`${value}T12:00:00Z`);
     return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
   }
 
+  // validCPF: Valida cpf.
   function validCPF(value) {
     const cpf = digits(value);
     if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
@@ -73,6 +83,7 @@
     }
   }
 
+  // validate: Valida a etapa correspondente.
   function validate(document) {
     if (!object(document) || document.version !== 1 || !Number.isInteger(document.revision) || document.revision < 0) {
       fail("O cadastro de matrículas está em formato inválido. Os dados foram preservados.");
@@ -118,6 +129,7 @@
     return document;
   }
 
+  // validateClasses: Valida classes.
   function validateClasses(value) {
     if (!object(value) || !Array.isArray(value.base) || !Array.isArray(value.electives)) {
       fail("O cadastro de turmas não pôde ser lido. Nenhum registro foi substituído.");
@@ -125,6 +137,7 @@
     return value;
   }
 
+  // rosterId: Executa roster id.
   function rosterId(student) {
     return text(student.studentId || student.originStudentId || student.sourceStudentId || student.id);
   }
@@ -202,6 +215,7 @@
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }));
   }
 
+  // createRepository: Cria repository.
   function createRepository(options) {
     const storage = options.storage;
     const now = options.now || (() => new Date().toISOString());
@@ -210,6 +224,7 @@
     let queue = Promise.resolve();
     let writing = false;
 
+    // parse: Converte a etapa correspondente.
     function parse(key, fallback) {
       const raw = storage.getItem(key);
       if (raw === null) return clone(fallback);
@@ -220,6 +235,7 @@
       }
     }
 
+    // restoreBefore: Restaura before.
     function restoreBefore(before) {
       for (const key of Object.keys(before)) {
         if (storage.getItem(key) !== before[key]) storage.removeItem(key);
@@ -229,6 +245,7 @@
       }
     }
 
+    // recover: Executa recover.
     function recover() {
       if (writing) return;
       const journal = parse(JOURNAL_KEY, null);
@@ -243,11 +260,13 @@
       storage.removeItem(JOURNAL_KEY);
     }
 
+    // read: Lê a etapa correspondente.
     function read() {
       recover();
       return clone(validate(parse(KEY, empty())));
     }
 
+    // readClasses: Lê classes.
     function readClasses() {
       recover();
       return clone(validateClasses(parse(CLASSES_KEY, { base: [], electives: [] })));
@@ -285,7 +304,9 @@
       options.onChange?.({ revision: document.revision, classesChanged });
     }
 
+    // mutate: Executa mutate.
     function mutate(action) {
+      // run: Executa run.
       const run = async () => {
         if (!authorize()) fail("Abra a entrada local de edição para gerenciar matrículas.", "FORBIDDEN");
         const document = read();
@@ -297,18 +318,21 @@
         commit(document, projected, JSON.stringify(beforeClasses) !== JSON.stringify(projected));
         return clone(result);
       };
+      // guarded: Executa guarded.
       const guarded = () => options.lock ? options.lock(run) : run();
       const result = queue.then(guarded, guarded);
       queue = result.catch(() => {});
       return result;
     }
 
+    // activePolo: Executa active polo.
     function activePolo(document, poloId) {
       const polo = document.polos.find(item => item.id === poloId && !item.archived);
       if (!polo) fail("Selecione um polo ativo e válido.");
       return polo;
     }
 
+    // savePolo: Salva polo.
     function savePolo(input) {
       return mutate(document => {
         const name = text(input.name).normalize("NFC");
@@ -328,6 +352,7 @@
       });
     }
 
+    // removePolo: Remove polo.
     function removePolo(poloId, destinationId = "") {
       return mutate(document => {
         const polo = activePolo(document, poloId);
@@ -351,6 +376,7 @@
       });
     }
 
+    // saveEnrollment: Salva enrollment.
     function saveEnrollment(input) {
       return mutate((document, classes) => {
         activePolo(document, input.poloId);
@@ -415,6 +441,7 @@
       });
     }
 
+    // updateContact: Atualiza contact.
     function updateContact(studentId, name, guardianPhone) {
       return mutate(document => {
         const student = document.students.find(item => item.id === studentId);
@@ -426,6 +453,7 @@
       });
     }
 
+    // addToClass: Adiciona to turma.
     function addToClass(input) {
       return mutate((document, classes) => {
         const enrollment = document.enrollments.find(item => item.id === input.enrollmentId);
@@ -464,6 +492,7 @@
     // O servidor deve verificar sessão, permissões e revisão em transação.
     // Uma resposta atrasada nunca substitui uma edição local mais recente.
     function acceptRemote(payload, expectedLocalRevision) {
+      // run: Executa run.
       const run = () => {
         if (!authorize()) fail("A sincronização exige a entrada local de edição.", "FORBIDDEN");
         if (read().revision !== expectedLocalRevision) return false;
@@ -476,12 +505,14 @@
         });
         return true;
       };
+      // guarded: Executa guarded.
       const guarded = () => options.lock ? options.lock(run) : run();
       const task = queue.then(guarded, guarded);
       queue = task.catch(() => {});
       return task;
     }
 
+    // acknowledgeSync: Executa acknowledge sync.
     function acknowledgeSync(localRevision, remoteRevision, classesUnchanged = true) {
       if (!authorize()) fail("A sincronização exige a entrada local de edição.", "FORBIDDEN");
       storage.setItem(SYNC_KEY, JSON.stringify({
@@ -517,6 +548,7 @@
     root.AlunoTecEnrollment = createRepository({
       storage: localStorage,
       authorize: () => {
+        if (root.AlunoTecAccess?.canManageEnrollment) return root.AlunoTecAccess.canManageEnrollment();
         const session = root.AlunoTecAccess?.session();
         return session?.mode === "local" && session.role === "LOCAL";
       },

@@ -17,7 +17,9 @@
     <title>AlunoTec | Sistema de Frequência Escolar</title>
 
     <link rel="icon" type="image/png" href="assets/icons/icone.png" />
-    <script src="shared/access.js" defer></script>
+    <script src="shared/backend-state.js?v=20261204-integracao" defer></script>
+    <script src="shared/backend-auth.js?v=20261204-integracao" defer></script>
+    <script src="shared/access.js?v=20261204-integracao" defer></script>
     <script src="shared/teacher-service-config.js" defer></script>
     <script src="shared/teacher-service.js" defer></script>
     <script src="login/login.js" defer></script>
@@ -277,6 +279,7 @@
                     id="email"
                     name="email"
                     type="email"
+                    value="Administradores.alunotec@gmail.com"
                     placeholder="E-mail"
                     autocomplete="username"
                     autocapitalize="none"
@@ -641,7 +644,7 @@
           ===================================================== -->
 
           <div class="modal-field">
-            <label for="institutionalInep"> INEP </label>
+            <label for="institutionalInep"> INEP da escola </label>
 
             <div class="input-container">
               <svg class="icon input-icon" aria-hidden="true">
@@ -654,7 +657,8 @@
                 type="text"
                 inputmode="numeric"
                 autocomplete="username"
-                placeholder="Digite o INEP da instituição"
+                placeholder="Digite os 8 números do INEP"
+                pattern="[0-9]{8}"
                 maxlength="8"
                 required
               />
@@ -667,7 +671,7 @@
           ===================================================== -->
 
           <div class="modal-field">
-            <label for="institutionalPassword"> Senha </label>
+            <label for="institutionalPassword"> Código do agente educacional </label>
 
             <div class="input-container">
               <svg class="icon input-icon" aria-hidden="true">
@@ -678,8 +682,12 @@
                 id="institutionalPassword"
                 name="password"
                 type="password"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                minlength="5"
+                maxlength="5"
                 autocomplete="current-password"
-                placeholder="Digite sua senha"
+                placeholder="Código de 5 dígitos"
                 required
               />
 
@@ -741,5 +749,7 @@
         </div>
       </div>
     </div>
+  
+    <script src="shared/backend-client.js?v=20261204-integracao" defer></script>
   </body>
 </html>

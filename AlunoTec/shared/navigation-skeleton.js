@@ -7,8 +7,10 @@
   "use strict";
 
   const root = document.documentElement;
+  // reducedMotion: Executa reduced motion.
   const reducedMotion = () => root.dataset.atReducedMotion === "true" ||
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  // minimumVisible: Executa minimum visible.
   const minimumVisible = () => reducedMotion() ? 0 : 180;
   const catalogPages = new Set(["classes", "electives", "enrollment", "teacher"]);
   const formPages = new Set(["institution", "settings"]);
@@ -44,10 +46,12 @@
   }
   if (sidebarIntroNeeded) root.classList.add("at-sidebar-loading");
 
+  // placeholder: Executa placeholder.
   function placeholder(className = "") {
     return `<span class="at-skeleton-block ${className}"></span>`;
   }
 
+  // panelFor: Executa painel for.
   function panelFor(page) {
     if (catalogPages.has(page)) {
       return `<div class="at-skeleton-catalog">${Array.from({ length: 6 }, () => `
@@ -70,6 +74,7 @@
       <div class="at-skeleton-table-row">${Array.from({ length: 5 }, () => placeholder("at-skeleton-line")).join("")}</div>`).join("")}</div>`;
   }
 
+  // createLayer: Cria layer.
   function createLayer(page) {
     if (!layer) {
       layer = document.createElement("div");
@@ -96,6 +101,7 @@
       </div>`;
   }
 
+  // createTopbarLayer: Cria topbar layer.
   function createTopbarLayer() {
     const topbar = main?.querySelector(":scope > .topbar");
     if (!topbar) return;
@@ -140,6 +146,7 @@
     topbarLayer.dataset.state = "loading";
   }
 
+  // createSidebarLayer: Cria sidebar layer.
   function createSidebarLayer() {
     if (!sidebarIntroNeeded) return;
     const sidebar = document.getElementById("sidebar");
@@ -188,6 +195,7 @@
     root.classList.add("at-sidebar-loading");
   }
 
+  // revealSidebar: Executa reveal sidebar.
   function revealSidebar() {
     root.classList.remove("at-sidebar-loading");
     if (!sidebarHost) return;
@@ -197,12 +205,14 @@
     previousSidebarBusy = null;
   }
 
+  // removeSidebarLayer: Remove sidebar layer.
   function removeSidebarLayer() {
     revealSidebar();
     sidebarLayer?.remove();
     sidebarLayer = null;
   }
 
+  // clearPendingSelection: Limpa pending selection.
   function clearPendingSelection() {
     pendingLink?.classList.remove("at-nav-pending");
     pendingSidebar?.classList.remove("at-nav-switching");
@@ -210,6 +220,7 @@
     pendingSidebar = null;
   }
 
+  // setPendingSelection: Define pending selection.
   function setPendingSelection(link) {
     clearPendingSelection();
     pendingLink = link;
@@ -220,6 +231,7 @@
     pendingSidebar?.classList.add("at-nav-switching");
   }
 
+  // positionLayer: Executa position layer.
   function positionLayer() {
     if (!layer || !main) return;
     const bounds = main.getBoundingClientRect();
@@ -231,6 +243,7 @@
     layer.style.top = `${Math.max(0, Math.min(window.innerHeight, bottom))}px`;
   }
 
+  // setAnnouncement: Define announcement.
   function setAnnouncement(message) {
     if (!announcement) {
       announcement = document.createElement("div");
@@ -242,6 +255,7 @@
     announcement.textContent = message;
   }
 
+  // finish: Executa finish.
   function finish(immediate = false) {
     clearTimeout(watchdog);
     clearTimeout(finishTimer);
@@ -259,6 +273,7 @@
       const leavingLayer = layer;
       const leavingTopbar = topbarLayer;
       const leavingSidebar = sidebarLayer;
+      // remove: Remove a etapa correspondente.
       const remove = () => {
         leavingLayer?.remove();
         leavingTopbar?.remove();
@@ -278,6 +293,7 @@
     if (announcement) announcement.textContent = "Área carregada.";
   }
 
+  // start: Executa start.
   function start(page, label, nextPhase) {
     if (!main) return;
     clearTimeout(watchdog);
@@ -299,12 +315,14 @@
     watchdog = setTimeout(() => finish(true), nextPhase === "outgoing" ? 3500 : 6000);
   }
 
+  // mount: Executa mount.
   function mount(candidate) {
     main ||= candidate || document.querySelector(".app > .main");
     if (!main) return;
     if (phase === "boot") start(document.body.dataset.appPage, "", "incoming");
   }
 
+  // ready: Executa ready.
   function ready() {
     mount();
     if (!main) {

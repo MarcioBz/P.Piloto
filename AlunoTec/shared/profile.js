@@ -13,7 +13,10 @@
 (() => {
   "use strict";
 
-  const storageKey = "alunotec.profile.v1";
+  // O perfil de apresentação pertence à conta, não à cópia da escola.
+  // Mantém o perfil local anterior, sem aplicá-lo às contas do servidor.
+  const identity = window.AlunoTecBackendState.profileIdentity(window.AlunoTecAccess?.session());
+  const storageKey = identity.key;
 
   const menu = document.querySelector(
     "#profileDropdown, #profileMenu, #accountMenu",
@@ -33,13 +36,14 @@
     ...menu.querySelectorAll(".avatar, .profile-avatar"),
   ];
 
-  const defaultName = names[0]?.textContent.trim() || "Administrador";
+  const defaultName = identity.name;
 
   let profile = {
     name: defaultName,
     photo: "",
   };
 
+  // readProfile: Lê perfil.
   function readProfile() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -64,6 +68,7 @@
     }
   }
 
+  // paintAvatar: Executa paint avatar.
   function paintAvatar(element, name, photo) {
     element.replaceChildren();
 
@@ -86,6 +91,7 @@
       .toUpperCase();
   }
 
+  // render: Monta a etapa correspondente.
   function render() {
     names.forEach((element) => {
       element.textContent = profile.name;
@@ -182,6 +188,7 @@
   let draftPhoto = "";
   let photoRequest = 0;
 
+  // previewPhoto: Executa preview photo.
   function previewPhoto() {
     paintAvatar(preview, nameInput.value || profile.name, draftPhoto);
   }
@@ -277,6 +284,7 @@
     }
   });
 
+  // close: Fecha a etapa correspondente.
   function close() {
     photoRequest++;
     save.disabled = false;
