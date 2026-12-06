@@ -1,0 +1,19 @@
+{
+  "fundadores": [
+    {
+      "nome": "Márcio Bezerra",
+      "email": "marcio.bezerramd@gmail.com",
+      "emailsAnteriores": [
+        "marcio.bezerrati@gmail.com"
+      ]
+    },
+    {
+      "nome": "Estevam Martins",
+      "email": "nobreestevan@gmail.com"
+    },
+    {
+      "nome": "AlunoTec",
+      "email": "aluno.tec2k26@gmail.com"
+    }
+  ]
+}

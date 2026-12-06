@@ -269,5 +269,5 @@ test("Transporte desativado, origem externa, HTTP inseguro e 403 falham sem libe
   await assert.rejects(insecure.api.session(), /HTTPS/);
   const forbidden = transport(undefined, () => ({ status: 403, body: { message: "Negado" } }));
   await assert.rejects(forbidden.api.session(), error => error.status === 403);
-  await assert.rejects(forbidden.api.login("1234"), /5 dígitos/);
+  await assert.rejects(forbidden.api.login("1234"), /e-mail cadastrado/);
 });

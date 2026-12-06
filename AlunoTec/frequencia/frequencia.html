@@ -13,28 +13,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#174523" />
-    <title>Frequência | AlunoTec</title>
+    <title>Frequência</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
     <link rel="stylesheet" href="frequencia.css?v=20261202-cards" />
     <link rel="stylesheet" href="../shared/class-groups.css" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
-    <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
-    <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
-    <link rel="stylesheet" href="../shared/profile.css" />
+    <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261206-reload">
+    <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
+    <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
-    <script src="../shared/access.js?v=20261204-integracao" defer></script>
-    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
-    <script src="../shared/banner.js" defer></script>
-    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
+    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
+    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
     <script src="../shared/utils.js" defer></script>
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/teacher-service-config.js" defer></script>
-    <script src="../shared/teacher-service.js" defer></script>
+    <script src="../shared/teacher-service.js?v=20261204-conexoes" defer></script>
     <script src="../shared/attendance-core.js" defer></script>
     <script src="../shared/attendance-sync.js" defer></script>
-    <script src="frequencia.js" defer></script>
+    <script src="frequencia.js?v=20261204-perfis" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/summary-cards.css">
@@ -42,6 +44,7 @@
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
 </head>
   <body data-app-page="frequency">
     <!-- =====================================================
@@ -132,7 +135,7 @@
       </symbol>
     </svg>
 
-    <div class="app-shell">
+    <div class="app">
       <!-- =====================================================
      MENU LATERAL COMPARTILHADO
      A estrutura única é montada por ../shared/app-shell.js.
@@ -142,7 +145,7 @@
            ÁREA PRINCIPAL
            Cabeçalho, resumo da frequência e controles para fazer a chamada.
       ===================================================== -->
-      <main class="main-area">
+      <main class="main main-area">
         <!-- =====================================================
      TOPBAR COMPARTILHADO
      Os controles globais são montados por ../shared/app-shell.js.
@@ -483,6 +486,6 @@
     ===================================================== -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   
-    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
+    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

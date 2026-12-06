@@ -13,6 +13,8 @@
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
 
     /* ==========================================================
        CONFIGURAÇÕES
@@ -22,10 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_KEY = "alunotec_turmas_v2";
     const PENDING_SYNC_KEY = "alunotec_turmas_pending_sync_v1";
     const SYNC_STATE_KEY = "alunotec_turmas_sync_state_v1";
-    const SUPABASE_URL = "";
-    const SUPABASE_ANON_KEY = "";
-    const SUPABASE_TABLE = "alunotec_turmas";
-    const SUPABASE_SESSION_KEY = "alunotec_supabase_session_v1";
     let syncInProgress = false;
     const ACTIVITY_KEY = "alunotec_turmas_activity_v1";
 
@@ -91,12 +89,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const byId = (id) => document.getElementById(id);
 
     let internetReachable = null;
-    // getSupabaseSession: Busca supabase sessão.
-    function getSupabaseSession(){try{return JSON.parse(localStorage.getItem(SUPABASE_SESSION_KEY)||"null")}catch{return null}}
-    // isBackendSession: Detecta se a sessão atual usa a API Node do AlunoTec.
-    function isBackendSession(){try{return JSON.parse(sessionStorage.getItem("alunotecSession")||"null")?.mode==="server"}catch{return false}}
-    // supabaseIsConfigured: Executa supabase is configured.
-    function supabaseIsConfigured(){try{const url=new URL(SUPABASE_URL);return url.protocol==="https:"&&url.hostname.endsWith(".supabase.co")&&!!SUPABASE_ANON_KEY}catch{return false}}
+    // A sessão da escola usa a API Node. O Supabase, quando configurado,
+    // é acessado pelo servidor, sem uma segunda conta ou chave no navegador.
+    function isBackendSession() {
+        return window.AlunoTecAccess?.session()?.mode === "server";
+    }
     // updateConnectionStatus: Atualiza connection situação.
     function updateConnectionStatus(){
         const title=byId("connectionTitle"),text=byId("connectionSubtitle"),badge=byId("connectionStatus");
@@ -104,17 +101,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const online=navigator.onLine&&internetReachable===true;
         const checking=navigator.onLine&&internetReachable===null;
         const pending=!!localStorage.getItem(PENDING_SYNC_KEY);
-        const session=getSupabaseSession();
         const backendSession=isBackendSession();
         title.textContent=online?"Online":checking?"Verificando":"Offline";
         if(checking)text.textContent="Verificando acesso à internet…";
         else if(!online)text.textContent=backendSession?"Alterações guardadas aqui; envio pendente até a conexão voltar":pending?"Alterações guardadas neste dispositivo":"Trabalhando offline";
         else if(backendSession)text.textContent=window.AlunoTecBackendClient?.status()||"Conectado ao banco AlunoTec";
-        else if(!supabaseIsConfigured())text.textContent=pending?"Salvo neste dispositivo • Supabase pendente":"Servidor de sincronização não configurado";
-        else if(!session)text.textContent="Conecte a conta para sincronizar";
-        else if(localStorage.getItem(SYNC_STATE_KEY)==="error")text.textContent="Sincronização com erro • clique para tentar";
-        else if(pending)text.textContent="Sincronização pendente";
-        else text.textContent=localStorage.getItem(SYNC_STATE_KEY)==="synced"?"Sincronizado com Supabase":"Conectado • preparando sincronização";
+        else text.textContent = pending ? "Modo local · alterações guardadas neste navegador" : "Modo local · dados neste navegador";
         badge?.classList.toggle("offline",!online&&!checking);
         badge?.classList.toggle("checking",checking);
     }
@@ -124,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
         internetReachable=null;updateConnectionStatus();
         try{await fetch("https://www.gstatic.com/generate_204",{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(5000)});internetReachable=true;}catch{internetReachable=false;}
         updateConnectionStatus();
-        if(internetReachable){if(isBackendSession())window.AlunoTecBackendClient?.syncNow();else syncWithSupabase();}
+        if(internetReachable){if(isBackendSession())window.AlunoTecBackendClient?.syncNow();else syncSchool();}
     }
     window.addEventListener("online",checkInternetConnection);
     window.addEventListener("offline",()=>{internetReachable=false;updateConnectionStatus();});
@@ -320,67 +312,31 @@ document.addEventListener("DOMContentLoaded", () => {
         return messages;
     }
 
-    // openSupabaseLogin: Abre supabase acesso.
-    function openSupabaseLogin(){
-        if(!supabaseIsConfigured()){appDialog({title:"Supabase ainda não configurado",type:"warning",message:"O modo offline já guarda as alterações neste dispositivo. Para ativar a sincronização, crie o projeto Supabase, execute o arquivo supabase-schema.sql e informe aqui a URL e a chave pública do projeto no início do script.js."});return}
-        const dialog=document.createElement("dialog");dialog.className="alunotec-notice sync-login-dialog";
-        dialog.innerHTML='<div class="notice-symbol">↻</div><h2>Conectar sincronização</h2><p>Entre com a conta administradora do Supabase.</p><form><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" required></label><p class="sync-error" aria-live="polite"></p><div class="notice-actions"><button type="button" class="notice-cancel">Cancelar</button><button type="submit" class="notice-confirm">Conectar</button></div></form>';
-        const form=dialog.querySelector("form"),error=dialog.querySelector(".sync-error");
-        dialog.querySelector(".notice-cancel").onclick=()=>{dialog.close();dialog.remove()};
-        dialog.addEventListener("cancel",event=>{event.preventDefault();dialog.close();dialog.remove()});
-        form.addEventListener("submit",async event=>{
-            event.preventDefault();const button=form.querySelector('[type="submit"]');button.disabled=true;button.textContent="Conectando…";error.textContent="";
-            try{
-                const response=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:form.elements.email.value.trim(),password:form.elements.password.value})});
-                const result=await response.json();if(!response.ok)throw new Error(result.msg||result.message||"Confira o e-mail e a senha.");
-                localStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify({access_token:result.access_token,refresh_token:result.refresh_token,user:result.user,expires_at:Date.now()+result.expires_in*1000}));
-                dialog.close();dialog.remove();await syncWithSupabase();
-            }catch(e){error.textContent=e.message||"Não foi possível conectar.";button.disabled=false;button.textContent="Conectar"}
-        });
-        document.body.append(dialog);dialog.showModal();form.elements.email.focus();
-    }
-
-    // refreshSupabaseSession: Atualiza supabase sessão.
-    async function refreshSupabaseSession(){
-        let session=getSupabaseSession();if(!session)return null;
-        if(session.expires_at>Date.now()+60000)return session;
-        if(!session.refresh_token)return null;
-        const response=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:session.refresh_token})});
-        const next=await response.json();if(!response.ok)throw new Error("A sessão expirou. Conecte novamente.");
-        session={access_token:next.access_token,refresh_token:next.refresh_token,user:next.user,expires_at:Date.now()+next.expires_in*1000};
-        localStorage.setItem(SUPABASE_SESSION_KEY,JSON.stringify(session));return session;
-    }
-
-    // syncWithSupabase: Sincroniza with supabase.
-    async function syncWithSupabase(){
-        if(syncInProgress||!navigator.onLine||internetReachable!==true||!supabaseIsConfigured())return;
-        syncInProgress=true;updateConnectionStatus();
-        try{
-            const session=await refreshSupabaseSession();if(!session){updateConnectionStatus();return}
-            const headers={"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token,"Content-Type":"application/json"};
-            const endpoint=SUPABASE_URL+"/rest/v1/"+SUPABASE_TABLE+"?owner_id=eq."+encodeURIComponent(session.user.id)+"&select=payload,updated_at";
-            const response=await fetch(endpoint,{headers,cache:"no-store"});const rows=await response.json();
-            if(!response.ok)throw new Error(rows.message||"Falha ao consultar os dados online.");
-            const pending=JSON.parse(localStorage.getItem(PENDING_SYNC_KEY)||"null");
-            if(pending&&rows[0]&&Date.parse(rows[0].updated_at)>Date.parse(pending.savedAt)){
-                localStorage.setItem("alunotec_turmas_remote_conflict_v1",JSON.stringify({remote:rows[0],local:pending}));
-                appDialog({title:"Alterações online mais recentes",type:"warning",message:"Há alterações feitas por outro dispositivo depois destas alterações offline. Seus dados locais foram preservados e a sincronização foi pausada para evitar apagar informações. Quando houver uma versão mais nova do aplicativo, você poderá comparar as versões."});
-                return;
-            }
-            if(pending){
-                const upload=await fetch(SUPABASE_URL+"/rest/v1/"+SUPABASE_TABLE+"?on_conflict=owner_id",{method:"POST",headers:{...headers,"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({owner_id:session.user.id,payload:pending.data,updated_at:new Date().toISOString()})});
-                if(!upload.ok){const error=await upload.json();throw new Error(error.message||"Não foi possível enviar os dados.");}
-                localStorage.removeItem(PENDING_SYNC_KEY);localStorage.removeItem("alunotec_turmas_remote_conflict_v1");
-            }else if(rows[0]?.payload){
-                state.data={base:Array.isArray(rows[0].payload.base)?rows[0].payload.base:[],electives:Array.isArray(rows[0].payload.electives)?rows[0].payload.electives:[]};
-                localStorage.setItem(STORAGE_KEY,JSON.stringify(state.data));normalizeSavedData();renderTables();updateSummary();
-            }else{
-                const seed=await fetch(SUPABASE_URL+"/rest/v1/"+SUPABASE_TABLE+"?on_conflict=owner_id",{method:"POST",headers:{...headers,"Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({owner_id:session.user.id,payload:state.data,updated_at:new Date().toISOString()})});
-                if(!seed.ok)throw new Error("Não foi possível criar os dados iniciais no Supabase.");
-            }
-            localStorage.setItem(SYNC_STATE_KEY,"synced");
-        }catch(error){localStorage.setItem(SYNC_STATE_KEY,"error");console.warn("Sincronização AlunoTec:",error);if(navigator.onLine)showToast("Os dados continuam salvos neste dispositivo. A sincronização será tentada novamente quando a conexão voltar.","warning")}
-        finally{syncInProgress=false;updateConnectionStatus()}
+    // Aguarda a gravação confirmada pela mesma API usada nas outras abas.
+    // Uma falha conserva a fila e nunca troca a cópia local silenciosamente.
+    async function syncSchool(interactive = false) {
+        if (!isBackendSession()) {
+            if (interactive) appDialog({
+                title: "Entrada local",
+                type: "warning",
+                message: "Os dados desta entrada ficam neste navegador. Entre com a conta da escola pela tela de login para sincronizar com o servidor.",
+            });
+            return;
+        }
+        const client = window.AlunoTecBackendClient;
+        if (!client) return;
+        if (!interactive) { client.syncNow(); return; }
+        const before = localStorage.getItem(STORAGE_KEY);
+        try {
+            await client.flush();
+            if (localStorage.getItem(STORAGE_KEY) === before) localStorage.removeItem(PENDING_SYNC_KEY);
+            localStorage.setItem(SYNC_STATE_KEY, "synced");
+            showToast("Dados da escola sincronizados.");
+        } catch (error) {
+            localStorage.setItem(SYNC_STATE_KEY, "error");
+            showToast(error.message || "Não foi possível sincronizar. Os dados locais foram mantidos.", "warning");
+        }
+        updateConnectionStatus();
     }
 
     // saveData: Salva dados.
@@ -405,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
             window.dispatchEvent(new Event("alunotec:classeschange"));
         }
         updateConnectionStatus();
-        if(internetReachable===true&&navigator.onLine)queueMicrotask(syncWithSupabase);
+        if(internetReachable===true&&navigator.onLine)queueMicrotask(syncSchool);
     }
 
 
@@ -2275,13 +2231,13 @@ document.addEventListener("DOMContentLoaded", () => {
         classesView?.classList.add("hidden");
         classDetailsView?.classList.remove("hidden");
         renderOpenedClass();
-        document.title = getOpenedClass().name + " — AlunoTec";
+        document.title = "Turmas";
         window.scrollTo({top: 0, behavior: "smooth"});
     }
 
     // showClassesView: Exibe classes view.
     function showClassesView() {
-        state.openedClassId=null;state.openedClassType=null;const url=new URL(location.href);url.searchParams.delete("turma");url.searchParams.delete("tipo");history.replaceState(null,"",url.href);document.title="Turmas | AlunoTec";
+        state.openedClassId=null;state.openedClassType=null;const url=new URL(location.href);url.searchParams.delete("turma");url.searchParams.delete("tipo");history.replaceState(null,"",url.href);document.title="Turmas";
 
         classDetailsView?.classList.add(
             "hidden"
@@ -3846,7 +3802,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateYearFilter();
     renderTables();
 
-    byId("connectionStatus")?.addEventListener("click",()=>{if(!navigator.onLine){showToast("Sem internet. As alterações ficam guardadas neste dispositivo.","warning");return}if(isBackendSession()){window.AlunoTecBackendClient?.syncNow();showToast("A sincronização com o banco AlunoTec foi solicitada.");return}if(!supabaseIsConfigured()||!getSupabaseSession())openSupabaseLogin();else syncWithSupabase()});
+    byId("connectionStatus")?.addEventListener("click", () => syncSchool(true));
     if (!window.AlunoTecNotifications) activityBell?.addEventListener("click",()=>{
         if(activityDialog){activityDialog.close();activityDialog.remove();activityDialog=null;activityBell.setAttribute("aria-expanded","false");return}
         const items=readActivities().map(item=>({...item,read:true}));localStorage.setItem(ACTIVITY_KEY,JSON.stringify(items));updateActivityBell();
@@ -3862,6 +3818,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("storage",event=>{if(event.key===ACTIVITY_KEY)updateActivityBell();if(event.key!==STORAGE_KEY)return;const previous=JSON.parse(JSON.stringify(state.data));loadData();describeChanges(previous,state.data).forEach(recordActivity);renderTables()});
     updateActivityBell();
     updateConnectionStatus();
-    if(internetReachable===true)syncWithSupabase();
+    if(internetReachable===true)syncSchool();
 
 });

@@ -1,6 +1,9 @@
-/* Skeleton das páginas internas; menu e barra superior mantêm sua estrutura. */
+/* Skeleton das páginas internas; menu e barra superior mantêm sua estrutura.
+   As estruturas antigas também ficam cobertas antes da montagem do shell. */
 html.at-page-loading body[data-app-page] > main,
-html.at-page-loading .app > .main > :not(.topbar) {
+html.at-page-loading .app > .main > :not(.topbar),
+html.at-page-loading .app-shell > .main-area > :not(.topbar),
+html.at-page-loading .app-layout > .main-area > :not(.topbar) {
   visibility: hidden;
 }
 

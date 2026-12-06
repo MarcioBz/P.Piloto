@@ -9,6 +9,8 @@
 
 (() => {
   "use strict";
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
 
   const KEYS = {
     classes: "alunotec_turmas_v2",

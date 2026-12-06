@@ -39,7 +39,8 @@ function dom() {
 
 const drain = async () => { for (let index = 0; index < 35; index++) await Promise.resolve(); };
 
-async function backend({ page = "frequency", mode = "server", revision = 0, previousScope = null } = {}) {
+async function backend({ page = "frequency", mode = "server", revision = 0, previousScope = null,
+  savedRevision = null, savedSync = null, remoteState = {} } = {}) {
   const ui = dom();
   ui.document.body.dataset.appPage = page;
   ui.target.className = "management-main";
@@ -51,7 +52,10 @@ async function backend({ page = "frequency", mode = "server", revision = 0, prev
   const sessionStorage = new Storage();
   localStorage.setItem("alunotec_turmas_v2", '{"base":[],"electives":[]}');
   if (previousScope) sessionStorage.setItem("alunotec_active_scope", previousScope);
-  const server = { scope: "admin:test-admin", revision, state: {}, offline: false, institution: null };
+  const identity = { id: "test-admin" };
+  if (savedRevision !== null) sessionStorage.setItem(rules.metadataKey(identity, "admin:test-admin", "revision"), String(savedRevision));
+  if (savedSync !== null) sessionStorage.setItem(rules.metadataKey(identity, "admin:test-admin", "sync"), String(savedSync));
+  const server = { scope: "admin:test-admin", revision, state: remoteState, offline: false, institution: null };
   const requests = [];
   const timers = new Map();
   let clock = 0;

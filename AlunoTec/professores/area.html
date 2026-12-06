@@ -3,32 +3,38 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Eletivas do professor | AlunoTec</title>
+    <title>Eletivas</title>
     <link rel="icon" href="../assets/icons/icone.png">
     <link rel="stylesheet" href="../shared/management.css">
     <link rel="stylesheet" href="../shared/responsive-shell.css">
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
-    <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
+    <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/banner.css">
     <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css">
-    <link rel="stylesheet" href="area.css">
-    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
-    <script src="../shared/access.js?v=20261204-integracao" defer></script>
+    <link rel="stylesheet" href="area.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes">
+    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
+    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
     <script src="../shared/teacher-service-config.js" defer></script>
-    <script src="../shared/teacher-service.js" defer></script>
+    <script src="../shared/teacher-service.js?v=20261204-conexoes" defer></script>
     <script src="../shared/attendance-core.js" defer></script>
-    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
-    <script src="../shared/banner.js" defer></script>
+    <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/select.js" defer></script>
     <script src="records.js" defer></script>
-    <script src="area.js" defer></script>
+    <script src="area.js?v=20261204-conexoes" defer></script>
+    <script src="overview.js?v=20261204-conexoes" defer></script>
       <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
 </head>
   <body data-app-page="teacher">
     <!-- Os botões de chamada reutilizam os mesmos símbolos da Frequência. -->
@@ -47,6 +53,21 @@
         <p id="portalGuardText">Aguarde a confirmação da sessão.</p>
         <a href="../index.html" class="management-button secondary">Voltar à entrada</a>
       </section>
+      <!-- Início e Relatórios usam apenas os cadernos autorizados da sessão. -->
+      <div id="teacherOverview" hidden>
+        <section class="portal-metrics" aria-label="Resumo das minhas turmas" id="overviewMetrics"></section>
+        <section class="management-card" aria-labelledby="overviewTitle">
+          <div class="portal-heading">
+            <div><h2 id="overviewTitle">Minhas turmas</h2><p id="overviewContext"></p></div>
+            <div class="portal-periods">
+              <label for="overviewSemester">Atribuição semestral<select id="overviewSemester"><option value="1">1º semestre</option><option value="2">2º semestre</option></select></label>
+              <label for="overviewBimester">Período dos registros<select id="overviewBimester"><option value="1">1º bimestre</option><option value="2">2º bimestre</option><option value="3">3º bimestre</option><option value="4">4º bimestre</option></select></label>
+            </div>
+          </div>
+          <p id="overviewFeedback" class="portal-feedback" role="status" aria-live="polite"></p>
+          <div id="overviewContent"></div>
+        </section>
+      </div>
       <div id="teacherPortal" hidden>
         <section class="portal-metrics" aria-label="Indicadores das minhas eletivas">
           <article class="portal-metric"><span class="at-metric-icon"><svg class="at-metric-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#at-icon-metric-linked"></use></svg></span><div><small>Turmas vinculadas</small><strong id="portalClassCount">0</strong></div></article>
@@ -125,6 +146,6 @@
       </div>
     </main>
   
-    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
+    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

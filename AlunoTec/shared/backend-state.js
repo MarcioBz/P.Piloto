@@ -2,6 +2,8 @@
    Funciona no navegador e no Node; não contém credenciais ou dados pessoais. */
 (() => {
   "use strict";
+  const permissions = typeof module !== "undefined" && module.exports
+    ? require("./permissions.js") : window.AlunoTecPermissions;
 
   function isSharedKey(key) {
     return /^alunotec/i.test(key) &&
@@ -20,6 +22,17 @@
     const second = sharedState(right);
     const keys = Object.keys(first);
     return keys.length === Object.keys(second).length && keys.every(key => first[key] === second[key]);
+  }
+
+  function writableState(role, value) {
+    const data = sharedState(value);
+    return permissions ? permissions.writableState(role, data) : data;
+  }
+
+  function readableState(role, value) {
+    const data = sharedState(value);
+    if (permissions?.role(role) !== "ADMINISTRADOR") delete data.alunotec_professores_v1;
+    return data;
   }
 
   const restoreKey = "alunotec_backend_restore_journal_v1";
@@ -90,7 +103,8 @@
     return { key: "alunotec.profile.anonymous.v1", name: "Usuário" };
   }
 
-  const api = Object.freeze({ isSharedKey, sharedState, sameState, snapshot, replaceState, recoverRestore, scopeFor, metadataKey, profileIdentity });
+  const api = Object.freeze({ isSharedKey, sharedState, sameState, writableState, readableState,
+    snapshot, replaceState, recoverRestore, scopeFor, metadataKey, profileIdentity });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else {
     window.AlunoTecBackendState = api;

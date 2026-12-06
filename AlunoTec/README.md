@@ -1,58 +1,57 @@
-# AlunoTec — versão local revisada
+# AlunoTec — banco central no Supabase
 
-Sistema escolar em HTML, CSS e JavaScript. O modo local continua disponível e guarda dados no navegador. O pacote também inclui um backend Node.js com banco SQLite para criar uma cópia compartilhada dos dados entre navegadores que acessem o mesmo servidor.
+O servidor Node.js continua abrindo o sistema. No modo central, contas, senhas protegidas, sessões, cadastros, registros docentes e notificações ficam no PostgreSQL do Supabase. O SQLite antigo é preservado para backup e migração; não é usado como substituto quando o banco central está indisponível.
 
-## Como abrir
+## Preparar a atualização
 
-1. Faça uma cópia da sua pasta atual e exporte os dados em **Configurações → Cópia de segurança**.
-2. Extraia o pacote completo mantendo as subpastas.
-3. No Windows, execute `INICIAR.bat` e abra **http://127.0.0.1:3000**. A conta administrativa inicial já está configurada em `backend/.env`.
-4. Entre com a conta administrativa, abra **Instituição** e cadastre a escola pelo nome e INEP. Entregue o código de cinco dígitos gerado ao agente educacional.
-5. Em **Professores**, cadastre as eletivas e atribuições. Cada professor recebe um código individual de cinco dígitos para usar no botão **Professor** do login.
+Para corrigir as faixas da imagem e os saltos do formulário ao atualizar a entrada, aplique [docs/RECARGA-DO-LOGIN.md](docs/RECARGA-DO-LOGIN.md).
 
-Para usar o backend com banco de dados, configure `backend/.env` e execute `INICIAR.bat` no Windows. Depois abra **http://127.0.0.1:3000**. Veja [backend/README.md](backend/README.md) para preparar a conta administrativa e sincronizar os dados. Para abrir apenas em modo local, continue usando Live Server ou `python3 servidor-local.py`.
+Se a migração já foi concluída, use o pacote pequeno e siga [docs/FUNDADORES-E-PERMISSOES.md](docs/FUNDADORES-E-PERMISSOES.md). Não repita a importação. Preserve o `.env`, o certificado e os dados locais em uso.
 
-O navegador separa dados por endereço e porta. `file://`, `localhost:5500` e `127.0.0.1:5500` usam armazenamentos diferentes. Se trocar o endereço, exporte os dados no anterior e restaure o JSON no novo. Copiar os códigos pelo GitHub não transfere os cadastros escolares.
+Para uma primeira centralização:
 
-## Fluxo de uso
+1. Encerre o servidor antigo com `Ctrl+C`.
+2. Extraia a pasta `AlunoTec` inteira. Preserve seu `backend/.env` e a pasta `backend/data` atuais se você alterou configurações ou cadastros depois de enviar o projeto para revisão.
+3. Abra `CONFIGURAR-CONEXOES.bat`. Para centralizar, escolha **S** na pergunta sobre PostgreSQL. No projeto Supabase existente, abra **Conectar → Session pooler** e copie a URI. Ela começa com `postgresql://`; não é a URL HTTPS nem uma chave de API. Se a URI vier com `[YOUR-PASSWORD]`, o configurador pede a senha do banco separadamente e codifica os símbolos corretamente.
+4. Execute `MIGRAR-PARA-SUPABASE.bat`. Ele mostra as quantidades, pede confirmação, salva um backup local e importa os registros em uma transação. Não apaga o SQLite nem as duas tabelas antigas do Supabase.
+5. Execute `INICIAR.bat` e abra **http://127.0.0.1:3000/index.html**. Mantenha a janela aberta.
 
-1. Cadastre a Base Comum e as Eletivas em **Turmas**.
-2. Abra uma turma e cadastre ou importe seus alunos. O CSV aceita nome, WhatsApp e status; cria novos cadastros. Para preservar IDs, vínculos e histórico entre dispositivos, use a cópia JSON.
-3. Use **Eletiva** na linha do aluno para vinculá-lo a uma eletiva. **Transferir** muda a turma, preservando a origem. **Alunos** também permite consultar os remanejamentos de frequência.
-4. Em **Frequência**, escolha a turma da Base Comum, data e turno, marque os alunos e salve. Para corrigir uma linha salva, clique em **Editar**, altere e clique em **Salvar** nessa linha.
-5. Consulte os filtros e relatórios em **Relatórios**. Os arquivos PDF e Excel são gerados localmente, com os filtros aplicados. A impressão usa a janela do navegador.
-6. Em **Configurações**, exporte uma cópia JSON completa. A restauração valida o arquivo, pede confirmação e guarda a versão anterior em **Desfazer última restauração**. Os anexos de justificativa entram na cópia.
+A primeira execução dos atalhos prepara a dependência PostgreSQL com `npm ci`. Requer Node.js **22.16 ou superior**; Node.js 24 é recomendado. As perguntas do configurador permanecem visíveis; as credenciais são digitadas de forma oculta.
 
-Os anos do seletor global vêm das turmas cadastradas. Os relatórios mantêm as informações salvas na chamada; uma transferência atual não reescreve o histórico. As listas usam ordenação alfabética em português. Homônimos conservam seus identificadores próprios.
+## Qual arquivo preencher
 
-A página Eletivas consulta vínculos e leva ao cadastro correspondente em Turmas. As chamadas desta versão são das turmas da Base Comum; cadastrar uma eletiva não gera presença ou falta automaticamente.
+O servidor lê apenas **`backend/.env`**. O `.env.example` é um modelo sem segredos reais. O configurador preenche `DATABASE_URL` e `ALUNOTEC_STORAGE=postgres`, preservando as outras configurações. As variáveis `SUPABASE_URL` e `SUPABASE_SECRET_KEY` da primeira fase podem permanecer no `.env`, mas não são usadas pelo modo central.
 
-## O que o modo local oferece
+A senha de PostgreSQL é a senha do banco definida na criação do projeto Supabase. Ela é diferente da senha do Gmail e da Secret key da API. Se não lembrar dela, redefina a senha do banco no painel do projeto; não é necessário apagar o projeto.
 
-Cadastro e consulta de turmas/alunos, eletivas, remanejamentos, chamada, anexos, painel, relatórios PDF/XLSX, identificação da escola, perfil local, notificações e backup/restauração.
+## E-mails e acesso
 
-O modo local é uma conveniência da interface e não protege dados contra outras pessoas que usam o mesmo navegador. No modo de servidor, o backend autentica administradores, escolas e professores, aplica permissões às APIs e sincroniza os dados da escola. Os arquivos estáticos do site não são um serviço hospedado na internet; para outros dispositivos, hospede o backend com HTTPS.
+Os fundadores definidos em `backend/admin-emails.json` são **marcio.bezerramd@gmail.com**, **nobreestevan@gmail.com** e **Aluno.Tec2K26@gmail.com**. Os três gerenciam todas as escolas e podem cadastrar administradores, logins institucionais e professores. Somente os fundadores cadastram novas escolas e administradores.
 
-O banco SQLite e a API Node.js atendem o uso inicial do site. O portal remoto protege os registros do professor. Os anexos locais continuam no navegador e entram na cópia JSON; o backend ainda não armazena anexos no servidor.
+Administradores comuns cuidam somente da escola vinculada pelos fundadores. Podem criar logins institucionais em **Dados e cópia de segurança → Contas de acesso** e professores na aba **Professores**. Institucionais e professores não criam contas nem escolas. O fundador escolhe a escola a gerenciar na aba **Instituição**, usando **Selecionar escola**.
 
-## Arquivos e validação
+A autenticação continua na API Node com e-mail e senha individual; as contas ficam no esquema privado `alunotec`, não na aba Authentication do Supabase. Os três fundadores entram pela opção administrativa do login.
 
-- `shared/`: navegação, perfil, entrada local, vínculos e estilos comuns.
-- `admin/`, `aluno/`, `turmas/`, `frequencia/`, `eletivas/`, `relat/`, `inst/`, `config/`: páginas e suas funções.
-- `docs/REVISAO_TECNICA.md`: correções, verificações e limites da revisão.
-- `docs/CONTRATOS_DE_DADOS.md`: campos e chaves compartilhados.
-- `docs/GUIA-DO-CODIGO.md`: mapa dos módulos e comentários das funções.
+O Gmail remetente é **Aluno.Tec2K26@gmail.com**, configurado em `GMAIL_USER` e `GMAIL_APP_PASSWORD` do `.env`. Gere a senha de aplicativo nessa conta Google e informe-a no configurador local. Trocar o remetente não altera as senhas de acesso de Márcio ou Estevam. As senhas iniciais e os códigos de recuperação são enviados ao e-mail individual do usuário cadastrado. As senhas iniciais valem por 24 horas e exigem troca no primeiro acesso. O código de cinco dígitos continua como identificador, não substitui o login por e-mail e senha.
 
-Os cadastros usados nos testes são fictícios e ficaram apenas no navegador de teste. O pacote não carrega alunos ou chamadas de demonstração.
+O login administrativo do Márcio foi corrigido para esse mesmo endereço. A inicialização atualiza a conta existente sem trocar seu identificador; o acesso passa a usar uma senha enviada ao endereço corrigido. Para atualizar uma instalação já migrada, siga [docs/CORRECAO-EMAIL-MARCIO.md](docs/CORRECAO-EMAIL-MARCIO.md).
 
+## Verificar a conexão
 
-## Matrícula e polos
+Execute `TESTAR-SUPABASE.bat`. O teste não altera dados e não envia e-mails. Ele distingue conexão válida de migração pendente.
 
-A página Matrícula foi ampliada com polos, cadastro único do aluno, ficha escolar e as quinze perguntas da ficha de saúde. Em Turmas, Adicionar aluno reutiliza uma matrícula por polo, com pesquisa e preenchimento do nome e telefone.
+Depois de iniciar, `/api/health` deve informar `database: "supabase-postgres"`, `centralized: true` e `cloudConnected: true`. Nessa versão, o diagnóstico consulta o banco central; não simula uma conexão.
 
-Esta revisão recupera o padrão visual original da Matrícula, com cartões de polos e formulário em pop-up. Professores e suas dependências foram preservados conforme o projeto enviado. A pasta `AlunoTec` é a única versão do sistema neste pacote.
+No terminal do VS Code, use `cd backend`, `npm ci` e `npm start`. No PowerShell, execute o atalho com `.\INICIAR.bat`. No Explorador do Windows, dê dois cliques no arquivo.
 
-A documentação de uso, dados e impressão está em [docs/MATRICULA-IMPLEMENTACAO.md](docs/MATRICULA-IMPLEMENTACAO.md). Os arquivos e os resultados de validação estão em [docs/MATRICULA-ARQUIVOS.md](docs/MATRICULA-ARQUIVOS.md) e [docs/MATRICULA-TESTES.md](docs/MATRICULA-TESTES.md).
+## Outro computador
 
-O armazenamento local funciona sem banco remoto. A proposta SQL e o adaptador de sincronização vêm preparados e desativados; a ativação depende do servidor autenticado descrito em [docs/MATRICULA-API.md](docs/MATRICULA-API.md).
+Depois da migração inicial, o outro computador precisa do mesmo projeto atualizado e da mesma `DATABASE_URL`. Não precisa copiar o SQLite nem migrar novamente uma cópia antiga. Ambos consultam as mesmas contas, sessões e dados; a chave dos identificadores também fica centralizada. Cada backend que envia e-mails precisa da configuração Gmail ou deve ser substituído pelo mesmo backend hospedado.
 
+Preferências de acessibilidade, foto local e outras preferências pessoais continuam no navegador. Dados que existam somente no navegador não fazem parte de um arquivo SQLite; o mecanismo de sincronização do site e a cópia de segurança continuam disponíveis.
+
+As telas, os relatórios, a importação CSV, os calendários, o skeleton e as permissões existentes foram preservados. Somente Administrativo exporta ou imprime relatórios.
+
+As permissões, o vínculo dos administradores e a troca de remetente estão em [docs/FUNDADORES-E-PERMISSOES.md](docs/FUNDADORES-E-PERMISSOES.md).
+
+O roteiro detalhado está em [docs/CENTRALIZACAO-SUPABASE.md](docs/CENTRALIZACAO-SUPABASE.md). Instruções anteriores sobre manter contas no SQLite ou conectar pela Secret key foram substituídas por esta revisão.

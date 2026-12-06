@@ -805,6 +805,8 @@
   }
 
   /* INTERFACE | Somente IDs e classes rp-* são controlados aqui. */
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+  const mayExport = () => window.AlunoTecAccess?.canExportReports?.() === true;
   const root = document.getElementById("rp-dashboard");
   if (!root) return;
   if (root.dataset.reportsReady === "true") return;
@@ -1183,7 +1185,11 @@
     }
     $("export-description").textContent = [table.title, selectedClassId() ? chosenClass()?.name : "",
       `${br(state.applied.start)} a ${br(state.applied.end)}`].filter(Boolean).join(" · ");
-    [$("pdf"), $("excel"), $("print-button")].forEach(button => { button.disabled = !table.rows.length; button.title = table.rows.length ? "Exportar relatório aplicado" : "Não há resultados para exportar"; });
+    [$("pdf"), $("excel"), $("print-button")].forEach(button => {
+      button.hidden = !mayExport();
+      button.disabled = !mayExport() || !table.rows.length;
+      button.title = mayExport() ? (table.rows.length ? "Exportar relatório aplicado" : "Não há resultados para exportar") : "Relatório disponível somente para consulta";
+    });
   }
   // render: Monta a etapa correspondente.
   function render() {
@@ -1264,12 +1270,14 @@
   }
   // download: Executa download.
   function download(bytes, type, extension) {
+    if (!mayExport()) return;
     const link = document.createElement("a"), url = URL.createObjectURL(new Blob([bytes], { type }));
     link.href = url; link.download = `alunotec-${state.view}-${state.applied.start}-${state.applied.end}.${extension}`;
     document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   // exportWithFeedback: Exporta with feedback.
   function exportWithFeedback(action, message) {
+    if (!mayExport()) { $("status").textContent = "Seu perfil permite somente consultar os relatórios."; return; }
     if (!state.table?.rows.length) {
       $("status").textContent = "Não há resultados neste relatório para exportar.";
       return;
@@ -1284,6 +1292,7 @@
   }
   // buildPrint: Monta print.
   function buildPrint() {
+    if (!mayExport()) { $("print").replaceChildren(); return null; }
     if (!state.table) { $("print").replaceChildren(); return; }
     const meta = metadata(), table = state.table, print = $("print");
     const report = $("view").cloneNode(true);
@@ -1351,12 +1360,14 @@
     }, "Excel gerado com resumo, registros e critérios aplicados.");
   });
   $("print-button").addEventListener("click", async () => {
+    if (!mayExport()) { $("status").textContent = "Seu perfil permite somente consultar os relatórios."; return; }
     if (!state.table?.rows.length) return;
     const artwork = buildPrint();
     await artwork.decode().catch(() => {});
     window.print();
   });
-  window.addEventListener("beforeprint", () => { if (state.table) buildPrint(); });
+  window.addEventListener("beforeprint", () => { if (state.table && mayExport()) buildPrint(); else $("print").replaceChildren(); });
+  window.addEventListener("alunotec:permissions-ready", () => { if (state.table) render(); });
 
   /* EVENTOS | O ano vem do cabeçalho. Cada relatório mostra apenas seus próprios controles. */
   $("back-catalog").addEventListener("click", () => showCatalog());

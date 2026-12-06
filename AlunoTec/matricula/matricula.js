@@ -2,6 +2,8 @@
  * O formulário usa o mapeamento dos modelos, sem dados das fotografias. */
 (() => {
   "use strict";
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
 
   // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
@@ -575,8 +577,8 @@
   window.addEventListener("alunotec:enrollmentsync", renderSyncStatus);
   window.addEventListener("alunotec:backend-status", renderSyncStatus);
 
-  // O administrador online usa o mesmo cadastro, com sua sessão verificada
-  // pelo servidor. Visitantes, professores e agentes continuam sem edição.
+  // Administração e Institucional usam o mesmo cadastro após verificar a
+  // sessão. Visitantes e professores não acessam as matrículas gerais.
   async function initialize() {
     const session = window.AlunoTecAccess?.session();
     const local = session?.mode === "local" && session.role === "LOCAL";
@@ -584,14 +586,14 @@
     if (session?.mode === "server") {
       try {
         await window.AlunoTecAccess.verifyServerSession();
-        allowed = window.AlunoTecAccess.canManageEnrollment();
+        allowed = window.AlunoTecAccess.canViewEnrollment();
       } catch {
         $("enrollmentGuardText").textContent = "Não foi possível verificar sua conta. Confira se o servidor está aberto e tente entrar novamente.";
         return;
       }
     }
     if (!allowed) {
-      $("enrollmentGuardText").textContent = "Entre com a conta administrativa para gerenciar matrículas. A entrada local continua disponível para trabalhar somente neste dispositivo.";
+      $("enrollmentGuardText").textContent = "Entre com a conta administrativa ou institucional para gerenciar matrículas. A entrada local continua disponível para trabalhar somente neste dispositivo.";
       return;
     }
     try {

@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183f1c">
-    <title>Matrícula | AlunoTec</title>
+    <title>Matrícula</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png">
     <link rel="stylesheet" href="../shared/responsive-shell.css">
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
-    <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
-    <link rel="stylesheet" href="../shared/profile.css">
+    <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
+    <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes">
     <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css">
@@ -17,10 +17,12 @@
     <link rel="stylesheet" href="matricula.css?v=20261204-integracao">
     <link rel="stylesheet" href="../shared/banner.css">
     <link rel="stylesheet" href="print.css" media="print">
-    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
-    <script src="../shared/access.js?v=20261204-integracao" defer></script>
-    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
-    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
+    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
+    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
     <script src="../shared/utils.js" defer></script>
     <script src="../shared/enrollment-store.js?v=20261204-integracao" defer></script>
     <script src="../shared/enrollment-service-config.js" defer></script>
@@ -30,12 +32,13 @@
     <script src="../shared/select.js" defer></script>
     <script src="fields.js" defer></script>
     <script src="print.js" defer></script>
-    <script src="matricula.js?v=20261204-integracao" defer></script>
+    <script src="matricula.js?v=20261204-perfis" defer></script>
       <link rel="stylesheet" href="../shared/summary-cards.css">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
 </head>
   <body data-app-page="enrollment">
     <main class="main">
@@ -272,6 +275,6 @@
     </dialog>
     <div id="enrollmentPrint" class="enrollment-print" aria-hidden="true"></div>
   
-    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
+    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

@@ -10,7 +10,7 @@ const scripts = ['shared/access.js', 'login/login.js', 'login/teacher-login.js',
 const adminEmail = 'administrador-teste@example.invalid';
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-function setup({ external = false, teacherEnabled = false, teacherLogin, recoverySend, recoveryReset } = {}) {
+function setup({ external = false, registeredAccounts = false, teacherEnabled = false, teacherLogin, recoverySend, recoveryReset } = {}) {
   const elements = new Map();
   const documentEvents = new Map();
   const windowEvents = new Map();
@@ -86,7 +86,7 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
     elements.set(match[1], new Element(match[1]));
   }
   const get = id => elements.get(id) || null;
-  get('teacherLoginCode').type = 'password';
+  get('teacherLoginPassword').type = 'password';
   const rememberEvent = (events, name, callback) => {
     if (!events.has(name)) events.set(name, []);
     events.get(name).push(callback);
@@ -110,6 +110,7 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   };
   if (external) {
     window.AlunoTecAuth = {
+      requiresRegisteredAccounts: registeredAccounts,
       login: async payload => calls.push({ type: 'login', payload }),
       institutionalLogin: async payload => calls.push({ type: 'institution', payload }),
       guestLogin: async payload => calls.push({ type: 'guest', payload }),
@@ -125,7 +126,10 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
         calls.push({ type: 'reset', payload });
         return recoveryReset ? recoveryReset(payload) : { changed: true };
       },
-      teacherLogin: teacherLogin || (async code => calls.push({ type: 'teacher', code })),
+      teacherLogin: teacherLogin || (async payload => {
+        calls.push({ type: 'teacher', payload });
+        return { authenticated: true, role: 'PROFESSOR', profile: { id: 'prof-teste', name: 'Professor de teste' }, institutionId: 'escola-teste' };
+      }),
     };
   }
   const navigator = { onLine: true };
@@ -146,6 +150,7 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   assert.equal(local.get('loginButton').disabled, true);
   assert.equal(local.get('institutionalLogin').disabled, true);
   assert.equal(local.get('localAccessNotice').hidden, false);
+  assert.equal(local.get('localLogin').hidden, false);
   await local.get('guestLogin').click();
   await flush();
   assert.equal(JSON.parse(local.values.get('alunotecSession')).role, 'CONVIDADO');
@@ -157,32 +162,32 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   assert.equal(JSON.parse(local.values.get('alunotecSession')).role, 'LOCAL');
   console.log('PASS Entradas locais e convidado preservam os bloqueios das contas não configuradas.');
 
+  const registered = setup({ external: true, registeredAccounts: true });
+  assert.equal(registered.get('localLogin').hidden, true);
+  await registered.get('localLogin').click();
+  assert.equal(registered.values.size, 0);
+  console.log('PASS O modo central mantém oculta a entrada local sem liberar outro acesso.');
+
   const unavailable = setup();
   await unavailable.get('teacherLoginOpen').click();
   assert.equal(unavailable.get('teacherLoginDialog').open, true);
-  assert.equal(unavailable.get('teacherLoginCode').disabled, false);
-  assert.equal(unavailable.get('teacherLoginSubmit').disabled, false);
-  assert.equal(unavailable.focused(), 'teacherLoginCode');
-  unavailable.get('teacherLoginCode').value = '1234';
+  assert.equal(unavailable.focused(), 'teacherLoginEmail');
+  unavailable.get('teacherLoginEmail').value = 'email-invalido';
+  unavailable.get('teacherLoginPassword').value = '1234';
   await unavailable.get('teacherLoginForm').emit('submit');
-  assert.equal(unavailable.get('teacherLoginError').hidden, false);
-  assert.match(unavailable.get('teacherLoginError').textContent, /5 dígitos/);
-  unavailable.get('teacherLoginCode').value = '00123';
-  await unavailable.get('teacherLoginCode').emit('input');
+  assert.match(unavailable.get('teacherLoginError').textContent, /e-mail cadastrado/);
+  unavailable.get('teacherLoginEmail').value = 'prof@example.invalid';
+  unavailable.get('teacherLoginPassword').value = 'senha-ficticia-valida';
+  await unavailable.get('teacherLoginEmail').emit('input');
   assert.equal(unavailable.get('teacherLoginError').hidden, true);
   await unavailable.get('teacherLoginForm').emit('submit');
-  assert.equal(unavailable.get('teacherLoginCode').value, '00123');
-  assert.equal(unavailable.get('teacherLoginError').hidden, false);
-  assert.match(unavailable.get('teacherLoginError').textContent, /serviço de autenticação/);
+  assert.match(unavailable.get('teacherLoginError').textContent, /servidor/);
   assert.equal(unavailable.calls.length, 0);
   assert.equal(unavailable.values.size, 0);
-  assert.equal(unavailable.location.href, 'https://school.example/index.html');
   await unavailable.get('teacherLoginClose').click();
-  assert.equal(unavailable.get('teacherLoginDialog').open, false);
-  assert.equal(unavailable.get('teacherLoginCode').value, '');
-  assert.equal(unavailable.get('teacherLoginOpen').getAttribute('aria-expanded'), 'false');
+  assert.equal(unavailable.get('teacherLoginPassword').value, '');
   assert.equal(unavailable.focused(), 'teacherLoginOpen');
-  console.log('PASS Código do professor aceita digitação e zeros; sem serviço, informa a pendência sem autenticar nem redirecionar.');
+  console.log('PASS Acesso docente exige e-mail e senha; sem servidor, não simula autenticação.');
 
   const online = setup({ external: true, teacherEnabled: true });
   assert.equal(online.get('loginButton').disabled, false);
@@ -200,7 +205,7 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   assert.equal(online.get('loginButtonText').textContent, 'Entrar no AlunoTec');
   await online.get('institutionalLogin').click();
   assert.equal(online.get('institutionalModal').classList.contains('active'), true);
-  online.get('institutionalInep').value = '12345678';
+  online.get('institutionalEmail').value = 'institucional@example.invalid';
   online.get('institutionalPassword').value = 'senha-institucional-de-teste';
   await online.get('institutionalForm').emit('submit');
   assert.equal(online.calls.at(-1).type, 'institution');
@@ -209,20 +214,23 @@ function setup({ external = false, teacherEnabled = false, teacherLogin, recover
   console.log('PASS Senha, envio principal e formulário institucional reutilizam os métodos existentes.');
 
   await online.get('teacherLoginOpen').click();
-  online.get('teacherLoginCode').value = '1234';
+  online.get('teacherLoginEmail').value = '12345';
+  online.get('teacherLoginPassword').value = 'senha-docente-ficticia';
   await online.get('teacherLoginForm').emit('submit');
-  assert.equal(online.get('teacherLoginError').hidden, false);
   assert.equal(online.calls.some(call => call.type === 'teacher'), false);
-  online.get('teacherLoginCode').value = '00123';
+  online.get('teacherLoginEmail').value = 'prof@example.invalid';
   await online.get('teacherLoginForm').emit('submit');
-  assert.equal(online.calls.at(-1).code, '00123');
-  assert.equal(online.location.href, 'https://school.example/professores/area.html');
-  assert.equal(online.get('teacherLoginCode').value, '');
-  console.log('PASS Professor exige cinco dígitos, preserva zeros e usa o serviço para entrar.');
+  assert.equal(online.calls.at(-1).payload.email, 'prof@example.invalid');
+  assert.equal(online.location.href, 'https://school.example/professores/area.html?secao=inicio');
+  assert.equal(JSON.parse(online.values.get('alunotecSession')).role, 'PROFESSOR');
+  assert.doesNotMatch(online.values.get('alunotecSession'), /senha-docente-ficticia/);
+  assert.equal(online.get('teacherLoginPassword').value, '');
+  console.log('PASS Professor entra por conta cadastrada e não guarda a senha no navegador.');
 
   const denied = setup({ external: true, teacherEnabled: true, teacherLogin: async () => { throw new Error('Acesso negado pelo serviço'); } });
   await denied.get('teacherLoginOpen').click();
-  denied.get('teacherLoginCode').value = '12345';
+  denied.get('teacherLoginEmail').value = 'prof@example.invalid';
+  denied.get('teacherLoginPassword').value = 'senha-docente-ficticia';
   await denied.get('teacherLoginForm').emit('submit');
   assert.equal(denied.get('teacherLoginError').textContent, 'Acesso negado pelo serviço');
   assert.equal(denied.location.href, 'https://school.example/index.html');

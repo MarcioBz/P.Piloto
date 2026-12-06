@@ -5,7 +5,8 @@ const vm = require("node:vm");
 const { webcrypto } = require("node:crypto");
 const { Element, flush } = require("./portal-dom.cjs");
 
-async function teachersUI({ teacher = null, lockRequest = task => task(), service = null } = {}) {
+async function teachersUI({ teacher = null, lockRequest = task => task(), service = null,
+  mode = service?.enabled ? "server" : "local", backendClient = null } = {}) {
   const html = fs.readFileSync(require.resolve("../../config/config.html"), "utf8");
   const document = new Element();
   const window = new Element();
@@ -96,7 +97,8 @@ async function teachersUI({ teacher = null, lockRequest = task => task(), servic
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character]) };
   window.AlunoTecTeacherService = service || { enabled: false };
-  window.AlunoTecAccess = { session: () => ({ mode: "local", role: "LOCAL" }) };
+  window.AlunoTecAccess = { session: () => ({ mode, role: mode === "local" ? "LOCAL" : "ADMINISTRADOR" }) };
+  if (backendClient) window.AlunoTecBackendClient = backendClient;
   window.AlunoTecShell = { getYear: () => "2026" };
   window.AlunoTecSelect = { close() {}, enhance() {}, refreshAll() {} };
   window.dispatchEvent = event => { void window.fire(event.type); };

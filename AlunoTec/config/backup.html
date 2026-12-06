@@ -12,29 +12,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#073a54" />
-    <title>AlunoTec | Configurações</title>
+    <title>Dados e cópia de segurança</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
     <link rel="stylesheet" href="../shared/management.css" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
-    <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
-    <link rel="stylesheet" href="../shared/profile.css" />
+    <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
+    <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
-    <script src="../shared/access.js?v=20261204-integracao" defer></script>
-    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
-    <script src="../shared/banner.js" defer></script>
-    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
-    <script src="../shared/teachers-store.js" defer></script>
+    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
+    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/teachers-store.js?v=20261204-conexoes" defer></script>
     <script src="../shared/enrollment-store.js?v=20261204-integracao" defer></script>
     <script src="backup.js" defer></script>
     <script src="config.js" defer></script>
     <script src="config-local.js" defer></script>
+    <link rel="stylesheet" href="../shared/select.css">
+    <script src="../shared/select.js" defer></script>
+    <link rel="stylesheet" href="accounts.css?v=20261204-conexoes">
+    <script src="accounts.js?v=20261206-fundadores" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
       <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
 </head>
   <body data-app-page="settings">
     <!-- =====================================================
@@ -118,6 +125,33 @@
         </div>
         <p class="management-status" id="restoreStatus" role="status" aria-live="polite"></p>
       </section>
+      <section class="management-card" id="onlineAccounts" aria-labelledby="accountsTitle">
+        <h2 id="accountsTitle">Contas de acesso</h2>
+        <p id="accountsPolicy">Use uma conta por pessoa para identificar quem fez cada alteração. Somente fundadores cadastram administradores. Administradores criam logins institucionais da própria escola; professores são cadastrados na aba Professores.</p>
+        <p>O cadastro envia uma senha inicial ao e-mail informado. A troca é obrigatória no primeiro acesso. Os códigos de cinco dígitos são identificadores e não substituem a senha individual.</p>
+        <h3 id="accountFormTitle">Nova conta individual</h3>
+        <form id="accountForm">
+          <div class="management-form-grid">
+            <label class="management-field" for="accountName">Nome da pessoa<input id="accountName" type="text" maxlength="160" required autocomplete="name"></label>
+            <label class="management-field" for="accountEmail">E-mail individual<input id="accountEmail" type="email" maxlength="254" required autocomplete="email"></label>
+            <label class="management-field" for="accountRole">Perfil<select id="accountRole"><option value="AGENTE_EDUCACIONAL">Institucional</option><option id="accountAdministratorOption" value="ADMINISTRADOR" disabled>Administrador</option><option value="PROFESSOR" disabled>Professor</option></select></label>
+            <label class="management-field" id="accountInstitutionField" for="accountInstitution" hidden>Escola vinculada<select id="accountInstitution"><option value="">Selecione a escola</option></select></label>
+            <label class="management-field" for="accountStatus">Situação<select id="accountStatus"><option value="active">Ativa</option><option value="inactive">Inativa</option></select></label>
+          </div>
+          <div class="management-actions"><button class="management-button" id="saveAccount" type="submit">Cadastrar conta</button><button class="management-button secondary" id="resetAccount" type="button">Limpar edição</button></div>
+          <p class="management-status" id="accountFeedback" role="status" aria-live="polite"></p>
+        </form>
+        <div id="accountRows" aria-label="Contas cadastradas"></div>
+      </section>
+      <section class="management-card" id="integrationSettings" aria-labelledby="integrationsTitle">
+        <h2 id="integrationsTitle">Conexões da escola</h2>
+        <p>A conexão é compartilhada pelo servidor. As chaves e senhas de envio ficam protegidas fora do navegador.</p>
+        <div class="integration-grid">
+          <article class="integration-option"><h3>Supabase</h3><strong id="supabaseStatus">Verificando</strong><p id="supabaseDetails"></p><button class="management-button secondary" id="checkSupabase" type="button">Testar conexão</button></article>
+          <article class="integration-option"><h3>Remetente dos e-mails</h3><strong id="gmailStatus">Verificando</strong><p id="gmailDetails"></p><p>Envia senhas iniciais e códigos de recuperação ao e-mail de cada usuário. A conta remetente é configurada separadamente dos logins administrativos.</p><button class="management-button secondary" id="testGmail" type="button">Enviar teste para minha conta</button></article>
+        </div>
+        <p class="management-status" id="integrationFeedback" role="status" aria-live="polite"></p>
+      </section>
     </main>
     <dialog id="restoreConfirm" class="at-app-dialog">
       <h2>Restaurar os dados desta cópia?</h2>
@@ -128,6 +162,6 @@
       </div>
     </dialog>
   
-    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
+    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

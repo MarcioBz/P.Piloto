@@ -1,5 +1,9 @@
 # Integração das telas com o backend recebido
 
+Nota da atualização seguinte: os acessos agora usam e-mail e senha individual. Consulte [SINCRONIZACAO-CONTAS-E-AVISOS.md](SINCRONIZACAO-CONTAS-E-AVISOS.md) para a regra atual e as instruções de ativação.
+
+Nota de atualização: as permissões e o acesso institucional à Matrícula descritos nesta etapa foram ampliados. Consulte a matriz atual em [ACESSOS-E-ELETIVAS.md](ACESSOS-E-ELETIVAS.md).
+
 Base: `AlunoTec.zip`, fornecido nesta conversa, SHA-256 `fb6a998a4bf7a4297a21a3bd96ad9d40a1c3247770aa392d1d3a0fea29d772f9`.
 
 ## Como atualizar e usar
@@ -7,7 +11,7 @@ Base: `AlunoTec.zip`, fornecido nesta conversa, SHA-256 `fb6a998a4bf7a4297a21a3b
 1. Encerre o servidor no terminal com Ctrl+C.
 2. Copie os arquivos atualizados sobre a pasta atual do projeto. Preserve a pasta `backend/data` e o seu `backend/.env`; eles contêm o banco, a chave dos códigos e a configuração em uso.
 3. Execute novamente `INICIAR.bat` e abra `http://127.0.0.1:3000`.
-4. Na primeira configuração, entre como administrador e cadastre a escola em Instituição. Depois cadastre Turmas/Eletivas e Professores. O botão na mensagem de Professores conduz à etapa correta.
+4. Na primeira configuração, um fundador cadastra a escola em Instituição e vincula os administradores. Depois, a administração da escola cadastra Turmas/Eletivas e Professores. Consulte [FUNDADORES-E-PERMISSOES.md](FUNDADORES-E-PERMISSOES.md).
 5. Para usar seu nome e sua foto, abra Editar perfil. Esses dados permanecem associados à conta neste navegador.
 
 ## Correções

@@ -42,9 +42,9 @@
   }
   const api = {
     enabled, canManage, canRecordAttendance, session,
-    async login(code) {
-      if (!/^\d{5}$/.test(String(code))) throw new Error("Informe o código individual com exatamente 5 dígitos.");
-      await request("/teacher/login", { method: "POST", body: JSON.stringify({ code }) });
+    async login(credentials) {
+      if (!credentials || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(credentials.email || "")) || !credentials.password) throw new Error("Informe seu e-mail cadastrado e sua senha individual.");
+      await request("/teacher/login", { method: "POST", body: JSON.stringify({ email: credentials.email, password: credentials.password }) });
       const verified = await session();
       if (verified.authenticated !== true || normalizeRole(verified.role) !== "PROFESSOR") throw new Error("Não foi possível confirmar a sessão do professor no servidor.");
       return verified;

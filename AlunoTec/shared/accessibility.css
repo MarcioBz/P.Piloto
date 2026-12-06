@@ -125,19 +125,31 @@
 }
 #at-accessibility-panel .at-a11y-close {
   display: grid;
-  flex: 0 0 44px;
+  flex: 0 0 46px;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   margin-left: auto;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 35%);
+  border: 2px solid #fff;
   border-radius: 12px;
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
-  font-size: 27px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(0 35 16 / 24%);
+  color: #173f25;
+  font-size: 32px;
+  font-weight: 800;
   line-height: 1;
   cursor: pointer;
+}
+
+/* O fechamento precisa se destacar do cabeçalho também com mouse e teclado. */
+#at-accessibility-panel .at-a11y-close:hover {
+  background: #e7f6ec;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 28%);
+}
+#at-accessibility-panel .at-a11y-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }
 .at-a11y-body {
   display: grid;
@@ -323,6 +335,12 @@
     background: transparent !important;
     color: #fff !important;
     border-color: #adceb7 !important;
+  }
+  /* Preserva o botão branco sobre o cabeçalho no modo de alto contraste. */
+  html[data-at-contrast="true"] body #at-accessibility-panel .at-a11y-header .at-a11y-close {
+    background: #fff !important;
+    color: #173f25 !important;
+    border-color: #fff !important;
   }
   html[data-at-contrast="true"] body .presentation::before,
   html[data-at-contrast="true"] body .presentation::after {

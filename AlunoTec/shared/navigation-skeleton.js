@@ -319,7 +319,7 @@
   function mount(candidate) {
     main ||= candidate || document.querySelector(".app > .main");
     if (!main) return;
-    if (phase === "boot") start(document.body.dataset.appPage, "", "incoming");
+    if (phase === "boot") start(document.body.dataset.skeletonPage || document.body.dataset.appPage, "", "incoming");
   }
 
   // ready: Executa ready.

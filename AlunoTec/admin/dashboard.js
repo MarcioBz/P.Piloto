@@ -15,6 +15,8 @@
 ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
   /* ==========================================================
      CONFIGURAÇÕES
      Define chaves de armazenamento, valores padrão e opções usadas pelo painel.

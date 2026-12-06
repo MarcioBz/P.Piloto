@@ -446,3 +446,19 @@ body[data-app-page="teacher"] :focus-visible {
   outline: 3px solid #8dbb80;
   outline-offset: 3px;
 }
+
+/* As páginas de consulta mantêm os cartões, a tipografia e os espaços da área. */
+.overview-report + .overview-report {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e9df;
+}
+.overview-report table caption {
+  padding: 12px;
+  color: #45634d;
+  font-size: 12px;
+  text-align: left;
+}
+.overview-actions {
+  margin-top: 20px;
+}

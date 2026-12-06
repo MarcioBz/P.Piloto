@@ -8,6 +8,9 @@
 
   const page = document.body.dataset.appPage;
   if (!page) return;
+  const permissions = window.AlunoTecPermissions;
+  const currentRole = window.AlunoTecAccess?.session()?.role || "";
+  const currentPage = permissions?.logicalPage(page, location.search) || page;
 
   const pages = [
     {
@@ -193,19 +196,19 @@
     const links = [];
     let currentGroup = "";
     pages.forEach((item) => {
-      if (page === "teacher") {
-        if (item.id !== "electives") return;
-        item = { ...item, href: "professores/area.html", label: "Minhas eletivas", group: "PROFESSORES" };
-      } else if (item.id === "teachers" && ["CONVIDADO", "PROFESSOR"].includes(window.AlunoTecAccess?.session()?.role)) return;
+      if (permissions && !permissions.canView(currentRole, item.id)) return;
+      if (permissions?.role(currentRole) === "PROFESSOR") {
+        item = { ...item, href: permissions.routeFor(currentRole, item.id) };
+      }
       if (item.group && item.group !== currentGroup) {
         if (currentGroup)
           links.push('<div class="nav-separator" aria-hidden="true"></div>');
         links.push(`<p class="nav-title">${item.group}</p>`);
         currentGroup = item.group;
       }
-      const active = item.id === page || page === "teacher";
+      const active = item.id === currentPage;
       links.push(
-        `<a class="nav-link${active ? " active" : ""}" data-app-page-link="${page === "teacher" ? "teacher" : item.id}" href="../${item.href}"${active ? ' aria-current="page"' : ""}>${icon(item.icon)}<span>${item.label}</span></a>`,
+        `<a class="nav-link${active ? " active" : ""}" data-app-page-link="${item.id}" href="../${item.href}"${active ? ' aria-current="page"' : ""}>${icon(item.icon)}<span>${item.label}</span></a>`,
       );
     });
 
@@ -215,7 +218,7 @@
            Mantém o logotipo e o controle de saída do menu móvel.
       ===================================================== -->
       <div class="sidebar-brand">
-        <a href="${page === "teacher" ? "../professores/area.html" : "../admin/dashboard.html"}" class="sidebar-logo-link" aria-label="Ir para o início do AlunoTec">
+        <a href="../${permissions?.routeFor(currentRole, "dashboard") || "admin/dashboard.html"}" class="sidebar-logo-link" aria-label="Ir para o início do AlunoTec">
           <img src="../assets/images/logo-alunotec1.png" alt="AlunoTec">
         </a>
         <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Fechar menu"></button>
@@ -299,7 +302,7 @@
               <div><strong>Administrador</strong><small>Administração</small></div>
             </div>
             <div class="dropdown-divider"></div>
-            ${page !== "teacher" ? `<a class="at-backup-menu-link" href="../config/backup.html">${icon("settings")}<span>Dados e cópia de segurança</span></a>` : ""}
+            ${(!permissions || permissions.canView(currentRole, "settings")) ? `<a class="at-backup-menu-link" href="../config/backup.html">${icon("settings")}<span>Dados e cópia de segurança</span></a>` : ""}
             <button id="switchAccount" type="button">${icon("switch")}<span>Trocar de conta</span></button>
             <div class="dropdown-divider"></div>
             <button class="logout" id="logoutButton" type="button">${icon("logout")}<span>Sair</span></button>
@@ -691,9 +694,12 @@
 
     // readNoticeArray: Lê notice array.
     function readNoticeArray(key) {
+      const feed = window.AlunoTecNotificationFeed;
+      if (window.AlunoTecAccess?.session()?.mode === "server" && key === activityKey) return feed?.items() || [];
       if (page === "teacher") return [];
       try {
         const data = JSON.parse(localStorage.getItem(key) || "[]");
+        if (key === alertsKey && feed && Array.isArray(data)) return feed.localAlerts(data);
         return Array.isArray(data) ? data : [];
       } catch { return []; }
     }
@@ -758,6 +764,12 @@
           message.textContent = String(item.message || (alert ? "Alerta importante de frequência." : "Alteração nas turmas."));
           const time = document.createElement("time"); time.textContent = noticeDate(item, alert);
           content.append(message, time); row.append(dot, content);
+          if (item.actor?.email) {
+            const account = document.createElement("small");
+            account.textContent = `Conta: ${item.actor.email}`;
+            account.className = "at-notification-account";
+            content.append(account);
+          }
           if (unread) {
             const label = document.createElement("span"); label.className = "at-notification-state";
             label.textContent = "Não lida"; row.append(label);
@@ -818,7 +830,16 @@
     }
 
     // markNoticeRead: Executa mark notice read.
-    function markNoticeRead(item, alert = false) {
+    async function markNoticeRead(item, alert = false) {
+      const feed = window.AlunoTecNotificationFeed;
+      if (feed) {
+        try {
+          if (alert) feed.markLocal([item]);
+          else await feed.change([item.id]);
+          feedback("Notificação marcada como lida para sua conta.");
+        } catch (error) { feedback(error.message); }
+        return;
+      }
       const key = alert ? alertsKey : activityKey;
       const identity = noticeIdentity(item);
       const records = readNoticeArray(key);
@@ -840,9 +861,18 @@
     }
 
     // markNoticesRead: Executa mark notices read.
-    function markNoticesRead() {
+    async function markNoticesRead() {
       const state = noticeState();
       if (!state.unread) return;
+      const feed = window.AlunoTecNotificationFeed;
+      if (feed) {
+        try {
+          await feed.change(state.activities.filter(item => !item.read).map(item => item.id));
+          feed.markLocal(state.alerts);
+          feedback("Notificações marcadas como lidas para sua conta.");
+        } catch (error) { feedback(error.message); }
+        return;
+      }
       const updates = {
         [activityKey]: readNoticeArray(activityKey).map(item => item && typeof item === "object" ? { ...item, read: true } : item),
         [alertsKey]: readNoticeArray(alertsKey).map(item => item && item.active !== false &&
@@ -852,9 +882,18 @@
     }
 
     // clearNotices: Limpa notices.
-    function clearNotices() {
+    async function clearNotices() {
       const state = noticeState();
       if (!state.total) return;
+      const feed = window.AlunoTecNotificationFeed;
+      if (feed) {
+        try {
+          await feed.change(state.activities.map(item => item.id), true);
+          feed.markLocal(state.alerts, true);
+          feedback("Notificações limpas somente para sua conta.");
+        } catch (error) { feedback(error.message); }
+        return;
+      }
       const dismissed = new Set(readNoticeArray(dismissedKey));
       state.alerts.forEach(item => { if (item.signature) dismissed.add(item.signature); });
       // Leitura nova dos registros: identifica os alertas visíveis pelo ano e atividade.
@@ -867,6 +906,7 @@
     // openNotices: Abre notices.
     function openNotices() {
       closeYearMenu(); closeProfile();
+      window.AlunoTecNotificationFeed?.refresh();
       if (!noticesDialog) {
         const dialog = document.createElement("dialog");
         dialog.id = "at-notifications-dialog";
@@ -943,13 +983,32 @@
     else if (window.AlunoTecTeacherService?.enabled) await window.AlunoTecTeacherService.logout();
   }
 
+  function showAccountError(message) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "at-app-dialog";
+    const title = document.createElement("h2");
+    title.textContent = "Confira a conexão";
+    const text = document.createElement("p");
+    text.textContent = message || "Há alterações aguardando envio. Confira a conexão antes de sair da conta.";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "management-button";
+    close.textContent = "Entendi";
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove());
+    dialog.append(title, text, close);
+    document.body.append(dialog);
+    dialog.showModal();
+    close.focus();
+  }
+
   document.getElementById("switchAccount").addEventListener("click", async () => {
-    try { await closeAccountSession(); } catch { return; }
+    try { await closeAccountSession(); } catch (error) { showAccountError(error.message); return; }
     sessionStorage.removeItem("alunotecSession");
     window.location.href = "../index.html";
   });
   document.getElementById("logoutButton").addEventListener("click", async () => {
-    try { await closeAccountSession(); } catch { return; }
+    try { await closeAccountSession(); } catch (error) { showAccountError(error.message); return; }
     try {
       sessionStorage.removeItem("alunotecSession");
       localStorage.removeItem("alunotec_supabase_session_v1");

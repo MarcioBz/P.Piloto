@@ -129,3 +129,25 @@ test("O botão de baixar PDF usa os dados aplicados, sem depender de abrir os pa
   click();
   assert.doesNotMatch(content(downloaded[0]), /Evolução da frequência/);
 });
+
+test("As ações reais de PDF, Excel e impressão respeitam a consulta sem exportação", async () => {
+  const source = fs.readFileSync(require.resolve("../relat/relat.js"), "utf8");
+  const guardStart = source.indexOf("  function exportWithFeedback(");
+  const guardEnd = source.indexOf("  // buildPrint:", guardStart);
+  const buttonsStart = source.indexOf('  $("pdf").addEventListener("click", () => {');
+  const buttonsEnd = source.indexOf('  window.addEventListener("beforeprint"', buttonsStart);
+  const actions = new Map();
+  const status = {};
+  let generated = 0;
+  const context = vm.createContext({
+    mayExport: () => false, state: { table },
+    $: id => id === "status" ? status : { addEventListener: (event, callback) => actions.set(id, callback) },
+    pdf: () => { generated++; }, xlsx: () => { generated++; },
+    download: () => { generated++; }, buildPrint: () => { generated++; },
+    window: { print: () => { generated++; } },
+  });
+  vm.runInContext(source.slice(guardStart, guardEnd) + source.slice(buttonsStart, buttonsEnd), context);
+  for (const name of ["pdf", "excel", "print-button"]) await actions.get(name)();
+  assert.equal(generated, 0);
+  assert.match(status.textContent, /somente consultar/);
+});

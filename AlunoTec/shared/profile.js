@@ -17,6 +17,7 @@
   // Mantém o perfil local anterior, sem aplicá-lo às contas do servidor.
   const identity = window.AlunoTecBackendState.profileIdentity(window.AlunoTecAccess?.session());
   const storageKey = identity.key;
+  const online = window.AlunoTecAccess?.session()?.mode === "server";
 
   const menu = document.querySelector(
     "#profileDropdown, #profileMenu, #accountMenu",
@@ -49,7 +50,7 @@
       const saved = JSON.parse(localStorage.getItem(storageKey));
 
       profile = {
-        name:
+        name: online ? (window.AlunoTecAccess.session().profile?.name || defaultName) :
           typeof saved?.name === "string" && saved.name.trim()
             ? saved.name
             : defaultName,
@@ -163,6 +164,9 @@
       >
 
       <p class="at-profile-error" role="alert"></p>
+      <label id="at-profile-email-label" for="at-profile-email">E-mail para acesso e recuperação</label>
+      <input id="at-profile-email" type="email" maxlength="254" autocomplete="email">
+      <p class="at-profile-account-note">O nome da conta identifica suas ações nas notificações. A foto continua neste dispositivo.</p>
 
       <div class="at-profile-actions">
         <button type="button" class="at-profile-cancel">
@@ -180,6 +184,12 @@
 
   const form = dialog.querySelector("form");
   const nameInput = dialog.querySelector("#at-profile-name");
+  const emailInput = dialog.querySelector("#at-profile-email");
+  emailInput.hidden = !online;
+  emailInput.required = online;
+  emailInput.readOnly = online && window.AlunoTecAccess.session().role === "ADMINISTRADOR";
+  dialog.querySelector("#at-profile-email-label").hidden = !online;
+  dialog.querySelector(".at-profile-account-note").hidden = !online;
   const photoInput = dialog.querySelector("#at-profile-photo");
   const preview = dialog.querySelector(".at-profile-preview");
   const error = dialog.querySelector(".at-profile-error");
@@ -200,6 +210,7 @@
 
     draftPhoto = profile.photo;
     nameInput.value = profile.name;
+    emailInput.value = online ? window.AlunoTecAccess.session().profile?.email || "" : "";
     photoInput.value = "";
     error.textContent = "";
 
@@ -300,7 +311,7 @@
     close();
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = nameInput.value.trim();
@@ -316,6 +327,28 @@
       photo: draftPhoto,
     };
 
+    if (online) {
+      save.disabled = true;
+      try {
+        const sessionResponse = await fetch("/api/session", { credentials: "same-origin", cache: "no-store" });
+        const session = await sessionResponse.json();
+        if (!sessionResponse.ok || !session.authenticated) throw new Error("Entre novamente para atualizar sua conta.");
+        const response = await fetch("/api/account", {
+          method: "PATCH", credentials: "same-origin", cache: "no-store",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": session.csrfToken },
+          body: JSON.stringify({ name, email: emailInput.value.trim().toLowerCase() }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Não foi possível salvar a conta.");
+        const active = window.AlunoTecAccess.session();
+        sessionStorage.setItem("alunotecSession", JSON.stringify({ ...active, name,
+          profile: { ...active.profile, name, email: result.email } }));
+      } catch (problem) {
+        error.textContent = problem.message;
+        return;
+      } finally { save.disabled = false; }
+    }
+
     try {
       localStorage.setItem(storageKey, JSON.stringify(updated));
     } catch {
@@ -328,6 +361,7 @@
 
     render();
     close();
+    if (online) window.AlunoTecAccess.verifyServerSession?.().catch(() => {});
   });
 
   // Propaga o perfil atualizado para outras abas do mesmo navegador.

@@ -8,6 +8,8 @@
 
 (() => {
   "use strict";
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
 
   // Evita eventos e seletores duplicados se o arquivo for incluído duas vezes.
   if (window.AlunoTecAlunos?.studentsBrowserReady) return;

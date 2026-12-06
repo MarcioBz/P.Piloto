@@ -1,5 +1,8 @@
 .env
 data/
+backups/
+node_modules/
+.env.configurando
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

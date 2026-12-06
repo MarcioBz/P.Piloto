@@ -50,10 +50,11 @@ test("Uma restauração interrompida recupera a cópia anterior antes dos contro
   assert.equal(storage.getItem("alunotec_turmas_v2"), "cópia íntegra");
 });
 
-test("O perfil online ignora o nome legado e a edição fica isolada por conta", () => {
+test("O perfil online ignora o nome legado e a edição fica isolada por conta", async () => {
   const Storage = storageClass();
   const storage = new Storage();
   storage.setItem("alunotec.profile.v1", JSON.stringify({ name: "Perfil do colega" }));
+  const serverNames = new Map();
   function open(id) {
     const ui = dom();
     const trigger = new ui.Element("button");
@@ -64,9 +65,16 @@ test("O perfil online ignora o nome legado e a edição fica isolada por conta",
     menu.innerHTML = '<span class="avatar">A</span><strong>Administrador</strong><button>Sair</button>';
     ui.document.body.append(trigger, menu);
     ui.window.AlunoTecBackendState = rules;
-    ui.window.AlunoTecAccess = { session: () => ({ mode: "server", role: "ADMINISTRADOR", profile: { id, name: "Administrador" } }) };
+    const sessionStorage = new Storage();
+    sessionStorage.setItem("alunotecSession", JSON.stringify({ mode: "server", role: "ADMINISTRADOR", profile: { id, name: serverNames.get(id) || "Administrador", email: "teste@example.invalid" } }));
+    ui.window.AlunoTecAccess = { session: () => JSON.parse(sessionStorage.getItem("alunotecSession")) };
     vm.runInNewContext(fs.readFileSync(require.resolve("../shared/profile.js"), "utf8"), {
-      window: ui.window, document: ui.document, localStorage: storage,
+      window: ui.window, document: ui.document, localStorage: storage, sessionStorage,
+      fetch: async (url, options = {}) => {
+        const payload = options.body ? JSON.parse(options.body) : null;
+        if (payload) serverNames.set(id, payload.name);
+        return { ok: true, json: async () => payload || { authenticated: true, csrfToken: "token-teste" } };
+      },
     });
     return ui;
   }
@@ -74,7 +82,9 @@ test("O perfil online ignora o nome legado e a edição fica isolada por conta",
   assert.equal(first.get("#profileButton").querySelector("strong").textContent, "Administrador");
   const input = first.get("#at-profile-name");
   input.value = "Meu nome";
+  first.get("#at-profile-email").value = "teste@example.invalid";
   first.get(".at-profile-form").emit("submit");
+  await drain();
   assert.equal(first.get("#profileButton").querySelector("strong").textContent, "Meu nome");
   const other = open("admin-b");
   assert.equal(other.get("#profileButton").querySelector("strong").textContent, "Administrador");
@@ -228,4 +238,65 @@ test("A Matrícula grava para o administrador verificado e conserva os bloqueios
       assert.equal(window.AlunoTecEnrollment.read().polos.length, 0);
     }
   }
+});
+
+test("Vincular uma eletiva espera a gravação real, mesmo antes do temporizador da navegação", async () => {
+  const ui = await backend();
+  const classes = { base: [], electives: [{ id: "nova-eletiva", year: "2026", name: "Nova eletiva", status: "Ativa", students: [] }] };
+  ui.localStorage.setItem("alunotec_turmas_v2", JSON.stringify(classes));
+  assert.equal(ui.server.revision, 0);
+  await ui.window.AlunoTecBackendClient.flush();
+  assert.equal(JSON.parse(ui.server.state.alunotec_turmas_v2).electives[0].id, "nova-eletiva");
+  const revision = ui.server.revision;
+  await ui.window.AlunoTecBackendClient.flush();
+  assert.equal(ui.server.revision, revision);
+  ui.server.offline = true;
+  ui.localStorage.setItem("alunotec_turmas_v2", JSON.stringify({ base: [], electives: [] }));
+  await assert.rejects(ui.window.AlunoTecBackendClient.flush(), /Sem conexão/);
+  assert.equal(ui.server.revision, revision);
+});
+
+test("O seletor atualiza as eletivas da escola sem perder o nome já digitado", async () => {
+  let published = false;
+  let catalog = [];
+  const calls = [];
+  const ui = await teachersUI({
+    backendClient: { flush: async () => { calls.push("salvar"); published = true; } },
+    service: {
+      enabled: true, canManage: () => true,
+      session: async () => ({ authenticated: true, role: "ADMINISTRADOR" }),
+      list: async () => {
+        assert.equal(published, true);
+        calls.push("consultar");
+        return { document: { version: 1, revision: 0, teachers: [], revokedCodes: [] }, classes: { base: [], electives: catalog } };
+      },
+    },
+  });
+  await ui.click("newTeacher");
+  await ui.set("teacherName", "Rascunho preservado");
+  catalog = [{ id: "eletiva-nova", year: "2026", name: "Eletiva recém-criada", status: "Ativa", students: [] }];
+  published = false;
+  await ui.click("teacherClassToggle");
+  assert.equal(ui.get("teacherClassPanel").open, true);
+  assert.match(ui.get("teacherClassOptions").innerHTML, /Eletiva recém-criada/);
+  assert.equal(ui.get("teacherName").value, "Rascunho preservado");
+  assert.deepEqual(calls, ["salvar", "consultar", "salvar", "consultar"]);
+});
+
+test("A entrada local conserva suas eletivas mesmo com a API habilitada", async () => {
+  const ui = await teachersUI({ mode: "local", service: { enabled: true, session: async () => { throw new Error("API não deve ser consultada no modo local"); } } });
+  await ui.click("newTeacher");
+  await ui.click("teacherClassToggle");
+  assert.match(ui.get("teacherClassOptions").innerHTML, /Eletiva de teste 1/);
+  assert.equal(ui.get("teacherGuard").hidden, true);
+});
+
+test("Um envio concluído só no servidor não gera conflito ao abrir a página seguinte com a mesma cópia", async () => {
+  const ui = await backend({ revision: 1, savedRevision: 0, savedSync: true,
+    remoteState: { alunotec_turmas_v2: '{"base":[],"electives":[]}' },
+  });
+  await ui.window.AlunoTecBackendClient.flush();
+  assert.equal(ui.window.AlunoTecBackendClient.enabled(), true);
+  assert.equal(ui.server.revision, 1);
+  assert.equal(ui.requests.filter(item => item.method === "PUT").length, 0);
 });

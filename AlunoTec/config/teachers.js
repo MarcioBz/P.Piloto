@@ -2,6 +2,8 @@
   "use strict";
   // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id), model = window.AlunoTecTeachers, service = window.AlunoTecTeacherService;
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+  const useServer = service.enabled && window.AlunoTecAccess?.session()?.mode !== "local";
   const esc = window.AlunoTecUtils.escapeHTML;
   // norm: Executa norm.
   const norm = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -42,7 +44,7 @@
   }
   // authorize: Executa authorize.
   async function authorize() {
-    if (service.enabled) {
+    if (useServer) {
       state.allowed = service.canManage(await service.session());
       if (!state.allowed) throw new Error("Somente Administrador, Secretaria e Administrativo podem gerenciar professores.");
     } else {
@@ -50,7 +52,7 @@
       state.allowed = local?.mode === "local" && local.role === "LOCAL";
       if (!state.allowed) throw new Error("Abra a entrada local de edição para preparar o cadastro neste dispositivo. Professores e visitantes não gerenciam atribuições.");
     }
-    $("teacherMode").textContent = service.enabled ? "Cadastro compartilhado · permissões verificadas pelo serviço da escola." :
+    $("teacherMode").textContent = useServer ? "Cadastro compartilhado · permissões verificadas pelo serviço da escola." :
       "Cadastro local neste dispositivo. Os códigos ficam reservados para cada professor; o login individual será ativado após conectar a autenticação e o banco compartilhado da escola.";
   }
   let loadVersion = 0;
@@ -59,7 +61,8 @@
     const version = ++loadVersion;
     try {
       await authorize();
-      const remote = service.enabled ? await service.list() : null;
+      if (useServer) await window.AlunoTecBackendClient?.flush?.();
+      const remote = useServer ? await service.list() : null;
       if (version !== loadVersion) return;
       state.data = model.validate(remote ? remote.document : model.read());
       state.classes = remote ? remote.classes : JSON.parse(localStorage.getItem("alunotec_turmas_v2") || '{"base":[],"electives":[]}');
@@ -94,7 +97,7 @@
       const terms = selectedTerms.map(t => `${t}º`).join(" e ");
       const initials = item.name.split(/\s+/).map(part => part[0]).filter(Boolean); const avatar = (initials[0] || "") + (initials.length > 1 ? initials.at(-1) : "");
       const actions = [["view", "eye", "Consultar cadastro", ""], ["edit", "edit", "Editar cadastro", "edit"], ["toggle", "toggle", item.status === "active" ? "Desativar professor" : "Ativar professor", "toggle"], ["delete", "delete", "Excluir professor", "delete"]];
-      return `<tr><td><span class="teacher-identity"><span class="teacher-avatar" aria-hidden="true">${esc(avatar)}</span><strong>${esc(item.name)}</strong></span></td>
+      return `<tr><td><span class="teacher-identity"><span class="teacher-avatar" aria-hidden="true">${esc(avatar)}</span><span><strong>${esc(item.name)}</strong><small class="teacher-email">${esc(item.email || "E-mail ainda não cadastrado")}</small></span></span></td>
         <td>${esc(item.subject)}</td><td><span class="teacher-code"><code>${item.code}</code><button type="button" data-teacher-action="copy" data-teacher-id="${esc(item.id)}" aria-label="Copiar código de ${esc(item.name)}" title="Copiar código de acesso">${icon("copy")}</button></span></td>
         <td>${terms ? `${terms} semestre${selectedTerms.length > 1 ? "s" : ""}` : '<span class="teacher-empty-term">Sem atribuições</span>'}</td>
         <td>${selectedTerms.map(t => `<span class="teacher-linked-term">${selectedTerms.length > 1 ? `<small>${t}º</small>` : ""}${termIds(item, y, t).map(id => esc(className(id, y))).join(", ")}</span>`).join("") || '<span class="teacher-empty-term">—</span>'}</td>
@@ -117,6 +120,7 @@
     if (!state.draft) return "";
     return JSON.stringify({
       name: $("teacherName").value,
+      email: $("teacherEmail").value,
       subject: $("teacherSubject").value,
       status: $("teacherStatus").value,
       terms: {
@@ -163,14 +167,15 @@
     $("teacherForm").reset(); formError("");
     $("teacherDialogTitleText").textContent = teacher ? "Editar Professor" : "Cadastrar Professor";
     $("teacherName").value = teacher?.name || ""; $("teacherSubject").value = teacher?.subject || "";
+    $("teacherEmail").value = teacher?.email || "";
     $("teacherStatus").value = teacher?.status || "active"; $("teacherTerm").value = state.draft.term;
     window.AlunoTecSelect.refreshAll();
-    try { state.draft.previewCode = teacher?.code || (service.enabled ? "" : model.generateCode(state.data)); }
+    try { state.draft.previewCode = teacher?.code || (useServer ? "" : model.generateCode(state.data)); }
     catch (error) { return feedback(error.message); }
     $("teacherCode").value = state.draft.previewCode || "Gerado ao salvar";
     $("teacherFormYear").textContent = y;
-    $("teacherFormInfo").textContent = service.enabled ? "O mesmo código individual permanece no 1º e no 2º semestre. Alterar os vínculos não gera outro código." :
-      "O mesmo código será preservado entre os semestres. Neste modo, ele identifica o cadastro e ainda não permite login; a autenticação será feita pelo serviço da escola.";
+    $("teacherFormInfo").textContent = useServer ? "O identificador permanece entre semestres. A entrada usa e-mail e senha individual." :
+      "No modo local, o cadastro não libera acesso online. Entre pelo servidor para cadastrar o e-mail e enviar a senha inicial.";
     setClassPickerOpen(false);
     renderOptions();
     state.draft.initialSnapshot = teacherFormSnapshot();
@@ -196,11 +201,27 @@
       '<p>Nenhuma eletiva ativa neste ano. Cadastre a turma em <a href="../turmas/index.html?aba=electives&amp;nova=1">Turmas → Eletivas</a> e volte para fazer o vínculo.</p>';
   }
   // setClassPickerOpen: Define turma picker open.
-  function setClassPickerOpen(open, focusToggle = false) {
+  async function setClassPickerOpen(open, focusToggle = false) {
     const picker = $("teacherClassPanel");
     if (open) {
       if (!state.draft || !$("teacherDialog").open) return;
-      window.AlunoTecSelect.close(); renderOptions();
+      const selectedDraft = state.draft;
+      $("teacherClassToggle").disabled = true;
+      try {
+        if (useServer) {
+          await window.AlunoTecBackendClient?.flush?.();
+          const latest = await service.list();
+          if (state.draft !== selectedDraft || !$("teacherDialog").open) return;
+          state.classes = latest.classes;
+        }
+        window.AlunoTecSelect.close(); renderOptions();
+      } catch (error) {
+        formError(error.message);
+        return;
+      } finally {
+        $("teacherClassToggle").disabled = false;
+      }
+      if (state.draft !== selectedDraft || !$("teacherDialog").open) return;
       if (!picker.open) picker.showModal();
       const options = [...$("teacherClassOptions").querySelectorAll("input:not(:disabled)")];
       (options.find(option => option.checked) || options[0] || $("teacherClassDone")).focus();
@@ -290,7 +311,7 @@
   // mutate: Executa mutate.
   async function mutate(localAction, remoteAction) {
     if (!state.allowed) throw new Error("Você não tem permissão para alterar professores.");
-    if (service.enabled) {
+    if (useServer) {
       if (!service.canManage(await service.session())) throw new Error("Sua permissão para gerenciar professores foi encerrada.");
       return remoteAction();
     }
@@ -302,12 +323,13 @@
     event.preventDefault(); if (state.busy || !state.draft) return;
     const d = state.draft; if (d.year !== year()) return formError("O ano letivo mudou. Feche o cadastro e abra novamente.");
     const input = { id: d.id || undefined, expectedUpdatedAt: d.teacher?.updatedAt, name: $("teacherName").value,
-      subject: $("teacherSubject").value, status: $("teacherStatus").value, year: d.year,
+      subject: $("teacherSubject").value, email: $("teacherEmail").value.trim().toLowerCase(), status: $("teacherStatus").value, year: d.year,
       terms: Object.fromEntries([...new Set([...d.touched, d.term])].map(term => [term, [...d.terms[term]]])) };
     formError(""); state.busy = true; $("saveTeacher").disabled = true;
     try {
-      await mutate(data => model.save(data, input, JSON.parse(localStorage.getItem("alunotec_turmas_v2") || '{"base":[],"electives":[]}'), { code: d.previewCode }), () => service.save(input));
-      $("teacherDialog").close(); state.draft = null; await load(); feedback(input.id ? "Cadastro atualizado. O código e as atribuições dos demais períodos foram preservados." : "Professor cadastrado. Consulte o código na listagem.");
+      const result = await mutate(data => model.save(data, input, JSON.parse(localStorage.getItem("alunotec_turmas_v2") || '{"base":[],"electives":[]}'), { code: d.previewCode }), () => service.save(input));
+      $("teacherDialog").close(); state.draft = null; await load();
+      feedback((input.id ? "Cadastro atualizado. " : "Professor cadastrado. ") + (result.delivery?.message || "Acesso com e-mail cadastrado e senha individual. O identificador e as atribuições foram preservados."));
     } catch (error) { formError(error.message); }
     finally { state.busy = false; $("saveTeacher").disabled = false; }
   });

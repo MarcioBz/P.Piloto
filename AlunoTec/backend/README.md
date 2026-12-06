@@ -1,35 +1,70 @@
-# Backend Node.js do AlunoTec
+# Backend central do AlunoTec
 
-Este backend usa Node.js e SQLite, sem pacotes externos. O arquivo do banco é criado automaticamente em `backend/data/alunotec.sqlite`.
+Node.js 22.16+ com `pg` para PostgreSQL. A opção central é `ALUNOTEC_STORAGE=postgres` e exige `DATABASE_URL` do Session pooler do Supabase. A conexão TLS verifica o certificado. O SQLite continua disponível como modo local explícito e como fonte da migração, sem fallback automático do modo central.
 
-## Preparar e iniciar no Windows
+## Fluxo de ativação
 
-1. Instale Node.js 22.13 ou superior.
-2. Use a conta definida em `backend/.env`. A conta administrativa é criada na primeira inicialização do banco. Em um projeto que já está em uso, preserve seu `.env` e a pasta `backend/data`.
-3. Na pasta `AlunoTec`, execute `INICIAR.bat` ou abra um terminal e rode `cd backend` e `node server.js`.
-4. Acesse `http://127.0.0.1:3000` e entre com a conta administrativa. Cadastre a escola em **Instituição**; o sistema exibe o código de cinco dígitos para o agente educacional.
+1. `CONFIGURAR-CONEXOES.bat`: configura Gmail e URI PostgreSQL em `.env`.
+2. `MIGRAR-PARA-SUPABASE.bat`: verifica o SQLite, cria backup e importa em uma transação.
+3. `INICIAR.bat`: prepara dependências de produção e inicia a aplicação.
+4. `TESTAR-SUPABASE.bat`: verifica conexão e estado da migração sem gravar dados.
 
-A primeira cópia é criada automaticamente quando o banco está vazio e não há troca de escola. Depois, as alterações deste navegador são sincronizadas. O cartão com ações manuais fica no menu do perfil, em **Dados e cópia de segurança**, sem aparecer sobre as outras abas.
+Os atalhos ficam na pasta principal `AlunoTec`. A URI de banco não é uma chave de API. O configurador aceita o modelo com `[YOUR-PASSWORD]` e pede a senha separadamente, sem ecoá-la.
 
-Se o servidor já tiver uma cópia diferente, a entrada permite escolher se ela será carregada. Se outra sessão gravar uma revisão mais recente, o envio pausa e mantém os dados locais. A comparação e a substituição ficam na página de cópias, com confirmação. Carregar uma cópia preserva o perfil e as preferências deste dispositivo e usa um diário de recuperação para não perder os cadastros em caso de interrupção.
+## Dados e autenticação
 
-Na primeira configuração, entre como administrador, cadastre a **Instituição**, depois as **Turmas/Eletivas** e os **Professores**. O cadastro de professores agora orienta diretamente para Instituição quando essa etapa ainda não foi concluída. A **Matrícula** também aceita a conta administrativa autenticada, utilizando seu cadastro e suas fichas existentes.
+Todas as tabelas da aplicação ficam no esquema privado `alunotec`. A API Node continua autenticando e autorizando os usuários. Esta revisão não troca para Supabase Auth: a aba Authentication pode permanecer vazia porque as contas estão em `alunotec.users`, com hashes scrypt e salts preservados. Isso mantém o fluxo de senha inicial e recuperação por e-mail já definido para o site.
 
-## O que a API oferece
+Contas, sessões, recibos de notificação, recuperação de senha, instituições, professores, identificadores e cadernos docentes usam o mesmo PostgreSQL. Dados escolares permanecem em `app_state`, acessados pela API e protegidos pela revisão esperada. O cliente não recebe URI, senha de banco, hash ou chave local.
 
-- `GET /api/health`: estado do serviço.
-- `POST /api/auth/login`, `GET /api/auth/session`, `POST /api/auth/logout`: autenticação administrativa por cookie HttpOnly e token CSRF.
-- `POST /api/institutions`, `POST /api/institution/login`: cadastro de escola e acesso do agente por INEP e código de cinco dígitos.
-- `GET/POST/PATCH/DELETE /api/teachers`, `POST /api/teacher/login`: cadastro de professor, código individual, atribuição às eletivas e autenticação.
-- Área do professor: consulta de turmas atribuídas, chamada, diário e notas protegidos pela sessão e pelos vínculos cadastrados.
-- `GET /api/state`, `PUT /api/state`: leitura e gravação da cópia dos dados locais, com revisão otimista para detectar gravações concorrentes.
-- Páginas e arquivos estáticos do site servidos pelo mesmo processo.
+A lista `admin-emails.json` define os três fundadores: Márcio, Estevam e AlunoTec. Eles usam o perfil interno `ADMINISTRADOR`, com `isFounder` calculado pela API a partir da identidade autenticada e da lista privada. O navegador não concede esse privilégio.
 
-A cópia compartilhada inclui as chaves de dados escolares `alunotec*` e exclui sessão, token, segredo, perfis pessoais, preferências de acessibilidade e metadados de sincronização. Nome e foto pertencem à conta e ao dispositivo e não são importados da cópia da escola. Após o primeiro envio, alterações locais são sincronizadas pelo painel; gravações pendentes permanecem no navegador durante interrupções de rede e são reenviadas quando o serviço volta. Cada escola tem seu próprio escopo de dados.
+Somente fundadores podem criar escolas e administradores. Administradores comuns ficam vinculados por `users.institution_id` à própria escola e criam apenas logins institucionais e professores. Institucionais e professores não criam contas ou escolas. A autorização administrativa é persistida no campo privado `users.admin_authorized`; contas administrativas legadas sem autorização permanecem bloqueadas. Um administrador autorizado sem escola não recebe acesso à escola mais recente: precisa ser vinculado por um fundador.
 
-## Banco de dados
+Listagens, alterações, convites e dados escolares são limitados pelo vínculo verificado no servidor. Uma mudança de vínculo por fundador revoga as sessões, preservando identificador e senha. O código de cinco dígitos é somente um identificador.
 
-O SQLite cria as tabelas de contas, escolas, professores, sessões, vínculos, registros do professor e cópias por escola. Senhas usam scrypt e salt aleatório. Os códigos de cinco dígitos usam HMAC para validação e criptografia autenticada para consulta administrativa; tentativas repetidas são limitadas. Sessões têm identificador aleatório, cookie HttpOnly e expiração de sete dias. A revisão detecta alterações concorrentes.
+## Transações e concorrência
 
-O servidor escuta somente em `127.0.0.1` por padrão. Para uso por outras pessoas, configure HTTPS, backup protegido do arquivo SQLite, política de acesso e infraestrutura de hospedagem antes de expor o servidor à rede pública. Nunca envie o `.env` ou `backend/data` junto do código.
+As operações usam o mesmo cliente PostgreSQL dentro de cada transação, com savepoints para chamadas internas. Respostas de gravação só são enviadas depois do commit. Alterações da cópia escolar e dos cadernos são protegidas por bloqueio transacional e revisão. Tentativas inválidas de recuperação são confirmadas mesmo com resposta HTTP 400; um código só pode ser consumido uma vez.
 
+A chave dos códigos fica em `app_metadata`. Os backends que apontam para o mesmo banco leem a mesma chave, sem exigir a cópia de `code.key` para cada computador. Durante a migração, o valor local original é preservado. Configurações incompatíveis são recusadas, não regeneradas silenciosamente.
+
+As duas tabelas públicas da primeira fase são mantidas. Seus dados são incorporados na migração quando não houver conflito. Nenhum registro remoto diferente é sobrescrito. Uma repetição da mesma importação é reconhecida pelo histórico de migração e mantém as alterações posteriores.
+
+## Comandos
+
+Dentro de `backend`:
+
+```sh
+npm ci
+npm start
+```
+
+Para executar todos os testes, incluindo PostgreSQL real em WebAssembly com dados fictícios:
+
+```sh
+npm ci
+npm test
+```
+
+A dependência `@electric-sql/pglite` é apenas de desenvolvimento. Os atalhos instalam somente a dependência de produção, sem scripts de instalação. `node_modules` não acompanha o ZIP.
+
+## Variáveis
+
+- `DATABASE_URL`: URI PostgreSQL privada do projeto Supabase.
+- `ALUNOTEC_STORAGE`: `postgres` para centralização ou `sqlite` para modo local.
+- `GMAIL_USER`: Gmail remetente, definido para `aluno.tec2k26@gmail.com`; a configuração de envio é independente das senhas de login.
+- `GMAIL_APP_PASSWORD`: senha de app de 16 caracteres do remetente.
+- `HOST`, `PORT`: endereço local e porta da API.
+- `SUPABASE_CA_FILE`: certificado raiz opcional; caminhos relativos são resolvidos dentro de `backend`.
+- `ALUNOTEC_DB`: caminho legado do SQLite, usado somente no modo local e na migração; caminhos relativos são resolvidos dentro de `backend`.
+
+`SUPABASE_URL` e `SUPABASE_SECRET_KEY` não são usadas no modo central. Credenciais são lidas apenas do `.env`, nunca do `.env.example`. Alterar a senha administrativa de bootstrap no `.env` não redefine uma conta que já existe.
+
+## Diagnóstico e rotas
+
+`GET /api/health` consulta o banco. No modo central informa `database: supabase-postgres`, `centralized: true` e o resultado real da conexão. As rotas de login, sessões, professores, escola, chamadas, diário, notas, notificações e estado mantêm os contratos anteriores. `POST /api/accounts` aceita `ADMINISTRADOR` somente com sessão fundadora e CSRF válido; o cadastro institucional exige uma escola autorizada. A inicialização adiciona o campo de autorização às instalações já migradas, sem exigir uma nova importação. `GET /api/integrations/status` e `POST /api/integrations/check` são administrativos.
+
+`GET /api/institutions` retorna todas as escolas para fundadores e apenas a escola própria para administradores comuns. `POST /api/institutions` e `POST /api/institutions/:id/select` são exclusivos dos fundadores. A seleção troca o contexto de trabalho, encerra a sessão anterior e emite novos cookie e CSRF. O cliente aguarda o salvamento do contexto atual antes de substituir a cópia escolar em memória.
+
+Arquivos de `backend`, `.env`, bancos e lista de administradores não são servidos por HTTP. O caminho da entrada continua `/index.html` e o painel `/admin/dashboard.html`.

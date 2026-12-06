@@ -1,22 +1,16 @@
 {
-  "baseline": "AlunoTec.zip — projeto com backend enviado pelo usuário",
-  "baseline_sha256": "fb6a998a4bf7a4297a21a3bd96ad9d40a1c3247770aa392d1d3a0fea29d772f9",
+  "baseline": "AlunoTec-Perfis-e-Eletivas.zip",
+  "baseline_sha256": "a084ddae16e6d1cab3c6071a8d00bbdcca6d8822fe0c8e8bb1178d5a2abe0b3e",
   "files": {
     "admin/dashboard.css": "5f24eb29fe1b26aea3e76fd58f2d1eda27743e9c172ef20fdd604203522e2e05",
-    "admin/dashboard.js": "98b0f8ce9779e3d3fadc03f25cea73d4ae13600a3dbb5f5a315a658c9cd31302",
     "aluno/aluno.css": "9809ab52a1806a4fc13fbeec1a214251f0d0aef66de6d22f5f044f1e329b6f6c",
-    "aluno/aluno.js": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
     "assets/icons/icone.png": "ecd79121b9cf7665747f3568e3349000921e5bb632021cd62785c168f051829c",
     "assets/images/dashboard-sala.png": "483490c60bf40b7cf70d858c3664f02f8e202cdd99219a60d8fbb1256819a050",
     "assets/images/logo-alunotec.png": "bb4cdb792175dc4ce8fcd4698d60983de49a42c1fecef8b0c8138f4248a595f0",
     "assets/images/logo-alunotec1.png": "101342be94fe9daca5611762e9f8385a48d87e6140593a983f86950b100be490",
-    "backend/.env.example": "7a4e74631cec50b44dafac1b32e6c79660c96467d90a75255d47ea7b1285b392",
-    "backend/.gitignore": "035390e016e9cfc498d6716cef6ca78985f9fd0020aa3904c0b0817e9475bc35",
-    "backend/package.json": "a99a58f7e18b72d31248d34dbe4d3e1a246a51b7be9ac4bcc7c20d9898b7aead",
     "config/backup.js": "37d1c7fbbf27b2a3695cf53e8fc655a799f584b90eafcb1b24cf72078f7893f4",
     "config/config-local.js": "8becb22f28b970ba0955aa58dcb0468814ee68b6e77f3ede6556f2a63ea62eef",
     "config/config.js": "07bff8400655ba4d4eb1ebff489b8f08db67f43399173286f60983dd60fd0528",
-    "config/teachers.css": "ce3bcd2d43a8c7e7a5e2dcc0679092a249677e8299bf8678463271c8dc7f251b",
     "database/enrollment-schema.sql": "60a3cba39b55c2b40a1ffcab6f9855af029ad3686e77980d68814b3973ab4dc9",
     "docs/ACESSIBILIDADE.md": "ca50ecf8483ed86399aa070f6b51da0af1ef21f2e64145c4103bae49cfd06299",
     "docs/AJUSTES-VISUAIS.md": "673a67734bffd3d452a9b098952dd7c1b7f0d34a8d76f1a52cb47521a5a6d231",
@@ -45,32 +39,20 @@
     "docs/REVISAO_TECNICA.md": "879f822436c34c7ef7d623827bb9d6c9310c3e53f01eae233b340b27f0f3b5a7",
     "docs/SKELETON-NAVEGACAO.md": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
     "eletivas/eletivas.css": "36f3de8b9d669760bb69803d8117e80ea0204432c5dc524d665e4ec39afb1092",
-    "eletivas/eletivas.js": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
     "frequencia/frequencia.css": "cf902c4f526f536a0f640bba2e85fb8bfd9bc141c5d7cf50a26ccdd4226c9e5a",
-    "frequencia/frequencia.js": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
     "login/fit.js": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
-    "login/login.css": "1bc69ef3c96bd8d6f995833883e5362d3e510b688132decb9243a1f06afab137",
-    "login/login.js": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
     "login/recovery.css": "ebbb1f17d38a46ce7955ebc174bd1ee1c663d0d796d1456a6ee4203a77563c06",
-    "login/recovery.js": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
-    "login/teacher-login.css": "8fe6c64fefe1da6cd721d033bc4aea8bdbe4d50f607346774ce2832e03f560de",
-    "login/teacher-login.js": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
     "matricula/fields.js": "2853dc3bd4d3512405fdb708b0189aac4ceebba093d30dbdd88d8ccf3b72ba94",
     "matricula/print.css": "e971ea8b581cb3f040abe9d982b8ea168cd7bb352be29e5a5cb5d5542f9c7571",
     "matricula/print.js": "95b1b071f035c3c4eb73cc1cbecdecc11e5402fe43314a7a65b2300bd51fdab6",
-    "professores/area.css": "d19113ae5625cf9da7b8a4dce16936f7ad876e8f1667e318029053a917737b11",
-    "professores/area.js": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
     "professores/records.js": "780eada2b1d586dba841904effd91d04312be6f688ad3cad44e6b54b1fc2fe0e",
     "relat/relat.css": "c0712a5ab99b5f9d75993f7b60b824bb9888c982d362cdec895dd63e1c232863",
-    "relat/relat.js": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
     "relat/timbre.js": "78a0f9d87f39ad9bb29412deffdb8896763fea8fd542700700bb83e2562e9ffc",
-    "shared/accessibility.css": "4d1f11d33c539d98e8937d759da9816281d0003d409dae9a0fc40ae9da097293",
     "shared/accessibility.js": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
     "shared/app-extra.css": "ebd21f84eeea16089deaaba182ba12919ef193cf79a57b93f0197be9b8f39baf",
     "shared/attendance-core.js": "6ce67e14682039777df0bbdda6753bcb0bb565efe1bf439453f1c5f363b7a88e",
     "shared/attendance-sync.js": "1d6be51d5638681dd1ee12247b06b998be0b471f99aa3fa796b036e6b6fdcb10",
     "shared/banner.css": "337338d27e1afdfd595e387a8402ba39ff0eccfb893d4e3f3262d07e76c4c7ee",
-    "shared/banner.js": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
     "shared/calendar.css": "b3cc6051199f110366912960907ee4a06aa5330b0bc66e0273181d243cd9de32",
     "shared/calendar.js": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
     "shared/class-groups.css": "926ead2d5498b2be645806b208605c225bcff13967bcb5aee508adae39af9838",
@@ -80,83 +62,50 @@
     "shared/enrollment-service.js": "7bd1d00ce324c413351e9e74853017848a5b9523aa52e6c7caada50ed1706380",
     "shared/management.css": "6e7c6810de061578830c2d6a9a12fa36c13accd8c76ea44c58701f2e64be69d4",
     "shared/metric-icons.css": "3282a2b02d95197cbc136eaa62de149ff155fe6f1c85222a8e27bf656f9084a0",
-    "shared/navigation-skeleton.css": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
-    "shared/navigation-skeleton.js": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
-    "shared/profile.css": "e7e4b6c5184f230e9875fe78019646557dcb6f5229f2641eb7fe6667334c61f0",
     "shared/responsive-shell.css": "bb7e7270bb09182fd2442899526170c7490c5c1d2aca132beb60fd03aba70ec2",
     "shared/select.css": "2d86232b063426cc8aba4cd17aa0ef9257958b1f9816e43d5ad89c13e2ef6ff0",
     "shared/select.js": "7db8ed7333aba5c1e2e1abf6f924ca4437755b6e9a748bd8a2997ce4d1c64249",
     "shared/student-links.css": "d22e9c9433f8c418c8b0de10b9146d419ec09f0d105d155c748d6732be8d1766",
     "shared/summary-cards.css": "c7d9f8b39835233629a2b0fde7c5cf47eeb1796fe91fd7d8a9710870a4db75ef",
     "shared/teacher-service-config.js": "b68fecc3ca3304f208f7b5cb6f47b393e2d140658ebeab407737d6a12450c81e",
-    "shared/teacher-service.js": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
-    "shared/teachers-store.js": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
     "shared/utils.js": "b70afe1bea79f0ebce7de8295a3cc12e25a1ee3ff4216114df0d9482c1709bad",
     "tests/accessibility.cjs": "2af1263f215955461eeddfb7a050bf58a943baa1ce892bab7b2c44a416692f1f",
     "tests/calendar.cjs": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
     "tests/enrollment.cjs": "96263c2e4b40700500eb985ab5fb4d93d02cf9868cf4f0923a06043947ac0cfb",
     "tests/login-fit.cjs": "fce987ae4eb4c5cb620d0e1b3f3c4cc148015710974dd65a60b838baf1b094c1",
     "tests/navigation-skeleton.cjs": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
-    "tests/reports-pdf.cjs": "d5cd90a05556ed4d5936187961a40b51e535002c45fd2de9f17298d1187abfdb",
-    "tests/teacher-electives.cjs": "52ebe9d05873ca8c619c4e2bf916d52591310a9476a2e54627c25b1a7417b3cb",
     "tests/teacher-form.cjs": "f379d93def09eebd65897d4ef54361f3f33dd90798064852dfcbd5d0108d208c",
     "tests/teacher-portal.cjs": "16af3a6c9e2c950025691f23566413870fa409535727747f1a86e8a01b00057c",
-    "tests/verify-files.py": "0cf6317bb5d078e5f5712e2905bcd3482f068bb51ff5e71db535ef15233a8386",
     "tests/helpers/accessibility-dom.cjs": "b10775f5a5b22dd1ff34bc5c09eeca56b1b62be157efbb8a812eeb09eb5ac371",
     "tests/helpers/calendar-dom.cjs": "7e7c6aca8e4fe8290568cf78745dde0583648eb91d96b3400fc2c5ac7255c330",
     "tests/helpers/portal-dom.cjs": "3be1b8cd1ef3dfd845be08950ca6b7f6cc456f12ad7cfbb75ce99e80da7646a1",
     "tests/helpers/report-data.cjs": "d91ce8e3f8ec3f607ee951b7f399d00722a8a4bd0c131c98637cd21af95f9219",
-    "turmas/script.js": "8ace63b751551063dfc9fc1e56b7189de26ea835f022d1754075586511d39153",
-    "turmas/style.css": "37965032130bbe30e97be7201bae5341eee4749c196b02ed377f59cf4557dc68",
-    "CALENDARIOS-E-REALIDADES.md": "6a1cb5c7907d4815654790d0a65370e77f010da71096929562447b7442c5cf30",
-    "DADOS-POR-ANO.md": "e647230eaff69ddf4161ac66edf2b6e22770f152ca76c9320d8d2f55c31941f2",
-    "GUIA-EDICAO.md": "7eea887958e7a83aece0ecf4a6528d67ad19da8752615c56a82ea13ac1021c9b",
-    "INICIAR.bat": "bd8dd53bb3ed12c1d3c3c2c8c9516fd7046bac1dd7a602c1fb449c12664cef99",
-    "README.md": "42133a6bd4564dcd4b2ba65efebf23032eac604410966154f1f156593cf5adab",
-    "RELATORIOS-TIMBRADOS.md": "e16e8d0bebfbdfdc5c61268e9e47870d42a3d1fdf0c9cfa81830a057fe16f0e2",
-    "servidor-local.py": "bf27705300c871592483be2e40a3956a99281e847baff036cd162d926adf0cbd",
-    "TURMAS-POR-SERIE.md": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc"
+    "turmas/style.css": "37965032130bbe30e97be7201bae5341eee4749c196b02ed377f59cf4557dc68"
   },
   "teacherElectivesChanges": {
-    "frequencia/frequencia.html": {
-      "previous_sha256": "6e0d924c9b10249f6846a275a2e963efafd9388b0e46422d6183defbe6b0ff9f",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Importa o núcleo compartilhado e o adaptador da frequência de eletivas. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "frequencia/frequencia.js": {
       "previous_sha256": "075bf15da901199893b8768d84fe2e2def0b4661b5c3968ed968865d2a49b752",
-      "sha256": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
+      "sha256": "346179616677f05d747c9ab67ea79b6045bd5e37ab6c28f295be23432849ff4e",
       "reason": "Reutiliza a chamada e conecta o agente à mesma fonte autorizada, preservando o modo local."
-    },
-    "professores/area.html": {
-      "previous_sha256": "d5b3813e2837dd2833977d80a873001a752b4d6b5e34601e4f854a4d34f6a634",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Amplia o conteúdo da rota existente da área de eletivas do professor. Integra o skeleton compartilhado mantendo os recursos desta etapa. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "professores/area.css": {
       "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
-      "sha256": "d19113ae5625cf9da7b8a4dce16936f7ad876e8f1667e318029053a917737b11",
+      "sha256": "e0d6363ec2576a33e6116acdc206f3234fa6957c8ccd0dff05ddcf0b47993bc6",
       "reason": "Estiliza somente o conteúdo da área do professor com o padrão verde existente."
     },
     "professores/area.js": {
       "previous_sha256": "76ccc68f8802e3008e0745572fde2bdc80f212b8b756a8ae4c229ee49fcebb29",
-      "sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
+      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
       "reason": "Implementa os fluxos autorizados de frequência, diário, notas e relatórios."
     },
     "shared/teacher-service.js": {
       "previous_sha256": "18715de15bd7a1cb674a0f402b35423649a23bfd1e086af3f890e77b951e55c4",
-      "sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
+      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
       "reason": "Amplia o adaptador HTTP existente para os registros do professor e frequência compartilhada."
-    },
-    "tests/verify-files.py": {
-      "previous_sha256": "e8fd1286fca8b27a5d8aa418e17ce8ee311d921722e4f72e730332f7aab20c59",
-      "sha256": "0cf6317bb5d078e5f5712e2905bcd3482f068bb51ff5e71db535ef15233a8386",
-      "reason": "Confere também os IDs estáticos da área de eletivas do professor."
     }
   },
   "scopeValidationChanges": {
-    "tests/preserved-files.json": "Registra a versão atual enviada pelo usuário e a preservação dos arquivos fora do escopo.",
-    "tests/scope.py": "Confere a base atual recebida e a lista explícita de alterações autorizadas."
+    "tests/preserved-files.json": "Registra a versão atual enviada pelo usuário e a preservação dos arquivos fora do escopo."
   },
   "enrollmentCSS": {
     "bytes": 25185,
@@ -175,28 +124,18 @@
     "reason": "Reúne o login aprovado, o encaixe no notebook, recuperação de senha e símbolo da Matrícula com a entrega de Eletivas."
   },
   "loginViewChanges": {
-    "index.html": {
-      "sha256": "c8f41d2c4c85fc9d436ab0ea01bb54c72c1325308f9e860706b0d4ceef188c6e",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido.",
-      "previous_sha256": "5eb6ab0905411a7e943df5573d486d240a14def75f4c37499aab84c76ddb6660"
-    },
-    "login/login.css": {
-      "sha256": "1bc69ef3c96bd8d6f995833883e5362d3e510b688132decb9243a1f06afab137",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
-      "previous_sha256": "c0011a3108eb66a68060d015d64ec3f60f69a244fccf3655aa032eae8b103668"
-    },
     "login/login.js": {
-      "sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
+      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
       "previous_sha256": "9a1da4e6dda6a42cfca8cc67a71cf8a8354a63be2856784b4adf28b281f9d447"
     },
     "login/teacher-login.css": {
-      "sha256": "8fe6c64fefe1da6cd721d033bc4aea8bdbe4d50f607346774ce2832e03f560de",
+      "sha256": "483c79a5f57c5ef9e12dccf7e8cfc4b4925e82827f0d67ceb65859e5bec97256",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
       "previous_sha256": "70a4d184b3cf728fa35e7164ccd7d3c10d8cbdd0a161a56e9e7f97a470e06ab9"
     },
     "login/teacher-login.js": {
-      "sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
+      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
       "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação.",
       "previous_sha256": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb"
     },
@@ -209,7 +148,7 @@
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
     "login/recovery.js": {
-      "sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
+      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
     "docs/LOGIN-REFERENCIA.md": {
@@ -220,10 +159,6 @@
       "sha256": "7fe4eca6197f2273973d0240e795c13688129b3aa3911a0f57033ef79ae3b392",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
-    "tests/login.cjs": {
-      "sha256": "44b8961e5b39f18e4f901dcf1cf9022d730d533c17231eb9b773a77e02da1225",
-      "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "tests/login-fit.cjs": {
       "sha256": "fce987ae4eb4c5cb620d0e1b3f3c4cc148015710974dd65a60b838baf1b094c1",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação. Acrescenta a conferência da ampliação acessível e da restauração do encaixe padrão."
@@ -232,7 +167,7 @@
   "navigationIconChanges": {
     "shared/app-shell.js": {
       "previous_sha256": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
-      "sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar. Integra o skeleton compartilhado mantendo os recursos desta etapa. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     }
   },
@@ -242,73 +177,14 @@
     "reason": "Permite digitar o código do professor e explica a indisponibilidade do serviço ao tentar entrar."
   },
   "navigationSkeletonChanges": {
-    "admin/dashboard.html": {
-      "previous_sha256": "1ce2cf7e0dc3d5bdc1f87901eef27939620ad4c8dec363d02ee29df672b67325",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "f7c3dfe41ef1c546d310620c839069dfa2daf0f99fddfc51d213ee1e5b5a9891",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/backup.html": {
-      "previous_sha256": "730cff1e7da99a5f33443d959ba22d07d810dbcb68cbc56aa478a2f6b70367c6",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/config.html": {
-      "previous_sha256": "384b7d8f90104a303de0401c140639d1c856c6f2f92b1096e643dadc75292837",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "5c11c077d7937ed6478934546ff36fe64535f23ab6b75302c001d853796a783e",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "be9d6fe36850bf3518373afd29709334945d66db263bc7b5c64bb082ef164d22",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "1cb710e6a55ab2055c3c7e463e75c0102fdc8f451fe88673251beb82e073fbf1",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "6f8197a714d15fc1a148e8608b9ddfeeffb9fa5ab2327b2ff92c947f070c1d89",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "2e0513432d9ad0f2539dd86f1602e3ad31a497551dcb1605d30840e4b8944142",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "b04a65cf6da6530a6d206322e034a2d88c04bca153ea89d17e438f6857592ca3",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "shared/app-shell.js": {
       "previous_sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
-      "sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
-    "turmas/index.html": {
-      "previous_sha256": "966fbcc67ef1c981e82250909c85b5d8ea4d96a6305cb461e861d63c3fdd31ea",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Atualiza o calendário compartilhado e a organização autorizada da Frequência. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "shared/navigation-skeleton.js": {
-      "sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
       "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
-    },
-    "shared/navigation-skeleton.css": {
-      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Acrescenta o skeleton responsivo de ano, notificações, conexão e perfil, mantendo a barra existente e respeitando movimento reduzido. Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
     },
     "tests/navigation-skeleton.cjs": {
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
@@ -329,26 +205,6 @@
       "sha256": "cf902c4f526f536a0f640bba2e85fb8bfd9bc141c5d7cf50a26ccdd4226c9e5a",
       "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
     },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "fdad4e3db9a4cbe33287d9a5c84c299502d74323bfc7d64a26026ff020346959",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "49b0f304b06567e6dc80701fdf49f5040d68d8db36dd02f75512c28074c03cb3",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "dd69c8f1c421e6414b7fb5eb62ab5e9e40d44d023cddef7986372d99f393cb05",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "d76d655aa4efa500e6733e442ba9857169f5e8d058c65f4020060ab50288cb81",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "shared/calendar.css": {
       "previous_sha256": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
       "sha256": "b3cc6051199f110366912960907ee4a06aa5330b0bc66e0273181d243cd9de32",
@@ -358,11 +214,6 @@
       "previous_sha256": "b4564f416f0565716680a9b5c957820914d520125074fc023cd3c0fd9b602057",
       "sha256": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
       "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "986e90c9484107e6b4058cd2b7ca8b69c66f7d8d466f00b4d9373654e9c91246",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado. Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "tests/calendar.cjs": {
       "sha256": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
@@ -382,43 +233,23 @@
     "sha256": "6a03d452807cbdcb42a23d506e771314e38a36acbdbb988ccd270c6c2c04200d"
   },
   "returnAndChartChanges": {
-    "frequencia/frequencia.html": {
-      "previous_sha256": "eea92adf402ea17a284af4b85eec77dbf224721ab67392da76eed044ffaaeb9c",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Reposiciona o retorno no início do conteúdo e reutiliza o estilo de Turmas. Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "deab15abe73ea2f69821517788409039b35d21270ef7f84d3e94c5601e987f08",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Aplica o retorno compartilhado com espaçamento antes do próximo cartão. Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "aluno/aluno.js": {
       "previous_sha256": "adc88c23fd84c5e7be3039ee25124d162ff965d1ec1f617ad68bce0b01d0f853",
-      "sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
+      "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
       "reason": "Inclui o filtro de situação no seletor personalizado existente. Remove a montagem e a escuta do seletor local de ano, mantendo a lista vinculada ao ano da barra superior."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "bb211f73c94226adf35a8a9710eb30f1c4fa8a19c137460c1af233d25d3dff59",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Reutiliza o estilo compartilhado no botão de retorno existente. Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "shared/responsive-shell.css": {
       "previous_sha256": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
       "sha256": "bb7e7270bb09182fd2442899526170c7490c5c1d2aca132beb60fd03aba70ec2",
       "reason": "Padroniza o retorno de Frequência, Alunos e Turmas e o espaçamento do cartão seguinte."
     },
-    "relat/relat.html": {
-      "previous_sha256": "06d04880a322c689e4f0aa91f7caa815b32cd740af5ebffc0ebfad7c470a81b8",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Atualiza a referência do script da exportação de relatórios. Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "relat/relat.js": {
       "previous_sha256": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
-      "sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
+      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
       "reason": "Inclui gráficos vetoriais no PDF com o mesmo modelo e filtros aplicados na tela."
     },
     "tests/reports-pdf.cjs": {
-      "sha256": "d5cd90a05556ed4d5936187961a40b51e535002c45fd2de9f17298d1187abfdb",
+      "sha256": "8105564fb5f13be5b1455c30c841d5938e8a3bbc8cf044decb47311c01ff502f",
       "reason": "Valida gráficos, filtros, exportação pelo botão, vetores, paginação e integridade do PDF."
     },
     "tests/helpers/report-data.cjs": {
@@ -437,16 +268,6 @@
     "reason": "Continua a versão dos calendários compactos já entregue ao usuário."
   },
   "frequencyEnrollmentViewChanges": {
-    "frequencia/frequencia.html": {
-      "previous_sha256": "4643659adb71be01dd4c8a091a2b8eb0e4acea8c817a54f8daecec74599ee1e2",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Move o retorno para entre os indicadores e Chamada de frequência, conforme a correção do usuário. Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "4114a829bd1532f0c1c287323c9aecd9c3b9a17f7467a596d07df859d4eb5bda",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Reutiliza o banner compartilhado e posiciona Cadastrar novo polo acima do título Polos. Acrescenta a frase de efeito no banner da Matrícula com o componente compartilhado. Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "matricula/matricula.css": {
       "previous_sha256": "4e720e9f4b8c37754c60fbc9096ed1138e4df08ada2e0cbfc0dd96b3a1fe19bb",
       "sha256": "bdf9cfe1b17c2a45b78d4fce0015c53f23668589f48acb4d6bb7ad69c215c2fd",
@@ -464,11 +285,6 @@
     "sha256": "80b725135a6a16f5ee2ed60ab334c6d26a6eaf7873ad14277f426a50509806c9"
   },
   "dashboardSummaryChanges": {
-    "admin/dashboard.html": {
-      "previous_sha256": "a7f8e5f17b14068c20dff29176913c3c7f9f30f591e81ea3e8d50b11aecc4168",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Recupera os cartões de Presentes, Ausentes e Frequência geral no Resumo de hoje, com os campos, símbolos, cálculos e estilos já existentes. Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "docs/CARTOES-PADRONIZADOS.md": {
       "previous_sha256": "71a051dc1eb54e783c1bda77a32149c86625f693a6d832909a257a7dfba8c3db",
       "sha256": "5499bd0462de4c6c9d2053bf635c5ecac9516c3a3d732c5c61575fd1d7a71e4f",
@@ -481,11 +297,6 @@
     "sha256": "d06a54efe557482514d70c78be757a09297bf8412586758fd0b70948493d0687"
   },
   "enrollmentFormVisualChanges": {
-    "matricula/matricula.html": {
-      "previous_sha256": "3da4fa0030dd6bd9ca4fa38b4b35884697bf9665f3d3187066e7beb85eea6721",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Padroniza os cabeçalhos dos diálogos, preservando todos os identificadores e controles das fichas. Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "matricula/matricula.css": {
       "previous_sha256": "c368d138a31cf202823c5e9b84fb2166d5910c694e358dbc98a4526431a31c27",
       "sha256": "bdf9cfe1b17c2a45b78d4fce0015c53f23668589f48acb4d6bb7ad69c215c2fd",
@@ -502,25 +313,15 @@
     "sha256": "73f1f69b8f18f49f569a7cc44bc1fc9cb9127b3748e720db55d0ac78cdf298fa"
   },
   "teacherDraftPoloChanges": {
-    "config/config.html": {
-      "previous_sha256": "d764dac0f184ab29e42c33f09ad6b1c40e8bae4da9a91790244176293ffd4f44",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Acrescenta o aviso de descarte com o estilo existente, preservando o formulário e atualizando suas referências de script e CSS. Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "config/teachers.js": {
       "previous_sha256": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
-      "sha256": "d76c92e824298c3625254c64681d670a5373e7e4d3ac4c91f67703cc2a1e3983",
+      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
       "reason": "Impede fechamento pelo fundo e confirma o descarte de alterações ao cancelar, usar o X ou Esc, preservando os vínculos dos dois semestres. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "config/teachers.css": {
       "previous_sha256": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
-      "sha256": "ce3bcd2d43a8c7e7a5e2dcc0679092a249677e8299bf8678463271c8dc7f251b",
+      "sha256": "f41858cede9323c661d8dfe71eb4488129c0b6c8c51ee5e07327224997f26ef7",
       "reason": "Adapta somente as ações da nova confirmação de descarte para telas estreitas."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "15661c5d23958db152d4913b31c50b4a25ddfbac22164cf3d17283c375f12199",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Atualiza somente os quatro símbolos dos indicadores e coloca o título Polos antes do botão de cadastro. Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "matricula/matricula.css": {
       "previous_sha256": "a2d964c6a8152aa95638280bf26cb85935abd295300e670805437073fc96c968",
@@ -541,7 +342,7 @@
       "reason": "Valida o fluxo real de cancelar, continuar, descartar e salvar o cadastro sem perda acidental de dados."
     },
     "tests/helpers/teachers-dom.cjs": {
-      "sha256": "689ba42300f58037334384bc54b8d8e840fbb5c7a50bde6b57d025f96b454893",
+      "sha256": "9189697f1a3168e379ab4dd1b2977382cbe21986d887c6695894bbc1f2123397",
       "reason": "Fornece um DOM controlado e dados fictícios para executar o controlador e o cadastro local reais nos testes. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     }
   },
@@ -553,27 +354,17 @@
   "indicatorRefinementChanges": {
     "shared/app-shell.js": {
       "previous_sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
-      "sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "shared/metric-icons.css": {
       "sha256": "3282a2b02d95197cbc136eaa62de149ff155fe6f1c85222a8e27bf656f9084a0",
       "reason": "Padroniza tamanho, traço, fundo e acabamento dos emblemas dos indicadores, de forma discreta e responsiva."
     },
-    "admin/dashboard.html": {
-      "previous_sha256": "0e908a7fce2b856db71a2265d0d2b04ae3f72e53dc43b8434a6f99fcd7042efb",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Usa os novos símbolos nos quatro indicadores, mantendo seus valores e os painéis existentes. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "admin/dashboard.css": {
       "previous_sha256": "83865e914b4f41b5e3565b5e9048b0079eca6cfbc9a3c8d8fe80319f53d656ac",
       "sha256": "5f24eb29fe1b26aea3e76fd58f2d1eda27743e9c172ef20fdd604203522e2e05",
       "reason": "Unifica os títulos, subtítulos e seletores de Frequência de hoje e Situação das turmas, com adaptação à largura do cartão."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "c9dbabcaa70ce2cd272e65f7bb0c89969a3297cfe3561902a0d2c82db8e332aa",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Atualiza os emblemas dos indicadores e remove o seletor duplicado de ano dentro da pesquisa. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "aluno/aluno.css": {
       "previous_sha256": "8a2d2ac4c3cedad0825103c7eb4497e1eebc4d44ce6008912b92d50d456beea6",
@@ -582,43 +373,13 @@
     },
     "aluno/aluno.js": {
       "previous_sha256": "b27d7d6a6905deb453b5c3e2c8ac5139a0f3dd604cb8eaf42e50682b294c57d6",
-      "sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
+      "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
       "reason": "Remove a montagem e a escuta do seletor local de ano, mantendo a lista vinculada ao ano da barra superior."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "11e02707d6717398f8a84aa7b31e08820857d95cd62b80d17ad58e33ec7d4c5d",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Usa símbolos padronizados nos cinco indicadores, sem alterar a chamada ou suas contagens. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "0b78dd69ba2d02b4859b6cf61272145f69569aef27bf5ea8162f4bf21fb09909",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Atualiza somente os emblemas dos quatro indicadores e suas referências visuais. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "15e1ddb80f27d82c9fdd73e3fb2c0521a73400a50cbb5b317b06b3dfb3b48b63",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Atualiza os emblemas e coloca o botão de cadastro à direita, acima do selo do ano letivo. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "matricula/matricula.css": {
       "previous_sha256": "074d5dc93f6c8d2d75f99ea3c65d6c0c6cc4cb84891c0e470fbb05db158c39a2",
       "sha256": "bdf9cfe1b17c2a45b78d4fce0015c53f23668589f48acb4d6bb7ad69c215c2fd",
       "reason": "Organiza o cabeçalho dos polos com ação e selo alinhados à direita e adaptação para celular. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/config.html": {
-      "previous_sha256": "5d840b6c3a6956c8aea88a8b1c6e31e9e3399b0c2592a59793ac619e829a3836",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Atualiza os quatro emblemas dos indicadores, mantendo a proteção do formulário de professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "dfb4d175b14738c04521196a02ca721459009039b2e3d4d8c81e1706b5cb08c7",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Atualiza os quatro emblemas dos indicadores sem alterar as funções do perfil do professor. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "a134531e304c018e1c0bbf605bdfeba79c064ad05138d7ff0a1dc2825f72cd00",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Atualiza os cinco emblemas dos indicadores, mantendo gráficos, filtros e exportação. Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     },
     "docs/INDICADORES-E-CABECALHOS.md": {
       "sha256": "de91b0998832e8b3f2448c20b5d04f088a453e6b7e8baf547f1f6cb399e3ec1a",
@@ -648,13 +409,8 @@
   "topbarSkeletonChanges": {
     "shared/navigation-skeleton.js": {
       "previous_sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
-      "sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
       "reason": "Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
-    },
-    "shared/navigation-skeleton.css": {
-      "previous_sha256": "3d01ea905802ba23dd857f1a93afee40d00e9493d9d5f80320ee7f827513c38a",
-      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
-      "reason": "Acrescenta o skeleton responsivo de ano, notificações, conexão e perfil, mantendo a barra existente e respeitando movimento reduzido. Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
     },
     "tests/navigation-skeleton.cjs": {
       "previous_sha256": "92cf3b2a0b038236a89147bfbdfde7dbd928072c33a4302acf8885ac072f6796",
@@ -665,61 +421,6 @@
       "previous_sha256": "735b4756fc480b1f024b1aa8774a1268fca7eff83c5ae2c4e2b8a9630569c1f0",
       "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
       "reason": "Documenta a cobertura da barra superior, sincronização com o conteúdo e resultados da verificação atual. Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "1f8c06cc2dcabf1bfe4b6dff1da0c797c78121de29bf888567f153cd4a988715",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "a742d24aab1f6442fc8a6dd0da4fce6cbfe2c06963a3647756bfe75fd7641321",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "a0e0ead05340a9953a5b00985a24b6f06e78ca84596715c970b69ee5aba94071",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "a036b9f91c100e3674c178d71f5a5c0af31b135bd7dbc0418fb385c72994bfb9",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "92cb31809a0faa616e77ac252b5bd4ab284134d3060ee013c1056560f7832400",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "admin/dashboard.html": {
-      "previous_sha256": "1219165e2f8a5c8b3c7471a584d5233dccfb16715c1cba663b304b82075ba853",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "dbd9b28cf1db479fc5d42dd94e53b0bd5684ef99a04e5eb33e226d060bcb3276",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "b4cd91836c3318bdd6de2f9199787f7bcf8e9b879020a39a65eb061e1a22edc3",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "4268358d278fa6fdea42e528045e21cd9896d7a19a506580ccc4f4281b512619",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/backup.html": {
-      "previous_sha256": "65e98f510d38eee42828e52121a17df49e8ae2eb988790481254d7f83ed0d8a4",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/config.html": {
-      "previous_sha256": "b5ccbd7c235a5c86b4f8ce3e62fc364ef1ff2702e686d39759aa124e1aaa90a2",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Atualiza somente as referências de versão do CSS e JavaScript do skeleton para carregar a barra com o efeito novo. Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     }
   },
   "topbarSkeletonBase": {
@@ -728,80 +429,20 @@
     "sha256": "1f340f528440b15f787911d29d6cac1b8343812c1f6f6276cbdfc3839fe546b0"
   },
   "sidebarIntroChanges": {
-    "admin/dashboard.html": {
-      "previous_sha256": "e3ab74e3eaf46eda30b0537ec495f35d95983d84eca40f59a3034e022532a4f3",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "a0744332081bf25296fbed8ab097b9907fa35d0785db2b6861ec57812bc76aff",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/backup.html": {
-      "previous_sha256": "ae617f0a73b4ef5c996a671993332fa759ce529a0897a7826254338bd87a6461",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/config.html": {
-      "previous_sha256": "f77d3960186cd08466f5e657ffde37bc540b620293a6b3dcaa08c3cd36af4f79",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "docs/SKELETON-NAVEGACAO.md": {
       "previous_sha256": "3a30c52f0a25c038834604849add41b0f25339c1ae546e3833c756a46b72f145",
       "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
       "reason": "Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
     },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "190473a4e37aa536ac77ecd73fafb8c02073f1e828f04dd28979912ca2ac8276",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "2aec3c335c29f2c841e3f7cc13af361e1b6abe559be385d0f4091e9ce50b4567",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "007a613dc3fe7799f0fc0a14a003055645dc940cf36bc70a0d7a173a557f147b",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "0cccfa72718793e4310a7fb969e1085a4436d5915b92cd05a2a8e1061bbb6d0d",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "3d6e7f69e41c6133d5f2d67a57f99be61b36598ed80ad217c8f5899096c90bdd",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "280ef73fea5b7e07742dbdba2bc35753e8c3f98804ae8805d055259c5000b1ab",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "shared/navigation-skeleton.css": {
-      "previous_sha256": "0ce156d3c94f1c629988ebbe79cff6b6c0a33fac78ba3d60089b8d4bcf246c5a",
-      "sha256": "c192123cc053dd611d4e9b11b48d19d80bb7d39cfae08a11258416624d739290",
-      "reason": "Aplica placeholders verdes na abertura da lateral e uma transição discreta no indicador, respeitando movimento reduzido e os controles existentes."
-    },
     "shared/navigation-skeleton.js": {
       "previous_sha256": "9618edba917cbb841f3eedf3c2001041eddd33214fd1b5369b360934e049b103",
-      "sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
       "reason": "Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
     },
     "tests/navigation-skeleton.cjs": {
       "previous_sha256": "75b606d4cfba331ecf538f1eebe2e9bdd238e494a1740f04bf75608b9e4cb2d1",
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
       "reason": "Amplia a verificação para 18 cenários, com sessão, armazenamento bloqueado, preservação dos itens e restauração do destaque. Confere a redução de animações do painel, preservando os 18 cenários anteriores."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "f33a3a65328340f120290bad6f34d8d03d81df3263989c6aa41dcad5e508c228",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Atualiza somente as duas referências de versão do skeleton para carregar a apresentação inicial da lateral. Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     }
   },
   "sidebarIntroBase": {
@@ -810,26 +451,6 @@
     "sha256": "f35e92ac2c723a05b76da1bca9d981dbb9d5702e1e446fc3c25e1dc32507cc58"
   },
   "accessibilityChanges": {
-    "admin/dashboard.html": {
-      "previous_sha256": "33990a86054930d5f627349d32347bb21d8da88ff92194a8e146ed3470563790",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "e0b5921b275222d8d749b28118a1bb9166a6685fffd9ebaf3a5f66b35587bc59",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/backup.html": {
-      "previous_sha256": "07fdb7bf713ac3e5b36057b253977ed60d79f54111a816f226541568f1c5e643",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "config/config.html": {
-      "previous_sha256": "1f2445ee8825771ee6c58545e686b6714db4c7e734c2fb0b748f814f6a47f3bb",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "docs/ACESSIBILIDADE.md": {
       "sha256": "ca50ecf8483ed86399aa070f6b51da0af1ef21f2e64145c4103bae49cfd06299",
       "reason": "Documenta uso, persistência, escopo, integrações e limites da revisão visual."
@@ -839,49 +460,10 @@
       "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
       "reason": "Documenta a integração adicional de movimento reduzido com o painel."
     },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "52861424af50fa1d81dd26e144ead9fcfebc94dc37995867bef5335b2be83c6e",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "88b746c3d9062a3f184bc7789dab0fbc39ff680e96fae81495cfb968b2e00c38",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "index.html": {
-      "previous_sha256": "b044f2412f152733f28ff17fe4a8e5528a9d952f576f95a0c2995b66868e487b",
-      "sha256": "c8f41d2c4c85fc9d436ab0ea01bb54c72c1325308f9e860706b0d4ceef188c6e",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "ae87870410d1b33536224110136cd23224b25165d3afc1a9d894aff7b557a5a6",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "login/fit.js": {
       "previous_sha256": "3d61bc5b338f4778ec96512d239a73bb56318eb1351e0554a5ed5e1f18e837b1",
       "sha256": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
       "reason": "Preserva a ampliação de leitura e recupera o encaixe ao restaurar o tamanho padrão."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "2dfea9e84d9324e6c52cd96e9bead0df62f0f24cd22f7415a5968dd7c691ae7c",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "professores/area.html": {
-      "previous_sha256": "f444837d50801834180f3b60ddcdffbd1edf2bb698fcaa9f87f66380b8d0ca22",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "b44e3a4e1d2a8fcc720c947df311672fc6f427bc8f67aeccff7a3947f724e1b9",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "shared/accessibility.css": {
-      "sha256": "4d1f11d33c539d98e8937d759da9816281d0003d409dae9a0fc40ae9da097293",
-      "reason": "Aplica painel verde, foco visível e ajustes opcionais limitados à tela, preservando as pinturas dos gráficos."
     },
     "shared/accessibility.js": {
       "sha256": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
@@ -889,7 +471,7 @@
     },
     "shared/navigation-skeleton.js": {
       "previous_sha256": "255d61b34a60ae9c6c6c4bf27c86177e9b2ec07bc07701deb963964f76936a70",
-      "sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
       "reason": "Respeita também a redução de animações escolhida no painel de acessibilidade."
     },
     "tests/accessibility.cjs": {
@@ -909,11 +491,6 @@
       "previous_sha256": "0e98bfecaa38935c3cac642e6abbe0f45a658725bdce1c6bdbd7596bb73a55fa",
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
       "reason": "Confere a redução de animações do painel, preservando os 18 cenários anteriores."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "2b7d5a679e2c13aa8f5011f024ce35c15ea2797eafc5bbdf38a8dd6276548766",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Inclui somente as referências do componente de acessibilidade e atualiza o cache dos scripts afetados, preservando formulários e conteúdo. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
     }
   },
   "accessibilityBase": {
@@ -922,22 +499,10 @@
     "sha256": "58dee4804daa45262d424c861bb60a08739b6582ab96ebac581869baeae80955"
   },
   "backendIntakeChanges": {
-    "INICIAR.bat": {
-      "previous_sha256": "9fee2b2451a85ea0ce6d1e0ac48b99189c219015c051f9d2108edb80809cb7d1",
-      "received_sha256": "bd8dd53bb3ed12c1d3c3c2c8c9516fd7046bac1dd7a602c1fb449c12664cef99",
-      "sha256": "bd8dd53bb3ed12c1d3c3c2c8c9516fd7046bac1dd7a602c1fb449c12664cef99",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "README.md": {
-      "previous_sha256": "28f3f0345b62639fa1a6f483c0f501b0c39800e3c171cb83fc65a328fb97dc11",
-      "received_sha256": "42133a6bd4564dcd4b2ba65efebf23032eac604410966154f1f156593cf5adab",
-      "sha256": "42133a6bd4564dcd4b2ba65efebf23032eac604410966154f1f156593cf5adab",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
     "admin/dashboard.js": {
       "previous_sha256": "8a5bb0e03f27dc52092325b8f7ef223c6bc6dbca2873963348203e8fe8738e5a",
       "received_sha256": "98b0f8ce9779e3d3fadc03f25cea73d4ae13600a3dbb5f5a315a658c9cd31302",
-      "sha256": "98b0f8ce9779e3d3fadc03f25cea73d4ae13600a3dbb5f5a315a658c9cd31302",
+      "sha256": "cc8b51393348983fd5ae3431514c364ad11dc26a06973db8acea9eba9597a4a1",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "config/backup.js": {
@@ -961,13 +526,7 @@
     "eletivas/eletivas.js": {
       "previous_sha256": "92bd7599414d48d83134cd8d32822e72b208fa8dfd6e6f6cab93968f9850b65d",
       "received_sha256": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
-      "sha256": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "inst/inst.js": {
-      "previous_sha256": "80f48fd96cd9a045f833e6f4043e129cdb5fdf150505d474a059acfe5944a0fc",
-      "received_sha256": "ecc091dcc3962901fe8eb06d4875e4f00b59408edfa647f7c2ac555fe2540848",
-      "sha256": "a38e640935e63faa1896b45ad17ffeed0880faab5f18c160301d82f0d5e253ce",
+      "sha256": "04146f7b4012cd5e218e629fe0c8f497d5187cc79c5f2eae7a2031316b2a8b86",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "matricula/fields.js": {
@@ -979,7 +538,7 @@
     "matricula/matricula.js": {
       "previous_sha256": "a1ec06c5a35fd501c82d8f79df7cb8d38bc185932e4812856f613b2a172b401c",
       "received_sha256": "4a886d6638c11c87155707b47963ecc047595c657aa4b5794c0a73d074461377",
-      "sha256": "fca905bd0e4eb002608d1ad6d6cf00f8032b9c256c2b30c4a57be5e194bf468a",
+      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "matricula/print.js": {
@@ -994,16 +553,10 @@
       "sha256": "78a0f9d87f39ad9bb29412deffdb8896763fea8fd542700700bb83e2562e9ffc",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
-    "shared/access.js": {
-      "previous_sha256": "1c2da8801c9eb6645f84cfa9304f9f5e6cf44b0204796617470b0b6e8a211db6",
-      "received_sha256": "3f94d842a628213b42739d9c24e51d222431026d1e3f7a320f38dc260479b2ca",
-      "sha256": "ef2f6873396a6f481f92a03c8b050cd52775ca3612436c662760b76a8188112e",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
     "shared/banner.js": {
       "previous_sha256": "6753c0006da14a61780eb71616a200607680d321ceaad343870ee951dff476cb",
       "received_sha256": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
-      "sha256": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
+      "sha256": "b924dca3f10ce675b5f8116681c9b8899c6940b5e1a205ff563a174e63ee08e3",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/enrollment-picker.js": {
@@ -1033,7 +586,7 @@
     "shared/profile.js": {
       "previous_sha256": "6919b6c3c3725af667beaf03d5f75f653ccb2b2c32e86dfe577e5377e461a1fa",
       "received_sha256": "a4242d91f4ec87278b6d675c3b2e6e461d9ff42e0bd3c62318e9626fd84e7944",
-      "sha256": "0809a5c07ca051f7dbc42ea51c6e6b41e882df6e5e9c6d58f96cda70c6bfc3f8",
+      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/select.js": {
@@ -1051,7 +604,7 @@
     "shared/teachers-store.js": {
       "previous_sha256": "e3c6e1fdc4957ce33d2d51d936fce7cb54d162abbc443ef3338008d3d33a44cc",
       "received_sha256": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
-      "sha256": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
+      "sha256": "847dff38b5cb878fc248640fb90c3dbab56d13b3abb0d981daa9606a31b35608",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/utils.js": {
@@ -1063,55 +616,37 @@
     "turmas/script.js": {
       "previous_sha256": "1c27c5ce7057483f5694f579283bf9003fa298bbf391563a64a657258d1fbaeb",
       "received_sha256": "8ace63b751551063dfc9fc1e56b7189de26ea835f022d1754075586511d39153",
-      "sha256": "8ace63b751551063dfc9fc1e56b7189de26ea835f022d1754075586511d39153",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "047d38e6fd92786d7939a92b0b4a3bdc56af515803d57f6c33e4d8b59d9eca4a",
-      "received_sha256": "92aac1d21811f9ae54a5837b29067b736edf3cbd5c93e2249baf6970b8213237",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
+      "sha256": "074f563620839b3d3178b9575c3a593f307808c0cc1215ed3e8891ab78ff381d",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "frequencia/frequencia.js": {
       "previous_sha256": "2f77a4f023c774b6fcab7202726bbfc72644b38626993a57d69b6816bba1c6d3",
       "received_sha256": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
-      "sha256": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "professores/area.html": {
-      "previous_sha256": "55d62cf0e7523d913d895ab52251b4af1b5106bdfb295d19af19f79fe5f0b417",
-      "received_sha256": "e9fb8f67965b1159115a4bd23a171982834a5f5a7238f67cd5bade73318b265d",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
+      "sha256": "346179616677f05d747c9ab67ea79b6045bd5e37ab6c28f295be23432849ff4e",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "professores/area.js": {
       "previous_sha256": "e3af72dd2a77f281aa8b24754d50421c935b2e0d9baabca8f7f4d82692f1ddf0",
       "received_sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
-      "sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
+      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/teacher-service.js": {
       "previous_sha256": "6095b6c5074ff0dc8ae9259a7b5b5ca1c273fe1564a2f411a0010f0293a0ab4e",
       "received_sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
-      "sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "index.html": {
-      "previous_sha256": "b6d003179da35ee610d867a0101176c50b1e8c8db678f0b2eaad4c53ab97d6a5",
-      "received_sha256": "fa1a755495141f3e25b2317386390dd2a43d226372ae0ad536af91b1c2f3217a",
-      "sha256": "c8f41d2c4c85fc9d436ab0ea01bb54c72c1325308f9e860706b0d4ceef188c6e",
+      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "login/login.js": {
       "previous_sha256": "cdab475d8c7dc3e656908159db85348e60e246cb74d85be194674e83aee4c1a6",
       "received_sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
-      "sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
+      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "login/teacher-login.js": {
       "previous_sha256": "cb9f10b3f56c56fe43728004670fd37671a6db82a7a60b5ea3d2b6fe1b531386",
       "received_sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
-      "sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
+      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "login/fit.js": {
@@ -1123,73 +658,19 @@
     "login/recovery.js": {
       "previous_sha256": "71c2780bc0af156de973f669bfd019a03681d20e8b3471a4a3ec80ea2e2e248b",
       "received_sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
-      "sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
+      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/app-shell.js": {
       "previous_sha256": "60dde08269300f6b3f74545c899d55dea9f5d88513447e18723d977f6501d6c8",
       "received_sha256": "9f2c4e62ff91ec4d8762cefc26627b4d1b72c573ecc2a2e34b82628fcacdc102",
-      "sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "admin/dashboard.html": {
-      "previous_sha256": "0669853c10834eb57d8a58db6d8c42bbe73a1e8aa17ed9af2bd6e08daea7631a",
-      "received_sha256": "69056b4fb2ee3a5cdd7842a1c86a2eb79b9bb1a0098b3996e4463fac910bd0e5",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "b43d263a9a17f05888b62b6c783acda4c3d6c7275df9e686bc631854a04f4b50",
-      "received_sha256": "8dfdf98e854655fcf04a1b1a03d345fac027f73404489fd85d112735d0b9ee1d",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "config/backup.html": {
-      "previous_sha256": "3c6676a1391cfea3c1e0c74fe40d0a4e2a9babe710f61fff00b4c63aec7160a4",
-      "received_sha256": "702e0b51d9837fa7c3b76ab32437e98ffe88b279fd240617c58243023dc27a93",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "config/config.html": {
-      "previous_sha256": "fbd601a2249f5242ce331a6b84d151b15b2363c476f41999cceeb9fe97adced3",
-      "received_sha256": "bd8db2618e4004012082090a503cafe591179a4cfcb86e45ca4769002e6da6a9",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "b851ac73b089a71fa51ef6d065f55b30b343c95590c8b142ba039c157ffa097e",
-      "received_sha256": "8d4bb3feb54070c0737efb5dd6eca1fd54cb3fa0691e28d6a2d24326f3e0f493",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "233a4bb2f0b604c1e77cbc5023c1341a60e0569e3cfa3b918f114fac25923072",
-      "received_sha256": "cee78e539e5e7b8141dccbe457430c69817707adb312f17d5ed3d63a0a6db168",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "matricula/matricula.html": {
-      "previous_sha256": "95eb63e51b0f3c6bf476e9f36138f09ce7defd085c738baa1a2de350903cc3ac",
-      "received_sha256": "15fefc575b7225598ce4e484c616ecaa6694d8b7a3fde5e04236d4604c85d3c7",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "7b209694b3ec63eb9ce2baafbd726247b93100dff69e93828cf95ee412464c57",
-      "received_sha256": "943801e4bc2399a931d8474fb1796197d559821e7797150d7e520ebc5f299f6b",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "b96d8744515edf4ae5ea46e3984c73299baf793d44e8e9a6440830ed20366807",
-      "received_sha256": "cd311824654872e52986b6ba6fc7b6830affeca130fc802de69c4a7719d6dd9f",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/navigation-skeleton.js": {
       "previous_sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
       "received_sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
-      "sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/calendar.js": {
@@ -1201,19 +682,19 @@
     "aluno/aluno.js": {
       "previous_sha256": "5c15c1128169aac62c9c7b222887638c1b0b0b78ff17f44e3e642526b456157e",
       "received_sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
-      "sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
+      "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "relat/relat.js": {
       "previous_sha256": "555521f36dc94b9ae93a178770ab7d23263e11c85b998b1739a6678231e46128",
       "received_sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
-      "sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
+      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "config/teachers.js": {
       "previous_sha256": "fd3cc8f897692a72afd2586cb0185239ded8e164a81258fd4967e18766c5f181",
       "received_sha256": "78ed4200236268fed9fa408179b734e8e191ac04ab31edeaba70efe75547dee9",
-      "sha256": "d76c92e824298c3625254c64681d670a5373e7e4d3ac4c91f67703cc2a1e3983",
+      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
     "shared/accessibility.js": {
@@ -1224,72 +705,13 @@
     }
   },
   "backendInterfaceChanges": {
-    "admin/dashboard.html": {
-      "previous_sha256": "69056b4fb2ee3a5cdd7842a1c86a2eb79b9bb1a0098b3996e4463fac910bd0e5",
-      "sha256": "4eb842358eb05188b02d5167f6495ac8051f3c4a6d7f5f22ad75a42ea7f05a04",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "aluno/aluno.html": {
-      "previous_sha256": "8dfdf98e854655fcf04a1b1a03d345fac027f73404489fd85d112735d0b9ee1d",
-      "sha256": "92952ae727c78d09aac366a75da7125bab12b93ab7e5bb3d3607a0e8ba99a675",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "backend/README.md": {
-      "previous_sha256": "c2060acfc8cc8f4a11c2590ca6f6b789988020560e23946faa64e49eb368e9ca",
-      "sha256": "cc15ad9765a4da6636ae7115100966f01b7cb44bb139dd2a288200da9fd3648c",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "backend/server.js": {
-      "previous_sha256": "cc693db81384d9236eb9b58a47db27ba5b978bbdd775910be53601e12eb35896",
-      "sha256": "00f6367102b7ac520f94ef2080ee9195a1d5bb1831df88fd9717072bde028f24",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "config/backup.html": {
-      "previous_sha256": "702e0b51d9837fa7c3b76ab32437e98ffe88b279fd240617c58243023dc27a93",
-      "sha256": "c61157474e9e513b121a36b3e3cd66b052c8fb5132317ab61afcff80a73e1adc",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "config/config.html": {
-      "previous_sha256": "bd8db2618e4004012082090a503cafe591179a4cfcb86e45ca4769002e6da6a9",
-      "sha256": "a127d86dff57110ac585e7fb85d13dba5d01d746cbd24258e77ea22e4f2c7334",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
     "config/teachers.js": {
       "previous_sha256": "78ed4200236268fed9fa408179b734e8e191ac04ab31edeaba70efe75547dee9",
-      "sha256": "d76c92e824298c3625254c64681d670a5373e7e4d3ac4c91f67703cc2a1e3983",
+      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "docs/INTEGRACAO-DAS-TELAS.md": {
-      "sha256": "151525430ea5ecda0b109ba7224ecd5c0f56b4de05b5dbb6c38ed5165793060e",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "eletivas/eletivas.html": {
-      "previous_sha256": "8d4bb3feb54070c0737efb5dd6eca1fd54cb3fa0691e28d6a2d24326f3e0f493",
-      "sha256": "b3228402ccdabac880be2def0d54a7ac1b67a45d28f592a745d8ec28a84920a8",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "frequencia/frequencia.html": {
-      "previous_sha256": "92aac1d21811f9ae54a5837b29067b736edf3cbd5c93e2249baf6970b8213237",
-      "sha256": "e680558aa10f7c3b968e98aba13bc2b5acc35bc36a6f4245e6f742869a662b1a",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "index.html": {
-      "previous_sha256": "fa1a755495141f3e25b2317386390dd2a43d226372ae0ad536af91b1c2f3217a",
-      "sha256": "c8f41d2c4c85fc9d436ab0ea01bb54c72c1325308f9e860706b0d4ceef188c6e",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
     },
     "inst/inst.css": {
       "sha256": "09b525f354a577d74ffe93de3470a54d34fb97ecb19ee5dc65d300f9ef8803cc",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "inst/inst.html": {
-      "previous_sha256": "cee78e539e5e7b8141dccbe457430c69817707adb312f17d5ed3d63a0a6db168",
-      "sha256": "e0531626594cb83d359c87040f84defedb04aa4b0272de83912f6fb61033acf6",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "inst/inst.js": {
-      "previous_sha256": "ecc091dcc3962901fe8eb06d4875e4f00b59408edfa647f7c2ac555fe2540848",
-      "sha256": "a38e640935e63faa1896b45ad17ffeed0880faab5f18c160301d82f0d5e253ce",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "matricula/matricula.css": {
@@ -1297,39 +719,14 @@
       "sha256": "bdf9cfe1b17c2a45b78d4fce0015c53f23668589f48acb4d6bb7ad69c215c2fd",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
-    "matricula/matricula.html": {
-      "previous_sha256": "15fefc575b7225598ce4e484c616ecaa6694d8b7a3fde5e04236d4604c85d3c7",
-      "sha256": "e5cfeb1e4cf939925bb3462df49214078509b9165dc19dfb75ab2eb103e943a1",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
     "matricula/matricula.js": {
       "previous_sha256": "4a886d6638c11c87155707b47963ecc047595c657aa4b5794c0a73d074461377",
-      "sha256": "fca905bd0e4eb002608d1ad6d6cf00f8032b9c256c2b30c4a57be5e194bf468a",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "professores/area.html": {
-      "previous_sha256": "e9fb8f67965b1159115a4bd23a171982834a5f5a7238f67cd5bade73318b265d",
-      "sha256": "83dc808ff7d70e3aec0302a61e95750bbfe9c1e94bbe6ac415c6d784f7dbd63c",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "relat/relat.html": {
-      "previous_sha256": "943801e4bc2399a931d8474fb1796197d559821e7797150d7e520ebc5f299f6b",
-      "sha256": "2d6059ade88c44ff138268cf8659c14288c62fea86c227a92daffa8bc560d8f7",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
-    },
-    "shared/access.js": {
-      "previous_sha256": "3f94d842a628213b42739d9c24e51d222431026d1e3f7a320f38dc260479b2ca",
-      "sha256": "ef2f6873396a6f481f92a03c8b050cd52775ca3612436c662760b76a8188112e",
+      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "shared/app-shell.js": {
       "previous_sha256": "9f2c4e62ff91ec4d8762cefc26627b4d1b72c573ecc2a2e34b82628fcacdc102",
-      "sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "shared/backend-auth.js": {
-      "previous_sha256": "6daf58f98c0b6bedb9c2e8f5139a0018d162a5b6db76b210f96c103a3834540e",
-      "sha256": "04eabebbfc095961f4b3e7cecfa5f3fe4825cf8ae53985e10aa50d134bfa0a89",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "shared/backend-client.css": {
@@ -1338,11 +735,11 @@
     },
     "shared/backend-client.js": {
       "previous_sha256": "53c44f11f20969a4a4e3b8a45c7b26a0e877325cc200b408e5dffcaab7b6b3f7",
-      "sha256": "9ee3e16a7aa319d01d7ec6428f3cece00c8154b17d1d002643a09a70ee61b4aa",
+      "sha256": "f5f38402bad93cf1fa5de3e7d42b4092cc6cd8e0584cd7b5843d96acd0a3613c",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "shared/backend-state.js": {
-      "sha256": "66822c37e27ab9293a17ddc6b46ec16c26cc29aa8712d376459ddbca8c9e66e0",
+      "sha256": "8c692d2aecca0c3a41fb68034baf1d4d0f8a61940cf19d48b11bca75c176fd11",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "shared/enrollment-store.js": {
@@ -1352,38 +749,585 @@
     },
     "shared/profile.js": {
       "previous_sha256": "a4242d91f4ec87278b6d675c3b2e6e461d9ff42e0bd3c62318e9626fd84e7944",
-      "sha256": "0809a5c07ca051f7dbc42ea51c6e6b41e882df6e5e9c6d58f96cda70c6bfc3f8",
+      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "tests/backend-integration.cjs": {
-      "sha256": "53bb044d399444ef5aaca381aedb1bb497b8354d6be29759a05c64559f041ef2",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "tests/backend-runtime.cjs": {
-      "sha256": "1eb760676c610e77ee2489f0f738221dfc92b8684cb277420285c798c666efa0",
+      "sha256": "8caba7acbe29733d0f10da38bfdff5b8fe8727de46e18f078dad790233e19cf8",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "tests/helpers/backend-dom.cjs": {
-      "sha256": "30b63983de61fed5ba5d877cf3e2ae2b28be592de9c2bf54b222ec44ff6157f4",
+      "sha256": "95d9255c75995258c65319f5b5e83743cc9a8acc3e4c04433a70046b6ccdbcec",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "tests/helpers/teachers-dom.cjs": {
       "previous_sha256": "8668c2367db82c15592131731322a3fc692bfc3d2eb0cb815b2db7cfe2cf7e52",
-      "sha256": "689ba42300f58037334384bc54b8d8e840fbb5c7a50bde6b57d025f96b454893",
+      "sha256": "9189697f1a3168e379ab4dd1b2977382cbe21986d887c6695894bbc1f2123397",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "tests/login.cjs": {
-      "previous_sha256": "0352f10890e8b7ac02673de9d138883cec2ccec2d19ae30f0259ea0553546b15",
-      "sha256": "44b8961e5b39f18e4f901dcf1cf9022d730d533c17231eb9b773a77e02da1225",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "turmas/index.html": {
-      "previous_sha256": "cd311824654872e52986b6ba6fc7b6830affeca130fc802de69c4a7719d6dd9f",
-      "sha256": "37686714b2f79d195207fff7c2744fb51a8b37dc5ebe3cc6c021a084d6a79bea",
-      "reason": "Atualiza dependências e cache dos módulos da integração; preserva o conteúdo não relacionado."
     }
   },
-  "runtimeConfiguration": {
-    "backend/.env": "Configuração recebida mantida byte a byte; não é fixada por hash nos testes para permitir ajustes locais."
+  "runtimeConfiguration": {},
+  "roleAndElectiveBase": {
+    "name": "AlunoTec-Telas-e-Integracao-Corrigidas.zip",
+    "sha256": "1f8085435c615c3a14d904bba59fb9a6e47eb1e5b2a2f4d91b9d0d0c1592db58"
+  },
+  "roleAndElectiveChanges": {
+    "admin/dashboard.js": {
+      "previous_sha256": "98b0f8ce9779e3d3fadc03f25cea73d4ae13600a3dbb5f5a315a658c9cd31302",
+      "sha256": "cc8b51393348983fd5ae3431514c364ad11dc26a06973db8acea9eba9597a4a1",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "aluno/aluno.js": {
+      "previous_sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
+      "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "config/teachers.js": {
+      "previous_sha256": "d76c92e824298c3625254c64681d670a5373e7e4d3ac4c91f67703cc2a1e3983",
+      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "eletivas/eletivas.js": {
+      "previous_sha256": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
+      "sha256": "04146f7b4012cd5e218e629fe0c8f497d5187cc79c5f2eae7a2031316b2a8b86",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "frequencia/frequencia.js": {
+      "previous_sha256": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
+      "sha256": "346179616677f05d747c9ab67ea79b6045bd5e37ab6c28f295be23432849ff4e",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "login/teacher-login.js": {
+      "previous_sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
+      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "matricula/matricula.js": {
+      "previous_sha256": "fca905bd0e4eb002608d1ad6d6cf00f8032b9c256c2b30c4a57be5e194bf468a",
+      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "professores/area.css": {
+      "previous_sha256": "d19113ae5625cf9da7b8a4dce16936f7ad876e8f1667e318029053a917737b11",
+      "sha256": "e0d6363ec2576a33e6116acdc206f3234fa6957c8ccd0dff05ddcf0b47993bc6",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "professores/area.js": {
+      "previous_sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
+      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "professores/overview.js": {
+      "previous_sha256": null,
+      "sha256": "ca409e72db5fd869a114ed552c70f401e0abedab8cfbb8220f492100f74e27b8",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "relat/relat.js": {
+      "previous_sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
+      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/access-control.css": {
+      "previous_sha256": null,
+      "sha256": "e2d533f3bcce19ccd11299917528889e448d3f88468f2d588b6e2275040f4f29",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/app-shell.js": {
+      "previous_sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/backend-client.js": {
+      "previous_sha256": "9ee3e16a7aa319d01d7ec6428f3cece00c8154b17d1d002643a09a70ee61b4aa",
+      "sha256": "f5f38402bad93cf1fa5de3e7d42b4092cc6cd8e0584cd7b5843d96acd0a3613c",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/backend-state.js": {
+      "previous_sha256": "66822c37e27ab9293a17ddc6b46ec16c26cc29aa8712d376459ddbca8c9e66e0",
+      "sha256": "8c692d2aecca0c3a41fb68034baf1d4d0f8a61940cf19d48b11bca75c176fd11",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/banner.js": {
+      "previous_sha256": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
+      "sha256": "b924dca3f10ce675b5f8116681c9b8899c6940b5e1a205ff563a174e63ee08e3",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/navigation-skeleton.js": {
+      "previous_sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
+      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "shared/permissions.js": {
+      "previous_sha256": null,
+      "sha256": "80a84f0fd4c98085b3303d4dc8791ddb7e5ac7be4f28dbcdeeb08725c6999d35",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/backend-integration.cjs": {
+      "previous_sha256": "53bb044d399444ef5aaca381aedb1bb497b8354d6be29759a05c64559f041ef2",
+      "sha256": "8caba7acbe29733d0f10da38bfdff5b8fe8727de46e18f078dad790233e19cf8",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/helpers/backend-dom.cjs": {
+      "previous_sha256": "30b63983de61fed5ba5d877cf3e2ae2b28be592de9c2bf54b222ec44ff6157f4",
+      "sha256": "95d9255c75995258c65319f5b5e83743cc9a8acc3e4c04433a70046b6ccdbcec",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/helpers/teachers-dom.cjs": {
+      "previous_sha256": "689ba42300f58037334384bc54b8d8e840fbb5c7a50bde6b57d025f96b454893",
+      "sha256": "9189697f1a3168e379ab4dd1b2977382cbe21986d887c6695894bbc1f2123397",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/permissions.cjs": {
+      "previous_sha256": null,
+      "sha256": "f04b2be1f0f450b195dbfdca7fc441dd7bc750e57e3a18e7bab73ec7dd525148",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/reports-pdf.cjs": {
+      "previous_sha256": "d5cd90a05556ed4d5936187961a40b51e535002c45fd2de9f17298d1187abfdb",
+      "sha256": "8105564fb5f13be5b1455c30c841d5938e8a3bbc8cf044decb47311c01ff502f",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "tests/teacher-overview.cjs": {
+      "previous_sha256": null,
+      "sha256": "ade7642a5d75a0f0ffdaecadef482cb3134a3cd893ac7d57241d8014dc5ab1dd",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    },
+    "turmas/script.js": {
+      "previous_sha256": "8ace63b751551063dfc9fc1e56b7189de26ea835f022d1754075586511d39153",
+      "sha256": "074f563620839b3d3178b9575c3a593f307808c0cc1215ed3e8891ab78ff381d",
+      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
+    }
+  },
+  "cloudAccountsNoticeBase": {
+    "name": "AlunoTec-Perfis-e-Eletivas.zip",
+    "sha256": "a084ddae16e6d1cab3c6071a8d00bbdcca6d8822fe0c8e8bb1178d5a2abe0b3e"
+  },
+  "cloudAccountsNoticeChanges": {
+    "backend/mailer.js": {
+      "previous_sha256": null,
+      "sha256": "87082e8d360435b11b09cbb686949eef0e81acbcdca80cc20231a8477017ef81",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "config/accounts.css": {
+      "previous_sha256": null,
+      "sha256": "3c1b646b9a593213876028fabebae43c64d2e52a22c47bb61ae4d35ab787aaf2",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "config/teachers.css": {
+      "previous_sha256": "ce3bcd2d43a8c7e7a5e2dcc0679092a249677e8299bf8678463271c8dc7f251b",
+      "sha256": "f41858cede9323c661d8dfe71eb4488129c0b6c8c51ee5e07327224997f26ef7",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "config/teachers.js": {
+      "previous_sha256": "4d5bbf377be3b528ea75c379a3b35a1a886b4011d348f102a3c3e353950c75ab",
+      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "login/login.js": {
+      "previous_sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
+      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "login/password-change.js": {
+      "previous_sha256": null,
+      "sha256": "fcdf64022f6355eb894e136577f35002f754c05fbf9f76e6697250d57532e852",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "login/recovery.js": {
+      "previous_sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
+      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "login/teacher-login.css": {
+      "previous_sha256": "8fe6c64fefe1da6cd721d033bc4aea8bdbe4d50f607346774ce2832e03f560de",
+      "sha256": "483c79a5f57c5ef9e12dccf7e8cfc4b4925e82827f0d67ceb65859e5bec97256",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "login/teacher-login.js": {
+      "previous_sha256": "3de68e560d0bd7c2df6b7c4fa5adf09c8b676f859eb7dc2c2b48555bea4db7bf",
+      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "professores/area.js": {
+      "previous_sha256": "5fd9297a5d5cedce35453f9b37516b7129998edd949b2cc0e200d8f169c16438",
+      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "professores/overview.js": {
+      "previous_sha256": "8c795f6c0453e665b9460f9c4fdf3474d664dda76c28a41ad7d95be82ee57347",
+      "sha256": "ca409e72db5fd869a114ed552c70f401e0abedab8cfbb8220f492100f74e27b8",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/app-shell.js": {
+      "previous_sha256": "8dea509d5b7000c3d0d79800908d48b4396cdefef2696c87a68e37a8f6ec2015",
+      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/backend-client.js": {
+      "previous_sha256": "9e014f235ce0ce2f7be2aa80caf3e15e5a682705bfe1c3c46a2b103e4ad49684",
+      "sha256": "f5f38402bad93cf1fa5de3e7d42b4092cc6cd8e0584cd7b5843d96acd0a3613c",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/notifications-client.js": {
+      "previous_sha256": null,
+      "sha256": "bdcafbc9c0e137df3fe4c2670e69397af5532034280edb133ce51d10f5b252b9",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/profile.css": {
+      "previous_sha256": "e7e4b6c5184f230e9875fe78019646557dcb6f5229f2641eb7fe6667334c61f0",
+      "sha256": "e274eebff6ad58b19d0937c3d1d553291e15291f594db24cddcfe312385fc897",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/profile.js": {
+      "previous_sha256": "0809a5c07ca051f7dbc42ea51c6e6b41e882df6e5e9c6d58f96cda70c6bfc3f8",
+      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/teacher-service.js": {
+      "previous_sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
+      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "shared/teachers-store.js": {
+      "previous_sha256": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
+      "sha256": "847dff38b5cb878fc248640fb90c3dbab56d13b3abb0d981daa9606a31b35608",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "tests/backend-integration.cjs": {
+      "previous_sha256": "04ac2d1fcb7dda133c6b3510eacb054fd7d94295c1ad3246c3d65ba0303f95c7",
+      "sha256": "8caba7acbe29733d0f10da38bfdff5b8fe8727de46e18f078dad790233e19cf8",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "tests/password-change.cjs": {
+      "previous_sha256": null,
+      "sha256": "8ce650a5c1d8f67ebbd2182e6ae88bc8f28451d84cec5c31e9612af10496f222",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "tests/teacher-electives.cjs": {
+      "previous_sha256": "52ebe9d05873ca8c619c4e2bf916d52591310a9476a2e54627c25b1a7417b3cb",
+      "sha256": "60b532ef01ca02c097216c9b3fa2f56773116791867c35149b3ef021afa89aa4",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "tests/teacher-overview.cjs": {
+      "previous_sha256": "a5122d84cf5c4a58ca8d02beb5b782b8907a3a27ab6dd937c21eb0ce9f193f5f",
+      "sha256": "ade7642a5d75a0f0ffdaecadef482cb3134a3cd893ac7d57241d8014dc5ab1dd",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    },
+    "turmas/script.js": {
+      "previous_sha256": "294c161dda129d09ec1bbbd108259ab9fc5baa6ba8e437479bd9a7d7b5c7bf1a",
+      "sha256": "074f563620839b3d3178b9575c3a593f307808c0cc1215ed3e8891ab78ff381d",
+      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
+    }
+  },
+  "startupAndTerminalFixes": {
+    "CALENDARIOS-E-REALIDADES.md": {
+      "previous_sha256": null,
+      "sha256": "6a1cb5c7907d4815654790d0a65370e77f010da71096929562447b7442c5cf30",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "DADOS-POR-ANO.md": {
+      "previous_sha256": null,
+      "sha256": "e647230eaff69ddf4161ac66edf2b6e22770f152ca76c9320d8d2f55c31941f2",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "GUIA-EDICAO.md": {
+      "previous_sha256": null,
+      "sha256": "7eea887958e7a83aece0ecf4a6528d67ad19da8752615c56a82ea13ac1021c9b",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "RELATORIOS-TIMBRADOS.md": {
+      "previous_sha256": null,
+      "sha256": "e16e8d0bebfbdfdc5c61268e9e47870d42a3d1fdf0c9cfa81830a057fe16f0e2",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "TURMAS-POR-SERIE.md": {
+      "previous_sha256": null,
+      "sha256": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "backend/project-files.js": {
+      "previous_sha256": null,
+      "sha256": "8a5e55fb029404fa564f94145cfe85fd945655079867c43a5e17b4227182999c",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    },
+    "backend/supabase.js": {
+      "previous_sha256": "e9a33119f93efa4e7d47ce01cc73fcd1312ea7f75bf78b6c39d183ff86085378",
+      "sha256": "f1e563ab4d5bf345510ef1e24da4eb3e512d5e3abbec91c4717f61ca453a2dab",
+      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
+    }
+  },
+  "runtimeFilesExcluded": {
+    "paths": [
+      "backend/.env",
+      "backend/data/"
+    ],
+    "reason": "São configurações e dados reais do usuário, não arquivos estáticos de exemplo. A revisão verifica a preservação em relação ao ZIP recebido sem fixar suas credenciais no manifesto."
+  },
+  "postgresCentralizationChanges": {
+    "CONFIGURAR-CONEXOES.bat": {
+      "sha256": "ac150c89d490a5fba0c575353caae1e4993304630c70f7eabe016510fb3c0da8"
+    },
+    "INICIAR.bat": {
+      "sha256": "7f4136fae9d90ca23522fe8b36141b7b8bc0d81de52133a4ca9a26babcd42c72"
+    },
+    "MIGRAR-PARA-SUPABASE.bat": {
+      "sha256": "7176b4ba97ff861463ceaae17c455af664e86f43be22199256207b6034c03685"
+    },
+    "TESTAR-SUPABASE.bat": {
+      "sha256": "e9f221dc9594b2beee1d927e505e726c0b0ee7832d9c03e23bf00533e94d20a4"
+    },
+    "backend/.gitignore": {
+      "sha256": "767dc2a369680368daaa303c1722d25a554c31ce870f2dfaba6cd8cd174f0300"
+    },
+    "backend/audit.js": {
+      "sha256": "7a2584ea99b5550c5a2eed4f8490ad555fec8c72c45cd932eeb6c42f0e36b722"
+    },
+    "backend/check-connection.js": {
+      "sha256": "deee0b59b47fa6257981e68f14fed83a4de44fd641874a9d828a3754b053bcb9"
+    },
+    "backend/database.js": {
+      "sha256": "b8b2c94583ed327cbfe2b78f64996a72a3f1d80f7af363b37f96636ee1f54099"
+    },
+    "backend/dependencies.bat": {
+      "sha256": "92b0cbadde5b4def6c3d7f447cd8ba8377c8ba067e6780214b8912157c4ba426"
+    },
+    "backend/migrate.js": {
+      "sha256": "ff6c9c6036437a20cd3e028ee651e312cb76145f7c3dbd58d94238887766f1ea"
+    },
+    "backend/package-lock.json": {
+      "sha256": "94d4abab5f7026a5653606621d95f0c511c3fe60b1146c9f2b9425e08d3af54b"
+    },
+    "backend/package.json": {
+      "sha256": "117e850716b163a8a0dd4327928a67f83494ba23a1ef97841467ace07ac8e34a"
+    },
+    "backend/recovery.js": {
+      "sha256": "ada7e680b461dc8b5284e96bae33f20f96bbdb829f9b4a8a443978f1c9b5d319"
+    },
+    "backend/supabase-schema.sql": {
+      "sha256": "c2a13f3334b46f715ba1961e2a46c7443b692a03e4ad94f2a05dc27bae83a093"
+    },
+    "backend/terminal.js": {
+      "sha256": "d7372124102aa4b847ce91e51a2daee2c6490a42536caa8aa1332d24fe1b64ab"
+    },
+    "docs/CORRECAO-ABERTURA-E-TERMINAL.md": {
+      "sha256": "85af91e67c16986d9da978ff660caffc4fdf326b4d74c4d1f946ed74639416c2"
+    },
+    "servidor-local.py": {
+      "sha256": "19fc6537c17301462486d904d0df9739d6265249ebefbe8f356a8ec612431de7"
+    },
+    "tests/backend-runtime.cjs": {
+      "sha256": "bf1ea6d71855d34866f13652bc3800e8eb972b8f33c8da74ee78a8f22a7dd268"
+    },
+    "tests/database.cjs": {
+      "sha256": "3d0c347bbd23bff6ffdb63099060eb2bb45c09352efd7acdd4d62d96e4c8e340"
+    },
+    "tests/helpers/postgres-fixture.cjs": {
+      "sha256": "5c9acf21534a4058a32a79038e373f2e632ef0edcd2b447ca65c38339ed80ef7"
+    },
+    "tests/migration.cjs": {
+      "sha256": "d2473571e6ea6fd31d0b17a6a6e4f642a9b6088b911dca27fbb96d2968bbd904"
+    },
+    "tests/postgres-runtime.cjs": {
+      "sha256": "0d6f98b9012132f23ecf3ccc0ee86b75cc1439c84a8489fc0ff8c198ac38b844"
+    },
+    "tests/terminal.cjs": {
+      "sha256": "b4b649cd7a7258179eab348e0c2e344227ebc6ff50f53a7430e13fd070138a54"
+    },
+    "tests/verify-files.py": {
+      "sha256": "042c679bb1ad41f8a283e9a727db9819626c62574ab2b2d1004d4b03e098ba1e"
+    }
+  },
+  "centralizationBaseline": {
+    "name": "AlunoTec-Corrigido.zip",
+    "sha256": "7da22e8ce2190a7b27f9bd9f77ab838f2f394f7e978692a37a4a8106150ef1d3"
+  },
+  "administratorEmailCorrectionChanges": {
+    "tests/admin-email.cjs": {
+      "sha256": "895d0fb30d61bd59a1befbfbb646c7574c31209957a72ea10a5b730ba9b05736"
+    }
+  },
+  "administratorRegistrationChanges": {
+    "backend/supabase-central-schema.sql": {
+      "sha256": "c5f9a35cafc225b0df495ca49f8d6b0193d725316ee5ccee2f96a97a3ee265c4"
+    },
+    "tests/services.cjs": {
+      "sha256": "b9ee3622f3388f134af3d133746b0e605399c99a934f3814eeaed6ce5e08c9c5"
+    }
+  },
+  "founderHierarchyChanges": {
+    "admin/dashboard.html": {
+      "sha256": "201799b585665444c90dd9f7ccbb33bc8234fe59688fb311f6a3fe87edd5d8ae"
+    },
+    "aluno/aluno.html": {
+      "sha256": "3e88f682a969f87344773a6cb0926193c2769b62f2646eed1ffac151012c2c74"
+    },
+    "backend/.env.example": {
+      "sha256": "9d67cdb605d23b7ec4cb69dd90b0658ede86d8bc7bf71a8bb22be7fe9f54f996"
+    },
+    "backend/README.md": {
+      "sha256": "d06f580d8571ea045f2e5c92e2ae4d1e55ac28e8efb64d570eaa410ba5ace714"
+    },
+    "backend/accounts.js": {
+      "sha256": "c26f3b54eeadf1ebf1dae120f62a36d2a02f969d4ba7c8fe8ed4114137dabfbe"
+    },
+    "backend/admin-emails.example.json": {
+      "sha256": "52dd2ba18f5968a1b6336bce5be2bfa15f4bae25b0a48a5ef2ff66315a817fb6"
+    },
+    "backend/admin-emails.json": {
+      "sha256": "1bf53d203c8c37a9d0aebe7049970de81edef339470b561f80ad38f7cfb6d8e2"
+    },
+    "backend/admin-registry.js": {
+      "sha256": "2cb18b077fd4a92599e06483cecad75fcd8ea812d88c46559723f5563cab8d0f"
+    },
+    "backend/configure.js": {
+      "sha256": "d9066de31505b753287fc94f8837c3462a09a5587c766bc12e6cf5fae219036d"
+    },
+    "backend/services.js": {
+      "sha256": "e47a2c3159b28f59cb09ece8aff27193274f4276432abcfc3fe3196a5bf05ee8"
+    },
+    "config/accounts.js": {
+      "sha256": "7d2c35548934ba9d54260e112fe298e4c4bec2ccaac2eed96336d0d458e242bc"
+    },
+    "config/backup.html": {
+      "sha256": "230e80d25ef14f10ad7151472ad9941c61c0e523b1638e9712217b947beee271"
+    },
+    "config/config.html": {
+      "sha256": "0d4d2d8d049e2d80e5997500191ec90b5dd040de05f5cf697a61cf4b26b98daa"
+    },
+    "docs/ACESSOS-E-ELETIVAS.md": {
+      "sha256": "4056a166a82860c6986c8addb088cd3fa6bd8dc5e4cda193117cdb633f4eefc9"
+    },
+    "docs/ADMINISTRADORES-E-REMETENTE.md": {
+      "sha256": "c109e459b2c7ae952b43f2ce4c35f27bc761dc0184ae8c063b734bcb323fd61b"
+    },
+    "docs/CENTRALIZACAO-SUPABASE.md": {
+      "sha256": "842ce5651cacc94332f095203f32ca5dd368945935cdfd60d3b365b1d9671bd3"
+    },
+    "docs/CORRECAO-EMAIL-MARCIO.md": {
+      "sha256": "4c6244d4d6abcfac4afde7bf7bc1992a71b0059e4a0f5a943cce6f83524eaa0f"
+    },
+    "docs/FUNDADORES-E-PERMISSOES.md": {
+      "sha256": "4e1f71f4f77a8e886b827e96e8f7a3ca332dd4d007afd75345a52f0ffb6957d5"
+    },
+    "docs/INTEGRACAO-DAS-TELAS.md": {
+      "sha256": "e656d81dfb6389ed9898aa770bcefd8cf5fe5815587e2eb6ff0402e6bcd73427"
+    },
+    "docs/SINCRONIZACAO-CONTAS-E-AVISOS.md": {
+      "sha256": "b5232e7607c4efe87c2fc8868f4a8d552f340b578a82746e23d1e324423eee5c"
+    },
+    "eletivas/eletivas.html": {
+      "sha256": "cbf04b704504de1e781ad4145e771f91f5a5042560be9e879e95acd4f588fe47"
+    },
+    "inst/inst.html": {
+      "sha256": "77f4ee765c46a5306a2a15a3fd242687ac75931fb64f9a69a2f6c3dbca87c788"
+    },
+    "inst/inst.js": {
+      "sha256": "53f5ae76e6f6758a1e773ca3944ec1ae7ec5d7a01a027daa838de823a3b364f3"
+    },
+    "matricula/matricula.html": {
+      "sha256": "d79b388b6308d989cc8360fb7590d317d558e25761f86515d4bf6b0f254f1142"
+    },
+    "professores/area.html": {
+      "sha256": "4953c95b0c9f263fd2743e1224b61fc40aabb39c9a8ba836fc4cd62291870743"
+    },
+    "relat/relat.html": {
+      "sha256": "9a6a54c85737835310a7a091d966a3cafd8c6ca120a41d91939f013d4a454f85"
+    },
+    "shared/backend-auth.js": {
+      "sha256": "be09615f3a60a328fdecfccb71ef2a45a9ac6501969216a008c66a824a3bdd23"
+    },
+    "tests/admin-registration.cjs": {
+      "sha256": "e73b99eabdeebf6f8c80c0c13a32e8faf79b84b170f41f71972b636a45078d32"
+    },
+    "tests/founder-permissions.cjs": {
+      "sha256": "d5398a5ceeeb15ea7009e36fccb4d35e7f5c8972a4f8234ca4eaa8a373d5bf20"
+    },
+    "tests/founder-ui.cjs": {
+      "sha256": "0166a0247cc42142dd37b7f0334a9e8f9a1c3bafe9614ebdacc872171bd1a17e"
+    }
+  },
+  "founderHierarchyBase": {
+    "name": "AlunoTec-Supabase-Centralizado.zip",
+    "library_file_id": "libfile_d5eb48ad38e881918d76365a27f11e08",
+    "version": 5,
+    "sha256": "6d983aac3fb103e790e5bdd45c02fda2cd18f19620c5be1e9e00ba738359f633"
+  },
+  "loginReloadChanges": {
+    "README.md": {
+      "sha256": "af36fce8cb1bd696841d41b7895d28b10682313e95b1f3aac33abd72dbd8aa31"
+    },
+    "assets/images/login-sala.webp": {
+      "sha256": "e2b2dae887677c20eab7c82ddbf306cbdc7547a3179c6a08eeb1c1b7b606afdd"
+    },
+    "backend/server.js": {
+      "sha256": "cf81b0ec4a958a7cf03e569239e4c2d3292a0fc3a378497a6fa3d9bf099ac27e"
+    },
+    "docs/RECARGA-DO-LOGIN.md": {
+      "sha256": "19d1db6c69dd27bdab7070d7cbfb371103460c95149c816e04226da67b89ca05"
+    },
+    "index.html": {
+      "sha256": "914e3ee45187af8f3fed088ef2fd58e79c29019044aa3bf68f746ead5aee7f9d"
+    },
+    "login/login.css": {
+      "sha256": "8cec54747ef4eaae0be397eb81d885f81a78269f9144e967f8e0bc5b045d0452"
+    },
+    "login/presentation.js": {
+      "sha256": "fde6e1976cf1ea9c3dc55069abc47237f11b2819e64d8fcfbac42903081059db"
+    },
+    "shared/access.js": {
+      "sha256": "7054f5c8537d12a94cfdead601995a55823e059849eba610d3a64323bd66f1aa"
+    },
+    "tests/helpers/runtime-contract.cjs": {
+      "sha256": "af2d24cde4612e3df9138b267236dfabe066ccd9cac9ed684c27cd15c6927940"
+    },
+    "tests/login-background.cjs": {
+      "sha256": "af418b9939f8cbf02aef47a3fc482aa5591d45c42dd044d39e1870594c39f894"
+    },
+    "tests/login.cjs": {
+      "sha256": "b8ff4e364449da793f2fde25a4ab5facd33cc2694296308d2de21bac904939a6"
+    }
+  },
+  "loginReloadBase": {
+    "name": "AlunoTec-Supabase-Centralizado.zip",
+    "library_file_id": "libfile_d5eb48ad38e881918d76365a27f11e08",
+    "version": 6,
+    "sha256": "236baf4420e203dd18d096228b527923a13aa43e8c3144d282d79c90fa369043"
+  },
+  "accessibilityCloseChanges": {
+    "docs/FECHAR-ACESSIBILIDADE.md": {
+      "sha256": "ef4c166ac642ea07f8ff55159997cd090cb93c6f121aca0eb06c57bf9af6323f"
+    },
+    "shared/accessibility.css": {
+      "sha256": "ea54550a63623df35b46c69b209cfe9b97f5151db75bcdf4997a4882664245f4"
+    }
+  },
+  "accessibilityCloseBase": {
+    "name": "AlunoTec-Supabase-Centralizado.zip",
+    "library_file_id": "libfile_d5eb48ad38e881918d76365a27f11e08",
+    "version": 7,
+    "sha256": "aad1f058a1204107678518ca9a6f1b271931f5b296d5e5883bf2c94a348b4d25"
+  },
+  "navigationReloadChanges": {
+    "docs/RECARGA-FREQUENCIA-E-TURMAS.md": {
+      "sha256": "c8e88c534d435e2b2ced6e6766d32c2045685360f6fc341af629b90d50e06640"
+    },
+    "frequencia/frequencia.html": {
+      "sha256": "79ce4b49c124067fec049453fdf8358795fcd6c4cd52685defe4562ab9503dfa"
+    },
+    "shared/navigation-skeleton.css": {
+      "sha256": "b07b87b218a0e7ec1fbf4cba946f8eb9262614f1433c542b53ece2cc061ec57d"
+    },
+    "tests/scope.py": {
+      "sha256": "5e3f0531c8e64e100f4a4208ab4de988a0377074df8c6306f72e2c1283b33d5f"
+    },
+    "turmas/index.html": {
+      "sha256": "1539ccd7728ed3b42bfba96980967a97850b90ee3994dabf4b9b9d5dce5ed3b8"
+    }
+  },
+  "navigationReloadBase": {
+    "full_file": "AlunoTec-Supabase-Centralizado.zip",
+    "full_version": 7,
+    "previous_patch": "AlunoTec-Fechar-Acessibilidade.zip",
+    "previous_patch_version": 0
   }
 }

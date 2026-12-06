@@ -58,6 +58,8 @@
     if (input.id && !existing) throw new Error("O professor foi excluído em outra janela. Atualize a lista.");
     if (existing && input.expectedUpdatedAt !== existing.updatedAt) throw new Error("Este cadastro mudou em outra janela. Feche o formulário e abra novamente para editar.");
     const name = String(input.name || "").trim(), subject = String(input.subject || "").trim(), year = String(input.year || "");
+    const email = String(input.email ?? existing?.email ?? "").trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Informe um e-mail válido para o professor.");
     if (!name || name.length > 160) throw new Error("Informe o nome completo, com até 160 caracteres.");
     if (!subject || subject.length > 160) throw new Error("Informe a disciplina/matéria, com até 160 caracteres.");
     if (!["active", "inactive"].includes(input.status) || !/^\d{4}$/.test(year)) throw new Error("Confira o status e o ano letivo.");
@@ -75,7 +77,7 @@
     const now = options.now || new Date().toISOString();
     const reserved = new Set([...next.revokedCodes, ...next.teachers.map(item => item.code)]);
     const newCode = codeValid(options.code) && !reserved.has(options.code) ? options.code : null;
-    const teacher = { ...(existing || {}), id: existing?.id || options.id || crypto.randomUUID(), name, subject,
+    const teacher = { ...(existing || {}), id: existing?.id || options.id || crypto.randomUUID(), name, email, subject,
       code: existing?.code || newCode || generateCode(next, options.rng), status: input.status, assignments,
       createdAt: existing?.createdAt || now, updatedAt: now };
     if (existing) next.teachers[next.teachers.indexOf(existing)] = teacher; else next.teachers.push(teacher);

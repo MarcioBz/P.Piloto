@@ -2,6 +2,8 @@
    Ano/semestre escolhem atribuições; bimestre escolhe os registros. */
 (() => {
   "use strict";
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+  if (window.AlunoTecPermissions && window.AlunoTecPermissions.teacherSection(location.search) !== "electives") return;
   // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const service = window.AlunoTecTeacherService;
@@ -111,7 +113,7 @@
     }
     const user = await service.session();
     if (user.authenticated !== true || user.role !== "PROFESSOR" || !user.profile?.id || inactive(user.profile)) {
-      const error = new Error("Entre com seu código individual de professor para acessar as eletivas autorizadas.");
+      const error = new Error("Entre com seu e-mail cadastrado e sua senha individual de professor para acessar as eletivas autorizadas.");
       error.code = "ACCESS";
       throw error;
     }

@@ -1,12 +1,21 @@
 {
   "name": "alunotec-backend",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "API Node.js e banco SQLite do AlunoTec",
+  "description": "API Node.js do AlunoTec com contas e dados centralizados no PostgreSQL do Supabase",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "migrate": "node migrate.js",
+    "check": "node check-connection.js",
+    "test": "node --test ../tests/*.cjs"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1"
   }
 }

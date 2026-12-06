@@ -6,9 +6,12 @@
   const page = document.body.dataset.appPage;
   const active = window.AlunoTecAccess?.session();
   if (!page || page === "teacher" || active?.mode === "local" || location.protocol === "file:") return;
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
   if (window.AlunoTecBackendClient) return;
 
   const rules = window.AlunoTecBackendState;
+  let ready;
+  let activeSave = null;
   const state = {
     csrf: "", user: null, scope: "", revision: 0,
     syncEnabled: false, paused: false, saving: false, changedAgain: false,
@@ -45,6 +48,9 @@
   document.querySelector(".topbar")?.after(notice);
 
   function status(message, attention = false) {
+    const administrator = window.AlunoTecPermissions?.canView(state.user?.role, "settings") !== false;
+    noticeLink.href = administrator ? "../config/backup.html" : "../index.html";
+    noticeLink.textContent = administrator ? "Revisar cópia" : "Reconectar à escola";
     state.message = message;
     panel.querySelector("[data-status]").textContent = message;
     notice.hidden = !attention;
@@ -62,7 +68,7 @@
       },
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.message || `Falha HTTP ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(result.message || `Falha HTTP ${response.status}`), { status: response.status });
     return result;
   }
 
@@ -85,26 +91,33 @@
     state.timer = setTimeout(saveChanges, 900);
   }
 
-  async function saveChanges() {
-    if (!state.syncEnabled || !state.user) return;
+  function saveChanges() {
+    if (activeSave) return activeSave;
+    activeSave = performSave().finally(() => { activeSave = null; });
+    return activeSave;
+  }
+
+  async function performSave() {
+    if (!state.syncEnabled || !state.user) return false;
     state.saving = true;
     state.changedAgain = false;
     status("Salvando a cópia da escola…");
     try {
       const current = await api("/api/state");
-      const local = rules.snapshot(localStorage);
-      if (current.revision > 0 && rules.sameState(local, current.state)) {
+      const local = rules.writableState(state.user.role, rules.snapshot(localStorage));
+      const remote = rules.writableState(state.user.role, current.state);
+      if (current.revision > 0 && rules.sameState(local, remote)) {
         state.revision = current.revision;
         rememberSync();
         sessionStorage.removeItem(metadata("pending"));
         status("Dados salvos na escola. A cópia deste dispositivo foi mantida.");
-        return;
+        return true;
       }
       if (current.revision !== state.revision) {
         state.syncEnabled = false;
         rememberSync();
         status("Outra sessão atualizou os dados da escola. Sua cópia neste dispositivo foi mantida. Confira as duas versões antes de continuar.", true);
-        return;
+        return false;
       }
       const saved = await api("/api/state", {
         method: "PUT",
@@ -115,9 +128,10 @@
       rememberSync();
       sessionStorage.removeItem(metadata("pending"));
       status("Dados salvos na escola. A cópia deste dispositivo foi mantida.");
+      return true;
     } catch (error) {
-      if (!navigator.onLine || error instanceof TypeError) {
-        status("Sem conexão com o servidor. Os dados continuam salvos neste dispositivo e serão enviados quando a conexão voltar.", true);
+      if (!navigator.onLine || error instanceof TypeError || error.status === 503) {
+        status(error.status === 503 ? `${error.message} As alterações continuam neste dispositivo e serão reenviadas.` : "Sem conexão com o servidor. Os dados continuam salvos neste dispositivo e serão enviados quando a conexão voltar.", true);
         state.retry = Math.min(state.retry + 1, 6);
         clearTimeout(state.timer);
         state.timer = setTimeout(saveChanges, Math.min(60000, 2000 * 2 ** state.retry));
@@ -126,6 +140,7 @@
         rememberSync();
         status(`Sua cópia local foi mantida. ${error.message}`, true);
       }
+      return false;
     } finally {
       state.saving = false;
       if (state.changedAgain && state.syncEnabled) scheduleSave();
@@ -155,15 +170,22 @@
         ? `Escola: ${session.user.institutionName}`
         : "Cadastre a instituição para vincular os professores e o acesso do agente educacional.";
       if (state.syncEnabled && savedRevision !== null && Number(savedRevision) !== remote.revision) {
-        state.syncEnabled = false;
-        rememberSync();
-        status("A escola tem uma cópia mais recente. Os dados deste dispositivo foram mantidos; revise as versões em Dados e cópia de segurança.", true);
-        return;
+        const localCopy = rules.writableState(state.user.role, rules.snapshot(localStorage));
+        const remoteCopy = rules.writableState(state.user.role, remote.state);
+        // O envio da página anterior pode ter sido confirmado só no servidor.
+        // Cópias idênticas dispensam conflito e não criam outra revisão.
+        if (!rules.sameState(localCopy, remoteCopy)) {
+          state.syncEnabled = false;
+          rememberSync();
+          status("A escola tem uma cópia mais recente. Os dados deste dispositivo foram mantidos; reconecte à escola para conferir as versões.", true);
+          return;
+        }
       }
       // Só cria a primeira cópia automaticamente se a origem não mudou.
-      if (remote.revision === 0 && (initializeSchool || !previousScope || previousScope === state.scope)) {
+      if (remote.revision === 0 && savedRevision === null && (initializeSchool || !previousScope || previousScope === state.scope)) {
         state.syncEnabled = true;
       }
+      if (initializeSchool) state.syncEnabled = true;
       sessionStorage.setItem("alunotec_active_scope", state.scope);
       rememberSync();
       if (state.syncEnabled) {
@@ -174,6 +196,10 @@
       }
     } catch (error) {
       status(`Não foi possível conectar à escola. Os dados deste dispositivo foram mantidos. ${error.message}`, true);
+      if (error.status === 503 || error instanceof TypeError) {
+        clearTimeout(state.timer);
+        state.timer = setTimeout(() => { ready = refresh(); }, 5000);
+      }
     }
   }
 
@@ -203,7 +229,8 @@
       const latest = await api("/api/state");
       if (latest.revision > 0 && !confirm("Salvar a cópia deste dispositivo sobre a cópia da escola? Antes, baixe uma cópia de segurança se precisar preservar as duas versões.")) return;
       const saved = await api("/api/state", {
-        method: "PUT", body: JSON.stringify({ expectedRevision: latest.revision, state: rules.snapshot(localStorage) }),
+        method: "PUT", body: JSON.stringify({ expectedRevision: latest.revision,
+          state: rules.writableState(state.user.role, rules.snapshot(localStorage)) }),
       });
       state.revision = saved.revision;
       state.syncEnabled = true;
@@ -248,12 +275,33 @@
   window.addEventListener("offline", () => {
     if (state.user) status("Sem rede. Os dados continuam salvos neste dispositivo.", true);
   });
-  window.addEventListener("alunotec:institution-created", () => refresh({ initializeSchool: true }));
+  window.addEventListener("alunotec:institution-created", () => { ready = refresh({ initializeSchool: true }); });
   window.AlunoTecBackendClient = Object.freeze({
     status: () => state.message,
     enabled: () => Boolean(state.user && state.syncEnabled),
     syncNow: scheduleSave,
+    // Usado antes de consultar/vincular eletivas: espera o envio real, em vez
+    // de depender do temporizador que pode ser interrompido pela navegação.
+    async flush() {
+      await ready;
+      if (!state.user || !state.syncEnabled) {
+        const error = new Error("Confira a cópia da escola em Dados e cópia de segurança antes de vincular as eletivas.");
+        error.code = "SYNC_REQUIRED";
+        throw error;
+      }
+      do {
+        clearTimeout(state.timer);
+        const saved = await saveChanges();
+        if (!state.syncEnabled || saved !== true) {
+          const error = new Error(state.message);
+          error.code = "SYNC_REQUIRED";
+          throw error;
+        }
+      } while (state.changedAgain);
+      return { synchronized: true, revision: state.revision, scope: state.scope };
+    },
     async logout() {
+      if (state.user && state.syncEnabled) await window.AlunoTecBackendClient.flush();
       if (!state.csrf) {
         const session = await api("/api/auth/session");
         state.csrf = session.csrfToken || "";
@@ -264,5 +312,5 @@
       state.user = null;
     },
   });
-  refresh();
+  ready = refresh();
 })();

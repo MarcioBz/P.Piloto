@@ -1,0 +1,42 @@
+/* Mesma escala dos formulários e cartões da administração. */
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid #e3ebe1;
+}
+.account-row p {
+  margin: 6px 0;
+  color: #57705d;
+  overflow-wrap: anywhere;
+}
+.account-row small {
+  color: #718078;
+}
+.integration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.integration-option {
+  padding: 18px;
+  border: 1px solid #dfe8dc;
+  border-radius: 14px;
+  background: #f8fbf6;
+}
+.integration-option h3 {
+  margin-top: 0;
+}
+.at-notification-account {
+  display: block;
+  margin-top: 6px;
+  color: #6e7f74;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .integration-grid { grid-template-columns: minmax(0, 1fr); }
+  .account-row { align-items: flex-start; flex-direction: column; }
+}

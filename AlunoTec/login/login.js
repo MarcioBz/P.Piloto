@@ -65,7 +65,7 @@
 
   const institutionalForm = document.getElementById("institutionalForm");
 
-  const institutionalInep = document.getElementById("institutionalInep");
+  const institutionalEmail = document.getElementById("institutionalEmail");
 
   const institutionalPassword = document.getElementById(
     "institutionalPassword",
@@ -283,7 +283,7 @@
     document.body.classList.add("modal-open");
 
     setTimeout(() => {
-      institutionalInep.focus();
+      institutionalEmail.focus();
     }, 100);
   }
 
@@ -332,11 +332,7 @@
      Remove caracteres não numéricos do identificador INEP antes da validação.
   ========================================================== */
 
-  institutionalInep.addEventListener("input", () => {
-    institutionalInep.value = institutionalInep.value.replace(/\D/g, "");
 
-    clearMessage(institutionalMessage);
-  });
 
   /* ==========================================================
      OLHO SENHA INSTITUCIONAL
@@ -373,17 +369,17 @@
       return;
     }
 
-    const inep = institutionalInep.value.trim();
+    const accountEmail = institutionalEmail.value.trim().toLowerCase();
 
     const accessPassword = institutionalPassword.value;
 
-    if (inep.length !== 8) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(accountEmail)) {
       showMessage(
         institutionalMessage,
-        "Informe um INEP válido com 8 números.",
+        "Informe seu e-mail institucional cadastrado.",
       );
 
-      institutionalInep.focus();
+      institutionalEmail.focus();
 
       return;
     }
@@ -398,7 +394,7 @@
       const institutionalLogin = getAuthMethod("institutionalLogin");
 
       await institutionalLogin({
-        inep,
+        email: accountEmail,
 
         password: accessPassword,
 
@@ -410,7 +406,7 @@
 
         error instanceof Error && error.message
           ? error.message
-          : "INEP ou senha inválidos.",
+          : "E-mail ou senha inválidos.",
       );
     } finally {
       institutionalSubmit.disabled = false;

@@ -12,26 +12,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#073a54" />
-    <title>AlunoTec | Instituição</title>
+    <title>Instituição</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
     <link rel="stylesheet" href="../shared/management.css" />
     <link rel="stylesheet" href="inst.css?v=20261204-integracao" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
-    <script src="../shared/navigation-skeleton.js?v=20261203-accessibility"></script>
-    <link rel="stylesheet" href="../shared/profile.css" />
+    <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
+    <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/backend-state.js?v=20261204-integracao" defer></script>
-    <script src="../shared/access.js?v=20261204-integracao" defer></script>
-    <script src="../shared/app-shell.js?v=20261204-integracao" defer></script>
-    <script src="../shared/banner.js" defer></script>
-    <script src="../shared/profile.js?v=20261204-integracao" defer></script>
-    <script src="inst.js?v=20261204-integracao" defer></script>
+    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
+    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
+    <script src="inst.js?v=20261206-fundadores" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
       <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
 </head>
   <body data-app-page="institution">
     <!-- =====================================================
@@ -48,7 +51,7 @@
         <h1>Instituição</h1>
         <div class="lead">Cadastre o nome e o INEP para gerar o acesso do agente educacional.</div>
       </div>
-      <section class="management-card" aria-labelledby="institutionTitle">
+      <section class="management-card" id="institutionRegistration" aria-labelledby="institutionTitle">
         <h2 id="institutionTitle">Cadastrar escola</h2>
         <form id="institutionForm">
           <div class="management-form-grid">
@@ -57,6 +60,12 @@
             </label>
             <label class="management-field" for="schoolInep">Código INEP (8 dígitos)
               <input id="schoolInep" name="schoolInep" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required />
+            </label>
+            <label class="management-field" for="schoolContactName">Nome do responsável pelo acesso institucional
+              <input id="schoolContactName" name="schoolContactName" maxlength="160" autocomplete="name" required />
+            </label>
+            <label class="management-field" for="schoolContactEmail">E-mail individual do responsável
+              <input id="schoolContactEmail" name="schoolContactEmail" type="email" maxlength="254" autocomplete="email" required />
             </label>
           </div>
           <div class="management-actions">
@@ -68,7 +77,8 @@
             <strong>Código de acesso do agente educacional</strong>
             <p id="agentCodeSchool"></p>
             <output id="agentAccessCode" aria-label="Código de cinco dígitos"></output>
-            <p>Entregue este código ao agente da escola e guarde-o em local seguro. Ele aparece apenas nesta confirmação.</p>
+            <p>Este código identifica o cadastro institucional. O acesso individual usa o e-mail e a senha enviados ao responsável.</p>
+            <p>A senha inicial é enviada ao e-mail do responsável e deve ser trocada no primeiro acesso. Cada pessoa deve ter sua própria conta.</p>
             <button id="copyAgentCode" class="management-button secondary" type="button">Copiar código</button>
           </section>
         </form>
@@ -80,6 +90,6 @@
       </section>
     </main>
   
-    <script src="../shared/backend-client.js?v=20261204-integracao" defer></script>
+    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

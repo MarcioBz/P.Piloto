@@ -1,5 +1,7 @@
 (() => {
   "use strict";
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
+
   // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
   const esc = window.AlunoTecUtils.escapeHTML;

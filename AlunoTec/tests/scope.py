@@ -2,6 +2,7 @@
 
 Os hashes representam arquivos recebidos, sem incluir dados de alunos.
 Esta verificação protege as abas existentes e as dependências de Professores.
+Credenciais e banco de execução não são comparados a valores fixos de exemplo.
 """
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -38,6 +39,16 @@ for group, label in [
     ('accessibilityChanges', 'painel de acessibilidade e integrações de leitura'),
     ('backendIntakeChanges', 'backend recebido como nova base'),
     ('backendInterfaceChanges', 'integração das telas com o backend'),
+    ('roleAndElectiveChanges', 'perfis, vínculo de eletivas e títulos das guias'),
+    ('cloudAccountsNoticeChanges', 'sincronização, contas com e-mail e autoria dos avisos'),
+    ('startupAndTerminalFixes', 'restauração da entrada, inicialização e perguntas do terminal'),
+    ('postgresCentralizationChanges', 'centralização PostgreSQL, migração e configuração'),
+    ('administratorEmailCorrectionChanges', 'correção do remetente e login administrativo'),
+    ('administratorRegistrationChanges', 'cadastro de administradores e remetente independente'),
+    ('founderHierarchyChanges', 'fundadores, administradores por escola e Gmail do AlunoTec'),
+    ('loginReloadChanges', 'carregamento da foto e estabilidade do login ao atualizar'),
+    ('accessibilityCloseChanges', 'contraste do botão de fechar a acessibilidade'),
+    ('navigationReloadChanges', 'estrutura inicial de Frequência e Turmas durante a recarga'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():

@@ -10,6 +10,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
 
+def project_files(pattern):
+    return [path for path in ROOT.rglob(pattern) if 'node_modules' not in path.parts]
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -26,7 +29,7 @@ class Page(HTMLParser):
 
     handle_startendtag = handle_starttag
 
-for path in ROOT.rglob('*.html'):
+for path in project_files('*.html'):
     page = Page()
     page.feed(path.read_text(encoding='utf-8'))
     for name, count in Counter(page.ids).items():
@@ -44,7 +47,7 @@ for path in ROOT.rglob('*.html'):
         for name in sorted(used - set(page.ids)):
             errors.append(f'{path.relative_to(ROOT)} usa um ID estático ausente: {name}')
 
-for path in ROOT.rglob('*.css'):
+for path in project_files('*.css'):
     for value in re.findall(r'url\([\'\"]?([^\)\'\"]+)', path.read_text(encoding='utf-8')):
         if value.startswith(('data:', 'http:', 'https:', '#')):
             continue
@@ -53,7 +56,7 @@ for path in ROOT.rglob('*.css'):
 
 node = shutil.which('node')
 if node:
-    for path in [*ROOT.rglob('*.js'), *ROOT.rglob('*.cjs')]:
+    for path in [*project_files('*.js'), *project_files('*.cjs')]:
         result = subprocess.run([node, '--check', str(path)], capture_output=True, text=True)
         if result.returncode:
             errors.append(result.stderr)
@@ -63,6 +66,6 @@ else:
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
-print(f'PASS {len(list(ROOT.rglob("*.html")))} páginas sem IDs repetidos ou referências ausentes.')
+print(f'PASS {len(project_files("*.html"))} páginas sem IDs repetidos ou referências ausentes.')
 if node:
-    print(f'PASS {len(list(ROOT.rglob("*.js")))} arquivos JavaScript e testes sem erros de sintaxe.')
+    print(f'PASS {len(project_files("*.js")) + len(project_files("*.cjs"))} arquivos JavaScript e testes sem erros de sintaxe.')

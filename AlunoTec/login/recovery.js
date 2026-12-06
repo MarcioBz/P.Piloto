@@ -23,6 +23,7 @@
   const error = $("passwordRecoveryError");
   const inputs = [emailInput, codeInput, passwordInput, confirmInput];
   let generation = 0;
+  let deliveryAvailable = null;
   let busy = false;
   let accountEmail = "";
   let challengeId = "";
@@ -36,11 +37,11 @@
 
   // updateAvailability: Atualiza availability.
   function updateAvailability() {
-    const available = Boolean(provider());
+    const available = Boolean(provider()) && deliveryAvailable !== false;
     const notice = $("passwordRecoveryAvailability");
     notice.hidden = available;
     notice.textContent = available ? "" :
-      "O envio de códigos por e-mail aguarda a ativação das contas da escola.";
+      "A administração precisa configurar o Gmail de envio para liberar a recuperação por e-mail.";
     requestButton.disabled = busy || !available;
     resetButton.disabled = busy || !available;
     $("changeRecoveryEmail").disabled = busy;
@@ -245,5 +246,10 @@
     trigger.disabled = false;
     trigger.title = "Recuperar senha por e-mail";
     updateAvailability();
+    const check = window.AlunoTecAuth?.recoveryStatus;
+    if (typeof check === "function") check().then(result => {
+      deliveryAvailable = result.available === true;
+      updateAvailability();
+    }).catch(() => { deliveryAvailable = false; updateAvailability(); });
   });
 })();

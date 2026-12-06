@@ -423,3 +423,18 @@ input[type="file"]:disabled::file-selector-button {
   cursor: not-allowed;
   box-shadow: none;
 }
+
+/* Nome e e-mail pertencem à conta; a foto continua no dispositivo. */
+.at-profile-account-note {
+  margin: 10px 0 16px;
+  color: #6e7f74;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.at-notification-account {
+  display: block;
+  margin-top: 6px;
+  color: #6e7f74;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}

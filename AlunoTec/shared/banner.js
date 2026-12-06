@@ -58,7 +58,8 @@
     const copy = banner.querySelector(".hero-copy, .hero-content");
     if (!copy) return;
 
-    const iconName = bannerIcons[page] || "capelo";
+    const logicalPage = window.AlunoTecPermissions?.logicalPage(page, location.search) || page;
+    const iconName = bannerIcons[logicalPage] || bannerIcons[page] || "capelo";
     let icon = copy.querySelector(":scope > .shared-banner-icon");
 
     if (icon) {
