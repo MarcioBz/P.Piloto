@@ -112,10 +112,15 @@ function registerRuntimeTests(mode) {
     fs.mkdirSync(path.join(directory, "backend"));
     fs.mkdirSync(path.join(directory, "shared"));
     fs.mkdirSync(path.join(directory, "admin"));
-    for (const name of ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "backend/database.js", "backend/project-files.js", "backend/server.js", "backend/services.js", "backend/accounts.js", "backend/audit.js", "backend/mailer.js", "backend/recovery.js", "backend/supabase.js", "backend/admin-registry.js", "shared/backend-state.js", "shared/permissions.js"]) {
+    for (const name of ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "backend/database.js", "backend/project-files.js", "backend/server.js", "backend/services.js", "backend/accounts.js", "backend/audit.js", "backend/guest.js", "backend/institution-profiles.js", "login/guest-login.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js", "backend/mailer.js", "backend/recovery.js", "backend/supabase.js", "backend/admin-registry.js", "shared/backend-state.js", "shared/permissions.js"]) {
+      fs.mkdirSync(path.dirname(path.join(directory, name)), {
+        recursive: true
+      });
       fs.copyFileSync(path.join(ROOT, name), path.join(directory, name));
     }
-    fs.mkdirSync(path.join(directory, "assets/images"), { recursive: true });
+    fs.mkdirSync(path.join(directory, "assets/images"), {
+      recursive: true
+    });
     fs.copyFileSync(path.join(ROOT, "assets/images/login-sala.webp"), path.join(directory, "assets/images/login-sala.webp"));
     fs.writeFileSync(path.join(directory, "runner.cjs"), `
     const http = require("node:http");
@@ -317,8 +322,7 @@ function registerRuntimeTests(mode) {
     assert.match(teacher.code, /^\d{5}$/);
     await fixturePassword(teacherEmail, teacherPassword);
     assert.equal((await api("/api/teacher/login", professor, "POST", {
-      email: teacherEmail,
-      password: teacherPassword
+      code: teacher.code
     })).status, 200);
     const classes = await api("/api/teacher/classes?year=2026&semester=2", professor);
     assert.equal(classes.data.classes.length, 1);
@@ -338,8 +342,8 @@ function registerRuntimeTests(mode) {
     const agent = {};
     await fixturePassword(institutionalEmail, "senha-institucional-teste");
     const login = await api("/api/institution/login", agent, "POST", {
-      email: institutionalEmail,
-      password: "senha-institucional-teste"
+      inep: "12345678",
+      code: institutionalCode
     });
     assert.equal(login.status, 200);
     assert.equal((await api("/api/teachers", agent)).status, 403);
@@ -395,8 +399,7 @@ function registerRuntimeTests(mode) {
     const other = {};
     await fixturePassword("outro-professor@example.invalid", teacherPassword);
     assert.equal((await api("/api/teacher/login", other, "POST", {
-      email: "outro-professor@example.invalid",
-      password: teacherPassword
+      code: second.data.teacher.code
     })).status, 200);
     const scope = {
       year: "2026",
@@ -491,14 +494,14 @@ function registerRuntimeTests(mode) {
     assert.equal((await api("/api/notifications", admin)).data.items.some(item => item.id === added.id), true);
     assert.equal((await api("/api/notifications")).status, 401);
   });
-  test("Só contas cadastradas entram; identificadores antigos não substituem a senha individual", async () => {
+  test("Códigos válidos de professor e agente liberam somente seus perfis cadastrados", async () => {
     assert.equal((await api("/api/teacher/login", {}, "POST", {
       code: teacher.code
-    })).status, 401);
+    })).status, 200);
     assert.equal((await api("/api/institution/login", {}, "POST", {
       inep: "12345678",
       code: institutionalCode
-    })).status, 401);
+    })).status, 200);
     assert.equal((await api("/api/accounts", {}, "POST", {
       name: "Cadastro sem sessão",
       email: "nao-autorizado@example.invalid",
@@ -542,16 +545,20 @@ function registerRuntimeTests(mode) {
       role: "AGENTE_EDUCACIONAL"
     })).status, 201);
   });
-  test("Senha inicial libera somente a troca; após trocar o professor acessa suas turmas", async () => {
-    await fixturePassword(teacherEmail, "senha-inicial-ficticia", true);
+  test("Senhas iniciais de contas administrativas continuam exigindo troca uma única vez", async () => {
+    const initialEmail = "inicial-admin@example.invalid";
+    assert.equal((await api("/api/accounts", admin, "POST", {
+      name: "Admin inicial",
+      email: initialEmail,
+      role: "ADMINISTRADOR"
+    })).status, 201);
+    await fixturePassword(initialEmail, "senha-inicial-ficticia", true);
     const temporary = {};
-    assert.equal((await api("/api/teacher/login", temporary, "POST", {
-      email: teacherEmail,
+    assert.equal((await api("/api/auth/login", temporary, "POST", {
+      email: initialEmail,
       password: "senha-inicial-ficticia"
     })).data.passwordChangeRequired, true);
-    assert.equal((await api("/api/session", temporary)).data.passwordChangeRequired, true);
-    assert.equal((await api("/api/teacher/classes?year=2026&semester=2", temporary)).status, 403);
-    assert.equal((await api("/api/notifications", temporary)).status, 403);
+    assert.equal((await api("/api/state", temporary)).status, 403);
     assert.equal((await api("/api/account/change-password", temporary, "POST", {
       currentPassword: "errada",
       newPassword: "senha-pessoal-ficticia"
@@ -561,7 +568,7 @@ function registerRuntimeTests(mode) {
       newPassword: "senha-pessoal-ficticia"
     })).status, 200);
     assert.equal((await api("/api/session", temporary)).data.passwordChangeRequired, false);
-    assert.equal((await api("/api/teacher/classes?year=2026&semester=2", temporary)).status, 200);
+    assert.equal((await api("/api/state", temporary)).status, 200);
   });
   test("Gmail não configurado informa pendência real e arquivos do backend não são públicos", async () => {
     assert.equal((await api("/api/auth/recovery/status")).data.available, false);
@@ -680,13 +687,13 @@ function registerRuntimeTests(mode) {
           }
         }
       });
-      const first = await recovery.issue(teacherEmail);
+      const first = await recovery.issue(email);
       const firstCode = delivered.at(-1).text.match(/é: (\d{6})/)[1];
       const wrongCode = firstCode === "000000" ? "999999" : "000000";
       const password = "nova-senha-ficticia-central";
       for (let attempt = 0; attempt < 5; attempt++) {
         assert.equal((await api("/api/auth/reset-password", {}, "POST", {
-          email: teacherEmail,
+          email: email,
           challengeId: first.challengeId,
           code: wrongCode,
           password
@@ -694,22 +701,22 @@ function registerRuntimeTests(mode) {
       }
       assert.equal((await centralDatabase.prepare("SELECT attempts FROM password_recovery WHERE id=?").get(first.challengeId)).attempts, 5);
       assert.equal((await api("/api/auth/reset-password", {}, "POST", {
-        email: teacherEmail,
+        email: email,
         challengeId: first.challengeId,
         code: firstCode,
         password
       })).status, 400);
-      const next = await recovery.issue(teacherEmail);
+      const next = await recovery.issue(email);
       const code = delivered.at(-1).text.match(/é: (\d{6})/)[1];
       const results = await Promise.all([0, 1].map(() => api("/api/auth/reset-password", {}, "POST", {
-        email: teacherEmail,
+        email: email,
         challengeId: next.challengeId,
         code,
         password
       })));
       assert.deepEqual(results.map(result => result.status).sort(), [200, 400]);
-      assert.equal((await api("/api/teacher/login", {}, "POST", {
-        email: teacherEmail,
+      assert.equal((await api("/api/auth/login", {}, "POST", {
+        email: email,
         password
       })).status, 200);
     });

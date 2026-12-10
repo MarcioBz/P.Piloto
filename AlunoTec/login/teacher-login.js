@@ -1,6 +1,7 @@
-/* Acesso docente por e-mail previamente cadastrado e senha individual. */
+/* Acesso docente pelo código individual conferido no servidor. */
 (() => {
   "use strict";
+
   const $ = id => document.getElementById(id);
   const service = window.AlunoTecTeacherService;
   const form = $("teacherLoginForm");
@@ -8,33 +9,38 @@
   const open = $("teacherLoginOpen");
   const close = $("teacherLoginClose");
   if (!form || !dialog || !open || !close) return;
-  const email = $("teacherLoginEmail");
-  const password = $("teacherLoginPassword");
+  const code = $("teacherLoginCode");
   const submit = $("teacherLoginSubmit");
   const error = $("teacherLoginError");
   let busy = false;
-  $("teacherLoginNotice").textContent = "Somente professores cadastrados pela administração podem entrar. A senha inicial é enviada ao e-mail do cadastro.";
+  $("teacherLoginNotice").textContent = "O código é individual e permite acessar somente suas turmas vinculadas.";
   open.addEventListener("click", () => {
     if (dialog.open) return;
     error.hidden = true;
     dialog.showModal();
     open.setAttribute("aria-expanded", "true");
-    email.focus();
+    code.focus();
   });
-  close.addEventListener("click", () => { if (!busy) dialog.close(); });
-  dialog.addEventListener("cancel", event => { if (busy) event.preventDefault(); });
+  close.addEventListener("click", () => {
+    if (!busy) dialog.close();
+  });
+  dialog.addEventListener("cancel", event => {
+    if (busy) event.preventDefault();
+  });
   dialog.addEventListener("close", () => {
-    password.value = "";
+    code.value = "";
     error.hidden = true;
     open.setAttribute("aria-expanded", "false");
     open.focus();
   });
-  for (const input of [email, password]) input.addEventListener("input", () => { if (!busy) error.hidden = true; });
+  for (const input of [code]) input.addEventListener("input", () => {
+    if (!busy) error.hidden = true;
+  });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy) return;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) || password.value.length < 8) {
-      error.textContent = "Informe o e-mail cadastrado e uma senha de pelo menos oito caracteres.";
+    if (!/^\d{5}$/.test(code.value)) {
+      error.textContent = "Informe o código individual de exatamente 5 dígitos.";
       error.hidden = false;
       return;
     }
@@ -44,27 +50,36 @@
       return;
     }
     busy = true;
-    email.disabled = true;
-    password.disabled = true;
+    $("teacherLoginSubmitText").textContent = "ENTRANDO…";
+    close.disabled = true;
+    code.disabled = true;
     submit.disabled = true;
     form.setAttribute("aria-busy", "true");
     try {
-      let verified = await window.AlunoTecAuth.teacherLogin({ email: email.value.trim().toLowerCase(), password: password.value });
-      password.value = "";
+      let verified = await window.AlunoTecAuth.teacherLogin({
+        code: code.value
+      });
+      code.value = "";
       if (verified?.authenticated !== true || verified.role !== "PROFESSOR" || !verified.profile?.id) throw new Error("O serviço não confirmou uma conta de professor.");
       if (verified.passwordChangeRequired) verified = await window.AlunoTecPasswordChange.complete(verified);
-      sessionStorage.setItem("alunotecSession", JSON.stringify({ mode: "server", role: verified.role,
-        profile: verified.profile, name: verified.profile.name || "Professor", institutionId: verified.institutionId || null,
-        startedAt: new Date().toISOString() }));
+      sessionStorage.setItem("alunotecSession", JSON.stringify({
+        mode: "server",
+        role: verified.role,
+        profile: verified.profile,
+        name: verified.profile.name || "Professor",
+        institutionId: verified.institutionId || null,
+        startedAt: new Date().toISOString()
+      }));
       location.href = new URL("professores/area.html?secao=inicio", location.href).href;
     } catch (problem) {
-      password.value = "";
+      code.value = "";
       error.textContent = problem.message || "Não foi possível entrar. Confira o cadastro com a administração.";
       error.hidden = false;
     } finally {
       busy = false;
-      email.disabled = false;
-      password.disabled = false;
+      $("teacherLoginSubmitText").textContent = "ENTRAR";
+      close.disabled = false;
+      code.disabled = false;
       submit.disabled = false;
       form.setAttribute("aria-busy", "false");
     }

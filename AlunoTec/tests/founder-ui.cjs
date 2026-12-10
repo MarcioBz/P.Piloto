@@ -11,7 +11,7 @@ const {
   drain,
   storageClass
 } = require("./helpers/backend-dom.cjs");
-test("O administrador comum não recebe a opção de criar administradores nem escolher outra escola", async () => {
+test("O administrador pode escolher escolas e apenas o fundador concede administração", async () => {
   const ui = dom();
   ui.main.innerHTML = fs.readFileSync(require.resolve("../config/backup.html"), "utf8");
   ui.document.getElementById("accountForm").reset = () => {};
@@ -49,8 +49,8 @@ test("O administrador comum não recebe a opção de criar administradores nem e
   });
   await drain();
   assert.equal(ui.document.getElementById("accountAdministratorOption").disabled, true);
-  assert.equal(ui.document.getElementById("accountInstitutionField").hidden, true);
-  assert.match(ui.document.getElementById("accountsPolicy").textContent, /sua escola/);
+  assert.equal(ui.document.getElementById("accountInstitutionField").hidden, false);
+  assert.match(ui.document.getElementById("accountsPolicy").textContent, /instituições/);
 });
 async function institutionsUI({
   founder = true,
@@ -191,12 +191,12 @@ test("Um rascunho que falhou ao salvar impede a troca de escola", async () => {
   assert.equal(ui.requests.some(request => request.url.endsWith("/select")), false);
   assert.equal(ui.localStorage.getItem("alunotec_turmas_v2"), '{"escola":"A"}');
   assert.equal(ui.reloads(), 0);
-  assert.match(ui.document.getElementById("institutionStatus").textContent, /rascunho/);
+  assert.match(ui.document.getElementById("institutionPageStatus").textContent, /rascunho/);
 });
-test("A tela do administrador comum mostra sua escola e oculta o cadastro de novas escolas", async () => {
+test("A tela de qualquer administrador permite cadastrar instituições", async () => {
   const ui = await institutionsUI({
     founder: false
   });
-  assert.equal(ui.document.getElementById("institutionRegistration").hidden, true);
+  assert.equal(ui.document.getElementById("newInstitution").disabled, false);
   assert.equal(ui.document.getElementById("institutionList").querySelectorAll("button").some(button => button.textContent === "Selecionar escola"), false);
 });

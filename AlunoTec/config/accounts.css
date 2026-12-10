@@ -40,3 +40,7 @@
   .integration-grid { grid-template-columns: minmax(0, 1fr); }
   .account-row { align-items: flex-start; flex-direction: column; }
 }
+/* Campos ocultos, como o vínculo escolar de fundadores, permanecem fora do formulário. */
+.management-field[hidden] {
+  display: none !important;
+}

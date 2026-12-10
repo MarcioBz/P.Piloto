@@ -34,11 +34,26 @@
         verifiedRole = verified.role;
         verifiedId = String(verified.profile?.id || verified.user?.id || "");
         const active = session();
-        const changed = Boolean(permissions) && active?.mode === "server" && (active.role !== verified.role || String(active.profile?.id || "") !== verifiedId);
+        const changed = Boolean(permissions) && active?.mode === "server" && (active.role !== verified.role || String(active.profile?.id || "") !== verifiedId || active.institutionId !== verified.institutionId);
+        if (changed && ["SECRETARIA_ESCOLAR", "COORDENADOR", "AGENTE_EDUCACIONAL"].includes(verified.role) && window.AlunoTecBackendState) {
+          const response = await fetch("/api/state", {
+            credentials: "same-origin",
+            cache: "no-store"
+          });
+          if (!response.ok) throw new Error("Não foi possível carregar a instituição autenticada.");
+          const copy = await response.json();
+          window.AlunoTecBackendState.replaceState(localStorage, copy.state);
+          const rules = window.AlunoTecBackendState;
+          const scope = rules.scopeFor(verified);
+          sessionStorage.setItem(rules.metadataKey(verified.user, scope, "revision"), String(copy.revision));
+          sessionStorage.setItem(rules.metadataKey(verified.user, scope, "sync"), "true");
+          sessionStorage.setItem("alunotec_active_scope", scope);
+        }
         if (permissions && active?.mode === "server") {
           sessionStorage.setItem(sessionKey, JSON.stringify({
             ...active,
             role: verified.role,
+            name: verified.profile?.name || permissions.label(verified.role),
             isFounder: verified.isFounder === true,
             profile: verified.profile,
             institutionId: verified.institutionId || null
@@ -49,7 +64,7 @@
         document.documentElement?.classList?.remove("at-access-verifying");
         if (changed && permissions && canUseCurrentPage() && typeof location.reload === "function") location.reload();
         window.dispatchEvent?.(new CustomEvent("alunotec:permissions-ready"));
-      } else if (permissions) {
+      } else if (permissions && document.body.dataset.appPage) {
         location.href = new URL("index.html", baseURL).href;
       }
       return verified;
@@ -156,6 +171,9 @@
     verifyServerSession,
     enterLocal: () => enter("LOCAL")
   });
+  if (!session() && document.body.dataset.appPage && location.protocol !== "file:") {
+    document.documentElement?.classList?.add("at-access-verifying");
+  }
   applyPagePermissions();
   // Turmas e o seletor de alunos também reutilizam o repositório de matrículas.
   // Verifica a conta antes das interações desses módulos, sem mudar o modo local.
@@ -207,7 +225,7 @@
       dialog = document.createElement("dialog");
       dialog.id = "at-help-dialog";
       dialog.className = "at-app-dialog";
-      dialog.innerHTML = document.body.dataset.appPage === "teacher" ? `<button class="at-dialog-close" type="button" aria-label="Fechar ajuda">×</button><h2>Área do professor</h2><p>Use o e-mail cadastrado e sua senha individual. As turmas disponíveis dependem das atribuições do seu ano e semestre.</p><p>Para recuperar a senha, use Esqueci minha senha na entrada. Para corrigir o e-mail ou os vínculos, procure a secretaria da escola.</p>` : `<button class="at-dialog-close" type="button" aria-label="Fechar ajuda">×</button>
+      dialog.innerHTML = document.body.dataset.appPage === "teacher" ? `<button class="at-dialog-close" type="button" aria-label="Fechar ajuda">×</button><h2>Área do professor</h2><p>Use o código individual fornecido pela secretaria. As turmas disponíveis dependem das atribuições do seu ano e semestre.</p><p>Para conferir seu código ou corrigir os vínculos de turmas, procure a secretaria da escola.</p>` : `<button class="at-dialog-close" type="button" aria-label="Fechar ajuda">×</button>
         <h2>Como usar o AlunoTec</h2>
         <p>Os dados do modo local ficam neste navegador. Faça cópias de segurança regularmente.</p>
         <ol><li>Cadastre as turmas e os alunos em <a href="${new URL("turmas/index.html", baseURL)}">Turmas</a>.</li>
@@ -248,6 +266,20 @@
         const server = await response.json();
         if (server.authenticated === true) {
           const profile = server.profile || {};
+          if (["SECRETARIA_ESCOLAR", "COORDENADOR", "AGENTE_EDUCACIONAL"].includes(server.role) && window.AlunoTecBackendState) {
+            const response = await fetch("/api/state", {
+              credentials: "same-origin",
+              cache: "no-store"
+            });
+            if (!response.ok) throw new Error("Não foi possível carregar a instituição autenticada.");
+            const copy = await response.json();
+            const rules = window.AlunoTecBackendState;
+            rules.replaceState(localStorage, copy.state);
+            const scope = rules.scopeFor(server);
+            sessionStorage.setItem(rules.metadataKey(server.user, scope, "revision"), String(copy.revision));
+            sessionStorage.setItem(rules.metadataKey(server.user, scope, "sync"), "true");
+            sessionStorage.setItem("alunotec_active_scope", scope);
+          }
           sessionStorage.setItem(sessionKey, JSON.stringify({
             mode: "server",
             role: server.role,
@@ -261,6 +293,10 @@
           return;
         }
       } catch {/* O servidor opcional pode estar indisponível no modo local. */}
+      location.href = new URL("index.html", baseURL).href;
+      return;
+    }
+    if (document.body.dataset.appPage && session()?.mode === "local" && location.protocol !== "file:" && externalAuth) {
       location.href = new URL("index.html", baseURL).href;
       return;
     }
@@ -281,21 +317,21 @@
     }
     if (document.body.dataset.appPage) {
       applyInternalLinks();
+      const active = session();
+      if (active?.mode === "server") {
+        const label = permissions.label(active.role);
+        document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(item => item.textContent = label);
+      } else if (!externalAuth || active?.mode === "local") {
+        document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(label => {
+          label.textContent = canEdit() ? "Perfil local" : "Visualização local";
+        });
+      }
       if (document.body.dataset.appPage === "teacher") {
         const badge = document.createElement("p");
         badge.className = "at-mode-badge";
         badge.textContent = "Área do professor · acesso pelo serviço da escola";
         document.querySelector(".sidebar-bottom")?.prepend(badge);
         return;
-      }
-      const active = session();
-      if (active?.mode === "server") {
-        const label = active.role === "AGENTE_EDUCACIONAL" ? "Agente educacional" : active.role === "ADMINISTRADOR" ? "Administração" : "Perfil";
-        document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(item => item.textContent = label);
-      } else if (!externalAuth || active?.mode === "local") {
-        document.querySelectorAll(".profile-text small, .dropdown-profile small").forEach(label => {
-          label.textContent = canEdit() ? "Perfil local" : "Visualização local";
-        });
       }
       const badge = document.createElement("p");
       badge.className = "at-mode-badge";

@@ -1,3 +1,5 @@
+> Nota histórica: as regras de login e escopo deste documento foram substituídas por [Login, perfis e permissões](LOGIN-PERFIS-E-PERMISSOES.md).
+
 # Fundadores, contas e escolas
 
 Os fundadores do projeto são **marcio.bezerramd@gmail.com**, **nobreestevan@gmail.com** e **Aluno.Tec2K26@gmail.com**. Essa lista está em `backend/admin-emails.json`. A comparação de e-mails normaliza maiúsculas e minúsculas.

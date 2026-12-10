@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f1c">
+  <title>Início</title>
+  <link rel="icon" href="../assets/icons/icone.png">
+  <link rel="stylesheet" href="../admin/dashboard.css">
+  <link rel="stylesheet" href="../shared/app-extra.css">
+  <link rel="stylesheet" href="visitor.css?v=20261209-perfis">
+  <link rel="stylesheet" href="../shared/accessibility.css">
+  <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+  <script src="../shared/access.js?v=20261209-perfis" defer></script>
+  <script src="../shared/accessibility.js" defer></script>
+  <script src="visitor.js?v=20261209-perfis" defer></script>
+</head>
+<body data-app-page="dashboard">
+  <div class="visitor-app">
+    <aside class="visitor-sidebar">
+      <a class="visitor-brand" href="index.html"><img src="../assets/icons/icone.png" alt="">AlunoTec</a>
+      <nav aria-label="Navegação do visitante">
+        <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg>Início</a>
+        <a href="index.html?secao=relatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M8 16v-5m5 5V7m5 9V4"/></svg>Relatórios</a>
+      </nav>
+      <p>Visitante · Somente consulta</p>
+    </aside>
+    <div class="visitor-content">
+      <header class="visitor-topbar"><span id="visitorInstitution">Instituição</span><span>Visitante</span><button id="visitorLogout" type="button">Sair</button></header>
+      <main class="management-main">
+        <div class="management-heading"><p>Visitante</p><h1 id="visitorTitle">Início</h1><p>Indicadores gerais da instituição selecionada.</p></div>
+        <p id="visitorStatus" role="status" aria-live="polite">Verificando acesso…</p>
+        <section class="visitor-metrics" id="visitorMetrics" hidden aria-label="Indicadores da escola"></section>
+        <section class="management-card" id="visitorReport" hidden><h2>Frequência registrada</h2><p>Totais dos registros de frequência da instituição.</p><dl id="visitorAttendance"></dl></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

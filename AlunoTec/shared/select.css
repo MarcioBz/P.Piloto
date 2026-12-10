@@ -19,3 +19,29 @@
 .teacher-toolbar>label:has(.at-select) { min-width:155px; }
 .teacher-form-grid label .at-select-button { font-weight:450; }
 @media(max-width:600px) { .teacher-toolbar>label:has(.at-select) { min-width:0; } }
+/* Listas de ano, perfil, situação e escola seguem o mesmo acabamento. */
+.at-select-button[aria-invalid="true"] {
+  border-color: #b35a48;
+  box-shadow: 0 0 0 3px #fff1ed;
+}
+.at-select-button:disabled {
+  color: #718479;
+  background: #f4f7f4;
+  box-shadow: none;
+}
+.at-select-option span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.at-select-menu {
+  overscroll-behavior: contain;
+  scrollbar-color: #b6d2bd #f4f8f1;
+  scrollbar-width: thin;
+}
+.at-select-option:disabled {
+  background: transparent;
+  color: #819184;
+}
+.at-select-option:disabled:hover {
+  background: transparent;
+}

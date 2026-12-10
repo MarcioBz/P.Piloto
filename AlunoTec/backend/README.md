@@ -19,9 +19,10 @@ Contas, sessões, recibos de notificação, recuperação de senha, instituiçõ
 
 A lista `admin-emails.json` define os três fundadores: Márcio, Estevam e AlunoTec. Eles usam o perfil interno `ADMINISTRADOR`, com `isFounder` calculado pela API a partir da identidade autenticada e da lista privada. O navegador não concede esse privilégio.
 
-Somente fundadores podem criar escolas e administradores. Administradores comuns ficam vinculados por `users.institution_id` à própria escola e criam apenas logins institucionais e professores. Institucionais e professores não criam contas ou escolas. A autorização administrativa é persistida no campo privado `users.admin_authorized`; contas administrativas legadas sem autorização permanecem bloqueadas. Um administrador autorizado sem escola não recebe acesso à escola mais recente: precisa ser vinculado por um fundador.
+As regras atuais estão em [Login, perfis e permissões](../docs/LOGIN-PERFIS-E-PERMISSOES.md). Todo ADMINISTRADOR autorizado gerencia instituições; a concessão de novas contas administrativas continua exclusiva dos fundadores. SECRETARIA_ESCOLAR e COORDENADOR usam o login principal e gerenciam apenas a instituição vinculada. AGENTE_EDUCACIONAL entra com INEP e código de 5 dígitos. PROFESSOR usa seu código individual de 5 dígitos e acessa apenas atribuições autorizadas. CONVIDADO possui sessão de leitura com instituição explicitamente escolhida e recebe somente indicadores agregados.
 
-Listagens, alterações, convites e dados escolares são limitados pelo vínculo verificado no servidor. Uma mudança de vínculo por fundador revoga as sessões, preservando identificador e senha. O código de cinco dígitos é somente um identificador.
+O bootstrap acrescenta `sessions.auth_method`, `initial_password_reservations` e `login_limits` por atualização aditiva e idempotente. Preserva IDs, hashes, salts, códigos, vínculos e dados. As senhas iniciais de funcionários são geradas por `crypto.randomInt`, reservadas por HMAC e armazenadas como hash scrypt com salt próprio. As senhas aparecem apenas na resposta protegida de criação. O visitante não recebe snapshots privados nem dados individuais.
+
 
 ## Transações e concorrência
 
@@ -63,8 +64,8 @@ A dependência `@electric-sql/pglite` é apenas de desenvolvimento. Os atalhos i
 
 ## Diagnóstico e rotas
 
-`GET /api/health` consulta o banco. No modo central informa `database: supabase-postgres`, `centralized: true` e o resultado real da conexão. As rotas de login, sessões, professores, escola, chamadas, diário, notas, notificações e estado mantêm os contratos anteriores. `POST /api/accounts` aceita `ADMINISTRADOR` somente com sessão fundadora e CSRF válido; o cadastro institucional exige uma escola autorizada. A inicialização adiciona o campo de autorização às instalações já migradas, sem exigir uma nova importação. `GET /api/integrations/status` e `POST /api/integrations/check` são administrativos.
+`GET /api/health` consulta o banco. No modo central informa `database: supabase-postgres`, `centralized: true` e o resultado real da conexão. As rotas de professores, chamadas, diário, notas e estado mantêm o isolamento existente; os logins institucional e docente passam a validar códigos. `POST /api/accounts` aceita `ADMINISTRADOR` somente com sessão fundadora e CSRF válido; o cadastro institucional exige uma escola autorizada. A inicialização adiciona o campo de autorização às instalações já migradas, sem exigir uma nova importação. `GET /api/integrations/status` e `POST /api/integrations/check` são administrativos.
 
-`GET /api/institutions` retorna todas as escolas para fundadores e apenas a escola própria para administradores comuns. `POST /api/institutions` e `POST /api/institutions/:id/select` são exclusivos dos fundadores. A seleção troca o contexto de trabalho, encerra a sessão anterior e emite novos cookie e CSRF. O cliente aguarda o salvamento do contexto atual antes de substituir a cópia escolar em memória.
+`GET /api/institutions` retorna as escolas à administração. O cadastro aceita funcionários opcionais em `staff`; `POST /api/institutions/:id/staff` acrescenta funcionários à escola existente. `POST /api/institutions/:id/select` troca o contexto de trabalho e rotaciona cookie e CSRF. `DELETE /api/institutions/:inep` exige confirmação do INEP e sessão administrativa. `GET /api/public/institutions` expõe somente id, nome e INEP. `POST /api/guest/login` exige `institutionId`; `GET /api/guest/overview` usa exclusivamente a instituição da sessão.
 
 Arquivos de `backend`, `.env`, bancos e lista de administradores não são servidos por HTTP. O caminho da entrada continua `/index.html` e o painel `/admin/dashboard.html`.

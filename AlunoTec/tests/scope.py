@@ -49,6 +49,13 @@ for group, label in [
     ('loginReloadChanges', 'carregamento da foto e estabilidade do login ao atualizar'),
     ('accessibilityCloseChanges', 'contraste do botão de fechar a acessibilidade'),
     ('navigationReloadChanges', 'estrutura inicial de Frequência e Turmas durante a recarga'),
+    ('currentUploadBaseline', 'arquivos da versão atual recebida e preservada'),
+    ('windowsBatchStartupChanges', 'correção dos lançadores no Windows e proteção de CRLF'),
+    ('institutionLayoutAndTeamChanges', 'instituições, anos escolares, janela e equipe'),
+    ('accessDialogsAndSelectDesignChanges', 'janelas de acesso e listas de seleção'),
+    ('institutionSizingAndElectiveYearChanges', 'alinhamento de Instituição e seletor de ano das Eletivas'),
+    ('accessDialogScrollbarChanges', 'remoção das barras das janelas de Professor e Visitante'),
+    ('loginProfilesV2Changes', 'login único, perfis, sessões e permissões por instituição'),
 ]:
     updates = manifest.get(group, {})
     for name, update in updates.items():

@@ -26,13 +26,16 @@ A senha de PostgreSQL é a senha do banco definida na criação do projeto Supab
 
 ## E-mails e acesso
 
-Os fundadores definidos em `backend/admin-emails.json` são **marcio.bezerramd@gmail.com**, **nobreestevan@gmail.com** e **Aluno.Tec2K26@gmail.com**. Os três gerenciam todas as escolas e podem cadastrar administradores, logins institucionais e professores. Somente os fundadores cadastram novas escolas e administradores.
+A regra atual de acesso está em [Login, perfis e permissões](docs/LOGIN-PERFIS-E-PERMISSOES.md). Administração, Secretária escolar e Coordenação usam o mesmo formulário principal; o servidor identifica automaticamente o perfil. Funcionários possuem contas individuais vinculadas à escola e senhas iniciais numéricas de 8 dígitos, exibidas com botão de copiar no cadastro da instituição.
 
-Administradores comuns cuidam somente da escola vinculada pelos fundadores. Podem criar logins institucionais em **Dados e cópia de segurança → Contas de acesso** e professores na aba **Professores**. Institucionais e professores não criam contas nem escolas. O fundador escolhe a escola a gerenciar na aba **Instituição**, usando **Selecionar escola**.
+Institucional usa INEP de 8 dígitos e código do agente de 5 dígitos. Professor entra com o código individual de 5 dígitos. Convidado exige escolher uma instituição e recebe indicadores gerais em modo de consulta, sem dados pessoais de alunos.
 
-A autenticação continua na API Node com e-mail e senha individual; as contas ficam no esquema privado `alunotec`, não na aba Authentication do Supabase. Os três fundadores entram pela opção administrativa do login.
+O perfil ADMINISTRADOR possui acesso global na nova regra. Secretárias e coordenadores gerenciam somente sua instituição. A lista privada `backend/admin-emails.json` mantém Márcio, Estevam e AlunoTec como fundadores, que podem conceder administração a outras contas.
 
-O Gmail remetente é **Aluno.Tec2K26@gmail.com**, configurado em `GMAIL_USER` e `GMAIL_APP_PASSWORD` do `.env`. Gere a senha de aplicativo nessa conta Google e informe-a no configurador local. Trocar o remetente não altera as senhas de acesso de Márcio ou Estevam. As senhas iniciais e os códigos de recuperação são enviados ao e-mail individual do usuário cadastrado. As senhas iniciais valem por 24 horas e exigem troca no primeiro acesso. O código de cinco dígitos continua como identificador, não substitui o login por e-mail e senha.
+O banco compartilhado continua no mesmo Supabase, com autenticação na API Node e contas no esquema privado `alunotec`. A atualização acrescenta estruturas sem reiniciar o banco nem substituir senhas existentes. Atualizem os arquivos e reiniciem os servidores dos dois computadores, preservando `backend/.env`.
+
+O Gmail remetente continua **Aluno.Tec2K26@gmail.com**. A recuperação por e-mail e as senhas iniciais das contas administrativas continuam disponíveis. As credenciais do remetente não são incluídas no pacote nem devem ser publicadas no GitHub.
+
 
 O login administrativo do Márcio foi corrigido para esse mesmo endereço. A inicialização atualiza a conta existente sem trocar seu identificador; o acesso passa a usar uma senha enviada ao endereço corrigido. Para atualizar uma instalação já migrada, siga [docs/CORRECAO-EMAIL-MARCIO.md](docs/CORRECAO-EMAIL-MARCIO.md).
 
@@ -55,3 +58,5 @@ As telas, os relatórios, a importação CSV, os calendários, o skeleton e as p
 As permissões, o vínculo dos administradores e a troca de remetente estão em [docs/FUNDADORES-E-PERMISSOES.md](docs/FUNDADORES-E-PERMISSOES.md).
 
 O roteiro detalhado está em [docs/CENTRALIZACAO-SUPABASE.md](docs/CENTRALIZACAO-SUPABASE.md). Instruções anteriores sobre manter contas no SQLite ou conectar pela Secret key foram substituídas por esta revisão.
+
+A aba Instituição tem lista com indicadores e filtros, cadastro em janela, anos escolares e vários coordenadores. Veja [Instituição e equipe](docs/INSTITUICAO-E-EQUIPE.md).

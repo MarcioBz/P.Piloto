@@ -9,17 +9,17 @@
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
   <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes"><link rel="stylesheet" href="../shared/banner.css">
   <link rel="stylesheet" href="../shared/app-extra.css"><link rel="stylesheet" href="teachers.css?v=20261204-conexoes">
-  <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
-    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
-    <script src="../shared/access.js?v=20261206-fundadores" defer></script><script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
+  <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
+    <script src="../shared/access.js?v=20261209-perfis" defer></script><script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
   <script src="../shared/banner.js?v=20261204-perfis" defer></script><script src="../shared/profile.js?v=20261204-conexoes" defer></script>
   <script src="../shared/utils.js" defer></script><script src="../shared/teachers-store.js?v=20261204-conexoes" defer></script>
-  <script src="../shared/teacher-service-config.js" defer></script><script src="../shared/teacher-service.js?v=20261204-conexoes" defer></script>
-  <script src="../shared/select.js" defer></script>
+  <script src="../shared/teacher-service-config.js" defer></script><script src="../shared/teacher-service.js?v=20261209-perfis" defer></script>
+  <script src="../shared/select.js?v=20261209-acessos" defer></script>
   <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
-  <script src="teachers.js?v=20261204-conexoes" defer></script>
-  <link rel="stylesheet" href="../shared/select.css">
+  <script src="teachers.js?v=20261209-perfis" defer></script>
+  <link rel="stylesheet" href="../shared/select.css?v=20261209-acessos">
     <link rel="stylesheet" href="../shared/summary-cards.css">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
@@ -60,9 +60,9 @@
   <form id="teacherForm">
     <div class="teacher-form-grid">
       <label>Nome completo <span aria-hidden="true">*</span><input id="teacherName" name="name" type="text" maxlength="160" autocomplete="name" required></label>
-      <label>E-mail individual<input id="teacherEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="professor@exemplo.com" required><small>A senha inicial é enviada a este e-mail após o cadastro.</small></label>
+      <label>E-mail individual<input id="teacherEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="professor@exemplo.com"><small>Opcional para contato. O professor entra com seu código individual.</small></label>
       <label>Disciplina / Matéria <span aria-hidden="true">*</span><input id="teacherSubject" name="subject" type="text" maxlength="160" placeholder="Digite a disciplina" required></label>
-      <label>Identificador do professor<input id="teacherCode" class="teacher-code-input" type="text" readonly aria-describedby="teacherCodeHelp"><small id="teacherCodeHelp">Identificador exclusivo de 5 dígitos. A entrada usa e-mail e senha.</small></label>
+      <label>Identificador do professor<input id="teacherCode" class="teacher-code-input" type="text" readonly aria-describedby="teacherCodeHelp"><small id="teacherCodeHelp">Código exclusivo de 5 dígitos, utilizado no acesso do professor.</small></label>
       <label>Status <select id="teacherStatus"><option value="active">Ativo</option><option value="inactive">Inativo</option></select></label>
       <label>Semestre de atribuição <select id="teacherTerm"><option value="1">1º semestre</option><option value="2">2º semestre</option></select></label>
       <div class="teacher-assignment-year"><small>Ano letivo</small><strong id="teacherFormYear"></strong></div>

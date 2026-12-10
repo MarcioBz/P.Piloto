@@ -5,14 +5,7 @@ const path = require("node:path");
 
 // O servidor precisa das páginas na mesma pasta do projeto. Uma cópia só
 // com as subpastas iniciava a API, mas deixava a entrada respondendo 404.
-const requiredFiles = [
-  "index.html",
-  "admin/dashboard.html",
-  "shared/access.js",
-  "shared/backend-auth.js",
-  "shared/permissions.js",
-];
-
+const requiredFiles = ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "shared/permissions.js", "login/guest-login.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js"];
 function assertProjectFiles(root) {
   const missing = requiredFiles.filter(name => {
     try {
@@ -21,14 +14,11 @@ function assertProjectFiles(root) {
       return true;
     }
   });
-
   if (missing.length) {
-    throw new Error(
-      "A pasta do AlunoTec está incompleta. Arquivos ausentes: " +
-      missing.join(", ") +
-      ". Extraia toda a pasta AlunoTec do ZIP, incluindo os arquivos da pasta principal."
-    );
+    throw new Error("A pasta do AlunoTec está incompleta. Arquivos ausentes: " + missing.join(", ") + ". Extraia toda a pasta AlunoTec do ZIP, incluindo os arquivos da pasta principal.");
   }
 }
-
-module.exports = { assertProjectFiles, requiredFiles };
+module.exports = {
+  assertProjectFiles,
+  requiredFiles
+};

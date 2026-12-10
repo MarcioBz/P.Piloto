@@ -15,26 +15,30 @@
     <title>Instituição</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
     <link rel="stylesheet" href="../shared/management.css" />
-    <link rel="stylesheet" href="inst.css?v=20261204-integracao" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
-    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
-    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
+    <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
     <script src="../shared/banner.js?v=20261204-perfis" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-    <script src="inst.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/select.js?v=20261209-filtros" defer></script>
+    <script src="staff.js?v=20261209-instituicoes" defer></script>
+    <script src="inst.js?v=20261209-filtros" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
       <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
     <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+
+    <link rel="stylesheet" href="../shared/select.css?v=20261209-acessos">
+    <link rel="stylesheet" href="inst.css?v=20261209-filtros" />
 </head>
   <body data-app-page="institution">
     <!-- =====================================================
@@ -47,49 +51,66 @@
     ===================================================== -->
     <main class="management-main institution-admin">
       <div class="management-heading">
-        <p>Administração</p>
-        <h1>Instituição</h1>
-        <div class="lead">Cadastre o nome e o INEP para gerar o acesso do agente educacional.</div>
+        <p>Administração</p><h1>Instituição</h1>
+        <div class="lead">Cadastre escolas, defina os anos escolares atendidos e gere os acessos da equipe.</div>
       </div>
-      <section class="management-card" id="institutionRegistration" aria-labelledby="institutionTitle">
-        <h2 id="institutionTitle">Cadastrar escola</h2>
-        <form id="institutionForm">
-          <div class="management-form-grid">
-            <label class="management-field management-span-2" for="schoolName">Nome da escola
-              <input id="schoolName" name="schoolName" maxlength="160" required autocomplete="organization" />
-            </label>
-            <label class="management-field" for="schoolInep">Código INEP (8 dígitos)
-              <input id="schoolInep" name="schoolInep" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required />
-            </label>
-            <label class="management-field" for="schoolContactName">Nome do responsável pelo acesso institucional
-              <input id="schoolContactName" name="schoolContactName" maxlength="160" autocomplete="name" required />
-            </label>
-            <label class="management-field" for="schoolContactEmail">E-mail individual do responsável
-              <input id="schoolContactEmail" name="schoolContactEmail" type="email" maxlength="254" autocomplete="email" required />
-            </label>
-          </div>
-          <div class="management-actions">
-            <button class="management-button" type="submit">Cadastrar e gerar código do agente</button>
-            <button class="management-button secondary" id="clearInstitution" type="reset">Limpar</button>
-          </div>
-          <p class="management-status" id="institutionStatus" role="status" aria-live="polite"></p>
-          <section id="agentCodeCard" class="agent-code-card" hidden aria-live="polite">
-            <strong>Código de acesso do agente educacional</strong>
-            <p id="agentCodeSchool"></p>
-            <output id="agentAccessCode" aria-label="Código de cinco dígitos"></output>
-            <p>Este código identifica o cadastro institucional. O acesso individual usa o e-mail e a senha enviados ao responsável.</p>
-            <p>A senha inicial é enviada ao e-mail do responsável e deve ser trocada no primeiro acesso. Cada pessoa deve ter sua própria conta.</p>
-            <button id="copyAgentCode" class="management-button secondary" type="button">Copiar código</button>
-          </section>
-        </form>
+      <section class="institution-metrics" aria-label="Resumo das instituições">
+        <article><span class="institution-metric-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#at-icon-building"></use></svg></span><div><strong id="institutionTotal">0</strong><span>Instituições cadastradas</span></div></article>
+        <article><span class="institution-metric-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#at-icon-metric-active"></use></svg></span><div><strong id="institutionConfigured">0</strong><span>Com anos configurados</span></div></article>
+        <article><span class="institution-metric-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#at-icon-book"></use></svg></span><div><strong id="institutionYearsCount">0</strong><span>Anos escolares atendidos</span></div></article>
+        <article><span class="institution-metric-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#at-icon-home"></use></svg></span><div><strong id="institutionInUse">0</strong><span>Instituição em uso</span></div></article>
       </section>
-      <section class="management-card" aria-labelledby="registeredSchoolsTitle">
-        <h2 id="registeredSchoolsTitle">Escolas cadastradas</h2>
-        <p id="institutionListStatus" role="status"></p>
+      <section class="management-card institution-catalog" aria-labelledby="registeredSchoolsTitle">
+        <div class="institution-list-heading"><h2 id="registeredSchoolsTitle">Lista de instituições</h2>
+          <div class="institution-filters"><input id="institutionSearch" type="search" placeholder="Buscar instituição..." aria-label="Buscar instituição por nome ou INEP">
+            <select data-at-select id="institutionYearFilter" aria-label="Filtrar por ano escolar"><option value="">Todos os anos</option><option value="1">1º ano</option><option value="2">2º ano</option><option value="3">3º ano</option><option value="4">4º ano</option><option value="5">5º ano</option><option value="6">6º ano</option><option value="7">7º ano</option><option value="8">8º ano</option><option value="9">9º ano</option></select>
+            <button id="newInstitution" class="management-button" type="button">+ Nova instituição</button>
+          </div>
+        </div>
+        <p id="institutionListStatus" class="institution-count" role="status" aria-live="polite">Carregando instituições…</p>
         <div id="institutionList" class="institution-list"></div>
+        <p id="institutionListCount" class="institution-count"></p>
+        <p id="institutionPageStatus" class="management-status" role="status" aria-live="polite"></p>
       </section>
     </main>
-  
+    <dialog id="institutionDialog" class="institution-dialog" aria-labelledby="institutionTitle">
+      <header class="institution-dialog-heading"><h2 id="institutionTitle">Nova instituição</h2><button id="closeInstitution" class="institution-close" type="button" aria-label="Fechar cadastro de instituição">×</button></header>
+      <form id="institutionForm">
+        <div class="institution-dialog-body">
+          <div class="management-form-grid">
+            <label class="management-field management-span-2" for="schoolName">Nome da escola<input id="schoolName" name="schoolName" maxlength="160" autocomplete="organization" required></label>
+            <label class="management-field" for="schoolAgentCode">Código do agente educacional<input id="schoolAgentCode" value="Gerado ao salvar" readonly><small id="schoolAgentHelp">Código exclusivo gerado automaticamente após cadastrar a instituição.</small></label>
+            <label class="management-field" for="schoolInep">Código INEP (8 dígitos)<input id="schoolInep" name="schoolInep" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" required></label>
+          </div>
+          <fieldset class="institution-years"><legend>Anos escolares atendidos <span aria-hidden="true">*</span></legend>
+            <p>Marque todos os anos que a escola oferece. Os novos cadastros de turmas e matrículas ficam limitados a estas opções.</p>
+            <strong>Selecione os anos oferecidos</strong><div class="institution-year-options"><label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="1"><span>1º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="2"><span>2º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="3"><span>3º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="4"><span>4º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="5"><span>5º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="6"><span>6º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="7"><span>7º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="8"><span>8º ano</span></label>
+<label class="institution-grade-option"><input type="checkbox" name="schoolYears" value="9"><span>9º ano</span></label></div>
+            <small>Marque quantos anos forem necessários. Você pode selecionar vários.</small>
+          </fieldset>
+          <fieldset class="institution-team"><legend class="sr-only">Equipe da instituição</legend>
+            <h3>Secretária escolar</h3>
+            <div class="management-form-grid" id="staffSecretary"><label class="management-field">Nome completo<input id="newSecretaryName" maxlength="160" autocomplete="off"></label><label class="management-field">E-mail para login<input id="newSecretaryEmail" type="email" maxlength="254" autocomplete="off"></label></div>
+            <div class="institution-team-heading"><h3>Coordenadores</h3><button id="addCoordinator" class="management-button secondary" type="button">Adicionar coordenador</button></div>
+            <div id="institutionCoordinators"></div>
+            <p class="institution-help">Cada profissional receberá uma senha inicial gerada pelo sistema e usará o login principal com seu próprio e-mail.</p>
+            <p class="institution-help" id="institutionExistingStaffNote" hidden></p>
+          </fieldset>
+        </div>
+        <footer class="institution-dialog-footer"><p id="institutionStatus" role="status" aria-live="polite"></p><div class="institution-footer-actions"><button id="deleteInstitution" type="button" class="management-button institution-delete" hidden>Excluir instituição</button><button id="cancelInstitution" type="button" class="management-button secondary">Cancelar</button><button id="saveInstitution" type="submit" class="management-button">Cadastrar instituição</button></div></footer>
+      </form>
+    </dialog>
+    <dialog id="institutionAccessDialog" class="institution-dialog institution-access-dialog" aria-labelledby="institutionAccessTitle">
+      <header class="institution-dialog-heading"><h2 id="institutionAccessTitle">Acessos da instituição</h2><button id="closeInstitutionAccess" type="button" class="institution-close" aria-label="Fechar confirmação de acessos">×</button></header>
+      <div class="institution-dialog-body"><p id="agentCodeSchool"></p><section id="agentCodeCard" class="agent-code-card" hidden><h3>Código do agente educacional</h3><output id="agentAccessCode" aria-label="Código de cinco dígitos"></output><button id="copyAgentCode" type="button" class="management-button secondary">Copiar código</button></section><div id="staffCredentials"></div><p class="institution-help">Copie os acessos gerados e entregue cada senha somente ao profissional correspondente. As senhas aparecem apenas nesta confirmação.</p></div>
+    </dialog>
     <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
   </body>
 </html>

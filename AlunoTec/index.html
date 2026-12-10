@@ -19,22 +19,24 @@
     <link rel="icon" type="image/png" href="assets/icons/icone.png" />
     <!-- Prioriza a foto da entrada antes de carregar os demais recursos. -->
     <link rel="preload" as="image" href="assets/images/login-sala.webp" fetchpriority="high" />
-    <script src="shared/permissions.js?v=20261204-perfis" defer></script>
-    <script src="shared/backend-state.js?v=20261204-perfis" defer></script>
-    <script src="shared/backend-auth.js?v=20261206-fundadores" defer></script>
-    <script src="shared/access.js?v=20261206-login" defer></script>
+    <script src="shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="shared/backend-state.js?v=20261209-perfis" defer></script>
+    <script src="shared/backend-auth.js?v=20261209-perfis" defer></script>
+    <script src="shared/access.js?v=20261209-perfis" defer></script>
     <script src="shared/teacher-service-config.js" defer></script>
-    <script src="shared/teacher-service.js?v=20261204-conexoes" defer></script>
+    <script src="shared/teacher-service.js?v=20261209-perfis" defer></script>
     <script src="login/password-change.js?v=20261204-conexoes" defer></script>
-    <script src="login/login.js?v=20261204-conexoes" defer></script>
-    <script src="login/teacher-login.js?v=20261204-conexoes" defer></script>
+    <script src="login/login.js?v=20261209-perfis" defer></script>
+    <script src="login/teacher-login.js?v=20261209-acessos" defer></script>
     <script src="login/recovery.js?v=20261204-conexoes" defer></script>
     <script src="login/presentation.js?v=20261206-login" defer></script>
     <script src="login/fit.js?v=20261203-accessibility" defer></script>
-    <link rel="stylesheet" href="login/teacher-login.css?v=20261204-conexoes">
+    <link rel="stylesheet" href="login/teacher-login.css?v=20261209-acessos">
     <link rel="stylesheet" href="shared/app-extra.css">
     <link rel="stylesheet" href="login/login.css?v=20261206-login" />
     <link rel="stylesheet" href="login/recovery.css" />
+    <link rel="stylesheet" href="shared/select.css?v=20261209-acessos">
+    <link rel="stylesheet" href="login/access-dialogs.css?v=20261209-sem-barras">
     <link rel="stylesheet" href="shared/accessibility.css?v=20261203">
     <script src="shared/accessibility.js?v=20261203"></script>
       <link rel="stylesheet" href="shared/access-control.css?v=20261204-perfis">
@@ -45,6 +47,8 @@
         }
       </style>
     </noscript>
+    <script src="shared/select.js?v=20261209-acessos" defer></script>
+    <script src="login/guest-login.js?v=20261209-acessos" defer></script>
 </head>
 
   <body class="login-view">
@@ -543,7 +547,7 @@
     <!-- O mesmo formulário de professor abre em um pop-up nativo. -->
     <dialog
       id="teacherLoginDialog"
-      class="teacher-login-dialog"
+      class="teacher-login-dialog at-auth-dialog"
       aria-labelledby="teacherLoginTitle"
       aria-describedby="teacherLoginNotice"
     >
@@ -557,21 +561,31 @@
           <use href="#icon-close" />
         </svg>
       </button>
-      <span class="teacher-login-icon" aria-hidden="true">
+      <div class="access-modal-icon" aria-hidden="true">
         <svg class="icon"><use href="#icon-cap" /></svg>
-      </span>
-      <h2 id="teacherLoginTitle">Acesso do professor</h2>
-      <p class="teacher-login-intro">Entre com seu e-mail cadastrado e a senha recebida por e-mail.</p>
+      </div>
+      <div class="access-modal-header">
+        <span>ACESSO DO PROFESSOR</span>
+        <h2 id="teacherLoginTitle">Acesso do professor</h2>
+        <p class="teacher-login-intro">Entre com o código fornecido pela secretaria.</p>
+      </div>
       <form id="teacherLoginForm">
-        <label for="teacherLoginEmail">E-mail cadastrado</label>
-        <input id="teacherLoginEmail" type="email" maxlength="254" autocomplete="username" placeholder="professor@exemplo.com" required>
-        <label for="teacherLoginPassword">Senha individual</label>
-        <div class="teacher-login-row">
-          <input id="teacherLoginPassword" type="password" minlength="8" maxlength="256" autocomplete="current-password" required>
-          <button type="submit" id="teacherLoginSubmit">Entrar</button>
+        <div class="modal-field">
+          <label for="teacherLoginCode">Código individual de acesso (5 dígitos)</label>
+          <div class="at-auth-input">
+            <svg class="icon input-icon" aria-hidden="true"><use href="#icon-lock" /></svg>
+            <input id="teacherLoginCode" type="text" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" autocomplete="off" placeholder="Código de 5 dígitos" required>
+          </div>
         </div>
-        <p id="teacherLoginNotice"></p>
-        <p id="teacherLoginError" role="alert" hidden></p>
+        <p id="teacherLoginError" class="message" role="alert" hidden></p>
+        <button type="submit" id="teacherLoginSubmit" class="primary-button institutional-submit at-auth-submit">
+          <span id="teacherLoginSubmitText">ENTRAR</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+        </button>
+        <div class="institutional-info">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shield" /></svg>
+          <p id="teacherLoginNotice"></p>
+        </div>
       </form>
     </dialog>
 
@@ -651,7 +665,7 @@
           ===================================================== -->
 
           <div class="modal-field">
-            <label for="institutionalEmail"> E-mail cadastrado </label>
+            <label for="institutionalEmail"> INEP da escola (8 dígitos) </label>
 
             <div class="input-container">
               <svg class="icon input-icon" aria-hidden="true">
@@ -660,11 +674,13 @@
 
               <input
                 id="institutionalEmail"
-                name="email"
-                type="email"
-                autocomplete="username"
-                placeholder="seu-email@exemplo.com"
-                maxlength="254"
+                name="inep"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                autocomplete="off"
+                placeholder="8 dígitos do INEP"
+                maxlength="8"
                 required
               />
             </div>
@@ -676,7 +692,7 @@
           ===================================================== -->
 
           <div class="modal-field">
-            <label for="institutionalPassword"> Senha individual </label>
+            <label for="institutionalPassword"> Código do agente educacional (5 dígitos) </label>
 
             <div class="input-container">
               <svg class="icon input-icon" aria-hidden="true">
@@ -685,12 +701,14 @@
 
               <input
                 id="institutionalPassword"
-                name="password"
+                name="code"
                 type="password"
-                minlength="8"
-                maxlength="256"
-                autocomplete="current-password"
-                placeholder="Senha recebida por e-mail"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                minlength="5"
+                maxlength="5"
+                autocomplete="off"
+                placeholder="Código de 5 dígitos"
                 required
               />
 
@@ -698,7 +716,7 @@
                 id="toggleInstitutionalPassword"
                 class="toggle-password"
                 type="button"
-                aria-label="Mostrar senha"
+                aria-label="Mostrar código"
                 aria-controls="institutionalPassword"
                 aria-pressed="false"
               >

@@ -33,9 +33,9 @@
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
-    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
-    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
+    <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
     <script src="../shared/banner.js?v=20261204-perfis" defer></script>
@@ -55,6 +55,8 @@
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
     <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <script src="../shared/institution-grades.js?v=20261209-instituicoes" defer></script>
+    <link rel="stylesheet" href="../shared/institution-grades.css?v=20261209-instituicoes">
 </head>
 
   <body data-app-page="classes">
@@ -529,7 +531,10 @@
                         </svg>
                       </button>
 
-                      <button
+                      <button type="button" class="custom-select-option" data-value="1º ano"><span>1º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
+<button type="button" class="custom-select-option" data-value="2º ano"><span>2º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
+<button type="button" class="custom-select-option" data-value="3º ano"><span>3º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
+<button
                         type="button"
                         class="custom-select-option"
                         data-value="4º ano"
@@ -984,6 +989,9 @@
                 <input type="hidden" id="classGrade" />
 
                 <div class="custom-select-menu">
+<button type="button" class="custom-select-option" data-value="1º ano"><span>1º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
+<button type="button" class="custom-select-option" data-value="2º ano"><span>2º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
+<button type="button" class="custom-select-option" data-value="3º ano"><span>3º ano</span><svg class="option-check"><use href="#icon-check"></use></svg></button>
                   <button
                     type="button"
                     class="custom-select-option"

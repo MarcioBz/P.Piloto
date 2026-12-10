@@ -5,7 +5,7 @@ title AlunoTec - Testar Supabase
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Node.js não encontrado. Instale Node.js 22.16 ou superior.
+  echo Node.js nao encontrado. Instale Node.js 22.16 ou superior.
   pause
   exit /b 1
 )

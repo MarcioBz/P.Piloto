@@ -14,7 +14,7 @@ const {
 const {
   createQuestions
 } = require("./terminal.js");
-const tables = [["institutions", ["id"]], ["teachers", ["id"]], ["users", ["id"]], ["revoked_teacher_codes", ["code_hash"]], ["teacher_workbooks", ["id"]], ["sessions", ["token_hash"]], ["app_state", ["scope_key"]], ["audit_events", ["id"]], ["notification_receipts", ["event_id", "account_key"]], ["password_recovery", ["id"]], ["cloud_state_history", ["id"]], ["audit_cloud_outbox", ["id"]]];
+const tables = [["login_limits", ["identity"]], ["initial_password_reservations", ["fingerprint"]], ["institutions", ["id"]], ["teachers", ["id"]], ["users", ["id"]], ["revoked_teacher_codes", ["code_hash"]], ["teacher_workbooks", ["id"]], ["sessions", ["token_hash"]], ["app_state", ["scope_key"]], ["audit_events", ["id"]], ["notification_receipts", ["event_id", "account_key"]], ["password_recovery", ["id"]], ["cloud_state_history", ["id"]], ["audit_cloud_outbox", ["id"]]];
 const jsonColumns = new Set(["payload", "assignments", "attendance", "diary", "grades", "class_ids"]);
 const identifier = value => '"' + String(value).replace(/"/g, '""') + '"';
 function canonical(value) {

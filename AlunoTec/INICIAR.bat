@@ -5,12 +5,12 @@ title AlunoTec - Servidor local
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Node.js não encontrado. Instale Node.js 22.16 ou superior.
+  echo Node.js nao encontrado. Instale Node.js 22.16 ou superior.
   pause
   exit /b 1
 )
 if not exist "backend\server.js" (
-  echo A pasta está incompleta. Extraia toda a pasta AlunoTec antes de iniciar.
+  echo A pasta esta incompleta. Extraia toda a pasta AlunoTec antes de iniciar.
   pause
   exit /b 1
 )
@@ -25,7 +25,7 @@ if not exist "backend\.env" (
   pause
   exit /b 1
 )
-echo Iniciando o AlunoTec. Aguarde o endereço do sistema aparecer abaixo.
+echo Iniciando o AlunoTec. Aguarde o endereco do sistema aparecer abaixo.
 call backend\dependencies.bat
 if errorlevel 1 (
   pause

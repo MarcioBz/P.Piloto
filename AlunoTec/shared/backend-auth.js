@@ -41,11 +41,23 @@
       location.href = new URL("professores/area.html?secao=inicio", root).href;
       return;
     }
+    if (session.role === "CONVIDADO") {
+      // A página de visita só usa a projeção pública da API; não lê o cache escolar.
+      location.href = new URL("visitante/index.html", root).href;
+      return;
+    }
     const scope = rules.scopeFor(session);
     const previousScope = sessionStorage.getItem("alunotec_active_scope");
     const remote = await request("/api/state");
+    const schoolAccount = session.role !== "ADMINISTRADOR";
     let synchronize = remote.revision === 0 && (!previousScope || previousScope === scope);
-    if (remote.revision > 0 && confirm("Deseja carregar os dados da escola neste dispositivo? Os cadastros locais serão substituídos. Nome, foto e preferências pessoais serão mantidos.")) {
+    if (schoolAccount) {
+      // Contas escolares sempre recebem a cópia da própria instituição.
+      // Um cache de outra escola nunca é reaproveitado após o login.
+      rules.replaceState(localStorage, remote.state);
+      synchronize = true;
+    }
+    if (!schoolAccount && remote.revision > 0 && confirm("Deseja carregar os dados da escola neste dispositivo? Os cadastros locais serão substituídos. Nome, foto e preferências pessoais serão mantidos.")) {
       rules.replaceState(localStorage, remote.state);
       synchronize = true;
     }
@@ -61,14 +73,14 @@
   async function login({
     email,
     password,
-    requestedRole = "ADMINISTRADOR"
+    remember = false
   }) {
     const result = await request("/api/auth/login", {
       method: "POST",
       body: JSON.stringify({
         email,
         password,
-        requestedRole
+        remember
       })
     });
     await enter(result, "admin/dashboard.html");
@@ -76,14 +88,14 @@
 
   /** Valida o INEP e o código que a administração gerou no cadastro da escola. */
   async function institutionalLogin({
-    email,
-    password
+    inep,
+    code
   }) {
     const result = await request("/api/institution/login", {
       method: "POST",
       body: JSON.stringify({
-        email,
-        password
+        inep,
+        code
       })
     });
     await enter(result, "admin/dashboard.html");
@@ -101,26 +113,19 @@
     return result;
   }
 
-  /** Mantém o modo de visitante local sem conceder acesso ao banco compartilhado. */
-  async function guestLogin() {
-    // Encerra a conta anterior antes de entrar como visitante no mesmo navegador.
-    // Se houver falha de rede, não simula uma troca de perfil autenticado.
-    const current = await request("/api/session");
-    if (current.authenticated) {
-      await request("/api/auth/logout", {
-        method: "POST",
-        body: "{}",
-        headers: {
-          "X-CSRF-Token": current.csrfToken || ""
-        }
-      });
+  /** Cada visitante escolhe uma escola antes de receber uma sessão somente de consulta. */
+  async function guestLogin(payload = {}) {
+    if (!payload.institutionId) {
+      await window.AlunoTecGuest.open();
+      return;
     }
-    sessionStorage.setItem("alunotecSession", JSON.stringify({
-      mode: "local",
-      role: "CONVIDADO",
-      name: "Visitante local"
-    }));
-    location.href = new URL("admin/dashboard.html", root).href;
+    const result = await request("/api/guest/login", {
+      method: "POST",
+      body: JSON.stringify({
+        institutionId: payload.institutionId
+      })
+    });
+    await enter(result, "visitante/index.html");
   }
   window.AlunoTecAuth = Object.freeze({
     login,

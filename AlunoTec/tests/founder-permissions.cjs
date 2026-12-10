@@ -21,7 +21,7 @@ test("Os três endereços definidos são fundadores, inclusive o Gmail remetente
   assert.equal(registry.allowed("outro-administrador@example.invalid"), false);
   assert.equal(registry.allowed("marcio.bezerrati@gmail.com"), false);
 });
-test("Fundadores gerenciam escolas; os demais perfis respeitam a escola vinculada e a hierarquia", async () => {
+test("Administradores gerenciam escolas e funcionários mantêm vínculo individual e isolamento", async () => {
   const fixture = await createFixture();
   const emails = ["fundador-um@example.invalid", "fundador-dois@example.invalid", "remetente-fundador@example.invalid"];
   const registry = {
@@ -132,151 +132,64 @@ test("Fundadores gerenciam escolas; os demais perfis respeitam a escola vinculad
       expectedRevision: 0,
       state: stateFor(schoolB)
     })).status, 200);
+    // No modelo atual, todo ADMINISTRADOR gerencia instituições; funcionários ficam na própria escola.
     const adminEmail = "administrador-a@example.invalid";
-    const adminCreated = await api("/api/accounts", founders[1], "POST", {
-      name: "Secretaria A",
+    const created = await api("/api/accounts", founders[1], "POST", {
+      name: "Admin A",
       email: adminEmail,
       role: "ADMINISTRADOR",
       institutionId: schoolA.id,
       isFounder: true
     });
-    assert.equal(adminCreated.status, 201);
-    assert.equal((await api("/api/accounts", founders[2], "POST", {
-      name: "Secretaria B",
-      email: "administrador-b@example.invalid",
-      role: "ADMINISTRADOR",
-      institutionId: schoolB.id
-    })).status, 201);
+    assert.equal(created.status, 201);
     const admin = await login(adminEmail);
-    const identity = (await api("/api/session", admin)).data;
-    assert.equal(identity.isFounder, false);
-    assert.equal(identity.institutionId, schoolA.id);
-    assert.equal(identity.scopeKey, "school:" + schoolA.id);
-    for (const role of ["ADMINISTRADOR", "FUNDADOR"]) assert.equal((await api("/api/accounts", admin, "POST", {
-      name: "Não permitido",
-      email: "bloqueado@example.invalid",
-      role,
+    assert.equal((await api("/api/session", admin)).data.isFounder, false);
+    assert.equal((await api("/api/accounts", admin, "POST", {
+      name: "Não autorizado",
+      email: "novo-admin@example.invalid",
+      role: "ADMINISTRADOR",
       isFounder: true
     })).status, 403);
     assert.equal((await api("/api/institutions", admin, "POST", {
-      name: "Outra escola",
+      name: "Escola C",
       inep: "11223344"
-    })).status, 403);
-    assert.equal((await api(`/api/institutions/${schoolB.id}/select`, admin, "POST", {})).status, 403);
-    assert.deepEqual((await api("/api/institutions", admin)).data.institutions.map(school => school.id), [schoolA.id]);
-    assert.equal((await api(`/api/institutions/${schoolB.inep}`, admin, "PATCH", {
-      name: "Não alterar"
-    })).status, 404);
-    assert.equal((await api(`/api/institutions/${schoolB.inep}/code`, admin, "POST", {})).status, 404);
-    const agentEmail = "institucional-a@example.invalid";
-    assert.equal((await api("/api/accounts", admin, "POST", {
-      name: "Agente A",
-      email: agentEmail,
-      role: "AGENTE_EDUCACIONAL"
     })).status, 201);
-    assert.equal((await api("/api/accounts", admin, "POST", {
-      name: "Não criar em B",
-      email: "agente-falso@example.invalid",
-      role: "AGENTE_EDUCACIONAL",
-      institutionId: schoolB.id
-    })).status, 403);
-    const teacherPayload = {
-      name: "Professor A",
-      email: "professor-a@example.invalid",
-      subject: "Disciplina",
-      year: "2026",
-      terms: {
-        "1": ["eletiva-" + schoolA.id]
-      }
-    };
-    const teacherA = await api("/api/teachers", admin, "POST", teacherPayload);
-    assert.equal(teacherA.status, 201);
-    assert.equal((await api("/api/teachers", admin, "POST", {
-      ...teacherPayload,
-      email: "outro-professor@example.invalid",
-      institutionId: schoolB.id
-    })).status, 403);
-    const teacherB = await api("/api/teachers", owner, "POST", {
-      ...teacherPayload,
-      name: "Professor B",
-      email: "professor-b@example.invalid",
-      terms: {
-        "1": ["eletiva-" + schoolB.id]
-      }
-    });
-    assert.equal(teacherB.status, 201);
-    const teachersA = (await api("/api/teachers", admin)).data.document.teachers;
-    assert.equal(teachersA.some(teacher => teacher.id === teacherA.data.teacher.id), true);
-    assert.equal(teachersA.some(teacher => teacher.id === teacherB.data.teacher.id), false);
-    assert.equal((await api(`/api/teachers/${teacherB.data.teacher.id}`, admin, "PATCH", {
-      name: "Não alterar"
-    })).status, 404);
-    assert.equal(JSON.parse((await api("/api/state?scopeKey=school:" + schoolB.id, admin)).data.state.alunotec_turmas_v2).electives[0].name, "Escola A");
-    assert.equal((await api("/api/account", admin, "PATCH", {
-      name: "Secretaria A",
-      email: adminEmail,
-      institutionId: schoolB.id,
-      isFounder: true
+    assert.equal((await api("/api/institutions", admin)).data.institutions.length, 3);
+    assert.equal((await api(`/api/institutions/${schoolB.id}/select`, admin, "POST", {})).status, 200);
+    assert.equal((await api("/api/session", admin)).data.institutionId, schoolB.id);
+    assert.equal((await api(`/api/institutions/${schoolB.inep}`, admin, "PATCH", {
+      name: "Escola B atualizada"
     })).status, 200);
-    assert.equal((await api("/api/session", admin)).data.institutionId, schoolA.id);
-    await fixture.db.prepare("UPDATE sessions SET institution_id=? WHERE user_id=?").run(schoolB.id, adminCreated.data.id);
-    assert.equal((await api("/api/session", admin)).data.institutionId, schoolA.id);
-    const list = (await api("/api/accounts", admin)).data;
-    assert.equal(list.canCreateAdministrators, false);
-    assert.equal(list.accounts.every(account => account.role !== "ADMINISTRADOR" && account.institutionId === schoolA.id), true);
-    assert.equal((await api(`/api/accounts/${adminCreated.data.id}/send-password`, admin, "POST", {})).status, 403);
-    const agentB = await api("/api/accounts", owner, "POST", {
-      name: "Agente B",
-      email: "institucional-b@example.invalid",
-      role: "AGENTE_EDUCACIONAL",
-      institutionId: schoolB.id
+    const staffEmail = "secretaria-a@example.invalid";
+    const staffCreated = await api("/api/accounts", owner, "POST", {
+      name: "Secretária A",
+      email: staffEmail,
+      role: "SECRETARIA_ESCOLAR",
+      institutionId: schoolA.id
     });
-    assert.equal(agentB.status, 201);
-    assert.equal((await api(`/api/accounts/${agentB.data.id}`, admin, "PATCH", {
-      name: "Não alterar",
-      email: "institucional-b@example.invalid"
-    })).status, 404);
-    assert.equal((await api(`/api/accounts/${agentB.data.id}/send-password`, admin, "POST", {})).status, 404);
-    await fixture.db.prepare("INSERT INTO users(id,email,password_hash,password_salt,role,created_at,admin_authorized) VALUES(?,?,?,?,?,?,1)").run("antigo-sem-vinculo", "sem-escola@example.invalid", "hash-ficticio", "salt-ficticio", "ADMINISTRADOR", "data-ficticia");
-    const unbound = await login("sem-escola@example.invalid");
-    assert.equal((await api("/api/session", unbound)).data.institutionId, null);
-    assert.equal((await api("/api/institutions", unbound)).data.institutions.length, 0);
-    assert.equal((await api("/api/accounts", unbound, "POST", {
-      name: "Sem vínculo",
-      email: "agente-sem-vinculo@example.invalid",
-      role: "AGENTE_EDUCACIONAL"
-    })).status, 400);
-    for (const email of [agentEmail, teacherPayload.email]) {
-      const limited = await login(email);
-      assert.equal((await api("/api/session", limited)).data.isFounder, false);
-      for (const role of ["ADMINISTRADOR", "AGENTE_EDUCACIONAL", "PROFESSOR"]) assert.equal((await api("/api/accounts", limited, "POST", {
-        name: "Bloqueado",
-        email: "nova-conta@example.invalid",
-        role,
-        isFounder: true
-      })).status, 403);
-      assert.equal((await api("/api/institutions", limited, "POST", {
-        name: "Não criar",
-        inep: "11223344"
-      })).status, 403);
-      assert.equal((await api("/api/teachers", limited, "POST", teacherPayload)).status, 403);
-      assert.equal((await api("/api/accounts", limited)).status, 403);
-    }
-    const before = await fixture.db.prepare("SELECT id,password_hash FROM users WHERE id=?").get(adminCreated.data.id);
-    assert.equal((await api(`/api/accounts/${adminCreated.data.id}`, owner, "PATCH", {
-      name: "Secretaria remanejada",
-      email: adminEmail,
+    assert.equal(staffCreated.status, 201);
+    const employee = await login(staffEmail);
+    for (const route of ["/api/institutions", "/api/accounts", "/api/integrations/status"]) assert.equal((await api(route, employee)).status, 403);
+    assert.equal((await api(`/api/institutions/${schoolB.id}/select`, employee, "POST", {})).status, 403);
+    assert.equal(JSON.parse((await api("/api/state?scopeKey=school:" + schoolB.id, employee)).data.state.alunotec_turmas_v2).electives[0].name, "Escola A");
+    const before = await fixture.db.prepare("SELECT id,password_hash FROM users WHERE id=?").get(staffCreated.data.credentials.id);
+    assert.equal((await api(`/api/accounts/${before.id}`, owner, "PATCH", {
+      name: "Secretária remanejada",
+      email: staffEmail,
       institutionId: schoolB.id,
       status: "active"
     })).status, 200);
-    assert.equal((await api("/api/session", admin)).data.authenticated, false);
-    const after = await fixture.db.prepare("SELECT id,password_hash,institution_id FROM users WHERE id=?").get(adminCreated.data.id);
+    assert.equal((await api("/api/session", employee)).data.authenticated, false);
+    const after = await fixture.db.prepare("SELECT id,password_hash,institution_id FROM users WHERE id=?").get(before.id);
     assert.equal(after.id, before.id);
     assert.equal(after.password_hash, before.password_hash);
     assert.equal(after.institution_id, schoolB.id);
-    const rebound = await login(adminEmail);
+    const rebound = await login(staffEmail);
     assert.equal((await api("/api/session", rebound)).data.institutionId, schoolB.id);
     assert.equal(JSON.parse((await api("/api/state", rebound)).data.state.alunotec_turmas_v2).electives[0].name, "Escola B");
+    // Um vínculo antigo adulterado na sessão não permite ler a escola estrangeira.
+    await fixture.db.prepare("UPDATE sessions SET institution_id=? WHERE user_id=?").run(schoolA.id, before.id);
+    assert.equal((await api("/api/session", rebound)).data.authenticated, false);
   } finally {
     if (app) await app.close();
     await fixture.close();

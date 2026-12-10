@@ -3,6 +3,8 @@
 const crypto = require("node:crypto");
 const roles = {
   ADMINISTRADOR: "administrador",
+  SECRETARIA_ESCOLAR: "secretária escolar",
+  COORDENADOR: "coordenador",
   AGENTE_EDUCACIONAL: "institucional",
   PROFESSOR: "professor"
 };

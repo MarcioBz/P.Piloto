@@ -40,6 +40,8 @@
 }
 .elective-search label {
   display: grid;
+  min-width: 0;
+  align-content: start;
   flex: 1 1 280px;
   gap: 7px;
   color: #697b6e;
@@ -49,7 +51,8 @@
   flex: 0 1 200px;
 }
 .elective-search input,
-.elective-search select {
+.elective-search select,
+.elective-search .at-select-button {
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;

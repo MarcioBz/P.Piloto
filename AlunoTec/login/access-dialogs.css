@@ -1,0 +1,260 @@
+/* Professor e visitante seguem o cartão institucional, sem alterar a autenticação. */
+.teacher-login-dialog.at-auth-dialog {
+  box-sizing: border-box;
+  isolation: isolate;
+  width: min(455px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 38px 40px 32px;
+  border: 1px solid #ffffffe0;
+  border-radius: 28px;
+  /* Os círculos ficam no fundo do cartão, sem criar conteúdo fora da janela. */
+  background:
+    radial-gradient(circle at calc(100% + 5px) -30px, #d8f5e559 0 114px, #00a65c21 114px 115px, transparent 116px),
+    radial-gradient(circle at -5px calc(100% + 30px), #00a65c0b 0 85px, transparent 86px),
+    linear-gradient(145deg, #fff 0%, #fff 72%, #f4fbf7 100%);
+  color: #163a4d;
+  box-shadow: 0 35px 80px #001e1842, 0 10px 30px #00462d1a;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+/* Telas baixas ainda permitem navegar por toque ou teclado, sem exibir barras. */
+.at-auth-dialog::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.at-auth-dialog::backdrop {
+  background: #03231a80;
+  backdrop-filter: blur(6px);
+}
+.at-auth-dialog [hidden] {
+  display: none !important;
+}
+.at-auth-dialog .access-modal-close {
+  top: 18px;
+  right: 18px;
+  color: #376550;
+  background: #edf6f1;
+}
+.at-auth-dialog .access-modal-close:hover {
+  color: #007a46;
+  background: #dff3e8;
+}
+.at-auth-dialog .access-modal-close:focus-visible {
+  outline: 3px solid #86bc9e;
+  outline-offset: 3px;
+}
+.at-auth-dialog .access-modal-icon {
+  margin-bottom: 22px;
+}
+.at-auth-dialog .access-modal-header {
+  margin-bottom: 28px;
+}
+.at-auth-dialog .access-modal-header h2 {
+  color: #062c43;
+  font-size: clamp(25px, 4vw, 28px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.at-auth-dialog .teacher-login-intro {
+  margin: 9px 0 0;
+}
+.at-auth-dialog form {
+  position: relative;
+  z-index: 2;
+}
+#teacherLoginForm .modal-field label,
+.at-auth-dialog .modal-field label {
+  margin: 0 0 8px 2px;
+  color: #163a4d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.at-auth-input {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  gap: 14px;
+  padding: 0 17px;
+  border: 1px solid #cfdae0;
+  border-radius: 13px;
+  background: #fafcfd;
+  box-shadow: 0 2px 5px #052b3705;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.at-auth-input .input-icon {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  color: #74948b;
+}
+.at-auth-input:focus-within {
+  border-color: #00a65c;
+  background: #fff;
+  box-shadow: 0 0 0 4px #00a65c12;
+}
+.at-auth-input:focus-within .input-icon {
+  color: #00945b;
+}
+#teacherLoginCode {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 14px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #163a4d;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+#teacherLoginCode::placeholder {
+  color: #8b9b9d;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.at-auth-dialog .at-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 17px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #009738, #008a30);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 10px 24px #009a391f;
+}
+.at-auth-submit > span {
+  flex: 1;
+  text-align: center;
+}
+.at-auth-submit .icon {
+  width: 23px;
+  height: 23px;
+  margin-left: 12px;
+}
+.at-auth-dialog .at-auth-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+.at-auth-dialog .institutional-info {
+  align-items: flex-start;
+  margin-top: 21px;
+  padding: 13px 14px;
+}
+.at-auth-dialog #teacherLoginNotice {
+  margin: 0;
+  color: #667e89;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.at-auth-dialog .message {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #f2d2cb;
+  border-radius: 10px;
+  background: #fff1ef;
+  color: #a13d30;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.at-auth-school-select {
+  position: relative;
+}
+.at-auth-school-icon {
+  position: absolute;
+  top: 18px;
+  left: 17px;
+  z-index: 2;
+  width: 21px;
+  height: 21px;
+  color: #00945b;
+  pointer-events: none;
+}
+.at-auth-school-select .at-select-button {
+  min-height: 58px;
+  padding: 14px 16px 14px 50px;
+  border-color: #cfdae0;
+  border-radius: 13px;
+  color: #244b3e;
+  background: #fafcfd;
+  font-size: 13px;
+}
+.at-auth-school-select .at-select-button:disabled {
+  color: #7d9186;
+  background: #f2f6f3;
+}
+.at-auth-school-select .at-select-menu {
+  max-height: 200px;
+}
+.at-auth-status {
+  min-height: 18px;
+  margin: -3px 0 0;
+  color: #688174;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.at-auth-status[data-state="empty"] {
+  padding: 10px 12px;
+  border: 1px solid #e4ebe5;
+  border-radius: 10px;
+  background: #f4f8f4;
+}
+.at-auth-status[data-state="error"] {
+  padding: 10px 12px;
+  border: 1px solid #f2d2cb;
+  border-radius: 10px;
+  background: #fff1ef;
+  color: #a13d30;
+}
+@media (max-width: 520px) {
+  .teacher-login-dialog.at-auth-dialog {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 30px 24px 26px;
+    border-radius: 24px;
+  }
+  .at-auth-dialog .access-modal-close {
+    top: 14px;
+    right: 14px;
+  }
+}
+@media (max-height: 640px) {
+  .teacher-login-dialog.at-auth-dialog {
+    padding-top: 24px;
+    padding-bottom: 22px;
+  }
+  .at-auth-dialog .access-modal-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 16px;
+  }
+  .at-auth-dialog .access-modal-header {
+    margin-bottom: 20px;
+  }
+  .at-auth-dialog .institutional-info {
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-auth-dialog *,
+  .at-auth-dialog *::after {
+    transition: none !important;
+  }
+}

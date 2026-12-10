@@ -18,7 +18,9 @@
   let currentInstitution = null;
   let schools = [];
   const labels = {
-    ADMINISTRADOR: "Administrativo",
+    ADMINISTRADOR: "Administração",
+    SECRETARIA_ESCOLAR: "Secretária escolar",
+    COORDENADOR: "Coordenação",
     AGENTE_EDUCACIONAL: "Institucional",
     PROFESSOR: "Professor"
   };
@@ -41,12 +43,12 @@
   function reset() {
     editing = "";
     $("accountForm").reset();
-    $("accountRole").value = "AGENTE_EDUCACIONAL";
+    $("accountRole").value = "SECRETARIA_ESCOLAR";
     $("accountRole").disabled = false;
     $("accountEmail").disabled = false;
-    $("accountInstitutionField").hidden = !isFounder;
-    $("accountInstitution").disabled = !isFounder;
-    $("accountInstitution").required = isFounder;
+    $("accountInstitutionField").hidden = false;
+    $("accountInstitution").disabled = false;
+    $("accountInstitution").required = true;
     $("accountInstitution").value = currentInstitution || "";
     $("saveAccount").textContent = "Cadastrar conta";
     $("accountFormTitle").textContent = "Nova conta individual";
@@ -76,12 +78,12 @@
         $("accountName").value = item.name;
         $("accountEmail").value = item.email;
         $("accountRole").value = item.role;
-        $("accountRole").disabled = true;
+        $("accountRole").disabled = !["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(item.role);
         $("accountEmail").disabled = Boolean(item.initialAdministrator);
-        $("accountInstitutionField").hidden = !isFounder || item.isFounder;
+        $("accountInstitutionField").hidden = item.isFounder;
         $("accountInstitution").value = item.institutionId || "";
-        $("accountInstitution").required = isFounder && !item.isFounder;
-        $("accountInstitution").disabled = !isFounder || item.isFounder || Boolean(item.teacherId);
+        $("accountInstitution").required = !item.isFounder;
+        $("accountInstitution").disabled = item.isFounder || Boolean(item.teacherId);
         $("accountStatus").value = item.status;
         $("accountFormTitle").textContent = "Editar conta individual";
         $("saveAccount").textContent = "Salvar conta";
@@ -152,12 +154,28 @@
           email: $("accountEmail").value.trim().toLowerCase(),
           role: $("accountRole").value,
           status: $("accountStatus").value,
-          ...(isFounder ? {
-            institutionId: $("accountInstitution").value
-          } : {})
+          institutionId: $("accountInstitution").value
         })
       });
       $("accountFeedback").textContent = result.message || "Conta atualizada.";
+      if (result.credentials) {
+        const person = result.credentials;
+        const password = document.createElement("output");
+        password.textContent = ` Senha inicial: ${person.initialPassword} `;
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "management-button secondary";
+        copy.textContent = "Copiar senha";
+        copy.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(person.initialPassword);
+            copy.textContent = "Senha copiada";
+          } catch {
+            copy.textContent = "Selecione a senha para copiar";
+          }
+        });
+        $("accountFeedback").append(password, copy);
+      }
       reset();
       ["accountRole", "accountStatus"].forEach(id => window.AlunoTecSelect?.enhance($(id)));
       await loadAccounts();
@@ -197,8 +215,9 @@
       isFounder = session.isFounder === true;
       currentInstitution = session.institutionId || null;
       $("accountAdministratorOption").disabled = !isFounder;
-      $("accountsPolicy").textContent = isFounder ? "Como fundador, você pode cadastrar administradores e logins institucionais, vinculando cada conta à escola correta. Professores são cadastrados na aba Professores." : "Você pode cadastrar logins institucionais e gerenciar contas da sua escola. Somente fundadores cadastram administradores. Professores são cadastrados na aba Professores.";
+      $("accountsPolicy").textContent = isFounder ? "Como fundador, você pode cadastrar administradores e funcionários, vinculando cada pessoa à escola correta. Professores usam os códigos gerados na aba Professores." : "Você pode cadastrar secretárias e coordenadores e gerenciar as instituições. Somente fundadores concedem acesso administrativo global. Professores são cadastrados na aba Professores.";
       await loadSchools();
+      window.AlunoTecSelect?.enhanceMarked();
       reset();
       await Promise.all([loadAccounts(), integrations()]);
     } catch (error) {

@@ -21,9 +21,9 @@
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
     <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261204-perfis" defer></script>
-    <script src="../shared/backend-state.js?v=20261204-perfis" defer></script>
-    <script src="../shared/access.js?v=20261206-fundadores" defer></script>
+    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
+    <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
     <script src="../shared/banner.js?v=20261204-perfis" defer></script>
@@ -33,10 +33,10 @@
     <script src="backup.js" defer></script>
     <script src="config.js" defer></script>
     <script src="config-local.js" defer></script>
-    <link rel="stylesheet" href="../shared/select.css">
-    <script src="../shared/select.js" defer></script>
-    <link rel="stylesheet" href="accounts.css?v=20261204-conexoes">
-    <script src="accounts.js?v=20261206-fundadores" defer></script>
+    <link rel="stylesheet" href="../shared/select.css?v=20261209-acessos">
+    <script src="../shared/select.js?v=20261209-acessos" defer></script>
+    <link rel="stylesheet" href="accounts.css?v=20261209-acessos">
+    <script src="accounts.js?v=20261209-acessos" defer></script>
       <link rel="stylesheet" href="../shared/app-extra.css">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
@@ -71,7 +71,7 @@
         <form id="yearForm">
           <label class="management-field" for="schoolYear"
             >Ano letivo
-            <select id="schoolYear" name="schoolYear" required></select>
+            <select data-at-select id="schoolYear" name="schoolYear" required></select>
           </label>
           <div class="management-actions">
             <button class="management-button" type="submit">
@@ -128,15 +128,15 @@
       <section class="management-card" id="onlineAccounts" aria-labelledby="accountsTitle">
         <h2 id="accountsTitle">Contas de acesso</h2>
         <p id="accountsPolicy">Use uma conta por pessoa para identificar quem fez cada alteração. Somente fundadores cadastram administradores. Administradores criam logins institucionais da própria escola; professores são cadastrados na aba Professores.</p>
-        <p>O cadastro envia uma senha inicial ao e-mail informado. A troca é obrigatória no primeiro acesso. Os códigos de cinco dígitos são identificadores e não substituem a senha individual.</p>
+        <p>Secretária e coordenação recebem uma senha inicial de oito dígitos, exibida na confirmação do cadastro. Professores e agentes usam seus próprios códigos de acesso de cinco dígitos.</p>
         <h3 id="accountFormTitle">Nova conta individual</h3>
         <form id="accountForm">
           <div class="management-form-grid">
             <label class="management-field" for="accountName">Nome da pessoa<input id="accountName" type="text" maxlength="160" required autocomplete="name"></label>
             <label class="management-field" for="accountEmail">E-mail individual<input id="accountEmail" type="email" maxlength="254" required autocomplete="email"></label>
-            <label class="management-field" for="accountRole">Perfil<select id="accountRole"><option value="AGENTE_EDUCACIONAL">Institucional</option><option id="accountAdministratorOption" value="ADMINISTRADOR" disabled>Administrador</option><option value="PROFESSOR" disabled>Professor</option></select></label>
-            <label class="management-field" id="accountInstitutionField" for="accountInstitution" hidden>Escola vinculada<select id="accountInstitution"><option value="">Selecione a escola</option></select></label>
-            <label class="management-field" for="accountStatus">Situação<select id="accountStatus"><option value="active">Ativa</option><option value="inactive">Inativa</option></select></label>
+            <label class="management-field" for="accountRole">Perfil<select data-at-select id="accountRole"><option value="SECRETARIA_ESCOLAR">Secretária escolar</option><option value="COORDENADOR">Coordenação</option><option value="AGENTE_EDUCACIONAL" disabled>Agente educacional (acesso por código)</option><option id="accountAdministratorOption" value="ADMINISTRADOR" disabled>Administrador</option><option value="PROFESSOR" disabled>Professor</option></select></label>
+            <label class="management-field" id="accountInstitutionField" for="accountInstitution" hidden>Escola vinculada<select data-at-select id="accountInstitution"><option value="">Selecione a escola</option></select></label>
+            <label class="management-field" for="accountStatus">Situação<select data-at-select id="accountStatus"><option value="active">Ativa</option><option value="inactive">Inativa</option></select></label>
           </div>
           <div class="management-actions"><button class="management-button" id="saveAccount" type="submit">Cadastrar conta</button><button class="management-button secondary" id="resetAccount" type="button">Limpar edição</button></div>
           <p class="management-status" id="accountFeedback" role="status" aria-live="polite"></p>

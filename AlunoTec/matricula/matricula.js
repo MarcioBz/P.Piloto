@@ -2,8 +2,8 @@
  * O formulário usa o mapeamento dos modelos, sem dados das fotografias. */
 (() => {
   "use strict";
-  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
 
+  if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
 
   // $: Executa a etapa correspondente.
   const $ = id => document.getElementById(id);
@@ -21,7 +21,7 @@
     removingPolo: null,
     dirty: false,
     busy: false,
-    part: "registration",
+    part: "registration"
   };
   // year: Executa ano letivo.
   const year = () => String(window.AlunoTecShell?.getYear?.() || new Date().getFullYear());
@@ -30,7 +30,7 @@
     timeZone: "America/Fortaleza",
     year: "numeric",
     month: "2-digit",
-    day: "2-digit",
+    day: "2-digit"
   }).format(new Date());
   // valueAt: Executa value at.
   const valueAt = (data, path) => path.split(".").reduce((value, key) => value?.[key], data);
@@ -50,8 +50,7 @@
 
   // label: Executa label.
   function label(field) {
-    return field.label.replace("{year}", state.form?.year || year())
-      .replace("{nextYear}", String(Number(state.form?.year || year()) + 1));
+    return field.label.replace("{year}", state.form?.year || year()).replace("{nextYear}", String(Number(state.form?.year || year()) + 1));
   }
 
   // control: Executa control.
@@ -68,18 +67,18 @@
       return `<label class="enrollment-form-field enrollment-field${wide}" for="${id}"><span>${esc(label(field))}</span><textarea id="${id}" name="${field.path}" rows="3" maxlength="20000"${required}></textarea>${help}</label>`;
     }
     const max = field.path === "personal.birthDate" ? ` max="${today()}"` : "";
-    const attributes = field.mask ? ` data-mask="${field.mask}" inputmode="numeric"` :
-      field.digits ? ` data-digits="${field.digits}" inputmode="numeric" maxlength="${field.digits}"` : "";
+    const attributes = field.mask ? ` data-mask="${field.mask}" inputmode="numeric"` : field.digits ? ` data-digits="${field.digits}" inputmode="numeric" maxlength="${field.digits}"` : "";
     return `<label class="enrollment-form-field enrollment-field${wide}" for="${id}"><span>${esc(label(field))}</span><input id="${id}" name="${field.path}" type="${field.type || "text"}"${attributes}${max}${required}>${help}</label>`;
   }
 
   // buildForm: Monta formulário.
   function buildForm() {
     $("registrationPanel").innerHTML = schema.registrationSections.map(section => `<section class="enrollment-form-section"><h3>${esc(section.title)}</h3><div class="enrollment-form-grid">${section.fields.map(control).join("")}</div></section>`).join("");
-    $("healthPanel").innerHTML = schema.healthQuestions.map(question => `<section class="enrollment-health-question"><h3>${question.number}. ${esc(question.question)}</h3><div class="enrollment-form-grid">${[question.answer, ...question.details].map(control).join("")}</div></section>`).join("") +
-      `<section class="enrollment-form-section"><h3>Observações, datas e assinaturas</h3><div class="enrollment-form-grid">${schema.healthFooter.map(control).join("")}</div><div class="enrollment-signatures">${[1, 2].map(() => '<div><p>Assinatura do Pai/Mãe ou responsável pela matrícula</p><p>Assinatura do Funcionário</p></div>').join("")}</div></section>`;
+    $("healthPanel").innerHTML = schema.healthQuestions.map(question => `<section class="enrollment-health-question"><h3>${question.number}. ${esc(question.question)}</h3><div class="enrollment-form-grid">${[question.answer, ...question.details].map(control).join("")}</div></section>`).join("") + `<section class="enrollment-form-section"><h3>Observações, datas e assinaturas</h3><div class="enrollment-form-grid">${schema.healthFooter.map(control).join("")}</div><div class="enrollment-signatures">${[1, 2].map(() => '<div><p>Assinatura do Pai/Mãe ou responsável pela matrícula</p><p>Assinatura do Funcionário</p></div>').join("")}</div></section>`;
     $("enrollmentForm").querySelectorAll('input[type="date"]').forEach(input => {
-      window.AlunoTecCalendar.bind({ input });
+      window.AlunoTecCalendar.bind({
+        input
+      });
     });
   }
 
@@ -88,15 +87,14 @@
     for (const field of schema.fields) {
       const value = valueAt(data, field.path);
       for (const input of formInputs(field.path)) {
-        if (field.type === "radio") input.checked = value === input.value;
-        else if (field.type === "multiple") input.checked = Array.isArray(value) && value.includes(input.value);
-        else input.value = value ?? "";
+        if (field.type === "radio") input.checked = value === input.value;else if (field.type === "multiple") input.checked = Array.isArray(value) && value.includes(input.value);else input.value = value ?? "";
       }
     }
     document.querySelectorAll("[data-field-label]").forEach(element => {
       const field = schema.fields.find(item => item.path === element.dataset.fieldLabel);
       element.textContent = label(field);
     });
+    window.AlunoTecInstitutionGrades?.apply();
     window.AlunoTecCalendar.refresh();
   }
 
@@ -107,9 +105,7 @@
       const [scope, key] = field.path.split(".");
       const inputs = formInputs(field.path);
       let value;
-      if (field.type === "radio") value = inputs.find(input => input.checked)?.value || "";
-      else if (field.type === "multiple") value = inputs.filter(input => input.checked).map(input => input.value);
-      else value = (inputs[0]?.value || "").trim().normalize("NFC");
+      if (field.type === "radio") value = inputs.find(input => input.checked)?.value || "";else if (field.type === "multiple") value = inputs.filter(input => input.checked).map(input => input.value);else value = (inputs[0]?.value || "").trim().normalize("NFC");
       data[scope][key] = value;
     }
     return data;
@@ -137,7 +133,9 @@
     $("enrollmentConfirmOk").onclick = () => dialog.close("yes");
     $("enrollmentConfirmCancel").onclick = () => dialog.close("cancel");
     return new Promise(resolve => {
-      dialog.addEventListener("close", () => resolve(dialog.returnValue === "yes"), { once: true });
+      dialog.addEventListener("close", () => resolve(dialog.returnValue === "yes"), {
+        once: true
+      });
       dialog.showModal();
     });
   }
@@ -145,20 +143,17 @@
   // linkedClasses: Executa linked classes.
   function linkedClasses(studentId, selectedYear) {
     const classes = repository.readClasses();
-    return [...classes.base, ...classes.electives].filter(item => String(item.year || item.date?.slice(0, 4)) === selectedYear &&
-      (item.students || []).some(student => model.rosterId(student) === studentId));
+    return [...classes.base, ...classes.electives].filter(item => String(item.year || item.date?.slice(0, 4)) === selectedYear && (item.students || []).some(student => model.rosterId(student) === studentId));
   }
 
   // populateClassFilter: Executa populate turma filtro.
   function populateClassFilter() {
     const classes = repository.readClasses();
     const selection = $("enrollmentClassFilter").value;
-    const options = [...classes.base, ...classes.electives]
-      .filter(item => String(item.year || item.date?.slice(0, 4)) === year())
-      .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { numeric: true }));
-    $("enrollmentClassFilter").innerHTML = '<option value="">Todas as turmas</option>' + options
-      .map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`)
-      .join("");
+    const options = [...classes.base, ...classes.electives].filter(item => String(item.year || item.date?.slice(0, 4)) === year()).sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", {
+      numeric: true
+    }));
+    $("enrollmentClassFilter").innerHTML = '<option value="">Todas as turmas</option>' + options.map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join("");
     if (options.some(item => String(item.id) === selection)) {
       $("enrollmentClassFilter").value = selection;
     }
@@ -173,7 +168,7 @@
     for (const type of ["base", "electives"]) {
       linked[type] = data[type].map(item => ({
         ...item,
-        students: (item.students || []).filter(member => model.rosterId(member) === student.studentId),
+        students: (item.students || []).filter(member => model.rosterId(member) === student.studentId)
       }));
     }
     let movements = [];
@@ -190,10 +185,13 @@
         electives: [],
         reality: "—",
         status: "Sem turma",
-        moved: false,
+        moved: false
       };
     }
-    const details = index.describe(primary, { year: student.year, classId: primary.classId });
+    const details = index.describe(primary, {
+      year: student.year,
+      classId: primary.classId
+    });
     const current = index.classes.find(item => item.id === details.current.id);
     return {
       classId: details.current.id || primary.classId,
@@ -203,7 +201,7 @@
       electives: details.electives.map(item => item.name),
       reality: details.baseRemapped ? "Realidade de sala" : "Realidade do sistema",
       status: primary.status === "Inativo" ? "Inativo" : "Ativo",
-      moved: details.remapped,
+      moved: details.remapped
     };
   }
 
@@ -247,14 +245,12 @@
     const query = model.normalize($("enrollmentSearch").value);
     const classId = $("enrollmentClassFilter").value;
     const status = $("enrollmentStatusFilter").value;
-    const list = model.enrolledStudents(state.document, polo.id, year(), query)
-      .map(student => ({ ...student, ...enrollmentLinks(student) }))
-      .filter(student => (!classId || student.classId === classId) &&
-        (!status || (status === "Remanejado" ? student.moved : student.status === status)));
+    const list = model.enrolledStudents(state.document, polo.id, year(), query).map(student => ({
+      ...student,
+      ...enrollmentLinks(student)
+    })).filter(student => (!classId || student.classId === classId) && (!status || (status === "Remanejado" ? student.moved : student.status === status)));
     $("enrollmentRows").innerHTML = list.map((student, position) => {
-      const electives = student.electives.length ? student.electives
-        .map(name => `<span class="enrollment-tag">${esc(name)}</span>`).join("") :
-        '<span class="enrollment-tag is-muted">Sem eletiva vinculada</span>';
+      const electives = student.electives.length ? student.electives.map(name => `<span class="enrollment-tag">${esc(name)}</span>`).join("") : '<span class="enrollment-tag is-muted">Sem eletiva vinculada</span>';
       const href = `../turmas/index.html?turma=${encodeURIComponent(student.classId)}&tipo=${student.classType}`;
       return `<tr>
         <td>${position + 1}</td>
@@ -286,7 +282,7 @@
   // requestCloseEditor: Executa solicitação close editor.
   async function requestCloseEditor() {
     if (state.busy) return;
-    if (state.dirty && !await confirmAction("As alterações ainda não foram salvas. Voltar ao polo e descartar o preenchimento?", "Alterações não salvas", "Descartar e voltar")) return;
+    if (state.dirty && !(await confirmAction("As alterações ainda não foram salvas. Voltar ao polo e descartar o preenchimento?", "Alterações não salvas", "Descartar e voltar"))) return;
     showPolo(state.poloId);
   }
 
@@ -312,9 +308,15 @@
       expectedPersonalUpdatedAt: student?.updatedAt,
       values: {
         personal: clone(student?.personal || {}),
-        registration: clone(enrollment?.registration || { school: institution.schoolName || "", inep: institution.schoolInep || "" }),
-        health: clone(enrollment?.health || { enrollmentDate1: today(), employeeYear1: year() }),
-      },
+        registration: clone(enrollment?.registration || {
+          school: institution.schoolName || "",
+          inep: institution.schoolInep || ""
+        }),
+        health: clone(enrollment?.health || {
+          enrollmentDate1: today(),
+          employeeYear1: year()
+        })
+      }
     };
     state.poloId = poloId;
     $("enrollmentEditorTitle").textContent = enrollment ? "Editar matrícula" : "Nova matrícula";
@@ -351,11 +353,14 @@
         state.form.studentId = student?.id;
         state.form.legacyId = item.legacyId;
         state.form.expectedPersonalUpdatedAt = student?.updatedAt;
-        state.form.values.personal = clone(student?.personal || { name: item.name, guardianPhone: item.phone });
+        state.form.values.personal = clone(student?.personal || {
+          name: item.name,
+          guardianPhone: item.phone
+        });
         fillForm(state.form.values);
         $("selectedIdentity").textContent = `${item.name} · cadastro existente`;
         state.dirty = true;
-      },
+      }
     });
   }
 
@@ -364,7 +369,10 @@
     event.preventDefault();
     if (state.busy || !state.form || !$("enrollmentForm").reportValidity()) return;
     const values = collectForm();
-    const payload = { ...state.form, ...values };
+    const payload = {
+      ...state.form,
+      ...values
+    };
     delete payload.values;
     error("enrollmentFormError");
     setBusy(true);
@@ -376,7 +384,10 @@
         if (problem.code !== "LEGACY_MATCH") throw problem;
         const different = await confirmAction("Existe um aluno com o mesmo nome nas turmas. Para reutilizá-lo, cancele e use Escolher aluno existente. Continue somente se for outra pessoa.", "Aluno com nome semelhante", "Cadastrar outra pessoa");
         if (!different) return;
-        saved = await repository.saveEnrollment({ ...payload, differentPerson: true });
+        saved = await repository.saveEnrollment({
+          ...payload,
+          differentPerson: true
+        });
       }
       state.dirty = false;
       showPolo(saved.poloId);
@@ -384,7 +395,9 @@
       window.AlunoTecEnrollmentService?.schedule();
     } catch (problem) {
       error("enrollmentFormError", problem.message);
-      $("enrollmentFormError").scrollIntoView({ block: "center" });
+      $("enrollmentFormError").scrollIntoView({
+        block: "center"
+      });
     } finally {
       setBusy(false);
     }
@@ -444,18 +457,19 @@
   // renderSyncStatus: Monta sync situação.
   function renderSyncStatus() {
     const active = window.AlunoTecAccess?.session();
-    $("enrollmentSyncStatus").textContent = active?.mode === "server"
-      ? (window.AlunoTecBackendClient?.status() || "Matrículas salvas neste dispositivo. Preparando a cópia da escola.")
-      : (window.AlunoTecEnrollmentService?.status() || "Matrículas salvas neste navegador.");
+    $("enrollmentSyncStatus").textContent = active?.mode === "server" ? window.AlunoTecBackendClient?.status() || "Matrículas salvas neste dispositivo. Preparando a cópia da escola." : window.AlunoTecEnrollmentService?.status() || "Matrículas salvas neste navegador.";
   }
-
   $("poloForm").addEventListener("submit", async event => {
     event.preventDefault();
     if (!$("poloForm").reportValidity()) return;
     const button = $("poloForm").querySelector('[type="submit"]');
     button.disabled = true;
     try {
-      await repository.savePolo({ id: state.editingPolo?.id, expectedUpdatedAt: state.editingPolo?.updatedAt, name: $("poloName").value });
+      await repository.savePolo({
+        id: state.editingPolo?.id,
+        expectedUpdatedAt: state.editingPolo?.updatedAt,
+        name: $("poloName").value
+      });
       $("poloDialog").close();
       renderCatalog();
       feedback("Polo salvo.");
@@ -537,7 +551,9 @@
     }
     if (value !== input.value) input.value = value;
   });
-  $("enrollmentForm").addEventListener("change", () => { state.dirty = true; });
+  $("enrollmentForm").addEventListener("change", () => {
+    state.dirty = true;
+  });
   document.querySelectorAll("[data-enrollment-tab]").forEach(button => {
     button.addEventListener("click", () => showPart(button.dataset.enrollmentTab));
     button.addEventListener("keydown", event => {
@@ -569,8 +585,7 @@
   });
   window.addEventListener("storage", event => {
     if (![model.KEY, model.CLASSES_KEY].includes(event.key)) return;
-    if (state.dirty) feedback("Os dados foram atualizados em outra aba. Seu preenchimento foi mantido; conflitos serão verificados ao salvar.");
-    else if (state.form?.id) openEnrollment(state.form.id);
+    if (state.dirty) feedback("Os dados foram atualizados em outra aba. Seu preenchimento foi mantido; conflitos serão verificados ao salvar.");else if (state.form?.id) openEnrollment(state.form.id);
     renderCatalog();
   });
   window.addEventListener("alunotec:enrollmentchange", renderSyncStatus);

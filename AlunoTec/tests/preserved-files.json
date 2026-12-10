@@ -8,9 +8,6 @@
     "assets/images/dashboard-sala.png": "483490c60bf40b7cf70d858c3664f02f8e202cdd99219a60d8fbb1256819a050",
     "assets/images/logo-alunotec.png": "bb4cdb792175dc4ce8fcd4698d60983de49a42c1fecef8b0c8138f4248a595f0",
     "assets/images/logo-alunotec1.png": "101342be94fe9daca5611762e9f8385a48d87e6140593a983f86950b100be490",
-    "config/backup.js": "37d1c7fbbf27b2a3695cf53e8fc655a799f584b90eafcb1b24cf72078f7893f4",
-    "config/config-local.js": "8becb22f28b970ba0955aa58dcb0468814ee68b6e77f3ede6556f2a63ea62eef",
-    "config/config.js": "07bff8400655ba4d4eb1ebff489b8f08db67f43399173286f60983dd60fd0528",
     "database/enrollment-schema.sql": "60a3cba39b55c2b40a1ffcab6f9855af029ad3686e77980d68814b3973ab4dc9",
     "docs/ACESSIBILIDADE.md": "ca50ecf8483ed86399aa070f6b51da0af1ef21f2e64145c4103bae49cfd06299",
     "docs/AJUSTES-VISUAIS.md": "673a67734bffd3d452a9b098952dd7c1b7f0d34a8d76f1a52cb47521a5a6d231",
@@ -38,37 +35,20 @@
     "docs/RETORNOS-FILTROS-E-PDF.md": "d1e268570a48d9ba7a7b0dc535b935f864b9ef794c7dd02dc7d9be0e8658492b",
     "docs/REVISAO_TECNICA.md": "879f822436c34c7ef7d623827bb9d6c9310c3e53f01eae233b340b27f0f3b5a7",
     "docs/SKELETON-NAVEGACAO.md": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
-    "eletivas/eletivas.css": "36f3de8b9d669760bb69803d8117e80ea0204432c5dc524d665e4ec39afb1092",
     "frequencia/frequencia.css": "cf902c4f526f536a0f640bba2e85fb8bfd9bc141c5d7cf50a26ccdd4226c9e5a",
-    "login/fit.js": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
     "login/recovery.css": "ebbb1f17d38a46ce7955ebc174bd1ee1c663d0d796d1456a6ee4203a77563c06",
-    "matricula/fields.js": "2853dc3bd4d3512405fdb708b0189aac4ceebba093d30dbdd88d8ccf3b72ba94",
     "matricula/print.css": "e971ea8b581cb3f040abe9d982b8ea168cd7bb352be29e5a5cb5d5542f9c7571",
-    "matricula/print.js": "95b1b071f035c3c4eb73cc1cbecdecc11e5402fe43314a7a65b2300bd51fdab6",
-    "professores/records.js": "780eada2b1d586dba841904effd91d04312be6f688ad3cad44e6b54b1fc2fe0e",
     "relat/relat.css": "c0712a5ab99b5f9d75993f7b60b824bb9888c982d362cdec895dd63e1c232863",
-    "relat/timbre.js": "78a0f9d87f39ad9bb29412deffdb8896763fea8fd542700700bb83e2562e9ffc",
-    "shared/accessibility.js": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
     "shared/app-extra.css": "ebd21f84eeea16089deaaba182ba12919ef193cf79a57b93f0197be9b8f39baf",
-    "shared/attendance-core.js": "6ce67e14682039777df0bbdda6753bcb0bb565efe1bf439453f1c5f363b7a88e",
-    "shared/attendance-sync.js": "1d6be51d5638681dd1ee12247b06b998be0b471f99aa3fa796b036e6b6fdcb10",
     "shared/banner.css": "337338d27e1afdfd595e387a8402ba39ff0eccfb893d4e3f3262d07e76c4c7ee",
     "shared/calendar.css": "b3cc6051199f110366912960907ee4a06aa5330b0bc66e0273181d243cd9de32",
-    "shared/calendar.js": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
     "shared/class-groups.css": "926ead2d5498b2be645806b208605c225bcff13967bcb5aee508adae39af9838",
     "shared/enrollment-picker.css": "dd7ff5bae2d4329e9e5b7cd53661cb1877e62b0687eea2e9f18b2ae4322b4986",
-    "shared/enrollment-picker.js": "0d0d1d6f56a9f6b536af95af8e1644f29d329b84ad2893f8e388b1c960a93bd2",
-    "shared/enrollment-service-config.js": "03c644fc7f965621a76821e8c5e0a2480d6a9c62a310ada6097c7eafe8bc53fe",
-    "shared/enrollment-service.js": "7bd1d00ce324c413351e9e74853017848a5b9523aa52e6c7caada50ed1706380",
     "shared/management.css": "6e7c6810de061578830c2d6a9a12fa36c13accd8c76ea44c58701f2e64be69d4",
     "shared/metric-icons.css": "3282a2b02d95197cbc136eaa62de149ff155fe6f1c85222a8e27bf656f9084a0",
     "shared/responsive-shell.css": "bb7e7270bb09182fd2442899526170c7490c5c1d2aca132beb60fd03aba70ec2",
-    "shared/select.css": "2d86232b063426cc8aba4cd17aa0ef9257958b1f9816e43d5ad89c13e2ef6ff0",
-    "shared/select.js": "7db8ed7333aba5c1e2e1abf6f924ca4437755b6e9a748bd8a2997ce4d1c64249",
     "shared/student-links.css": "d22e9c9433f8c418c8b0de10b9146d419ec09f0d105d155c748d6732be8d1766",
     "shared/summary-cards.css": "c7d9f8b39835233629a2b0fde7c5cf47eeb1796fe91fd7d8a9710870a4db75ef",
-    "shared/teacher-service-config.js": "b68fecc3ca3304f208f7b5cb6f47b393e2d140658ebeab407737d6a12450c81e",
-    "shared/utils.js": "b70afe1bea79f0ebce7de8295a3cc12e25a1ee3ff4216114df0d9482c1709bad",
     "tests/accessibility.cjs": "2af1263f215955461eeddfb7a050bf58a943baa1ce892bab7b2c44a416692f1f",
     "tests/calendar.cjs": "6098ddc293ef21beb1412c7166e366573f6f8e6564da72bfb192d1607634970c",
     "tests/enrollment.cjs": "96263c2e4b40700500eb985ab5fb4d93d02cf9868cf4f0923a06043947ac0cfb",
@@ -92,21 +72,9 @@
       "previous_sha256": "db05a0fbda6544f936074ed329570072ca7525c3ec4cadeeb1204ca9a044935b",
       "sha256": "e0d6363ec2576a33e6116acdc206f3234fa6957c8ccd0dff05ddcf0b47993bc6",
       "reason": "Estiliza somente o conteúdo da área do professor com o padrão verde existente."
-    },
-    "professores/area.js": {
-      "previous_sha256": "76ccc68f8802e3008e0745572fde2bdc80f212b8b756a8ae4c229ee49fcebb29",
-      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
-      "reason": "Implementa os fluxos autorizados de frequência, diário, notas e relatórios."
-    },
-    "shared/teacher-service.js": {
-      "previous_sha256": "18715de15bd7a1cb674a0f402b35423649a23bfd1e086af3f890e77b951e55c4",
-      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
-      "reason": "Amplia o adaptador HTTP existente para os registros do professor e frequência compartilhada."
     }
   },
-  "scopeValidationChanges": {
-    "tests/preserved-files.json": "Registra a versão atual enviada pelo usuário e a preservação dos arquivos fora do escopo."
-  },
+  "scopeValidationChanges": {},
   "enrollmentCSS": {
     "bytes": 25185,
     "sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394"
@@ -124,31 +92,8 @@
     "reason": "Reúne o login aprovado, o encaixe no notebook, recuperação de senha e símbolo da Matrícula com a entrega de Eletivas."
   },
   "loginViewChanges": {
-    "login/login.js": {
-      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
-      "previous_sha256": "9a1da4e6dda6a42cfca8cc67a71cf8a8354a63be2856784b4adf28b281f9d447"
-    },
-    "login/teacher-login.css": {
-      "sha256": "483c79a5f57c5ef9e12dccf7e8cfc4b4925e82827f0d67ceb65859e5bec97256",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação.",
-      "previous_sha256": "70a4d184b3cf728fa35e7164ccd7d3c10d8cbdd0a161a56e9e7f97a470e06ab9"
-    },
-    "login/teacher-login.js": {
-      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
-      "reason": "Mantém o login consolidado e corrige o campo do código para aceitar digitação sem simular autenticação.",
-      "previous_sha256": "284cde4afbd436ff3fc102f89b26eca5cf66d3ae381cd6cbba50b13d88d6adbb"
-    },
-    "login/fit.js": {
-      "sha256": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação. Preserva a ampliação de leitura e recupera o encaixe ao restaurar o tamanho padrão."
-    },
     "login/recovery.css": {
       "sha256": "ebbb1f17d38a46ce7955ebc174bd1ee1c663d0d796d1456a6ee4203a77563c06",
-      "reason": "Restaura a versão já entregue do login e seus testes/documentação."
-    },
-    "login/recovery.js": {
-      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
       "reason": "Restaura a versão já entregue do login e seus testes/documentação."
     },
     "docs/LOGIN-REFERENCIA.md": {
@@ -164,28 +109,13 @@
       "reason": "Restaura a versão já entregue do login e seus testes/documentação. Acrescenta a conferência da ampliação acessível e da restauração do encaixe padrão."
     }
   },
-  "navigationIconChanges": {
-    "shared/app-shell.js": {
-      "previous_sha256": "4ef736e5f548508bedb9a5adfe37c3d5b5200d3e141221a8b8bd923eb8b34274",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
-      "reason": "Restaura o ícone de ficha cadastral na Matrícula; mantém itens, rotas e comportamento do menu/topbar. Integra o skeleton compartilhado mantendo os recursos desta etapa. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    }
-  },
+  "navigationIconChanges": {},
   "teacherCodeInputCorrection": {
     "base": "AlunoTec-Consolidado.zip — versão 2",
     "base_sha256": "2b731dff24d9253532c7be7a7ae837004edb7b5230106ba00064d92d54a69550",
     "reason": "Permite digitar o código do professor e explica a indisponibilidade do serviço ao tentar entrar."
   },
   "navigationSkeletonChanges": {
-    "shared/app-shell.js": {
-      "previous_sha256": "b35e317c716e359cec58e65307a83e4ac6bfae0623ac8672bfe64d103484ba0c",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
-      "reason": "Integra o carregamento entre abas; conserva conteúdo, navegação e regras existentes. Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
-    "shared/navigation-skeleton.js": {
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
-    },
     "tests/navigation-skeleton.cjs": {
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
       "reason": "Componente compartilhado de skeleton e sua documentação/verificação. Amplia a conferência para 12 cenários, incluindo ciclo da barra, controles reais preservados e troca durante a saída suave. Amplia a verificação para 18 cenários, com sessão, armazenamento bloqueado, preservação dos itens e restauração do destaque. Confere a redução de animações do painel, preservando os 18 cenários anteriores."
@@ -208,11 +138,6 @@
     "shared/calendar.css": {
       "previous_sha256": "ce4aa9ea7e21ce433b1c71a55ad05f113372f8582b9ded90768054eacda6e12f",
       "sha256": "b3cc6051199f110366912960907ee4a06aa5330b0bc66e0273181d243cd9de32",
-      "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
-    },
-    "shared/calendar.js": {
-      "previous_sha256": "b4564f416f0565716680a9b5c957820914d520125074fc023cd3c0fd9b602057",
-      "sha256": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
       "reason": "Calendário compacto com mês/ano editáveis; escolha de Base Comum/Eletivas em cartão separado."
     },
     "tests/calendar.cjs": {
@@ -242,11 +167,6 @@
       "previous_sha256": "5e36e3bd95f5873edd6e7fd633b67a1891f75d14d6e5fffe6c2743c087fbe80c",
       "sha256": "bb7e7270bb09182fd2442899526170c7490c5c1d2aca132beb60fd03aba70ec2",
       "reason": "Padroniza o retorno de Frequência, Alunos e Turmas e o espaçamento do cartão seguinte."
-    },
-    "relat/relat.js": {
-      "previous_sha256": "1523710a7f9d0f9ae887f4d6a22da1bb2c85998f3ef724523da8fe654bb05903",
-      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
-      "reason": "Inclui gráficos vetoriais no PDF com o mesmo modelo e filtros aplicados na tela."
     },
     "tests/reports-pdf.cjs": {
       "sha256": "8105564fb5f13be5b1455c30c841d5938e8a3bbc8cf044decb47311c01ff502f",
@@ -313,11 +233,6 @@
     "sha256": "73f1f69b8f18f49f569a7cc44bc1fc9cb9127b3748e720db55d0ac78cdf298fa"
   },
   "teacherDraftPoloChanges": {
-    "config/teachers.js": {
-      "previous_sha256": "f85b519f1200654e75007677061763ad6ee1c59d57dc6562dbba6c008d1ea4ea",
-      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
-      "reason": "Impede fechamento pelo fundo e confirma o descarte de alterações ao cancelar, usar o X ou Esc, preservando os vínculos dos dois semestres. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "config/teachers.css": {
       "previous_sha256": "f5fda6b19d9b6f66effaa40bad5142ed7f6f216223529c434ab36aca7bdfadbe",
       "sha256": "f41858cede9323c661d8dfe71eb4488129c0b6c8c51ee5e07327224997f26ef7",
@@ -352,11 +267,6 @@
     "sha256": "46bef5e1b3c46de575660d00026a2b47b4df40599349dad953fc1cc6b0974224"
   },
   "indicatorRefinementChanges": {
-    "shared/app-shell.js": {
-      "previous_sha256": "061ca46af567f4d3e44c90bfd5500cc81028ee8e46e44b247c333dee24f5c2f6",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
-      "reason": "Acrescenta apenas os símbolos exclusivos dos indicadores ao registro existente, preservando o código de navegação e os símbolos anteriores. Integra os ajustes de perfil, acesso e apresentação com o backend recebido."
-    },
     "shared/metric-icons.css": {
       "sha256": "3282a2b02d95197cbc136eaa62de149ff155fe6f1c85222a8e27bf656f9084a0",
       "reason": "Padroniza tamanho, traço, fundo e acabamento dos emblemas dos indicadores, de forma discreta e responsiva."
@@ -407,11 +317,6 @@
     "sha256": "b2138e2c71d1be8afee96602a0805ddb7a821ab4e571c88fc12d17edf667039f"
   },
   "topbarSkeletonChanges": {
-    "shared/navigation-skeleton.js": {
-      "previous_sha256": "4c352d396b4f5b41c4f201d183344d1629174a0efdf7b0968ebdc2307797cb5e",
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Inclui placeholders na barra real e sincroniza sua criação, saída e remoção com a camada de conteúdo, preservando controles e eventos. Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
-    },
     "tests/navigation-skeleton.cjs": {
       "previous_sha256": "92cf3b2a0b038236a89147bfbdfde7dbd928072c33a4302acf8885ac072f6796",
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
@@ -434,11 +339,6 @@
       "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
       "reason": "Documenta a abertura da lateral por sessão, a transição de seleção e as verificações desta atualização. Documenta a integração adicional de movimento reduzido com o painel."
     },
-    "shared/navigation-skeleton.js": {
-      "previous_sha256": "9618edba917cbb841f3eedf3c2001041eddd33214fd1b5369b360934e049b103",
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Acrescenta a apresentação inicial da lateral uma vez por sessão e a seleção temporária do destino, preservando o shell e a navegação nativa. Respeita também a redução de animações escolhida no painel de acessibilidade."
-    },
     "tests/navigation-skeleton.cjs": {
       "previous_sha256": "75b606d4cfba331ecf538f1eebe2e9bdd238e494a1740f04bf75608b9e4cb2d1",
       "sha256": "7e518a5ae991ca13304c22c5bac621d5e1f2ed1ae91a1e4601bab9817ab6a73e",
@@ -459,20 +359,6 @@
       "previous_sha256": "6fec44033e2cd37c1dcc2c4d928197e11b86ef3ae8c8690b8e2e5aa0f34b196b",
       "sha256": "c3219691d55ee1ecd00e358f0023fb0d9627a536c8f03d7e36dff9979d3eac01",
       "reason": "Documenta a integração adicional de movimento reduzido com o painel."
-    },
-    "login/fit.js": {
-      "previous_sha256": "3d61bc5b338f4778ec96512d239a73bb56318eb1351e0554a5ed5e1f18e837b1",
-      "sha256": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
-      "reason": "Preserva a ampliação de leitura e recupera o encaixe ao restaurar o tamanho padrão."
-    },
-    "shared/accessibility.js": {
-      "sha256": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
-      "reason": "Acrescenta preferências de leitura opcionais, persistência isolada, diálogo nativo, foco, atalho ao conteúdo e ampliação sem fatores acumulados."
-    },
-    "shared/navigation-skeleton.js": {
-      "previous_sha256": "255d61b34a60ae9c6c6c4bf27c86177e9b2ec07bc07701deb963964f76936a70",
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Respeita também a redução de animações escolhida no painel de acessibilidade."
     },
     "tests/accessibility.cjs": {
       "sha256": "2af1263f215955461eeddfb7a050bf58a943baa1ce892bab7b2c44a416692f1f",
@@ -505,114 +391,6 @@
       "sha256": "cc8b51393348983fd5ae3431514c364ad11dc26a06973db8acea9eba9597a4a1",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
-    "config/backup.js": {
-      "previous_sha256": "c32ac183f6d3c5630a9e69a4bbe711c02bc2bc280c780deab2037e979561e189",
-      "received_sha256": "37d1c7fbbf27b2a3695cf53e8fc655a799f584b90eafcb1b24cf72078f7893f4",
-      "sha256": "37d1c7fbbf27b2a3695cf53e8fc655a799f584b90eafcb1b24cf72078f7893f4",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "config/config-local.js": {
-      "previous_sha256": "6f8aff7edc6af66eef2b0ba59faf6dc0b06d4ad321a66def21c17dd8f63b2452",
-      "received_sha256": "8becb22f28b970ba0955aa58dcb0468814ee68b6e77f3ede6556f2a63ea62eef",
-      "sha256": "8becb22f28b970ba0955aa58dcb0468814ee68b6e77f3ede6556f2a63ea62eef",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "config/config.js": {
-      "previous_sha256": "61297b4deab031a5014a21bbf87fd29df3d055d7f56b8dcdecde5a090f120d58",
-      "received_sha256": "07bff8400655ba4d4eb1ebff489b8f08db67f43399173286f60983dd60fd0528",
-      "sha256": "07bff8400655ba4d4eb1ebff489b8f08db67f43399173286f60983dd60fd0528",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "eletivas/eletivas.js": {
-      "previous_sha256": "92bd7599414d48d83134cd8d32822e72b208fa8dfd6e6f6cab93968f9850b65d",
-      "received_sha256": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
-      "sha256": "04146f7b4012cd5e218e629fe0c8f497d5187cc79c5f2eae7a2031316b2a8b86",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "matricula/fields.js": {
-      "previous_sha256": "2127aec38d7dbfe25fa74154b6c21a4b81eb0b03d5d81f5a3b7d1e5f4388cd24",
-      "received_sha256": "2853dc3bd4d3512405fdb708b0189aac4ceebba093d30dbdd88d8ccf3b72ba94",
-      "sha256": "2853dc3bd4d3512405fdb708b0189aac4ceebba093d30dbdd88d8ccf3b72ba94",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "matricula/matricula.js": {
-      "previous_sha256": "a1ec06c5a35fd501c82d8f79df7cb8d38bc185932e4812856f613b2a172b401c",
-      "received_sha256": "4a886d6638c11c87155707b47963ecc047595c657aa4b5794c0a73d074461377",
-      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "matricula/print.js": {
-      "previous_sha256": "be2fbdfa9881f1c30875f231e7fd90ee57adaed07e7195807279e6504a675d89",
-      "received_sha256": "95b1b071f035c3c4eb73cc1cbecdecc11e5402fe43314a7a65b2300bd51fdab6",
-      "sha256": "95b1b071f035c3c4eb73cc1cbecdecc11e5402fe43314a7a65b2300bd51fdab6",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "relat/timbre.js": {
-      "previous_sha256": "f14c1d75a871561a78bb44737503398190a381469c628388ab7b7306034b9559",
-      "received_sha256": "78a0f9d87f39ad9bb29412deffdb8896763fea8fd542700700bb83e2562e9ffc",
-      "sha256": "78a0f9d87f39ad9bb29412deffdb8896763fea8fd542700700bb83e2562e9ffc",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/banner.js": {
-      "previous_sha256": "6753c0006da14a61780eb71616a200607680d321ceaad343870ee951dff476cb",
-      "received_sha256": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
-      "sha256": "b924dca3f10ce675b5f8116681c9b8899c6940b5e1a205ff563a174e63ee08e3",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/enrollment-picker.js": {
-      "previous_sha256": "7401acb45c965abb6f15bc3bae3315e3fa3f99a292b29de0b7c672a9804e3b8c",
-      "received_sha256": "0d0d1d6f56a9f6b536af95af8e1644f29d329b84ad2893f8e388b1c960a93bd2",
-      "sha256": "0d0d1d6f56a9f6b536af95af8e1644f29d329b84ad2893f8e388b1c960a93bd2",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/enrollment-service-config.js": {
-      "previous_sha256": "46cba35cf1cfa2c72da89e123068589fb54cfc2f492298d5aca5f1e997236f21",
-      "received_sha256": "03c644fc7f965621a76821e8c5e0a2480d6a9c62a310ada6097c7eafe8bc53fe",
-      "sha256": "03c644fc7f965621a76821e8c5e0a2480d6a9c62a310ada6097c7eafe8bc53fe",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/enrollment-service.js": {
-      "previous_sha256": "e1c2c6f349a569b77cac1a2d1cc489dcd0044344f17d4d47144c45d5264113a2",
-      "received_sha256": "7bd1d00ce324c413351e9e74853017848a5b9523aa52e6c7caada50ed1706380",
-      "sha256": "7bd1d00ce324c413351e9e74853017848a5b9523aa52e6c7caada50ed1706380",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/enrollment-store.js": {
-      "previous_sha256": "a8a37a26c0fdbf2110309eb9603d7bbfc0a5d0c911767bcb0c4ddac5b1168269",
-      "received_sha256": "c801066c1a825f87a618753848e2d5a84ff38b554f7527943fe7407138a2cbc0",
-      "sha256": "889e7e52180204c3dfae50be9c49777b1b423f576434d72a286cf6866152aeb7",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/profile.js": {
-      "previous_sha256": "6919b6c3c3725af667beaf03d5f75f653ccb2b2c32e86dfe577e5377e461a1fa",
-      "received_sha256": "a4242d91f4ec87278b6d675c3b2e6e461d9ff42e0bd3c62318e9626fd84e7944",
-      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/select.js": {
-      "previous_sha256": "2c5de83f9d1b32d1d88ecbbf19f7d6e989f6df655418ec4a50dcc54ca2161c80",
-      "received_sha256": "7db8ed7333aba5c1e2e1abf6f924ca4437755b6e9a748bd8a2997ce4d1c64249",
-      "sha256": "7db8ed7333aba5c1e2e1abf6f924ca4437755b6e9a748bd8a2997ce4d1c64249",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/teacher-service-config.js": {
-      "previous_sha256": "8bbae825417d8411a0e77a0af5fdd6a0c15e624bd47808f748f2355af1a21f88",
-      "received_sha256": "b68fecc3ca3304f208f7b5cb6f47b393e2d140658ebeab407737d6a12450c81e",
-      "sha256": "b68fecc3ca3304f208f7b5cb6f47b393e2d140658ebeab407737d6a12450c81e",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/teachers-store.js": {
-      "previous_sha256": "e3c6e1fdc4957ce33d2d51d936fce7cb54d162abbc443ef3338008d3d33a44cc",
-      "received_sha256": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
-      "sha256": "847dff38b5cb878fc248640fb90c3dbab56d13b3abb0d981daa9606a31b35608",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/utils.js": {
-      "previous_sha256": "9f0311abea0834968e46952d3d9ca79b9faf31c618d59d857e578dac8a4d672a",
-      "received_sha256": "b70afe1bea79f0ebce7de8295a3cc12e25a1ee3ff4216114df0d9482c1709bad",
-      "sha256": "b70afe1bea79f0ebce7de8295a3cc12e25a1ee3ff4216114df0d9482c1709bad",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
     "turmas/script.js": {
       "previous_sha256": "1c27c5ce7057483f5694f579283bf9003fa298bbf391563a64a657258d1fbaeb",
       "received_sha256": "8ace63b751551063dfc9fc1e56b7189de26ea835f022d1754075586511d39153",
@@ -625,108 +403,17 @@
       "sha256": "346179616677f05d747c9ab67ea79b6045bd5e37ab6c28f295be23432849ff4e",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     },
-    "professores/area.js": {
-      "previous_sha256": "e3af72dd2a77f281aa8b24754d50421c935b2e0d9baabca8f7f4d82692f1ddf0",
-      "received_sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
-      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/teacher-service.js": {
-      "previous_sha256": "6095b6c5074ff0dc8ae9259a7b5b5ca1c273fe1564a2f411a0010f0293a0ab4e",
-      "received_sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
-      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "login/login.js": {
-      "previous_sha256": "cdab475d8c7dc3e656908159db85348e60e246cb74d85be194674e83aee4c1a6",
-      "received_sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
-      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "login/teacher-login.js": {
-      "previous_sha256": "cb9f10b3f56c56fe43728004670fd37671a6db82a7a60b5ea3d2b6fe1b531386",
-      "received_sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
-      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "login/fit.js": {
-      "previous_sha256": "ff06afe13744f5e63380091c73206d1835ab7e042c8d2351aacd458926f8b306",
-      "received_sha256": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
-      "sha256": "558e7ad616b9f5a55ca466c59afcd0d8d348dafaa6a2b616636446e55acfa606",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "login/recovery.js": {
-      "previous_sha256": "71c2780bc0af156de973f669bfd019a03681d20e8b3471a4a3ec80ea2e2e248b",
-      "received_sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
-      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/app-shell.js": {
-      "previous_sha256": "60dde08269300f6b3f74545c899d55dea9f5d88513447e18723d977f6501d6c8",
-      "received_sha256": "9f2c4e62ff91ec4d8762cefc26627b4d1b72c573ecc2a2e34b82628fcacdc102",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/navigation-skeleton.js": {
-      "previous_sha256": "ad2aba9bad56f07247262e9cfe0f60f0440d4a18a944bdca45e6f126fe29fde6",
-      "received_sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/calendar.js": {
-      "previous_sha256": "88a3b96dca736e3260551266a376b7ce8a8af89ae88e85d20a970fe9d5451703",
-      "received_sha256": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
-      "sha256": "933a32dee117a27039423f82d200e0ca86c7f1cce6acedc30e5debb41affd521",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
     "aluno/aluno.js": {
       "previous_sha256": "5c15c1128169aac62c9c7b222887638c1b0b0b78ff17f44e3e642526b456157e",
       "received_sha256": "dadb26cab97ec7d24fcc9b4bc4bb0c1efe50b2986a95b7566413a28460218f22",
       "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
       "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "relat/relat.js": {
-      "previous_sha256": "555521f36dc94b9ae93a178770ab7d23263e11c85b998b1739a6678231e46128",
-      "received_sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
-      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "config/teachers.js": {
-      "previous_sha256": "fd3cc8f897692a72afd2586cb0185239ded8e164a81258fd4967e18766c5f181",
-      "received_sha256": "78ed4200236268fed9fa408179b734e8e191ac04ab31edeaba70efe75547dee9",
-      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
-    },
-    "shared/accessibility.js": {
-      "previous_sha256": "0bcc1e4b4ecf6a804a13cf8c59dd41dc1c1f2b42aee84dd7a97f1aacc2ff6a26",
-      "received_sha256": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
-      "sha256": "3bf154ab7cf3fdf441f8428545dbc2273e5d9e108adab5ba1f857d42f35818c1",
-      "reason": "Reconhece o arquivo do backend recebido como base autorizada para esta atualização."
     }
   },
   "backendInterfaceChanges": {
-    "config/teachers.js": {
-      "previous_sha256": "78ed4200236268fed9fa408179b734e8e191ac04ab31edeaba70efe75547dee9",
-      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "inst/inst.css": {
-      "sha256": "09b525f354a577d74ffe93de3470a54d34fb97ecb19ee5dc65d300f9ef8803cc",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
     "matricula/matricula.css": {
       "previous_sha256": "cdfd36eb4083ec40a7756e92b2a0fe1c4e2d714f39dc940faa7801c267c08394",
       "sha256": "bdf9cfe1b17c2a45b78d4fce0015c53f23668589f48acb4d6bb7ad69c215c2fd",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "matricula/matricula.js": {
-      "previous_sha256": "4a886d6638c11c87155707b47963ecc047595c657aa4b5794c0a73d074461377",
-      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "shared/app-shell.js": {
-      "previous_sha256": "9f2c4e62ff91ec4d8762cefc26627b4d1b72c573ecc2a2e34b82628fcacdc102",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "shared/backend-client.css": {
@@ -736,20 +423,6 @@
     "shared/backend-client.js": {
       "previous_sha256": "53c44f11f20969a4a4e3b8a45c7b26a0e877325cc200b408e5dffcaab7b6b3f7",
       "sha256": "f5f38402bad93cf1fa5de3e7d42b4092cc6cd8e0584cd7b5843d96acd0a3613c",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "shared/backend-state.js": {
-      "sha256": "8c692d2aecca0c3a41fb68034baf1d4d0f8a61940cf19d48b11bca75c176fd11",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "shared/enrollment-store.js": {
-      "previous_sha256": "c801066c1a825f87a618753848e2d5a84ff38b554f7527943fe7407138a2cbc0",
-      "sha256": "889e7e52180204c3dfae50be9c49777b1b423f576434d72a286cf6866152aeb7",
-      "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
-    },
-    "shared/profile.js": {
-      "previous_sha256": "a4242d91f4ec87278b6d675c3b2e6e461d9ff42e0bd3c62318e9626fd84e7944",
-      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
       "reason": "Ajusta a integração apontada: identidade por conta, cópia da escola, acesso administrativo, banner, orientação, documentação ou testes correspondentes."
     },
     "tests/backend-integration.cjs": {
@@ -782,29 +455,9 @@
       "sha256": "72c4b61e9d4964db7abef1927cbe3b53d7a499bc7f932b2946c4866e2b1d54c2",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
-    "config/teachers.js": {
-      "previous_sha256": "d76c92e824298c3625254c64681d670a5373e7e4d3ac4c91f67703cc2a1e3983",
-      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "eletivas/eletivas.js": {
-      "previous_sha256": "357142773ce18f6f812989138fada13cdee4898d3c3b62eb1f8f3cc1b45a1e82",
-      "sha256": "04146f7b4012cd5e218e629fe0c8f497d5187cc79c5f2eae7a2031316b2a8b86",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
     "frequencia/frequencia.js": {
       "previous_sha256": "7e6d11b6aaef063c9ab39d081fed06068c0b38e8a11e19e77b6383eb82243201",
       "sha256": "346179616677f05d747c9ab67ea79b6045bd5e37ab6c28f295be23432849ff4e",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "login/teacher-login.js": {
-      "previous_sha256": "f458d9c8269f606a3c393dcc6bde444bb3d0dbceedcef753eb272af10af420cd",
-      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "matricula/matricula.js": {
-      "previous_sha256": "fca905bd0e4eb002608d1ad6d6cf00f8032b9c256c2b30c4a57be5e194bf468a",
-      "sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
     "professores/area.css": {
@@ -812,19 +465,9 @@
       "sha256": "e0d6363ec2576a33e6116acdc206f3234fa6957c8ccd0dff05ddcf0b47993bc6",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
-    "professores/area.js": {
-      "previous_sha256": "6f66a6a394b854a0f6bde85eef6da099f64dfe40c9f93a9a3604195fd1f4e5dc",
-      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
     "professores/overview.js": {
       "previous_sha256": null,
       "sha256": "ca409e72db5fd869a114ed552c70f401e0abedab8cfbb8220f492100f74e27b8",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "relat/relat.js": {
-      "previous_sha256": "ca0246b770ebd22de059c1d415c2cf2abbe93e6b33811f72cd5af69947ae67ff",
-      "sha256": "8907a8169187d312705752bdc6aaa9825f3c89290cccbc9e04be73bc71f8de05",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
     "shared/access-control.css": {
@@ -832,34 +475,9 @@
       "sha256": "e2d533f3bcce19ccd11299917528889e448d3f88468f2d588b6e2275040f4f29",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
-    "shared/app-shell.js": {
-      "previous_sha256": "b2ba6ac97ccb17983e07092b1c6512bc8466b61641470d08a9e7b5c4a2286ab2",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
     "shared/backend-client.js": {
       "previous_sha256": "9ee3e16a7aa319d01d7ec6428f3cece00c8154b17d1d002643a09a70ee61b4aa",
       "sha256": "f5f38402bad93cf1fa5de3e7d42b4092cc6cd8e0584cd7b5843d96acd0a3613c",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "shared/backend-state.js": {
-      "previous_sha256": "66822c37e27ab9293a17ddc6b46ec16c26cc29aa8712d376459ddbca8c9e66e0",
-      "sha256": "8c692d2aecca0c3a41fb68034baf1d4d0f8a61940cf19d48b11bca75c176fd11",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "shared/banner.js": {
-      "previous_sha256": "618913b3acf98065cf50d87492069cf510bbcc0dd86defb1f0b66a77dd081c51",
-      "sha256": "b924dca3f10ce675b5f8116681c9b8899c6940b5e1a205ff563a174e63ee08e3",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "shared/navigation-skeleton.js": {
-      "previous_sha256": "5ac40049b49df66fa11228e8142dbe5c5320f45a0e7adad8d505e3482d964974",
-      "sha256": "6740826b03c276dc71d860279a84bde2adc605b8c2290a7dab0cd0eb65f1d965",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "shared/permissions.js": {
-      "previous_sha256": null,
-      "sha256": "80a84f0fd4c98085b3303d4dc8791ddb7e5ac7be4f28dbcdeeb08725c6999d35",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
     "tests/backend-integration.cjs": {
@@ -875,11 +493,6 @@
     "tests/helpers/teachers-dom.cjs": {
       "previous_sha256": "689ba42300f58037334384bc54b8d8e840fbb5c7a50bde6b57d025f96b454893",
       "sha256": "9189697f1a3168e379ab4dd1b2977382cbe21986d887c6695894bbc1f2123397",
-      "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
-    },
-    "tests/permissions.cjs": {
-      "previous_sha256": null,
-      "sha256": "f04b2be1f0f450b195dbfdca7fc441dd7bc750e57e3a18e7bab73ec7dd525148",
       "reason": "Aplica os perfis autorizados, a confirmação de sincronização das eletivas, as consultas docentes e os títulos das guias."
     },
     "tests/reports-pdf.cjs": {
@@ -908,24 +521,9 @@
       "sha256": "87082e8d360435b11b09cbb686949eef0e81acbcdca80cc20231a8477017ef81",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
-    "config/accounts.css": {
-      "previous_sha256": null,
-      "sha256": "3c1b646b9a593213876028fabebae43c64d2e52a22c47bb61ae4d35ab787aaf2",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
     "config/teachers.css": {
       "previous_sha256": "ce3bcd2d43a8c7e7a5e2dcc0679092a249677e8299bf8678463271c8dc7f251b",
       "sha256": "f41858cede9323c661d8dfe71eb4488129c0b6c8c51ee5e07327224997f26ef7",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "config/teachers.js": {
-      "previous_sha256": "4d5bbf377be3b528ea75c379a3b35a1a886b4011d348f102a3c3e353950c75ab",
-      "sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "login/login.js": {
-      "previous_sha256": "de9b6d589f1e3b5d95e0bed2c56f72b67d720935180d5da6edfa277d3be5cfb2",
-      "sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
     "login/password-change.js": {
@@ -933,34 +531,9 @@
       "sha256": "fcdf64022f6355eb894e136577f35002f754c05fbf9f76e6697250d57532e852",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
-    "login/recovery.js": {
-      "previous_sha256": "ccfabaf76df097fe1755ce865d9549962ef624d6a7a3a620052a7402c2d2b8ed",
-      "sha256": "89b94efd8abdba9c2519b35d731aae706b16d89e8e51961ebb6dc82f2b6456bb",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "login/teacher-login.css": {
-      "previous_sha256": "8fe6c64fefe1da6cd721d033bc4aea8bdbe4d50f607346774ce2832e03f560de",
-      "sha256": "483c79a5f57c5ef9e12dccf7e8cfc4b4925e82827f0d67ceb65859e5bec97256",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "login/teacher-login.js": {
-      "previous_sha256": "3de68e560d0bd7c2df6b7c4fa5adf09c8b676f859eb7dc2c2b48555bea4db7bf",
-      "sha256": "14e2651ef4d588adadc92f74014a2195a6e8a53eca7f2c432a0b9ca9378e208b",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "professores/area.js": {
-      "previous_sha256": "5fd9297a5d5cedce35453f9b37516b7129998edd949b2cc0e200d8f169c16438",
-      "sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
     "professores/overview.js": {
       "previous_sha256": "8c795f6c0453e665b9460f9c4fdf3474d664dda76c28a41ad7d95be82ee57347",
       "sha256": "ca409e72db5fd869a114ed552c70f401e0abedab8cfbb8220f492100f74e27b8",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "shared/app-shell.js": {
-      "previous_sha256": "8dea509d5b7000c3d0d79800908d48b4396cdefef2696c87a68e37a8f6ec2015",
-      "sha256": "4a2dcae0174629726d44cd47e0f2006739b27e94680fd604bbf3b4a64d818e0f",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
     "shared/backend-client.js": {
@@ -978,21 +551,6 @@
       "sha256": "e274eebff6ad58b19d0937c3d1d553291e15291f594db24cddcfe312385fc897",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
-    "shared/profile.js": {
-      "previous_sha256": "0809a5c07ca051f7dbc42ea51c6e6b41e882df6e5e9c6d58f96cda70c6bfc3f8",
-      "sha256": "0ec42a6f78b96ed8b9fd19fc2290981c8af75978421d621f1ea2d963541765d8",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "shared/teacher-service.js": {
-      "previous_sha256": "bfbc8092e692ef68c969e6dc3adb37082f2cf361e4867fdea1d8ed35ef617c42",
-      "sha256": "0ae87f0caeb5d0c504b950390e2cf15293cee65b425f060465f658bb0a346010",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "shared/teachers-store.js": {
-      "previous_sha256": "2656e9da4bed711527e621b9b53387058895c71c1681fa870e0354bc3ab21045",
-      "sha256": "847dff38b5cb878fc248640fb90c3dbab56d13b3abb0d981daa9606a31b35608",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
     "tests/backend-integration.cjs": {
       "previous_sha256": "04ac2d1fcb7dda133c6b3510eacb054fd7d94295c1ad3246c3d65ba0303f95c7",
       "sha256": "8caba7acbe29733d0f10da38bfdff5b8fe8727de46e18f078dad790233e19cf8",
@@ -1001,11 +559,6 @@
     "tests/password-change.cjs": {
       "previous_sha256": null,
       "sha256": "8ce650a5c1d8f67ebbd2182e6ae88bc8f28451d84cec5c31e9612af10496f222",
-      "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
-    },
-    "tests/teacher-electives.cjs": {
-      "previous_sha256": "52ebe9d05873ca8c619c4e2bf916d52591310a9476a2e54627c25b1a7417b3cb",
-      "sha256": "60b532ef01ca02c097216c9b3fa2f56773116791867c35149b3ef021afa89aa4",
       "reason": "Integra as contas autorizadas por e-mail, envio de senha inicial, recuperação, sincronização pelo backend e autoria das notificações."
     },
     "tests/teacher-overview.cjs": {
@@ -1045,11 +598,6 @@
       "sha256": "a1e19a80e2aaa6cc26bebe321a12cbefca0e7837b1a5f5c8daa6f2ebc61c37fc",
       "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
     },
-    "backend/project-files.js": {
-      "previous_sha256": null,
-      "sha256": "8a5e55fb029404fa564f94145cfe85fd945655079867c43a5e17b4227182999c",
-      "reason": "Restaura os arquivos de entrada ausentes e corrige a inicialização, as perguntas do terminal e o diagnóstico de conexão, preservando as telas e os dados recebidos."
-    },
     "backend/supabase.js": {
       "previous_sha256": "e9a33119f93efa4e7d47ce01cc73fcd1312ea7f75bf78b6c39d183ff86085378",
       "sha256": "f1e563ab4d5bf345510ef1e24da4eb3e512d5e3abbec91c4717f61ca453a2dab",
@@ -1064,35 +612,14 @@
     "reason": "São configurações e dados reais do usuário, não arquivos estáticos de exemplo. A revisão verifica a preservação em relação ao ZIP recebido sem fixar suas credenciais no manifesto."
   },
   "postgresCentralizationChanges": {
-    "CONFIGURAR-CONEXOES.bat": {
-      "sha256": "ac150c89d490a5fba0c575353caae1e4993304630c70f7eabe016510fb3c0da8"
-    },
-    "INICIAR.bat": {
-      "sha256": "7f4136fae9d90ca23522fe8b36141b7b8bc0d81de52133a4ca9a26babcd42c72"
-    },
-    "MIGRAR-PARA-SUPABASE.bat": {
-      "sha256": "7176b4ba97ff861463ceaae17c455af664e86f43be22199256207b6034c03685"
-    },
-    "TESTAR-SUPABASE.bat": {
-      "sha256": "e9f221dc9594b2beee1d927e505e726c0b0ee7832d9c03e23bf00533e94d20a4"
-    },
     "backend/.gitignore": {
       "sha256": "767dc2a369680368daaa303c1722d25a554c31ce870f2dfaba6cd8cd174f0300"
-    },
-    "backend/audit.js": {
-      "sha256": "7a2584ea99b5550c5a2eed4f8490ad555fec8c72c45cd932eeb6c42f0e36b722"
     },
     "backend/check-connection.js": {
       "sha256": "deee0b59b47fa6257981e68f14fed83a4de44fd641874a9d828a3754b053bcb9"
     },
     "backend/database.js": {
       "sha256": "b8b2c94583ed327cbfe2b78f64996a72a3f1d80f7af363b37f96636ee1f54099"
-    },
-    "backend/dependencies.bat": {
-      "sha256": "92b0cbadde5b4def6c3d7f447cd8ba8377c8ba067e6780214b8912157c4ba426"
-    },
-    "backend/migrate.js": {
-      "sha256": "ff6c9c6036437a20cd3e028ee651e312cb76145f7c3dbd58d94238887766f1ea"
     },
     "backend/package-lock.json": {
       "sha256": "94d4abab5f7026a5653606621d95f0c511c3fe60b1146c9f2b9425e08d3af54b"
@@ -1147,25 +674,13 @@
     }
   },
   "administratorRegistrationChanges": {
-    "backend/supabase-central-schema.sql": {
-      "sha256": "c5f9a35cafc225b0df495ca49f8d6b0193d725316ee5ccee2f96a97a3ee265c4"
-    },
     "tests/services.cjs": {
       "sha256": "b9ee3622f3388f134af3d133746b0e605399c99a934f3814eeaed6ce5e08c9c5"
     }
   },
   "founderHierarchyChanges": {
-    "admin/dashboard.html": {
-      "sha256": "201799b585665444c90dd9f7ccbb33bc8234fe59688fb311f6a3fe87edd5d8ae"
-    },
-    "aluno/aluno.html": {
-      "sha256": "3e88f682a969f87344773a6cb0926193c2769b62f2646eed1ffac151012c2c74"
-    },
     "backend/.env.example": {
       "sha256": "9d67cdb605d23b7ec4cb69dd90b0658ede86d8bc7bf71a8bb22be7fe9f54f996"
-    },
-    "backend/README.md": {
-      "sha256": "d06f580d8571ea045f2e5c92e2ae4d1e55ac28e8efb64d570eaa410ba5ace714"
     },
     "backend/accounts.js": {
       "sha256": "c26f3b54eeadf1ebf1dae120f62a36d2a02f969d4ba7c8fe8ed4114137dabfbe"
@@ -1182,21 +697,6 @@
     "backend/configure.js": {
       "sha256": "d9066de31505b753287fc94f8837c3462a09a5587c766bc12e6cf5fae219036d"
     },
-    "backend/services.js": {
-      "sha256": "e47a2c3159b28f59cb09ece8aff27193274f4276432abcfc3fe3196a5bf05ee8"
-    },
-    "config/accounts.js": {
-      "sha256": "7d2c35548934ba9d54260e112fe298e4c4bec2ccaac2eed96336d0d458e242bc"
-    },
-    "config/backup.html": {
-      "sha256": "230e80d25ef14f10ad7151472ad9941c61c0e523b1638e9712217b947beee271"
-    },
-    "config/config.html": {
-      "sha256": "0d4d2d8d049e2d80e5997500191ec90b5dd040de05f5cf697a61cf4b26b98daa"
-    },
-    "docs/ACESSOS-E-ELETIVAS.md": {
-      "sha256": "4056a166a82860c6986c8addb088cd3fa6bd8dc5e4cda193117cdb633f4eefc9"
-    },
     "docs/ADMINISTRADORES-E-REMETENTE.md": {
       "sha256": "c109e459b2c7ae952b43f2ce4c35f27bc761dc0184ae8c063b734bcb323fd61b"
     },
@@ -1206,44 +706,11 @@
     "docs/CORRECAO-EMAIL-MARCIO.md": {
       "sha256": "4c6244d4d6abcfac4afde7bf7bc1992a71b0059e4a0f5a943cce6f83524eaa0f"
     },
-    "docs/FUNDADORES-E-PERMISSOES.md": {
-      "sha256": "4e1f71f4f77a8e886b827e96e8f7a3ca332dd4d007afd75345a52f0ffb6957d5"
-    },
     "docs/INTEGRACAO-DAS-TELAS.md": {
       "sha256": "e656d81dfb6389ed9898aa770bcefd8cf5fe5815587e2eb6ff0402e6bcd73427"
     },
-    "docs/SINCRONIZACAO-CONTAS-E-AVISOS.md": {
-      "sha256": "b5232e7607c4efe87c2fc8868f4a8d552f340b578a82746e23d1e324423eee5c"
-    },
-    "eletivas/eletivas.html": {
-      "sha256": "cbf04b704504de1e781ad4145e771f91f5a5042560be9e879e95acd4f588fe47"
-    },
-    "inst/inst.html": {
-      "sha256": "77f4ee765c46a5306a2a15a3fd242687ac75931fb64f9a69a2f6c3dbca87c788"
-    },
-    "inst/inst.js": {
-      "sha256": "53f5ae76e6f6758a1e773ca3944ec1ae7ec5d7a01a027daa838de823a3b364f3"
-    },
-    "matricula/matricula.html": {
-      "sha256": "d79b388b6308d989cc8360fb7590d317d558e25761f86515d4bf6b0f254f1142"
-    },
-    "professores/area.html": {
-      "sha256": "4953c95b0c9f263fd2743e1224b61fc40aabb39c9a8ba836fc4cd62291870743"
-    },
-    "relat/relat.html": {
-      "sha256": "9a6a54c85737835310a7a091d966a3cafd8c6ca120a41d91939f013d4a454f85"
-    },
-    "shared/backend-auth.js": {
-      "sha256": "be09615f3a60a328fdecfccb71ef2a45a9ac6501969216a008c66a824a3bdd23"
-    },
     "tests/admin-registration.cjs": {
       "sha256": "e73b99eabdeebf6f8c80c0c13a32e8faf79b84b170f41f71972b636a45078d32"
-    },
-    "tests/founder-permissions.cjs": {
-      "sha256": "d5398a5ceeeb15ea7009e36fccb4d35e7f5c8972a4f8234ca4eaa8a373d5bf20"
-    },
-    "tests/founder-ui.cjs": {
-      "sha256": "0166a0247cc42142dd37b7f0334a9e8f9a1c3bafe9614ebdacc872171bd1a17e"
     }
   },
   "founderHierarchyBase": {
@@ -1253,20 +720,11 @@
     "sha256": "6d983aac3fb103e790e5bdd45c02fda2cd18f19620c5be1e9e00ba738359f633"
   },
   "loginReloadChanges": {
-    "README.md": {
-      "sha256": "af36fce8cb1bd696841d41b7895d28b10682313e95b1f3aac33abd72dbd8aa31"
-    },
     "assets/images/login-sala.webp": {
       "sha256": "e2b2dae887677c20eab7c82ddbf306cbdc7547a3179c6a08eeb1c1b7b606afdd"
     },
-    "backend/server.js": {
-      "sha256": "cf81b0ec4a958a7cf03e569239e4c2d3292a0fc3a378497a6fa3d9bf099ac27e"
-    },
     "docs/RECARGA-DO-LOGIN.md": {
       "sha256": "19d1db6c69dd27bdab7070d7cbfb371103460c95149c816e04226da67b89ca05"
-    },
-    "index.html": {
-      "sha256": "914e3ee45187af8f3fed088ef2fd58e79c29019044aa3bf68f746ead5aee7f9d"
     },
     "login/login.css": {
       "sha256": "8cec54747ef4eaae0be397eb81d885f81a78269f9144e967f8e0bc5b045d0452"
@@ -1274,17 +732,8 @@
     "login/presentation.js": {
       "sha256": "fde6e1976cf1ea9c3dc55069abc47237f11b2819e64d8fcfbac42903081059db"
     },
-    "shared/access.js": {
-      "sha256": "7054f5c8537d12a94cfdead601995a55823e059849eba610d3a64323bd66f1aa"
-    },
-    "tests/helpers/runtime-contract.cjs": {
-      "sha256": "af2d24cde4612e3df9138b267236dfabe066ccd9cac9ed684c27cd15c6927940"
-    },
     "tests/login-background.cjs": {
       "sha256": "af418b9939f8cbf02aef47a3fc482aa5591d45c42dd044d39e1870594c39f894"
-    },
-    "tests/login.cjs": {
-      "sha256": "b8ff4e364449da793f2fde25a4ab5facd33cc2694296308d2de21bac904939a6"
     }
   },
   "loginReloadBase": {
@@ -1311,17 +760,8 @@
     "docs/RECARGA-FREQUENCIA-E-TURMAS.md": {
       "sha256": "c8e88c534d435e2b2ced6e6766d32c2045685360f6fc341af629b90d50e06640"
     },
-    "frequencia/frequencia.html": {
-      "sha256": "79ce4b49c124067fec049453fdf8358795fcd6c4cd52685defe4562ab9503dfa"
-    },
     "shared/navigation-skeleton.css": {
       "sha256": "b07b87b218a0e7ec1fbf4cba946f8eb9262614f1433c542b53ece2cc061ec57d"
-    },
-    "tests/scope.py": {
-      "sha256": "5e3f0531c8e64e100f4a4208ab4de988a0377074df8c6306f72e2c1283b33d5f"
-    },
-    "turmas/index.html": {
-      "sha256": "1539ccd7728ed3b42bfba96980967a97850b90ee3994dabf4b9b9d5dce5ed3b8"
     }
   },
   "navigationReloadBase": {
@@ -1329,5 +769,467 @@
     "full_version": 7,
     "previous_patch": "AlunoTec-Fechar-Acessibilidade.zip",
     "previous_patch_version": 0
+  },
+  "loginProfilesV2Changes": {
+    "admin/dashboard.html": {
+      "sha256": "d0ed3301d7f932ce3f8dbc075955c28767729cdbf53084378ba7fddf62c354b0",
+      "baseline_sha256": "201799b585665444c90dd9f7ccbb33bc8234fe59688fb311f6a3fe87edd5d8ae",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "aluno/aluno.html": {
+      "sha256": "1b9907392d74f68bcf15b9c48c44cd73231f548ab415395ced3927f7717d8092",
+      "baseline_sha256": "3e88f682a969f87344773a6cb0926193c2769b62f2646eed1ffac151012c2c74",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "backend/README.md": {
+      "sha256": "901b996405e1aa8adaad57bd4908d05312ebcf8d31b0bb29ce4d4dd8545d2adc",
+      "baseline_sha256": "d06f580d8571ea045f2e5c92e2ae4d1e55ac28e8efb64d570eaa410ba5ace714",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "backend/audit.js": {
+      "sha256": "4cd70b3401261b26b610637d8d0cdc2c2e87dbcb57459e87b142d227708d759e",
+      "baseline_sha256": "7a2584ea99b5550c5a2eed4f8490ad555fec8c72c45cd932eeb6c42f0e36b722",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "backend/guest.js": {
+      "sha256": "8be4603bfd23c21790821cdb38659b391a99c2095c2a9e2fbfd60d3ada73ccda",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "backend/migrate.js": {
+      "sha256": "8b80df4efe25a0abbcf4bd4db8ee262fd9324d34c53d2fe73fb840c775dc6695",
+      "baseline_sha256": "ff6c9c6036437a20cd3e028ee651e312cb76145f7c3dbd58d94238887766f1ea",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "backend/project-files.js": {
+      "sha256": "fa6633f872ef17e4b608e09a293cd92fea6b7a2c20f592c78b25f260faa95d2e",
+      "baseline_sha256": "8a5e55fb029404fa564f94145cfe85fd945655079867c43a5e17b4227182999c",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "config/teachers.js": {
+      "sha256": "9dd36c6dc6543e537e01d6d7e1a7db7268d930f6049268af725c830920159521",
+      "baseline_sha256": "45b461d7e6db07be10bbf07ebd08ec14dbac8df6160549a8d78bfd576c482efb",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "docs/ACESSOS-E-ELETIVAS.md": {
+      "sha256": "08ba8eab69970efec944f44b83abf061e25016e460e9ad379212d8e86d5874f1",
+      "baseline_sha256": "4056a166a82860c6986c8addb088cd3fa6bd8dc5e4cda193117cdb633f4eefc9",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "docs/FUNDADORES-E-PERMISSOES.md": {
+      "sha256": "907e2de9a0947bac1b718766ec7261d08b1c8d68936e14ab4b678161ea1a050c",
+      "baseline_sha256": "4e1f71f4f77a8e886b827e96e8f7a3ca332dd4d007afd75345a52f0ffb6957d5",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "docs/LOGIN-PERFIS-E-PERMISSOES.md": {
+      "sha256": "aae30908f515f06a76d499edcf8c14301ecb769280c03c1ecfa57065d1f2aaa9",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "docs/SINCRONIZACAO-CONTAS-E-AVISOS.md": {
+      "sha256": "8a36ed1d5065d4df56ef4f7e80439367913fc9129c5393481bff07004af2c696",
+      "baseline_sha256": "b5232e7607c4efe87c2fc8868f4a8d552f340b578a82746e23d1e324423eee5c",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "frequencia/frequencia.html": {
+      "sha256": "ad6419cf179a94b5dd2865de883080610b8ff7fe9b0b2b8a779359dd32d8af5a",
+      "baseline_sha256": "79ce4b49c124067fec049453fdf8358795fcd6c4cd52685defe4562ab9503dfa",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "login/login.js": {
+      "sha256": "729633c07667f72f733d781c248b07e9eef6a855e0ea9662d0d2a3cccc05f5c7",
+      "baseline_sha256": "11c052b0e1f4321e3cf519250b1690e674ba01b351e8cd977caf6b0190ded660",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "professores/area.js": {
+      "sha256": "700a6dce50fcf47d4858a587887bff4d27b120499e7719a21e18fd706e38b621",
+      "baseline_sha256": "04ee19ccd00aee71196df113343bff12b34b3f7297440003b24c6e33443ee62a",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "shared/access.js": {
+      "sha256": "0fe0582afab0c31e4ffe49d11f5eaee637d5a072aaeb7d0e15bffa99398c44ac",
+      "baseline_sha256": "7054f5c8537d12a94cfdead601995a55823e059849eba610d3a64323bd66f1aa",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "shared/backend-auth.js": {
+      "sha256": "5c42996686c0978229e1bfc842ece3408abcac4b8907e099decd40a12955d3a7",
+      "baseline_sha256": "be09615f3a60a328fdecfccb71ef2a45a9ac6501969216a008c66a824a3bdd23",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "shared/backend-state.js": {
+      "sha256": "ea38daf056542c692e2cb9b9ce19e87d0b5d086c3dcdf04b217ff0ed963b3a09",
+      "baseline_sha256": "8c692d2aecca0c3a41fb68034baf1d4d0f8a61940cf19d48b11bca75c176fd11",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "shared/permissions.js": {
+      "sha256": "d5d365802f61fa4efde192985d431560a43eae4a14db99658d6d64b871867903",
+      "baseline_sha256": "80a84f0fd4c98085b3303d4dc8791ddb7e5ac7be4f28dbcdeeb08725c6999d35",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "shared/teacher-service.js": {
+      "sha256": "7f3215c383ca474fa1b644a380a46485edf523e92b9ca74365fa0821899c9257",
+      "baseline_sha256": "91de26e8125307bdf3ebc6e7cc255a59da69007a8b8e8a6871481181ca442c94",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "tests/founder-permissions.cjs": {
+      "sha256": "051c0b1c5608d01d5ed349da39ffc93b62a75ff4dc60d466a10a84f45ac2a02a",
+      "baseline_sha256": "d5398a5ceeeb15ea7009e36fccb4d35e7f5c8972a4f8234ca4eaa8a373d5bf20",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "tests/login.cjs": {
+      "sha256": "bdee9b8d6de54e5cdf218b012a83815c669032cc02be4a10c4f5297f1f31e065",
+      "baseline_sha256": "b8ff4e364449da793f2fde25a4ab5facd33cc2694296308d2de21bac904939a6",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "tests/permissions.cjs": {
+      "sha256": "e49d0ab1714f89fdaf2f2502f6f5edfdb375f2a01b70316a678889a99a1b86f5",
+      "baseline_sha256": "f04b2be1f0f450b195dbfdca7fc441dd7bc750e57e3a18e7bab73ec7dd525148",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "tests/profiles-v2.cjs": {
+      "sha256": "2b362fd5b8933f2ba8ee477f2d7192810b71c95bb6185a2049d80c266bdd23ee",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "tests/teacher-electives.cjs": {
+      "sha256": "f3602218352f140fe604626adef8f340dcc55e50cfbf7cefe5ff0bb8535a7129",
+      "baseline_sha256": "60b532ef01ca02c097216c9b3fa2f56773116791867c35149b3ef021afa89aa4",
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "visitante/index.html": {
+      "sha256": "a8a4d605f292a06c74c0cfdaae66af24c1112b4753239f76bbb3116a13670b8e",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "visitante/visitor.css": {
+      "sha256": "77a34c67712cfca89c7893390037a2183a82a00b436e7c8cf7034d9ced6123d4",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    },
+    "visitante/visitor.js": {
+      "sha256": "c6aaef11783110c58dce17884cd3056728a6f0c6dd2cdd5dcbb310153da947ca",
+      "baseline_sha256": null,
+      "reason": "Atualização dos perfis e autenticação solicitada em 09/12/2026."
+    }
+  },
+  "currentUploadBaseline": {
+    "config/backup.js": {
+      "sha256": "b01d8642db7253c22f07010f55d5c1d681afd96340ee8d8bdb975b22d0757b28",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "config/config-local.js": {
+      "sha256": "952ecfdc2679142963747387ebb6a9a759a14064fafcc540aadf494b441925c7",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "config/config.js": {
+      "sha256": "d18974fa9d68fef292793e16d74d72219844117ae0bb37c160fbfc52c79f3c73",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "login/fit.js": {
+      "sha256": "dc0f613249223bd694b616c95c424e5d46534d4a32c3a9ffda1a30d625679733",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "login/recovery.js": {
+      "sha256": "4770d9ef1e4b835bf265a904e0f905f6519634822b0105f35270113d1460389b",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "matricula/fields.js": {
+      "sha256": "35444a3b5139f8e6fef791046739cf2f986e57b2c063b54feb60faff151d25c6",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "matricula/print.js": {
+      "sha256": "0d4fb1ec054cccdc84b25086f49add22a5875abbeb7c55c0c6927e1474f81dd5",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "professores/records.js": {
+      "sha256": "fdfbd874d87e0f5e72822ca2442cba505d76fb9e512c2df7f1d3ea7b742f4242",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "relat/relat.js": {
+      "sha256": "3175d48865f9829f697093c92ddb2199822d6dd9c6833ade242eb45e4a9c1083",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "relat/timbre.js": {
+      "sha256": "f14c1d75a871561a78bb44737503398190a381469c628388ab7b7306034b9559",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/accessibility.js": {
+      "sha256": "6e8a940f5bd6e9257aab39fc08c17c4da3aa6cb96662d7382f7e00a6412368e2",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/app-shell.js": {
+      "sha256": "67efcfd904ca87cd8d963f1f91695cbc58e3624ffdfd32654e901759db5386d3",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/attendance-core.js": {
+      "sha256": "aa5667593ffc7e60763ba2f2e03d961b50de555e2cd8c3d040147e4358315114",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/attendance-sync.js": {
+      "sha256": "091c333f95ea9c312be724f7bfa6f3458fbd7c75b3ed049cbf14a6c61d169d84",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/banner.js": {
+      "sha256": "8f79816c25a427d83350f84b0488ad7e5505eb9fe33a69fefdb190148093c63d",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/calendar.js": {
+      "sha256": "fc4022cdc4209aa97fb3156c974a40d9ce2736f8b79a4b6f5170cb4b1da59728",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/enrollment-picker.js": {
+      "sha256": "da38234d9985df0bc4fc9cb63878f092452841f849d69aa8a1bfdcd0068abb6b",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/enrollment-service-config.js": {
+      "sha256": "46cba35cf1cfa2c72da89e123068589fb54cfc2f492298d5aca5f1e997236f21",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/enrollment-service.js": {
+      "sha256": "ba8be858980a72d8b52d3d5d908a65edfa8cbf1dc8af0e6c3f379209444a162b",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/enrollment-store.js": {
+      "sha256": "2bba8ed136833c2d574ee5d2881b7bcb23ea49509fd6640b5e93581525b5a1da",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/navigation-skeleton.js": {
+      "sha256": "1a7e0abc3674f341f21fcc4b7c38ac973ba93ed052f3b2b39907d2c59dcb51e1",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/profile.js": {
+      "sha256": "3c643ce4d114eb6414dae760188745774969e96b23178a0184414d01733a2ae3",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/teacher-service-config.js": {
+      "sha256": "68ce86e13f757c419c4a628138f01de39fc39a0eac677a1a3800bbc5d9780d89",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/teachers-store.js": {
+      "sha256": "0cd0b0868df2d8cc0258f2c95ed0435501cca7af0d249cb1a5da7cf1f9762e39",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    },
+    "shared/utils.js": {
+      "sha256": "e74e6c90d31ff18b394d3662275cd5e5ed2075a628c0dc585463571a77ccdc52",
+      "reason": "Arquivo recebido no ZIP atual, preservado sem alteração nesta revisão."
+    }
+  },
+  "windowsBatchStartupChanges": {
+    "INICIAR.bat": {
+      "sha256": "90e9ef21ba6fd00668cd6aaad36d48cb3f668cfe4dc064f50b3fe349858fda05",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "CONFIGURAR-CONEXOES.bat": {
+      "sha256": "dc43f7cf847864801a405cfed4f62e2b9a1cfc184b21ce2604368c39a3df4849",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "MIGRAR-PARA-SUPABASE.bat": {
+      "sha256": "7176b4ba97ff861463ceaae17c455af664e86f43be22199256207b6034c03685",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "TESTAR-SUPABASE.bat": {
+      "sha256": "213b6cf3d8f5414188b11608ab32d5c9f10a9f52256235d85e01286c4200b990",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "backend/dependencies.bat": {
+      "sha256": "771c34b63e025a0222d5c976015b3a4dad40667430ae1e01eef86ffc530efed7",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    ".gitattributes": {
+      "sha256": "7176bded51118d453551a2dbeb874ec358cb326ffd2a43f9138c6ff1a6e7d833",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "tests/windows-batch.cjs": {
+      "sha256": "c3a3bdadd6eb836df72d5c7de922b5589f215d6c8921764504b1562c9240fe14",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    },
+    "docs/CORRECAO-INICIALIZACAO-WINDOWS.md": {
+      "sha256": "c539a3354b9a0509637750d8b905fc6c3f7be7b0b7e35339cddadbfdb7e88249",
+      "reason": "Correção de CRLF e compatibilidade do CMD após erro reportado na inicialização."
+    }
+  },
+  "institutionLayoutAndTeamChanges": {
+    "README.md": {
+      "sha256": "57e21af1e3ab8031b46f55d10ef4bde5f40fd3491e48190a0edda42fb17663ee",
+      "previous_sha256": "439398d077d946f34a2a9bea2eceb2d6505691e09393fb95f656e739d8e575a0",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "backend/institution-profiles.js": {
+      "sha256": "cf182cbf1287f5e15e89f122a50788c16c6aa4a38667a30eafc343308b4a4d0d",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "backend/server.js": {
+      "sha256": "4e2cbd2b0a3beeed370187f733be698fbbc1fc903d5e00c76511724ded3b97a1",
+      "previous_sha256": "8ae6e108fbe096ad9d0a1a2f7f11da6504f0fd7c124dc692091c3263570af538",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "backend/services.js": {
+      "sha256": "ea21df6fc11d8a6a980fd13b69da51e96ea8b512ec6f0e8129d7d4839c382023",
+      "previous_sha256": "58aa0ec81508304ff9bf4514d6c3312e9ab6b91b07fd330eb37b8528472b0f5b",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "backend/supabase-central-schema.sql": {
+      "sha256": "4e331448ddb12f7e8095aabf084760cf7b31b9bb2d9228b188945a2ff9fd33cf",
+      "previous_sha256": "15cf429a8c9831eab93a139b28053380ee7ed1649a7c840d4c75b1234740d999",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "docs/INSTITUICAO-E-EQUIPE.md": {
+      "sha256": "e3747095b87347d7b5c61c7b6ff7fff03f0c5d8cb1d92bafc4c1b0db88de6656",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "inst/staff.js": {
+      "sha256": "62e0111599ec81fa66280c0a728267c3d668919423aa0d9c19ee99ea70631c78",
+      "previous_sha256": "f3f46010d6eedfef78bf1a11aba20a1098ee85d953ebb11bf2113013f10a74cd",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "matricula/matricula.js": {
+      "sha256": "8f07f25d64a00f51ce065cc5712b21ce334ac08623ab6e0fdbb632045df1ce77",
+      "previous_sha256": "82f1fca6e9892f533b2d6a947b4cbb23bc9ef0a22234f71f870b201e1c4e0e2e",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "shared/institution-grades.css": {
+      "sha256": "d9e3a824fb5b57c718f3788c2d7f34e8771f59843aa676a1741027d1264f4b01",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "shared/institution-grades.js": {
+      "sha256": "817ca26e9e7be4121430ddce4bb5de42d4f528447eb51f186b8e3e781400d96a",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "tests/founder-ui.cjs": {
+      "sha256": "a228cb38c6fe04c8e13781c11e857dff034d8a5d58c71b29e793ab554a79c8e3",
+      "previous_sha256": "5769b53d2ea121bbaaa5041fa8921e0e096c2599640d1a990cc30df76d35eb16",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "tests/helpers/runtime-contract.cjs": {
+      "sha256": "fe1b87cb05ac16bc2c1e0aa208d0a3a17c225d7af9bddf2c5721be207dc5ae4d",
+      "previous_sha256": "69f096125e534c13e60480a7ccd984b6c44839abc34ce97ba0478478e0805a76",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "tests/institution-layout.cjs": {
+      "sha256": "3f7f17405c3f83aaac694d132bd4f2cc1907df428e6d714dae937954c3201db3",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "tests/institution-profiles.cjs": {
+      "sha256": "9fcd880a249b75074fbe196de801120daf5ad45172e9961efe12c25fc53fe047",
+      "previous_sha256": null,
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "tests/profiles-ui.cjs": {
+      "sha256": "321f659ef6067cf836daa86bb2e522122db8f39987cc7c4be6738370bbdebd5b",
+      "previous_sha256": "a8dda901e48c35ea2bb15871f2a1fca232fdc137d97db80650569ade160a3a52",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    },
+    "turmas/index.html": {
+      "sha256": "9f15f522745444567dda22282a3344146c16e0ca175cd92a526a2c5f910f97a6",
+      "previous_sha256": "2a0a0808ae7c41a63d75229001a01840ec388d05805c74745cab79f0f5b2c2f7",
+      "reason": "Instituição conforme referências: cadastro em janela, anos atendidos e vários coordenadores."
+    }
+  },
+  "accessDialogsAndSelectDesignChanges": {
+    "config/accounts.css": {
+      "sha256": "ebd89f828ec6267b47ea6293c4c13adc73552fd14522b87c04524a270bc403a6",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "config/accounts.js": {
+      "sha256": "11d9af7de287cf291b82bdf0bd113480fac20281212b9980acb2192af09e0ca4",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "config/backup.html": {
+      "sha256": "38b99204cf1f31ab88cddac15058b1069b10394323c9d777b2b8ddc27ad236fd",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "config/config.html": {
+      "sha256": "014095978479c7b8686af3823905a669d8c4457ed7e95b6bdb8428efbff5b1b9",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "login/guest-login.js": {
+      "sha256": "ba03270bfa22f9e65ac6afc7a3bd970c930a468e12b2e2828ceb66b2fa8a59d4",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "login/teacher-login.css": {
+      "sha256": "0673b238f05e1347b9b06c3f1c7a98b5371bae5d1d906ace2ceea883d0696a21",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "login/teacher-login.js": {
+      "sha256": "af5b3aca08f1a86eba4cec39497f86a9057e018aa3e0b0235e78bbb7226c5c08",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "matricula/matricula.html": {
+      "sha256": "a2650f86da0b875642998907822fc31b64087eac93df2320460655929934d2cd",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "professores/area.html": {
+      "sha256": "292ef8417206d056b2170aa51ad075fdc20c1955dcf8a9d13ec63bf6d5c106b3",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "relat/relat.html": {
+      "sha256": "4b9f9075005c6813e2a38dacddd8b36457f3098a540664d0050e28f71855ab61",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "shared/select.css": {
+      "sha256": "f4ffdfe268e12ef0421279c56070d9771574f526ce67f29e182cf2477ec8af42",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "shared/select.js": {
+      "sha256": "acd6c8046bc3acfde32a106228ce60988a30de3dac24d71e775ebd04707fd1fc",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    },
+    "tests/helpers/select-dom.cjs": {
+      "sha256": "bc2bc86f5ddb3e874d56bd1bdf97e5748c074c0a1af92973f4ba2a857e967fd0",
+      "reason": "Padronização das janelas de Professor e Visitante e dos seletores; compatibilidade de formulários verificada."
+    }
+  },
+  "institutionSizingAndElectiveYearChanges": {
+    "eletivas/eletivas.css": {
+      "sha256": "19408964c4f7ce6260f8afc25412bd430d44f7d8a57485adeb94ad163e8ee8a3",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "eletivas/eletivas.html": {
+      "sha256": "ad9db0e9d94d60088ad30a7a82fae9e06f5fd7474cad0731b7931ed7a411a4ab",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "eletivas/eletivas.js": {
+      "sha256": "bdb09e918d0d9dfadeb1790fecd0aeea2406da2128915dda2c877e3b4ffd8162",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "inst/inst.css": {
+      "sha256": "0c467c5356ae83866dbda08df37fe79e208429b50ae0af17ba2b55527d554722",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "inst/inst.html": {
+      "sha256": "05d6f7fbfb0a9d2ed8edc3496bcfc3e40f4fb3d182e43deb5ab6aa3c28486b35",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "inst/inst.js": {
+      "sha256": "c30e11bcfd011346c2d5819b45b69a9246d3062d8046927d19f5c3b0e7fb8631",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    },
+    "tests/select-access.cjs": {
+      "sha256": "b4a3c0c25cb75de27ae8a2f52f802c540142dc81f39f0880f02415bd8b078750",
+      "reason": "Alinhamento dos filtros e campos de Instituição; seletor visual de ano das Eletivas integrado ao controle existente."
+    }
+  },
+  "accessDialogScrollbarChanges": {
+    "docs/ACESSOS-E-SELETORES-VISUAL.md": {
+      "sha256": "621bbc8bf5a88ce59fc4aeeffa19ff88b96675166fec198b32b098452468c547",
+      "reason": "Remoção das barras externas de Professor e Visitante; decorações no fundo e espaçamento para telas baixas."
+    },
+    "index.html": {
+      "sha256": "4dcf86fd52a07f7b63fda7dde8f763a96c6568f6c55d158eac8550bab583ff4e",
+      "reason": "Remoção das barras externas de Professor e Visitante; decorações no fundo e espaçamento para telas baixas."
+    },
+    "login/access-dialogs.css": {
+      "sha256": "4fed7f12450f30a9ab494ea5c9f6b3b5aada3a17bd96f5c301428dbef2e30ddd",
+      "reason": "Remoção das barras externas de Professor e Visitante; decorações no fundo e espaçamento para telas baixas."
+    },
+    "tests/scope.py": {
+      "sha256": "57cd5971e92769591e41e33e933ea7a2a2470cec9ab0c9899828e9ac7c7a06df",
+      "reason": "Remoção das barras externas de Professor e Visitante; decorações no fundo e espaçamento para telas baixas."
+    }
   }
 }

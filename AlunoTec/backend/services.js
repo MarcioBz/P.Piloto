@@ -99,6 +99,51 @@ function createServices({
       }
     });
   }
+  // A reserva persistente impede repetir senhas iniciais entre pessoas e servidores.
+  // Só o HMAC é reservado; cada senha é armazenada com scrypt e salt próprio.
+  async function createStaff(person) {
+    if (!["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(person.role)) reject("Escolha Secretária escolar ou Coordenação.", 400);
+    return await databaseTransaction(db, async () => {
+      await advisoryLock(db, "staff-initial-password");
+      const saved = await accounts.save({
+        name: person.name,
+        email: person.email,
+        role: person.role,
+        institutionId: person.institutionId,
+        status: person.status === "inactive" ? "inactive" : "active"
+      });
+      const password = await issueStaffPassword(saved.id);
+      return {
+        id: saved.id,
+        name: person.name,
+        email: normalizeEmail(person.email),
+        role: person.role,
+        initialPassword: password
+      };
+    });
+  }
+  // Gera uma credencial só quando uma conta é criada ou muda de e-mail.
+  async function issueStaffPassword(id) {
+    return await databaseTransaction(db, async () => {
+      await advisoryLock(db, "staff-initial-password");
+      let password;
+      for (let attempt = 0; attempt < 1000; attempt++) {
+        const candidate = String(crypto.randomInt(0, 100000000)).padStart(8, "0");
+        const fingerprint = crypto.createHmac("sha256", secret).update("staff-password:" + candidate).digest("hex");
+        const reserved = await db.prepare("INSERT INTO initial_password_reservations(fingerprint,created_at) VALUES(?,?) ON CONFLICT DO NOTHING").run(fingerprint, new Date().toISOString());
+        if (reserved.changes) {
+          password = candidate;
+          break;
+        }
+      }
+      if (!password) reject("Não foi possível gerar uma senha exclusiva. Tente novamente.", 503);
+      const salt = crypto.randomBytes(16).toString("hex");
+      const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+      await db.prepare("UPDATE users SET password_hash=?,password_salt=?,password_ready=1,must_change_password=0,temporary_expires_at=NULL WHERE id=?").run(hash, salt, id);
+      await db.prepare("DELETE FROM sessions WHERE user_id=?").run(id);
+      return password;
+    });
+  }
   if (db.dialect !== "postgres") db.exec(`CREATE TABLE IF NOT EXISTS cloud_state_history (
     id TEXT PRIMARY KEY, scope_key TEXT NOT NULL, revision INTEGER NOT NULL,
     payload TEXT NOT NULL, archived_at TEXT NOT NULL
@@ -222,11 +267,11 @@ function createServices({
   function accountInScope(admin, account) {
     if (!account || account.role === "ADMINISTRADOR" && !account.admin_authorized) reject("Conta não encontrada.", 404);
     if (account.role === "ADMINISTRADOR" && !admin.isFounder) reject("Somente os fundadores podem gerenciar contas administrativas.", 403);
-    if (!admin.isFounder && (!admin.institution_id || account.institution_id !== admin.institution_id)) reject("Conta não encontrada.", 404);
+    if (admin.role !== "ADMINISTRADOR" && (!admin.institution_id || account.institution_id !== admin.institution_id)) reject("Conta não encontrada.", 404);
   }
   async function institutionForAccount(admin, body, existing = null) {
-    if (!admin.isFounder && body.institutionId && body.institutionId !== admin.institution_id) reject("Você só pode cadastrar e gerenciar contas da sua escola.", 403);
-    const id = admin.isFounder ? String(body.institutionId || existing?.institution_id || admin.institution_id || "") : admin.institution_id;
+    if (admin.role !== "ADMINISTRADOR" && body.institutionId && body.institutionId !== admin.institution_id) reject("Você só pode cadastrar e gerenciar contas da sua escola.", 403);
+    const id = admin.role === "ADMINISTRADOR" ? String(body.institutionId || existing?.institution_id || admin.institution_id || "") : admin.institution_id;
     if (!id) reject("Selecione a escola que será vinculada à conta. Se sua conta não tem escola, peça o vínculo a um fundador.");
     if (!(await db.prepare("SELECT id FROM institutions WHERE id=?").get(id))) reject("Escola não encontrada.", 404);
     return id;
@@ -339,14 +384,15 @@ function createServices({
       });
       return true;
     }
-    if (path === "/api/accounts" && ["GET", "POST"].includes(req.method)) {
+    const staffPath = path.match(/^\/api\/institutions\/([^/]+)\/staff$/);
+    if (path === "/api/accounts" && ["GET", "POST"].includes(req.method) || staffPath && req.method === "POST") {
       const admin = await requireAdmin(req, res, req.method === "POST");
       if (!admin) return true;
       if (req.method === "GET") {
         json(res, 200, {
           accounts: (await accounts.list(admin.institution_id, {
             includeAdministrators: admin.isFounder,
-            allInstitutions: admin.isFounder
+            allInstitutions: true
           })).map(account => ({
             ...account,
             initialAdministrator: account.role === "ADMINISTRADOR" && adminRegistry.allowed(account.email),
@@ -357,9 +403,32 @@ function createServices({
         return true;
       }
       const body = await readBody(req);
-      if (!["ADMINISTRADOR", "AGENTE_EDUCACIONAL"].includes(body.role)) reject("Escolha o perfil Administrativo ou Institucional. Professores são cadastrados na aba Professores.", 403);
+      if (staffPath) {
+        body.institutionId = decodeURIComponent(staffPath[1]);
+        if (!["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(body.role)) reject("Escolha um perfil de funcionário da escola.");
+      }
+      if (!["ADMINISTRADOR", "AGENTE_EDUCACIONAL", "SECRETARIA_ESCOLAR", "COORDENADOR"].includes(body.role)) reject("Escolha o perfil Administrativo ou Institucional. Professores são cadastrados na aba Professores.", 403);
       if (body.role === "ADMINISTRADOR" && !admin.isFounder) reject("Somente os fundadores podem cadastrar administradores.", 403);
       const institutionId = await institutionForAccount(admin, body);
+      if (["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(body.role)) {
+        const credentials = await createStaff({
+          ...body,
+          institutionId
+        });
+        await record({
+          ...admin,
+          scope_key: "school:" + institutionId
+        }, {
+          action: "account.created",
+          message: `cadastrou a conta de ${String(body.name).slice(0, 160)}.`,
+          visibility: "administration"
+        });
+        json(res, 201, {
+          credentials,
+          message: "Conta cadastrada. Copie a senha de 8 dígitos; ela não será exibida novamente."
+        });
+        return true;
+      }
       const saved = await accounts.save({
         name: body.name,
         email: body.email,
@@ -392,6 +461,12 @@ function createServices({
       accountInScope(admin, account);
       const body = await readBody(req);
       if (account.role === "ADMINISTRADOR" && adminRegistry.allowed(account.email) && normalizeEmail(body.email) !== normalizeEmail(account.email)) reject("O e-mail deste administrador inicial é definido em backend/admin-emails.json.", 403);
+      const nextRole = body.role || account.role;
+      if (nextRole !== account.role) {
+        if (!["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(account.role) || !["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(nextRole)) reject("O perfil deste acesso não pode ser convertido. Cadastre uma conta individual apropriada.", 403);
+        await db.prepare("UPDATE users SET role=? WHERE id=?").run(nextRole, id);
+        await db.prepare("DELETE FROM sessions WHERE user_id=?").run(id);
+      }
       const status = body.status === "inactive" ? "inactive" : "active";
       if (id === admin.account_id && status === "inactive") reject("Sua própria conta deve permanecer ativa.");
       const founderAccount = account.role === "ADMINISTRADOR" && adminRegistry.allowed(account.email);
@@ -403,7 +478,7 @@ function createServices({
         email: body.email,
         status,
         institutionId,
-        updateInstitution: admin.isFounder && !founderAccount && !account.teacher_id
+        updateInstitution: admin.role === "ADMINISTRADOR" && !founderAccount && !account.teacher_id
       });
       if (status === "inactive") await db.prepare("DELETE FROM sessions WHERE user_id=?").run(id);
       if (account.teacher_id) await db.prepare("UPDATE teachers SET name=?,status=?,updated_at=? WHERE id=?").run(body.name.trim(), status, new Date().toISOString(), account.teacher_id);
@@ -510,6 +585,8 @@ function createServices({
     record,
     route,
     inviteAccount,
+    createStaff,
+    issueStaffPassword,
     close: () => clearInterval(retry)
   };
 }

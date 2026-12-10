@@ -155,3 +155,14 @@ CREATE TABLE IF NOT EXISTS alunotec.migration_log (
 REVOKE ALL ON ALL TABLES IN SCHEMA alunotec FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA alunotec FROM PUBLIC;
 ALTER DEFAULT PRIVILEGES IN SCHEMA alunotec REVOKE ALL ON TABLES FROM PUBLIC;
+
+-- Perfis e métodos de sessão: atualização aditiva.
+ALTER TABLE alunotec.sessions ADD COLUMN IF NOT EXISTS auth_method text NOT NULL DEFAULT 'password';
+CREATE TABLE IF NOT EXISTS alunotec.initial_password_reservations (fingerprint text PRIMARY KEY, created_at text NOT NULL);
+REVOKE ALL ON alunotec.initial_password_reservations FROM PUBLIC;
+
+CREATE TABLE IF NOT EXISTS alunotec.login_limits (identity text PRIMARY KEY, failures integer NOT NULL, expires_at bigint NOT NULL);
+REVOKE ALL ON alunotec.login_limits FROM PUBLIC;
+
+-- Anos escolares oferecidos: atualização aditiva que preserva o cadastro legado.
+ALTER TABLE alunotec.institutions ADD COLUMN IF NOT EXISTS school_years text NOT NULL DEFAULT '[]';

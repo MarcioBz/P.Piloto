@@ -10,6 +10,7 @@ const {
   writableState
 } = require("../shared/backend-state.js");
 const permissions = require("../shared/permissions.js");
+const institutionRules = require("./institution-profiles.js");
 const {
   createServices
 } = require("./services.js");
@@ -92,7 +93,25 @@ CREATE TABLE IF NOT EXISTS app_state (
 );`);
       db.exec("CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at);");
     }
-    const attempts = new Map();
+    await transaction(db, async () => {
+      await advisoryLock(db, "profiles-schema-v2");
+      if (db.dialect === "postgres") await db.exec("ALTER TABLE institutions ADD COLUMN IF NOT EXISTS school_years text NOT NULL DEFAULT '[]'");else if (!db.prepare("PRAGMA table_info(institutions)").all().some(column => column.name === "school_years")) db.exec("ALTER TABLE institutions ADD COLUMN school_years TEXT NOT NULL DEFAULT '[]'");
+      // Atualização aditiva e idempotente, sem apagar contas, hashes ou dados escolares.
+      if (db.dialect === "postgres") {
+        await db.exec("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS auth_method text NOT NULL DEFAULT 'password'");
+      } else if (!db.prepare("PRAGMA table_info(sessions)").all().some(column => column.name === "auth_method")) {
+        db.exec("ALTER TABLE sessions ADD COLUMN auth_method TEXT NOT NULL DEFAULT 'password'");
+      }
+      await db.exec(`CREATE TABLE IF NOT EXISTS initial_password_reservations (
+        fingerprint TEXT PRIMARY KEY,
+        created_at TEXT NOT NULL
+      )`);
+      await db.exec(`CREATE TABLE IF NOT EXISTS login_limits (
+        identity TEXT PRIMARY KEY,
+        failures INTEGER NOT NULL,
+        expires_at BIGINT NOT NULL
+      )`);
+    });
     const MAX_LOGIN_FAILURES = 8;
     const LOCKOUT_MS = 15 * 60 * 1000;
     const codeSecret = await codeSecretFor(db, env);
@@ -110,6 +129,7 @@ CREATE TABLE IF NOT EXISTS app_state (
       adminRegistry,
       mailerOverride: options.mailer || null
     });
+    const institutionProfiles = institutionRules.createInstitutionProfiles(db, services);
 
     // json: Executa json.
     function json(res, status, value, headers = {}) {
@@ -176,40 +196,38 @@ CREATE TABLE IF NOT EXISTS app_state (
     }
     // currentSession: Resolve a sessão do cookie e deriva o perfil e o escopo dos dados do banco.
     async function currentSession(req) {
-      const cookies = cookieMap(req.headers.cookie);
-      const raw = cookies.alunotec_session;
+      const raw = cookieMap(req.headers.cookie).alunotec_session;
       if (!raw) return null;
-      const session = await db.prepare(`SELECT s.token_hash, s.csrf_hash, s.csrf_token, s.expires_at,s.user_id AS account_id,u.status AS account_status,
-    u.password_ready,u.must_change_password,u.temporary_expires_at,u.admin_authorized,u.institution_id AS assigned_institution_id,t.institution_id AS teacher_institution_id,
-    CASE WHEN t.id IS NOT NULL THEN t.id ELSE COALESCE(u.id,i.id) END AS id,
-    COALESCE(u.email,(SELECT email FROM users WHERE teacher_id=t.id LIMIT 1),'') AS email,
-    COALESCE(NULLIF(u.display_name,''),t.name,CASE WHEN u.id IS NOT NULL THEN 'Administrador' ELSE 'Acesso institucional · ' || i.name END) AS account_name,
-    CASE WHEN t.id IS NOT NULL THEN 'PROFESSOR' WHEN u.id IS NOT NULL THEN u.role WHEN i.id IS NOT NULL THEN 'AGENTE_EDUCACIONAL' ELSE NULL END AS role,
-    i.id AS institution_id, i.inep AS institution_inep, i.name AS institution_name,
-    t.name AS teacher_name, t.subject AS teacher_subject, t.status AS teacher_status,
-    CASE WHEN i.id IS NOT NULL THEN 'school:' || i.id ELSE 'admin:' || u.id END AS scope_key
-    FROM sessions s LEFT JOIN users u ON u.id=s.user_id LEFT JOIN institutions i ON i.id=s.institution_id
-    LEFT JOIN teachers t ON t.id=s.teacher_id
-    WHERE s.token_hash=?`).get(hash(raw));
-      if (session) session.role = permissions.role(session.role);
-      if (!session || !session.account_id || !session.password_ready || session.expires_at < Date.now() || session.account_status === "inactive" || session.teacher_status === "inactive" || session.role === "ADMINISTRADOR" && !session.admin_authorized || session.must_change_password && session.temporary_expires_at && session.temporary_expires_at <= Date.now()) {
-        if (session) await db.prepare("DELETE FROM sessions WHERE token_hash=?").run(session.token_hash);
+      const session = await db.prepare(`SELECT s.*, s.user_id AS account_id,
+        u.email, u.role AS account_role, u.status AS account_status, u.display_name,
+        u.password_ready, u.must_change_password, u.temporary_expires_at, u.admin_authorized,
+        u.institution_id AS assigned_institution_id,
+        t.name AS teacher_name, t.subject AS teacher_subject, t.status AS teacher_status,
+        t.institution_id AS teacher_institution_id,
+        i.name AS institution_name, i.inep AS institution_inep
+        FROM sessions s LEFT JOIN users u ON u.id=s.user_id
+        LEFT JOIN teachers t ON t.id=s.teacher_id
+        LEFT JOIN institutions i ON i.id=s.institution_id WHERE s.token_hash=?`).get(hash(raw));
+      if (!session) return null;
+      const method = session.auth_method;
+      const password = method === "password";
+      session.role = method === "guest" ? "CONVIDADO" : method === "teacher-code" ? "PROFESSOR" : method === "institution-code" ? "AGENTE_EDUCACIONAL" : permissions.role(session.account_role);
+      const invalid = !["ADMINISTRADOR", "SECRETARIA_ESCOLAR", "COORDENADOR", "AGENTE_EDUCACIONAL", "PROFESSOR", "CONVIDADO"].includes(session.role) || session.expires_at <= Date.now() || !["password", "guest", "teacher-code", "institution-code"].includes(method) || session.account_id && session.account_status !== "active" || password && (!session.account_id || !session.password_ready || session.role === "ADMINISTRADOR" && !session.admin_authorized || session.must_change_password && session.temporary_expires_at && session.temporary_expires_at <= Date.now()) || !password && !session.institution_name || session.role === "PROFESSOR" && (session.teacher_status !== "active" || session.teacher_institution_id !== session.institution_id);
+      if (invalid) {
+        await db.prepare("DELETE FROM sessions WHERE token_hash=?").run(session.token_hash);
         return null;
       }
-      // A permissão de fundador vem da lista privada e do usuário autenticado.
-      // Campos enviados pelo navegador nunca elevam uma conta a fundador.
-      session.isFounder = session.role === "ADMINISTRADOR" && adminRegistry.allowed(session.email);
-      if (!session.isFounder) {
-        const assigned = session.role === "PROFESSOR" ? session.teacher_institution_id : session.assigned_institution_id;
-        if (session.institution_id !== (assigned || null)) {
-          const school = assigned ? await db.prepare("SELECT id,name,inep FROM institutions WHERE id=?").get(assigned) : null;
-          session.institution_id = school?.id || null;
-          session.institution_name = school?.name || null;
-          session.institution_inep = school?.inep || null;
-          session.scope_key = school ? "school:" + school.id : "admin:" + session.account_id;
-          await db.prepare("UPDATE sessions SET institution_id=? WHERE token_hash=?").run(session.institution_id, session.token_hash);
-        }
+      // Mudanças de vínculo nunca transferem silenciosamente uma sessão antiga.
+      if (password && session.role !== "ADMINISTRADOR" && session.institution_id !== session.assigned_institution_id) {
+        await db.prepare("DELETE FROM sessions WHERE token_hash=?").run(session.token_hash);
+        return null;
       }
+      session.isFounder = session.role === "ADMINISTRADOR" && adminRegistry.allowed(session.email);
+      session.id = session.teacher_id || session.account_id || session.institution_id;
+      session.email = session.email || "";
+      session.account_name = session.display_name || session.teacher_name || (session.role === "AGENTE_EDUCACIONAL" ? "Agente educacional · " + session.institution_name : permissions.label(session.role));
+      session.must_change_password = password ? session.must_change_password : 0;
+      session.scope_key = session.institution_id ? "school:" + session.institution_id : "admin:" + session.account_id;
       return session;
     }
     // requireSession: Exige sessão válida e, nas gravações, valida origem e proteção CSRF.
@@ -226,6 +244,11 @@ CREATE TABLE IF NOT EXISTS app_state (
       }
       if (session.must_change_password && !["/api/account/change-password", "/api/auth/logout", "/api/logout"].includes(new URL(req.url, "http://localhost").pathname)) {
         fail(res, 403, "Troque a senha inicial antes de acessar os dados da escola.");
+        return null;
+      }
+      const pathname = new URL(req.url, "http://localhost").pathname;
+      if (session.role === "CONVIDADO" && !["/api/auth/logout", "/api/logout", "/api/guest/overview"].includes(pathname)) {
+        fail(res, 403, "O visitante pode consultar apenas as informações públicas da instituição selecionada.");
         return null;
       }
       if (mutation) {
@@ -260,28 +283,36 @@ CREATE TABLE IF NOT EXISTS app_state (
       }
       return session;
     }
-    // throttleKey: Executa throttle chave.
+    // A secretaria e a coordenação gerenciam professores somente na própria escola.
+    async function requireSchoolManager(req, res, mutation = false) {
+      const session = await requireSession(req, res, mutation);
+      if (!session) return null;
+      if (!["ADMINISTRADOR", "SECRETARIA_ESCOLAR", "COORDENADOR"].includes(session.role)) {
+        fail(res, 403, "Seu perfil não pode gerenciar professores.");
+        return null;
+      }
+      return session;
+    }
+    // Limite compartilhado entre os computadores que usam o mesmo banco.
+    // O IP é resumido com o segredo do servidor; não é armazenado em texto puro.
     function throttleKey(req, identity) {
-      return `${req.socket.remoteAddress || "unknown"}:${identity}`;
+      return crypto.createHmac("sha256", codeSecret).update(`${req.socket.remoteAddress || "unknown"}:${identity}`).digest("hex");
     }
-    // isLocked: Confere locked.
-    function isLocked(req, identity) {
-      return (attempts.get(throttleKey(req, identity))?.until || 0) > Date.now();
-    }
-    // recordFailure: Registra failure.
-    function recordFailure(req, identity) {
+    async function isLocked(req, identity) {
       const key = throttleKey(req, identity);
-      const current = attempts.get(key) || {
-        count: 0,
-        until: 0
-      };
-      current.count += 1;
-      if (current.count >= MAX_LOGIN_FAILURES) current.until = Date.now() + LOCKOUT_MS;
-      attempts.set(key, current);
+      await advisoryLock(db, "login-limit:" + key);
+      const entry = await db.prepare("SELECT failures,expires_at FROM login_limits WHERE identity=?").get(key);
+      return Boolean(entry && entry.expires_at > Date.now() && entry.failures >= MAX_LOGIN_FAILURES);
     }
-    // clearFailures: Limpa failures.
-    function clearFailures(req, identity) {
-      attempts.delete(throttleKey(req, identity));
+    async function recordFailure(req, identity) {
+      const key = throttleKey(req, identity);
+      const current = await db.prepare("SELECT failures,expires_at FROM login_limits WHERE identity=?").get(key);
+      const active = current && current.expires_at > Date.now();
+      await db.prepare(`INSERT INTO login_limits(identity,failures,expires_at) VALUES(?,?,?)
+        ON CONFLICT(identity) DO UPDATE SET failures=excluded.failures,expires_at=excluded.expires_at`).run(key, active ? current.failures + 1 : 1, active ? current.expires_at : Date.now() + LOCKOUT_MS);
+    }
+    async function clearFailures(req, identity) {
+      await db.prepare("DELETE FROM login_limits WHERE identity=?").run(throttleKey(req, identity));
     }
     // hashPassword: Executa hash senha.
     function hashPassword(password, salt) {
@@ -294,14 +325,18 @@ CREATE TABLE IF NOT EXISTS app_state (
       teacherId = null,
       role,
       email,
-      name = ""
+      name = "",
+      remember = true,
+      authMethod = "password"
     }) {
+      const old = cookieMap(req.headers.cookie).alunotec_session;
+      if (old) await db.prepare("DELETE FROM sessions WHERE token_hash=?").run(hash(old));
       const sessionToken = token();
       const csrfToken = token();
-      const expiresAt = Date.now() + SESSION_DAYS * 86400000;
-      await db.prepare("INSERT INTO sessions(token_hash,user_id,institution_id,teacher_id,csrf_hash,csrf_token,expires_at,created_at) VALUES(?,?,?,?,?,?,?,?)").run(hash(sessionToken), userId, institutionId, teacherId, hash(csrfToken), csrfToken, expiresAt, new Date().toISOString());
+      const expiresAt = Date.now() + (remember ? SESSION_DAYS * 86400000 : 12 * 3600000);
+      await db.prepare("INSERT INTO sessions(token_hash,user_id,institution_id,teacher_id,csrf_hash,csrf_token,expires_at,created_at,auth_method) VALUES(?,?,?,?,?,?,?,?,?)").run(hash(sessionToken), userId, institutionId, teacherId, hash(csrfToken), csrfToken, expiresAt, new Date().toISOString(), authMethod);
       const secure = req.socket.encrypted || env.ALUNOTEC_COOKIE_SECURE === "true" ? "; Secure" : "";
-      res.setHeader("Set-Cookie", `alunotec_session=${sessionToken}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_DAYS * 86400}${secure}`);
+      res.setHeader("Set-Cookie", `alunotec_session=${sessionToken}; HttpOnly; SameSite=Strict; Path=/${remember ? `; Max-Age=${SESSION_DAYS * 86400}` : ""}${secure}`);
       return {
         authenticated: true,
         user: {
@@ -419,7 +454,7 @@ CREATE TABLE IF NOT EXISTS app_state (
       }[path.extname(file).toLowerCase()] || "application/octet-stream";
     }
     // serveStatic: Executa serve static.
-    function serveStatic(req, res, pathname) {
+    async function serveStatic(req, res, pathname) {
       let decoded;
       try {
         decoded = decodeURIComponent(pathname);
@@ -427,6 +462,18 @@ CREATE TABLE IF NOT EXISTS app_state (
         return fail(res, 400, "Caminho inválido.");
       }
       if (decoded === "/") decoded = "/index.html";
+      const page = permissions.pageForURL(new URL(decoded, "http://alunotec.local"));
+      if (page) {
+        const session = await currentSession(req);
+        if (!session || session.must_change_password) {
+          res.writeHead(302, {
+            Location: "/index.html",
+            "Cache-Control": "no-store"
+          });
+          return res.end();
+        }
+        if (!permissions.canVisit(session.role, page, decoded)) return fail(res, 403, "Seu perfil não pode acessar esta página.");
+      }
       const target = path.resolve(ROOT, `.${decoded}`);
       if (!target.startsWith(ROOT + path.sep) && target !== ROOT) return fail(res, 403, "Caminho não autorizado.");
       let file = target;
@@ -446,28 +493,29 @@ CREATE TABLE IF NOT EXISTS app_state (
       fs.createReadStream(file).pipe(res);
     }
 
-    // Todos os perfis entram com e-mail previamente cadastrado e senha individual.
-    // O código de cinco dígitos permanece como identificador, sem liberar sessão.
+    // O formulário principal identifica a administração, secretaria e coordenação.
+    // Professor e agente usam as rotas de código, sem escolher o próprio perfil.
     async function loginWithPassword(req, res, requiredRole = "") {
       const body = await readBody(req);
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
       if (password.length > 256) return fail(res, 400, "A senha excede o tamanho permitido.");
-      if (isLocked(req, "account-login")) return fail(res, 429, "Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.");
+      if (await isLocked(req, "account-login")) return fail(res, 429, "Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.");
       const user = await db.prepare("SELECT * FROM users WHERE email=? COLLATE NOCASE").get(email);
       const candidate = hashPassword(password, user?.password_salt || "alunotec-invalid-user-salt");
       const teacher = user?.teacher_id ? await db.prepare("SELECT status,institution_id FROM teachers WHERE id=?").get(user.teacher_id) : null;
-      const requestedRole = requiredRole || body.requestedRole || "";
+      const requestedRole = requiredRole;
       const role = permissions.role(user?.role);
-      if (!user || user.status !== "active" || !user.password_ready || requestedRole && permissions.role(requestedRole) !== role || role === "ADMINISTRADOR" && !user.admin_authorized || user.teacher_id && teacher?.status !== "active" || user.must_change_password && user.temporary_expires_at && user.temporary_expires_at <= Date.now() || !safeEqual(candidate, user.password_hash)) {
-        recordFailure(req, "account-login");
+      if (!["ADMINISTRADOR", "SECRETARIA_ESCOLAR", "COORDENADOR"].includes(role) || !user || user.status !== "active" || !user.password_ready || requestedRole && permissions.role(requestedRole) !== role || role === "ADMINISTRADOR" && !user.admin_authorized || user.teacher_id && teacher?.status !== "active" || user.must_change_password && user.temporary_expires_at && user.temporary_expires_at <= Date.now() || !safeEqual(candidate, user.password_hash)) {
+        await recordFailure(req, "account-login");
         return fail(res, 401, "E-mail ou senha inválidos, conta não cadastrada ou senha inicial expirada.");
       }
-      clearFailures(req, "account-login");
+      await clearFailures(req, "account-login");
       const assigned = role === "PROFESSOR" ? teacher?.institution_id : user.institution_id;
       const school = assigned ? {
         id: assigned
-      } : role === "ADMINISTRADOR" && adminRegistry.allowed(user.email) ? await db.prepare("SELECT id FROM institutions ORDER BY created_at DESC LIMIT 1").get() : null;
+      } : role === "ADMINISTRADOR" ? await db.prepare("SELECT id FROM institutions ORDER BY created_at DESC LIMIT 1").get() : null;
+      if (role !== "ADMINISTRADOR" && !school?.id) return fail(res, 401, "Esta conta não está vinculada a uma instituição ativa.");
       return json(res, 200, {
         ...(await makeSession(req, res, {
           userId: user.id,
@@ -475,10 +523,43 @@ CREATE TABLE IF NOT EXISTS app_state (
           institutionId: school?.id || null,
           role,
           email: user.email,
-          name: user.display_name || "Administrador"
+          name: user.display_name || permissions.label(role),
+          remember: body.remember !== false
         })),
         passwordChangeRequired: Boolean(user.must_change_password)
       });
+    }
+    async function loginWithCode(req, res, method) {
+      if (await isLocked(req, "account-login")) return fail(res, 429, "Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.");
+      const body = await readBody(req);
+      const code = String(body.code || "");
+      const inep = String(body.inep || "");
+      const digest = protectCode(code).digest;
+      let teacher = null;
+      let school = null;
+      if (/^\d{5}$/.test(code)) {
+        if (method === "teacher-code") {
+          teacher = await db.prepare("SELECT * FROM teachers WHERE code_hash=? AND status='active'").get(digest);
+          if (teacher) school = await db.prepare("SELECT id,name FROM institutions WHERE id=?").get(teacher.institution_id);
+        } else if (/^\d{8}$/.test(inep)) {
+          school = await db.prepare("SELECT id,name FROM institutions WHERE inep=? AND code_hash=?").get(inep, digest);
+        }
+      }
+      const account = teacher ? await db.prepare("SELECT id,status,email FROM users WHERE teacher_id=?").get(teacher.id) : school ? await db.prepare("SELECT id,status,email FROM users WHERE institution_id=? AND role='AGENTE_EDUCACIONAL' ORDER BY created_at LIMIT 1").get(school.id) : null;
+      if (!school || account?.status === "inactive") {
+        await recordFailure(req, "account-login");
+        return fail(res, 401, "Credenciais inválidas ou acesso desativado.");
+      }
+      await clearFailures(req, "account-login");
+      return json(res, 200, await makeSession(req, res, {
+        userId: account?.id || null,
+        institutionId: school.id,
+        teacherId: teacher?.id || null,
+        role: teacher ? "PROFESSOR" : "AGENTE_EDUCACIONAL",
+        email: account?.email || "",
+        name: teacher?.name || "Agente educacional · " + school.name,
+        authMethod: method
+      }));
     }
 
     // route: Atende API, autenticação, escolas, professores, registros e arquivos do site.
@@ -496,6 +577,29 @@ CREATE TABLE IF NOT EXISTS app_state (
           requireAdmin,
           requireFounder
         })) return;
+        if (pathname === "/api/public/institutions" && req.method === "GET") {
+          return json(res, 200, {
+            institutions: await db.prepare("SELECT id,name,inep FROM institutions ORDER BY name COLLATE NOCASE").all()
+          });
+        }
+        if (pathname === "/api/guest/login" && req.method === "POST") {
+          const body = await readBody(req);
+          const school = await db.prepare("SELECT id,name FROM institutions WHERE id=?").get(String(body.institutionId || ""));
+          if (!school) return fail(res, 400, "Escolha uma instituição cadastrada para continuar.");
+          return json(res, 200, await makeSession(req, res, {
+            institutionId: school.id,
+            role: "CONVIDADO",
+            name: "Visitante",
+            authMethod: "guest"
+          }));
+        }
+        if (pathname === "/api/guest/overview" && req.method === "GET") {
+          const session = await requireSession(req, res);
+          if (!session) return;
+          if (session.role !== "CONVIDADO") return fail(res, 403, "Esta consulta é exclusiva do visitante.");
+          const snapshot = await services.readState(session.scope_key);
+          return json(res, 200, require("./guest.js").overview(session, snapshot.state));
+        }
         if (pathname === "/api/health" && req.method === "GET") {
           const initialized = Boolean(await db.prepare("SELECT 1 FROM users LIMIT 1").get());
           return json(res, 200, {
@@ -507,8 +611,8 @@ CREATE TABLE IF NOT EXISTS app_state (
           });
         }
         if (pathname === "/api/auth/login" && req.method === "POST") return await loginWithPassword(req, res);
-        if (pathname === "/api/institution/login" && req.method === "POST") return await loginWithPassword(req, res, "AGENTE_EDUCACIONAL");
-        if (pathname === "/api/teacher/login" && req.method === "POST") return await loginWithPassword(req, res, "PROFESSOR");
+        if (pathname === "/api/institution/login" && req.method === "POST") return await loginWithCode(req, res, "institution-code");
+        if (pathname === "/api/teacher/login" && req.method === "POST") return await loginWithCode(req, res, "teacher-code");
         if ((pathname === "/api/auth/session" || pathname === "/api/session") && req.method === "GET") {
           const session = await currentSession(req);
           if (!session) return json(res, 200, {
@@ -570,32 +674,35 @@ CREATE TABLE IF NOT EXISTS app_state (
         if (pathname === "/api/institutions" && req.method === "GET") {
           const admin = await requireAdmin(req, res);
           if (!admin) return;
-          const rows = admin.isFounder ? await db.prepare("SELECT id,inep,name,created_at,updated_at FROM institutions ORDER BY name COLLATE NOCASE").all() : await db.prepare("SELECT id,inep,name,created_at,updated_at FROM institutions WHERE id=? ORDER BY name COLLATE NOCASE").all(admin.institution_id);
+          const rows = admin.role === "ADMINISTRADOR" ? await db.prepare("SELECT id,inep,name,school_years,created_at,updated_at FROM institutions ORDER BY name COLLATE NOCASE").all() : await db.prepare("SELECT id,inep,name,school_years,created_at,updated_at FROM institutions WHERE id=? ORDER BY name COLLATE NOCASE").all(admin.institution_id);
           return json(res, 200, {
-            institutions: rows,
-            canCreateInstitutions: admin.isFounder
+            institutions: rows.map(institutionRules.schoolView),
+            canCreateInstitutions: true
           });
         }
         if (pathname === "/api/institutions" && req.method === "POST") {
-          const admin = await requireFounder(req, res, true);
+          const admin = await requireAdmin(req, res, true);
           if (!admin) return;
           const body = await readBody(req);
           const name = String(body.name || "").trim();
           const inep = String(body.inep || "").replace(/\D/g, "");
           if (name.length < 2 || name.length > 160 || !/^\d{8}$/.test(inep)) return fail(res, 400, "Informe o nome da escola e os 8 dígitos do INEP.");
           if (await db.prepare("SELECT 1 FROM institutions WHERE inep=?").get(inep)) return fail(res, 409, "Já existe um cadastro para este INEP. Use a lista para atualizar a escola ou gerar outro código.");
+          const offeredYears = institutionRules.schoolYears(body.schoolYears);
           const codeRecord = await unusedCode();
           const id = crypto.randomUUID();
           const now = new Date().toISOString();
           let newAccount = null;
+          let credentials = [];
           await atomic(async () => {
-            await db.prepare("INSERT INTO institutions(id,inep,name,code_hash,code_nonce,created_at,updated_at) VALUES(?,?,?,?,?,?,?)").run(id, inep, name, codeRecord.digest, codeRecord.nonce, now, now);
+            await db.prepare("INSERT INTO institutions(id,inep,name,code_hash,code_nonce,created_at,updated_at,school_years) VALUES(?,?,?,?,?,?,?,?)").run(id, inep, name, codeRecord.digest, codeRecord.nonce, now, now, JSON.stringify(offeredYears));
             if (body.email) newAccount = await services.accounts.save({
               name: body.contactName,
               email: body.email,
               role: "AGENTE_EDUCACIONAL",
               institutionId: id
             });
+            credentials = await institutionProfiles.syncStaff(id, body);
           });
           let selectedSession = null;
           if (!admin.institution_id) {
@@ -615,7 +722,7 @@ CREATE TABLE IF NOT EXISTS app_state (
             action: "institution.created",
             message: `cadastrou a instituição ${name}.`
           });
-          const delivery = newAccount ? await services.inviteAccount(newAccount.id) : null;
+          const delivery = null;
           return json(res, 201, {
             ...(selectedSession || {}),
             selected: Boolean(selectedSession),
@@ -624,15 +731,17 @@ CREATE TABLE IF NOT EXISTS app_state (
               inep,
               name,
               created_at: now,
-              updated_at: now
+              updated_at: now,
+              schoolYears: offeredYears
             },
             accessCode: codeRecord.code,
+            credentials,
             delivery
           });
         }
         const selectSchool = pathname.match(/^\/api\/institutions\/([^/]+)\/select$/);
         if (selectSchool && req.method === "POST") {
-          const founder = await requireFounder(req, res, true);
+          const founder = await requireAdmin(req, res, true);
           if (!founder) return;
           const school = await db.prepare("SELECT id,name FROM institutions WHERE id=?").get(decodeURIComponent(selectSchool[1]));
           if (!school) return fail(res, 404, "Escola não encontrada.");
@@ -652,33 +761,88 @@ CREATE TABLE IF NOT EXISTS app_state (
           });
         }
         const schoolMatch = pathname.match(/^\/api\/institutions\/(\d{8})(?:\/(code))?$/);
+        if (schoolMatch && req.method === "DELETE" && !schoolMatch[2]) {
+          const admin = await requireAdmin(req, res, true);
+          if (!admin) return;
+          const body = await readBody(req);
+          if (body.confirmInep !== schoolMatch[1]) return fail(res, 400, "Confirme o INEP da instituição para excluir.");
+          const school = await db.prepare("SELECT id,name FROM institutions WHERE inep=?").get(schoolMatch[1]);
+          if (!school) return fail(res, 404, "Escola não encontrada.");
+          await advisoryLock(db, "institution-policy:" + school.id);
+          await services.record({
+            ...admin,
+            scope_key: "school:" + school.id
+          }, {
+            action: "institution.deleted",
+            message: "excluiu a instituição " + school.name + ".",
+            visibility: "administration"
+          });
+          const teachers = await db.prepare("SELECT * FROM teachers WHERE institution_id=?").all(school.id);
+          for (const teacher of teachers) await db.prepare("INSERT INTO revoked_teacher_codes(code_hash,code_cipher,code_nonce,code_tag,created_at) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING").run(teacher.code_hash, teacher.code_cipher, teacher.code_nonce, teacher.code_tag, new Date().toISOString());
+          await db.prepare("DELETE FROM sessions WHERE institution_id=? OR user_id IN (SELECT id FROM users WHERE institution_id=?)").run(school.id, school.id);
+          // Preserva contas pessoais e hashes; funcionários desvinculados ficam inativos.
+          await db.prepare("UPDATE users SET status=CASE WHEN role='ADMINISTRADOR' THEN status ELSE 'inactive' END,institution_id=NULL WHERE institution_id=?").run(school.id);
+          await db.prepare("DELETE FROM app_state WHERE scope_key=?").run("school:" + school.id);
+          await db.prepare("DELETE FROM cloud_state_history WHERE scope_key=?").run("school:" + school.id);
+          await db.prepare("DELETE FROM institutions WHERE id=?").run(school.id);
+          return json(res, 200, {
+            deleted: true
+          });
+        }
+        if (pathname === "/api/institution/context" && req.method === "GET") {
+          const session = await requireSession(req, res);
+          if (!session) return;
+          const row = await db.prepare("SELECT id,name,inep,school_years FROM institutions WHERE id=?").get(session.institution_id);
+          return json(res, 200, {
+            institution: institutionRules.schoolView(row)
+          });
+        }
+        if (schoolMatch && req.method === "GET" && !schoolMatch[2]) {
+          if (!(await requireAdmin(req, res))) return;
+          const row = await db.prepare("SELECT id FROM institutions WHERE inep=?").get(schoolMatch[1]);
+          if (!row) return fail(res, 404, "Instituição não encontrada.");
+          return json(res, 200, await institutionProfiles.details(row.id));
+        }
         if (schoolMatch && req.method === "PATCH" && !schoolMatch[2]) {
           const admin = await requireAdmin(req, res, true);
           if (!admin) return;
           const body = await readBody(req);
-          const name = String(body.name || "").trim();
-          if (name.length < 2 || name.length > 160) return fail(res, 400, "Informe um nome de escola válido.");
-          const school = await db.prepare("SELECT id FROM institutions WHERE inep=?").get(schoolMatch[1]);
-          if (!school || !admin.isFounder && school.id !== admin.institution_id) return fail(res, 404, "Escola não encontrada.");
-          const result = await db.prepare("UPDATE institutions SET name=?,updated_at=? WHERE inep=?").run(name, new Date().toISOString(), schoolMatch[1]);
-          if (!result.changes) return fail(res, 404, "Escola não encontrada.");
-          await services.record(admin, {
+          const identity = await db.prepare("SELECT id FROM institutions WHERE inep=?").get(schoolMatch[1]);
+          if (!identity) return fail(res, 404, "Instituição não encontrada.");
+          await advisoryLock(db, "institution-policy:" + identity.id);
+          const school = await db.prepare("SELECT * FROM institutions WHERE inep=?").get(schoolMatch[1]);
+          if (!school) return fail(res, 404, "Instituição não encontrada.");
+          if (body.expectedUpdatedAt && body.expectedUpdatedAt !== school.updated_at) return fail(res, 409, "A instituição foi alterada por outra pessoa. Reabra a edição.");
+          const name = String(body.name ?? school.name).trim();
+          const inep = String(body.inep ?? school.inep);
+          if (name.length < 2 || name.length > 160 || !/^\d{8}$/.test(inep)) return fail(res, 400, "Confira o nome da escola e o INEP de 8 dígitos.");
+          const duplicate = await db.prepare("SELECT id FROM institutions WHERE inep=? AND id<>?").get(inep, school.id);
+          if (duplicate) return fail(res, 409, "Outra instituição já usa esse INEP.");
+          const years = body.schoolYears === undefined ? institutionRules.storedYears(school.school_years) : institutionRules.schoolYears(body.schoolYears, true);
+          const updatedAt = new Date(Math.max(Date.now(), (Date.parse(school.updated_at) || 0) + 1)).toISOString();
+          await db.prepare("UPDATE institutions SET name=?,inep=?,school_years=?,updated_at=? WHERE id=?").run(name, inep, JSON.stringify(years), updatedAt, school.id);
+          const credentials = await institutionProfiles.syncStaff(school.id, body);
+          await services.record({
+            ...admin,
+            scope_key: "school:" + school.id
+          }, {
             action: "institution.updated",
-            message: `atualizou o nome da instituição para ${name}.`
+            message: `atualizou a instituição ${name}.`
           });
           return json(res, 200, {
-            ok: true
+            ...(await institutionProfiles.details(school.id)),
+            credentials
           });
         }
         if (schoolMatch && req.method === "POST" && schoolMatch[2]) {
           const admin = await requireAdmin(req, res, true);
           if (!admin) return;
           const school = await db.prepare("SELECT id FROM institutions WHERE inep=?").get(schoolMatch[1]);
-          if (school && !admin.isFounder && school.id !== admin.institution_id) return fail(res, 404, "Escola não encontrada.");
+          if (school && admin.role !== "ADMINISTRADOR" && school.id !== admin.institution_id) return fail(res, 404, "Escola não encontrada.");
           if (!school) return fail(res, 404, "Escola não encontrada.");
           const codeRecord = await unusedCode();
           await db.prepare("UPDATE institutions SET code_hash=?,code_nonce=?,updated_at=? WHERE id=?").run(codeRecord.digest, codeRecord.nonce, new Date().toISOString(), school.id);
-          await db.prepare("DELETE FROM sessions WHERE institution_id=? AND user_id IS NULL AND teacher_id IS NULL").run(school.id);
+          await db.prepare("DELETE FROM sessions WHERE institution_id=? AND auth_method='institution-code'").run(school.id);
           await services.record(admin, {
             action: "institution.code",
             message: "gerou um novo código de acesso institucional.",
@@ -689,7 +853,7 @@ CREATE TABLE IF NOT EXISTS app_state (
           });
         }
         if (pathname === "/api/teachers" && req.method === "GET") {
-          const admin = await requireAdmin(req, res);
+          const admin = await requireSchoolManager(req, res);
           if (!admin) return;
           const school = admin.institution_id ? await db.prepare("SELECT * FROM institutions WHERE id=?").get(admin.institution_id) : null;
           if (!school) return fail(res, 404, admin.isFounder ? "Cadastre e selecione a escola antes de incluir professores." : "Peça a um fundador para vincular sua conta à escola antes de incluir professores.");
@@ -705,7 +869,7 @@ CREATE TABLE IF NOT EXISTS app_state (
             createdAt: row.created_at,
             updatedAt: row.updated_at
           })));
-          const revokedCodes = (await db.prepare("SELECT * FROM revoked_teacher_codes").all()).map(revealCode);
+          const revokedCodes = admin.role === "ADMINISTRADOR" ? (await db.prepare("SELECT * FROM revoked_teacher_codes").all()).map(revealCode) : [];
           return json(res, 200, {
             document: {
               version: 1,
@@ -717,7 +881,7 @@ CREATE TABLE IF NOT EXISTS app_state (
           });
         }
         if (pathname === "/api/teachers" && req.method === "POST") {
-          const admin = await requireAdmin(req, res, true);
+          const admin = await requireSchoolManager(req, res, true);
           if (!admin) return;
           const body = await readBody(req);
           if (body.institutionId && body.institutionId !== admin.institution_id) return fail(res, 403, "Cadastre o professor na escola selecionada e autorizada para sua conta.");
@@ -763,7 +927,7 @@ CREATE TABLE IF NOT EXISTS app_state (
             teacherId: id,
             visibility: "classes"
           });
-          const delivery = newAccount ? await services.inviteAccount(newAccount.id) : null;
+          const delivery = null;
           return json(res, 201, {
             teacher: {
               id,
@@ -781,7 +945,7 @@ CREATE TABLE IF NOT EXISTS app_state (
         }
         const teacherStatus = pathname.match(/^\/api\/teachers\/([^/]+)\/status$/);
         if (teacherStatus && req.method === "PATCH") {
-          const admin = await requireAdmin(req, res, true);
+          const admin = await requireSchoolManager(req, res, true);
           if (!admin) return;
           const body = await readBody(req);
           const id = decodeURIComponent(teacherStatus[1]);
@@ -804,7 +968,7 @@ CREATE TABLE IF NOT EXISTS app_state (
         }
         const teacherItem = pathname.match(/^\/api\/teachers\/([^/]+)$/);
         if (teacherItem && req.method === "PATCH") {
-          const admin = await requireAdmin(req, res, true);
+          const admin = await requireSchoolManager(req, res, true);
           if (!admin) return;
           const body = await readBody(req);
           const id = decodeURIComponent(teacherItem[1]);
@@ -849,7 +1013,7 @@ CREATE TABLE IF NOT EXISTS app_state (
             classIds: Object.values(assignments[year]).flat(),
             visibility: "classes"
           });
-          const delivery = changedAccount && (changedAccount.created || changedAccount.emailChanged) ? await services.inviteAccount(changedAccount.id) : null;
+          const delivery = null;
           return json(res, 200, {
             ok: true,
             updatedAt: now,
@@ -857,7 +1021,7 @@ CREATE TABLE IF NOT EXISTS app_state (
           });
         }
         if (teacherItem && req.method === "DELETE") {
-          const admin = await requireAdmin(req, res, true);
+          const admin = await requireSchoolManager(req, res, true);
           if (!admin) return;
           const id = decodeURIComponent(teacherItem[1]);
           const teacher = await db.prepare("SELECT * FROM teachers WHERE id=? AND institution_id=?").get(id, admin.institution_id);
@@ -1158,6 +1322,10 @@ CREATE TABLE IF NOT EXISTS app_state (
           const body = await readBody(req);
           if (!Number.isInteger(body.expectedRevision) || body.expectedRevision < 0 || !body.state || typeof body.state !== "object" || Array.isArray(body.state)) return fail(res, 400, "Informe a revisão esperada e o objeto de dados.");
           const incoming = sharedState(body.state);
+          if (session.institution_id) await advisoryLock(db, "institution-policy:" + session.institution_id);
+          const institution = await db.prepare("SELECT school_years FROM institutions WHERE id=?").get(session.institution_id);
+          if (session.institution_id && !institution) return fail(res, 404, "A instituição não está mais disponível.");
+          const offeredYears = institutionRules.storedYears(institution?.school_years);
           const result = await services.writeState(session, body.expectedRevision, incoming, (current, submitted) => {
             let next = submitted;
             if (permissions.role(session.role) !== "ADMINISTRADOR") {
@@ -1170,6 +1338,7 @@ CREATE TABLE IF NOT EXISTS app_state (
                 ...writableState(session.role, submitted)
               };
             }
+            institutionRules.assertAllowedGrades(current, next, offeredYears);
             if (Buffer.byteLength(JSON.stringify(next)) > MAX_BODY) throw Object.assign(new Error("Os dados excedem o limite de 20 MB."), {
               status: 413
             });
@@ -1180,7 +1349,7 @@ CREATE TABLE IF NOT EXISTS app_state (
         return fail(res, 404, "Rota de API não encontrada.");
       }
       if (req.method !== "GET" && req.method !== "HEAD") return fail(res, 405, "Método não permitido.");
-      serveStatic(req, res, pathname);
+      await serveStatic(req, res, pathname);
     }
     async function dispatch(req, res) {
       const pathname = new URL(req.url, "http://alunotec.local").pathname;

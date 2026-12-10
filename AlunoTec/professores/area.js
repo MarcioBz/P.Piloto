@@ -2,6 +2,7 @@
    Ano/semestre escolhem atribuições; bimestre escolhe os registros. */
 (() => {
   "use strict";
+
   if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
   if (window.AlunoTecPermissions && window.AlunoTecPermissions.teacherSection(location.search) !== "electives") return;
   // $: Executa a etapa correspondente.
@@ -12,8 +13,18 @@
   const calendar = window.AlunoTecCalendar;
   const select = window.AlunoTecSelect;
   const esc = core.escapeHTML;
-  const actions = { attendance: "Frequência", diary: "Diário", grades: "Notas", reports: "Relatórios" };
-  const panels = { attendance: "portalAttendancePanel", diary: "portalDiaryPanel", grades: "portalGradesPanel", reports: "portalReportsPanel" };
+  const actions = {
+    attendance: "Frequência",
+    diary: "Diário",
+    grades: "Notas",
+    reports: "Relatórios"
+  };
+  const panels = {
+    attendance: "portalAttendancePanel",
+    diary: "portalDiaryPanel",
+    grades: "portalGradesPanel",
+    reports: "portalReportsPanel"
+  };
   const state = {
     user: null,
     classes: [],
@@ -33,14 +44,17 @@
     diaryId: "",
     operation: "",
     pendingCall: null,
-    contextChange: false,
+    contextChange: false
   };
   // uuid: Executa uuid.
   const uuid = () => crypto.randomUUID();
   // today: Obtém a etapa correspondente.
   const today = () => {
     const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit",
+      timeZone: "America/Fortaleza",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
     }).formatToParts(new Date());
     // part: Executa part.
     const part = key => parts.find(item => item.type === key).value;
@@ -63,8 +77,12 @@
   };
   // setProfile: Define perfil.
   function setProfile(profile = null) {
-    document.querySelectorAll(".profile strong").forEach(item => { item.textContent = profile?.name || "Professor"; });
-    document.querySelectorAll(".profile small").forEach(item => { item.textContent = "Área do professor"; });
+    document.querySelectorAll(".profile strong").forEach(item => {
+      item.textContent = profile?.name || "Professor";
+    });
+    document.querySelectorAll(".profile small").forEach(item => {
+      item.textContent = "Professor";
+    });
     document.querySelectorAll(".profile .avatar").forEach(item => {
       item.textContent = String(profile?.name || "Professor").split(/\s+/).slice(0, 2).map(part => part[0]).join("");
     });
@@ -165,9 +183,7 @@
     $("portalSubjectMetric").textContent = profile.subject || "Não informada";
     $("portalName").textContent = `Professor(a) ${profile.name || ""}`;
     $("portalYear").textContent = `Ano letivo ${state.year} · ${state.semester}º semestre · Registros do ${state.bimester}º bimestre`;
-    $("portalFeedback").textContent = state.classes.length
-      ? "Escolha uma eletiva e a atividade desejada. O bimestre não altera as atribuições do semestre."
-      : "Nenhuma eletiva atribuída neste semestre. Consulte a secretaria.";
+    $("portalFeedback").textContent = state.classes.length ? "Escolha uma eletiva e a atividade desejada. O bimestre não altera as atribuições do semestre." : "Nenhuma eletiva atribuída neste semestre. Consulte a secretaria.";
     $("portalClasses").innerHTML = state.classes.map(item => `
       <article class="portal-class">
         <div class="portal-class-heading">
@@ -179,15 +195,16 @@
       </article>`).join("");
   }
   // loadClasses: Carrega classes.
-  async function loadClasses({ choosePeriod = false } = {}) {
+  async function loadClasses({
+    choosePeriod = false
+  } = {}) {
     const request = ++state.version;
     $("portalFeedback").textContent = "Carregando suas atribuições…";
     try {
       await verify();
       const result = await service.classes(state.year, state.semester);
       if (request !== state.version) return;
-      if (!Array.isArray(result.classes) || result.classes.some(item => !item.id || !item.name || !Number.isInteger(item.studentCount) || item.studentCount < 0) ||
-        new Set(result.classes.map(item => String(item.id))).size !== result.classes.length) throw new Error("O serviço retornou uma lista de eletivas inválida.");
+      if (!Array.isArray(result.classes) || result.classes.some(item => !item.id || !item.name || !Number.isInteger(item.studentCount) || item.studentCount < 0) || new Set(result.classes.map(item => String(item.id))).size !== result.classes.length) throw new Error("O serviço retornou uma lista de eletivas inválida.");
       state.classes = result.classes;
       state.totalStudents = Number.isInteger(result.totalStudents) && result.totalStudents >= 0 ? result.totalStudents : null;
       state.currentBimester = [1, 2, 3, 4].includes(Number(result.currentBimester)) ? Number(result.currentBimester) : null;
@@ -205,15 +222,17 @@
   }
   // selectedCall: Executa selected chamada.
   function selectedCall() {
-    const id = core.key({ ...scope(), date: $("portalAttendanceDate").value, shift: $("portalAttendanceShift").value });
-    return state.workbook.selectedAttendance?.id === id ? state.workbook.selectedAttendance
-      : state.workbook.attendance.find(call => call.id === id) || null;
+    const id = core.key({
+      ...scope(),
+      date: $("portalAttendanceDate").value,
+      shift: $("portalAttendanceShift").value
+    });
+    return state.workbook.selectedAttendance?.id === id ? state.workbook.selectedAttendance : state.workbook.attendance.find(call => call.id === id) || null;
   }
   // canEditCall: Verifica a permissão de edit chamada.
   function canEditCall() {
     const call = selectedCall();
-    return canWrite("attendance") && core.teacherMayEdit(call, state.user.profile.id) &&
-      (!call || Number(call.bimester) === state.bimester);
+    return canWrite("attendance") && core.teacherMayEdit(call, state.user.profile.id) && (!call || Number(call.bimester) === state.bimester);
   }
   // renderAttendance: Monta frequência.
   function renderAttendance() {
@@ -225,11 +244,7 @@
     $("portalAttendanceShift").disabled = false;
     $("portalMarkAll").disabled = !editable || !data.students.length;
     $("portalSaveAttendance").disabled = !editable || !data.students.length;
-    $("portalAttendanceNotice").textContent = call && Number(call.bimester) !== state.bimester
-      ? `Esta data já tem chamada vinculada ao ${call.bimester}º bimestre. Selecione aquele período para consultá-la.`
-      : !editable ? "Consulta: esta chamada está protegida ou a turma não permite lançamentos. Registros do agente educacional são preservados."
-      : call ? "Chamada do professor carregada. As alterações usarão a revisão confirmada pelo servidor."
-      : "Marque a presença ou ausência de todos os alunos e salve a chamada.";
+    $("portalAttendanceNotice").textContent = call && Number(call.bimester) !== state.bimester ? `Esta data já tem chamada vinculada ao ${call.bimester}º bimestre. Selecione aquele período para consultá-la.` : !editable ? "Consulta: esta chamada está protegida ou a turma não permite lançamentos. Registros do agente educacional são preservados." : call ? "Chamada do professor carregada. As alterações usarão a revisão confirmada pelo servidor." : "Marque a presença ou ausência de todos os alunos e salve a chamada.";
     renderAttendanceRows();
     $("portalAttendanceHistory").innerHTML = data.attendance.length ? [...data.attendance].sort((a, b) => b.date.localeCompare(a.date)).map(item => `
       <button type="button" class="portal-history-button" data-call-date="${esc(item.date)}" data-call-shift="${esc(item.shift || "Todos")}">
@@ -344,11 +359,18 @@
       const selected = scope();
       const date = $("portalAttendanceDate").value || defaultDate();
       const shift = $("portalAttendanceShift").value || "Todos";
-      const result = await service.workbook(id, { ...selected, date, shift });
+      const result = await service.workbook(id, {
+        ...selected,
+        date,
+        shift
+      });
       if (request !== state.version) return;
       records.validateWorkbook(result, selected, state.user.profile.id);
-      if ((result.selectedAttendance && (result.selectedAttendance.date !== date || result.selectedAttendance.shift !== shift))) throw new Error("A chamada retornada não corresponde à data e ao turno selecionados.");
-      result.requested = { date, shift };
+      if (result.selectedAttendance && (result.selectedAttendance.date !== date || result.selectedAttendance.shift !== shift)) throw new Error("A chamada retornada não corresponde à data e ao turno selecionados.");
+      result.requested = {
+        date,
+        shift
+      };
       state.workbook = result;
       feedback("");
       renderWorkspace();
@@ -356,8 +378,7 @@
       if (focus) $("portalClassTitle").focus();
     } catch (error) {
       if (request !== state.version) return;
-      if (accessError(error)) deny(error.message);
-      else {
+      if (accessError(error)) deny(error.message);else {
         closeWorkspace();
         $("portalFeedback").textContent = error.message;
       }
@@ -386,11 +407,9 @@
       state.dirty = false;
       setBusy(false);
       await openClass(classId, action, false);
-      if (state.workbook) feedback(success);
-      else $("portalFeedback").textContent = `${success} Não foi possível atualizar a consulta; abra a eletiva novamente.`;
+      if (state.workbook) feedback(success);else $("portalFeedback").textContent = `${success} Não foi possível atualizar a consulta; abra a eletiva novamente.`;
     } catch (error) {
-      if (accessError(error)) deny(error.message);
-      else feedback(committed ? `${success} Reabra a eletiva para atualizar a consulta.` : error.message, !committed);
+      if (accessError(error)) deny(error.message);else feedback(committed ? `${success} Reabra a eletiva para atualizar a consulta.` : error.message, !committed);
     } finally {
       setBusy(false);
     }
@@ -408,20 +427,23 @@
         shift: $("portalAttendanceShift").value,
         roster: state.workbook.students,
         draft: state.draft,
-        previous,
+        previous
       });
       state.pendingCall = call;
       state.operation ||= uuid();
       const result = await service.recordAttendance({
         semester: selected.semester,
         calls: [call],
-        expectedRevisions: { [call.id]: previous?.revision ?? null },
-        operationId: state.operation,
+        expectedRevisions: {
+          [call.id]: previous?.revision ?? null
+        },
+        operationId: state.operation
       });
       if (result.committed !== true || !Array.isArray(result.calls) || result.calls.length !== 1) throw new Error("O servidor não confirmou o salvamento da chamada.");
-      const confirmed = core.validateCall(result.calls[0], { remote: true });
-      if (confirmed.id !== call.id || confirmed.source !== "teacher" || confirmed.type !== "electives" || String(confirmed.teacherId) !== String(state.user.profile.id) ||
-        Number(confirmed.bimester) !== selected.bimester || confirmed.revision <= (previous?.revision || 0)) throw new Error("O servidor retornou uma confirmação de chamada inválida.");
+      const confirmed = core.validateCall(result.calls[0], {
+        remote: true
+      });
+      if (confirmed.id !== call.id || confirmed.source !== "teacher" || confirmed.type !== "electives" || String(confirmed.teacherId) !== String(state.user.profile.id) || Number(confirmed.bimester) !== selected.bimester || confirmed.revision <= (previous?.revision || 0)) throw new Error("O servidor retornou uma confirmação de chamada inválida.");
     }, "Chamada salva na fonte compartilhada de Frequência > Eletivas.");
   }
   // saveDiary: Salva diary.
@@ -435,10 +457,13 @@
         content: $("portalDiaryContent").value,
         activities: $("portalDiaryActivities").value,
         observations: $("portalDiaryObservations").value,
-        signature: $("portalDiarySignature").value,
+        signature: $("portalDiarySignature").value
       }, state.editor);
       state.operation ||= uuid();
-      const result = await service.saveDiary(selected.classId, { ...payload, operationId: state.operation });
+      const result = await service.saveDiary(selected.classId, {
+        ...payload,
+        operationId: state.operation
+      });
       records.checkRecord(result.entry, selected, state.user.profile.id);
       if (!core.validDate(result.entry.date, selected.year) || result.entry.id !== payload.id || result.entry.revision <= (payload.expectedRevision || 0) || result.entry.signature?.teacherId !== state.user.profile.id || !result.entry.signature?.name) throw new Error("O servidor não confirmou a revisão e a assinatura do diário.");
     }, "Registro do diário salvo.");
@@ -449,12 +474,16 @@
     save(async selected => {
       const rows = [...$("portalGradeRows").querySelectorAll("[data-grade-student]")].map(row => ({
         studentId: row.dataset.gradeStudent,
-        ...Object.fromEntries([...row.querySelectorAll("[data-grade-field]")].map(input => [input.dataset.gradeField, input.value])),
+        ...Object.fromEntries([...row.querySelectorAll("[data-grade-field]")].map(input => [input.dataset.gradeField, input.value]))
       }));
       const changes = records.gradeChanges(selected, state.user.profile.id, state.workbook.students, rows, state.workbook.grades, $("portalGradeDate").value);
       if (!changes.length) throw new Error("Não há notas alteradas para salvar.");
       state.operation ||= uuid();
-      const result = await service.saveGrades(selected.classId, { ...selected, grades: changes, operationId: state.operation });
+      const result = await service.saveGrades(selected.classId, {
+        ...selected,
+        grades: changes,
+        operationId: state.operation
+      });
       if (result.committed !== true || !Array.isArray(result.grades) || result.grades.length !== changes.length) throw new Error("O servidor não confirmou todas as notas do lançamento.");
       const ids = new Set();
       for (const grade of result.grades) {
@@ -476,15 +505,14 @@
       await verify();
       const result = await service.classes(state.year, state.semester);
       if (request !== state.version) return;
-      if (!Array.isArray(result.classes) || (state.classId && !result.classes.some(item => String(item.id) === state.classId))) {
+      if (!Array.isArray(result.classes) || state.classId && !result.classes.some(item => String(item.id) === state.classId)) {
         const error = new Error("A atribuição desta eletiva foi alterada. Reabra a área do professor.");
         error.code = "ACCESS";
         throw error;
       }
       if (state.classId && !state.dirty) await openClass(state.classId, state.action, false);
     } catch (error) {
-      if (request === state.version && accessError(error)) deny(error.message);
-      else if (request === state.version) feedback("Não foi possível verificar a sessão. Os rascunhos permanecem nesta página; a gravação exige conexão e autorização.", true);
+      if (request === state.version && accessError(error)) deny(error.message);else if (request === state.version) feedback("Não foi possível verificar a sessão. Os rascunhos permanecem nesta página; a gravação exige conexão e autorização.", true);
     }
   }
   // initialize: Inicializa a etapa correspondente.
@@ -506,19 +534,33 @@
     $("portalTabs").addEventListener("keydown", event => {
       const tabs = [...$("portalTabs").querySelectorAll("[data-portal-tab]")];
       const index = tabs.indexOf(event.target);
-      const target = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
-      if (target != null) { event.preventDefault(); tabs[target].focus(); tabs[target].click(); }
+      const target = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target != null) {
+        event.preventDefault();
+        tabs[target].focus();
+        tabs[target].click();
+      }
     });
-    $("closePortalWorkspace").addEventListener("click", () => { if (mayLeave()) closeWorkspace(); });
+    $("closePortalWorkspace").addEventListener("click", () => {
+      if (mayLeave()) closeWorkspace();
+    });
     for (const [id, property] of [["portalSemester", "semester"], ["portalBimester", "bimester"]]) {
       $(id).addEventListener("change", async () => {
-        if (!mayLeave()) { $(id).value = String(state[property]); select.refresh($(id)); return; }
+        if (!mayLeave()) {
+          $(id).value = String(state[property]);
+          select.refresh($(id));
+          return;
+        }
         const oldClass = state.classId;
         const action = state.action;
         state[property] = property === "bimester" ? Number($(id).value) : $(id).value;
         closeWorkspace();
-        if (property === "semester") await loadClasses();
-        else {
+        if (property === "semester") await loadClasses();else {
           renderClasses();
           if (oldClass) await openClass(oldClass, action);
         }
@@ -535,7 +577,9 @@
       state.year = String(window.AlunoTecShell.getYear());
       closeWorkspace();
       dates();
-      await loadClasses({ choosePeriod: true });
+      await loadClasses({
+        choosePeriod: true
+      });
     });
     for (const id of ["portalAttendanceDate", "portalAttendanceShift"]) {
       $(id).addEventListener("change", () => {
@@ -544,7 +588,9 @@
         if (!mayLeave()) {
           $("portalAttendanceDate").value = old.date || defaultDate();
           $("portalAttendanceShift").value = old.shift === "Todos" ? "" : old.shift || "";
-          calendar.refresh(); select.refreshAll(); return;
+          calendar.refresh();
+          select.refreshAll();
+          return;
         }
         openClass(state.classId, "attendance", false);
       });
@@ -554,13 +600,18 @@
       if (!button || button.disabled || state.busy || !canEditCall() || !["presente", "ausente"].includes(button.dataset.status)) return;
       const id = button.dataset.student;
       if (!Object.hasOwn(state.draft, id) || state.draft[id].status === "justificado") return;
-      state.draft[id] = { ...state.draft[id], status: button.dataset.status };
-      dirty(); renderAttendanceRows();
+      state.draft[id] = {
+        ...state.draft[id],
+        status: button.dataset.status
+      };
+      dirty();
+      renderAttendanceRows();
     });
     $("portalMarkAll").addEventListener("click", () => {
       if (state.busy || !canEditCall()) return;
       for (const item of Object.values(state.draft)) if (!item.status) item.status = "presente";
-      dirty(); renderAttendanceRows();
+      dirty();
+      renderAttendanceRows();
     });
     $("portalSaveAttendance").addEventListener("click", saveAttendance);
     $("portalAttendanceHistory").addEventListener("click", event => {
@@ -570,30 +621,46 @@
       $("portalAttendanceShift").value = button.dataset.callShift === "Todos" ? "" : button.dataset.callShift;
       openClass(state.classId, "attendance", false);
     });
-    $("portalNewDiary").addEventListener("click", () => { if (mayLeave() && canWrite("diary")) { newDiary(); feedback(""); } });
+    $("portalNewDiary").addEventListener("click", () => {
+      if (mayLeave() && canWrite("diary")) {
+        newDiary();
+        feedback("");
+      }
+    });
     $("portalDiaryList").addEventListener("click", event => {
       const button = event.target.closest("[data-diary-id]");
       if (!button || !mayLeave()) return;
       const entry = state.workbook.diary.find(item => item.id === button.dataset.diaryId);
-      if (entry) { newDiary(entry, button.dataset.diaryMode === "consult"); feedback(""); $("portalDiaryContent").focus(); }
+      if (entry) {
+        newDiary(entry, button.dataset.diaryMode === "consult");
+        feedback("");
+        $("portalDiaryContent").focus();
+      }
     });
     $("portalDiaryForm").addEventListener("input", dirty);
     $("portalDiaryForm").addEventListener("submit", saveDiary);
     $("portalGradeRows").addEventListener("input", dirty);
     $("portalGradeDate").addEventListener("input", dirty);
     $("portalSaveGrades").addEventListener("click", saveGrades);
-    window.addEventListener("beforeunload", event => { if (state.dirty || state.busy) { event.preventDefault(); event.returnValue = ""; } });
+    window.addEventListener("beforeunload", event => {
+      if (state.dirty || state.busy) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
     window.addEventListener("focus", revalidate);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) revalidate(); });
-    loadClasses({ choosePeriod: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) revalidate();
+    });
+    loadClasses({
+      choosePeriod: true
+    });
   }
   // Vincula antes da inicialização automática do calendário compartilhado.
   calendar.bind({
     input: $("portalAttendanceDate"),
     title: "Data da aula",
-    marks: () => new Map((state.workbook?.attendance || [])
-      .filter(call => call.shift === ($("portalAttendanceShift").value || "Todos"))
-      .map(call => [call.date, "complete"])),
+    marks: () => new Map((state.workbook?.attendance || []).filter(call => call.shift === ($("portalAttendanceShift").value || "Todos")).map(call => [call.date, "complete"]))
   });
   document.addEventListener("DOMContentLoaded", initialize);
 })();

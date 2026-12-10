@@ -1,3 +1,5 @@
+> Nota histórica: as regras de login e escopo deste documento foram substituídas por [Login, perfis e permissões](LOGIN-PERFIS-E-PERMISSOES.md).
+
 # Acessos e vínculo de eletivas — 04/12/2026
 
 Nota da atualização seguinte: os acessos agora usam e-mail e senha individual. Consulte [SINCRONIZACAO-CONTAS-E-AVISOS.md](SINCRONIZACAO-CONTAS-E-AVISOS.md) para a regra atual e as instruções de ativação.

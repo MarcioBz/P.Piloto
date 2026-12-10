@@ -1,0 +1,5 @@
+/* Opções não oferecidas ficam realmente ocultas, inclusive nos seletores personalizados. */
+.enrollment-choice[hidden],
+#classGradeSelect [data-value][hidden] {
+  display: none !important;
+}

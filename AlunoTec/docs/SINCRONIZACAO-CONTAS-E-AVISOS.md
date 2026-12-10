@@ -1,3 +1,5 @@
+> Nota histórica: as regras de login e escopo deste documento foram substituídas por [Login, perfis e permissões](LOGIN-PERFIS-E-PERMISSOES.md).
+
 # Sincronização, contas e avisos
 
 A arquitetura atual usa o PostgreSQL central do Supabase para contas, sessões e dados escolares. O Node executa a aplicação e autentica os usuários. O SQLite da instalação anterior é preservado para backup e migração; não substitui automaticamente o banco central quando há falha de conexão. O roteiro está em [CENTRALIZACAO-SUPABASE.md](CENTRALIZACAO-SUPABASE.md).
