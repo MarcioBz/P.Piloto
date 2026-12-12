@@ -53,7 +53,7 @@
 .institution-metrics article div > span {
   display: block;
   margin-top: 7px;
-  color: #718077;
+  color: #566b5e;
   font-size: 11px;
 }
 .institution-list-heading {
@@ -279,7 +279,7 @@
   background: #fff;
 }
 .institution-dialog .management-field small, .institution-help, .institution-years > small {
-  color: #788179;
+  color: #586a5d;
   font-size: 11px;
   font-weight: 400;
   line-height: 1.5;
@@ -514,3 +514,25 @@
 .institution-admin [hidden], .institution-dialog [hidden] {
   display: none !important;
 }
+/* As ações de consulta e alteração ficam agrupadas e identificadas por função. */
+.institution-row-actions { justify-content: flex-end; }
+.institution-row-actions .management-button { white-space: nowrap; }
+.credential-card {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  background: #f3f9f4;
+}
+.credential-card > span { color: #526b59; font-size: 12px; font-weight: 700; }
+.credential-card output {
+  min-width: 0;
+  color: #244e35;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+.credential-card .institution-row-actions { justify-content: flex-start; }

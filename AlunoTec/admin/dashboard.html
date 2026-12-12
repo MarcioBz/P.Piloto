@@ -21,28 +21,31 @@
 
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
 
-    <link rel="stylesheet" href="dashboard.css?v=20261203-paineis" />
+    <link rel="stylesheet" href="dashboard.css?v=20261210-geral" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
-    <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao" />
+    <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/banner.js?v=20261210-geral" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-    <script src="dashboard.js?v=20261204-perfis" defer></script>
-      <link rel="stylesheet" href="../shared/app-extra.css">
+    <script src="../shared/dashboard-data.js?v=20261210-publico" defer></script>
+    <script src="dashboard.js?v=20261210-publico" defer></script>
+      <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
       <link rel="stylesheet" href="../shared/summary-cards.css">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
+  <link rel="stylesheet" href="../shared/dashboard-panels.css?v=20261210-publico">
 </head>
 
   <body data-app-page="dashboard">
@@ -263,6 +266,7 @@
                Indicadores de alunos e frequência para o período atual.
           ===================================================== -->
 
+          <div data-general-dashboard>
           <section class="summary-section">
             <div class="section-heading">
               <div class="section-title">
@@ -714,6 +718,7 @@
               </div>
             </article>
           </section>
+          </div>
         </div>
       </main>
     </div>
@@ -723,6 +728,6 @@
          Fundo que fecha o menu lateral quando o painel está em tela estreita.
     ===================================================== -->
   
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

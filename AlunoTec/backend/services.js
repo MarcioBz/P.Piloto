@@ -1,6 +1,7 @@
 "use strict";
 
 const crypto = require("node:crypto");
+const { createCredentialVault } = require("./credentials.js");
 const {
   createAccounts,
   normalizeEmail
@@ -33,11 +34,13 @@ function createServices({
 }) {
   const accounts = createAccounts(db);
   const audit = createAudit(db);
+  const credentials = createCredentialVault(db, secret);
   const mailer = mailerOverride || createMailer(env);
   const recovery = createRecovery({
     db,
     mailer,
     secret,
+    onPasswordChanged: (user, password) => credentials.rememberStaff(user.id, password),
     allowUser: user => user.role !== "ADMINISTRADOR" || Boolean(user.admin_authorized)
   });
   // No modo central, as próprias tabelas são PostgreSQL. Não existe uma
@@ -76,7 +79,7 @@ function createServices({
         status: "pending",
         message: "Conta cadastrada. O envio da senha aguarda a configuração do Gmail remetente."
       };
-      const password = crypto.randomBytes(18).toString("base64url");
+      const password = ["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(account.role) ? await reserveStaffPassword() : crypto.randomBytes(18).toString("base64url");
       const salt = crypto.randomBytes(16).toString("hex");
       const hash = crypto.scryptSync(password, salt, 64).toString("hex");
       try {
@@ -86,6 +89,7 @@ function createServices({
           text: `Olá, ${account.display_name || "usuário"}.\n\nSua conta do AlunoTec foi cadastrada.\nE-mail: ${account.email}\nSenha inicial: ${password}\n\nEssa senha vale por 24 horas e deve ser trocada no primeiro acesso. Abra o endereço do AlunoTec informado pela escola e escolha seu perfil.\n\nSe você não reconhece o cadastro, procure a administração.`
         });
         await db.prepare("UPDATE users SET password_hash=?,password_salt=?,password_ready=1,must_change_password=1,temporary_expires_at=? WHERE id=?").run(hash, salt, Date.now() + 24 * 60 * 60 * 1000, id);
+        await credentials.rememberStaff(id, password);
         await db.prepare("DELETE FROM sessions WHERE user_id=? OR (? IS NOT NULL AND teacher_id=?)").run(id, account.teacher_id, account.teacher_id);
         return {
           status: "sent",
@@ -122,25 +126,26 @@ function createServices({
       };
     });
   }
-  // Gera uma credencial só quando uma conta é criada ou muda de e-mail.
+  // Reserva uma senha numérica sem alterar credenciais durante consultas.
+  async function reserveStaffPassword() {
+    await advisoryLock(db, "staff-initial-password");
+    for (let attempt = 0; attempt < 1000; attempt++) {
+      const candidate = String(crypto.randomInt(0, 100000000)).padStart(8, "0");
+      const fingerprint = crypto.createHmac("sha256", secret).update("staff-password:" + candidate).digest("hex");
+      const reserved = await db.prepare("INSERT INTO initial_password_reservations(fingerprint,created_at) VALUES(?,?) ON CONFLICT DO NOTHING").run(fingerprint, new Date().toISOString());
+      if (reserved.changes) return candidate;
+    }
+    reject("Não foi possível gerar uma senha exclusiva. Tente novamente.", 503);
+  }
   async function issueStaffPassword(id) {
     return await databaseTransaction(db, async () => {
-      await advisoryLock(db, "staff-initial-password");
-      let password;
-      for (let attempt = 0; attempt < 1000; attempt++) {
-        const candidate = String(crypto.randomInt(0, 100000000)).padStart(8, "0");
-        const fingerprint = crypto.createHmac("sha256", secret).update("staff-password:" + candidate).digest("hex");
-        const reserved = await db.prepare("INSERT INTO initial_password_reservations(fingerprint,created_at) VALUES(?,?) ON CONFLICT DO NOTHING").run(fingerprint, new Date().toISOString());
-        if (reserved.changes) {
-          password = candidate;
-          break;
-        }
-      }
-      if (!password) reject("Não foi possível gerar uma senha exclusiva. Tente novamente.", 503);
+      const password = await reserveStaffPassword();
       const salt = crypto.randomBytes(16).toString("hex");
       const hash = crypto.scryptSync(password, salt, 64).toString("hex");
       await db.prepare("UPDATE users SET password_hash=?,password_salt=?,password_ready=1,must_change_password=0,temporary_expires_at=NULL WHERE id=?").run(hash, salt, id);
+      await credentials.rememberStaff(id, password);
       await db.prepare("DELETE FROM sessions WHERE user_id=?").run(id);
+      await db.prepare("DELETE FROM password_recovery WHERE user_id=?").run(id);
       return password;
     });
   }
@@ -478,6 +483,7 @@ function createServices({
         email: body.email,
         status,
         institutionId,
+        preservePasswordOnEmailChange: ["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(account.role),
         updateInstitution: admin.role === "ADMINISTRADOR" && !founderAccount && !account.teacher_id
       });
       if (status === "inactive") await db.prepare("DELETE FROM sessions WHERE user_id=?").run(id);
@@ -487,7 +493,7 @@ function createServices({
         message: `atualizou a conta de ${String(body.name).slice(0, 160)}.`,
         visibility: "administration"
       });
-      const delivery = saved.emailChanged && status === "active" ? await inviteAccount(saved.id) : null;
+      const delivery = saved.emailChanged && status === "active" && !["SECRETARIA_ESCOLAR", "COORDENADOR"].includes(account.role) ? await inviteAccount(saved.id) : null;
       json(res, 200, {
         ok: true,
         delivery,
@@ -529,6 +535,7 @@ function createServices({
       const hash = crypto.scryptSync(next, salt, 64).toString("hex");
       await transaction(async () => {
         await db.prepare("UPDATE users SET password_hash=?,password_salt=?,must_change_password=0,temporary_expires_at=NULL WHERE id=?").run(hash, salt, account.id);
+        await credentials.rememberStaff(account.id, next);
         await db.prepare("DELETE FROM sessions WHERE user_id=? AND token_hash<>?").run(account.id, session.token_hash);
       });
       await record(session, {
@@ -585,6 +592,7 @@ function createServices({
     record,
     route,
     inviteAccount,
+    credentials,
     createStaff,
     issueStaffPassword,
     close: () => clearInterval(retry)

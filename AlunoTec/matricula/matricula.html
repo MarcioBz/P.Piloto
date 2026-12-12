@@ -10,20 +10,20 @@
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes">
-    <link rel="stylesheet" href="../shared/app-extra.css">
+    <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/select.css?v=20261209-acessos">
     <link rel="stylesheet" href="../shared/enrollment-picker.css">
     <link rel="stylesheet" href="matricula.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/banner.css">
+    <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao">
     <link rel="stylesheet" href="print.css" media="print">
-    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/utils.js" defer></script>
+    <script src="../shared/utils.js?v=20261210-publico" defer></script>
     <script src="../shared/enrollment-store.js?v=20261204-integracao" defer></script>
     <script src="../shared/enrollment-service-config.js" defer></script>
     <script src="../shared/enrollment-service.js" defer></script>
@@ -38,9 +38,11 @@
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
     <script src="../shared/institution-grades.js?v=20261209-instituicoes" defer></script>
     <link rel="stylesheet" href="../shared/institution-grades.css?v=20261209-instituicoes">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
+  <link rel="stylesheet" href="../shared/school-controls.css?v=20261210-listas">
 </head>
   <body data-app-page="enrollment">
     <main class="main">
@@ -123,7 +125,7 @@
             <section class="enrollment-panel" id="poloDetails" aria-labelledby="poloTitle" hidden>
               <header class="enrollment-panel-heading">
                 <div>
-                  <button type="button" class="enrollment-back" id="backToPolos">← Voltar aos polos</button>
+                  <button type="button" class="enrollment-back at-back-button" id="backToPolos"><span class="at-back-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span><span>Voltar aos polos</span></button>
                   <h2 id="poloTitle"></h2>
                   <p id="poloDescription"></p>
                 </div>
@@ -277,6 +279,6 @@
     </dialog>
     <div id="enrollmentPrint" class="enrollment-print" aria-hidden="true"></div>
   
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

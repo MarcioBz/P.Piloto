@@ -166,3 +166,16 @@ REVOKE ALL ON alunotec.login_limits FROM PUBLIC;
 
 -- Anos escolares oferecidos: atualização aditiva que preserva o cadastro legado.
 ALTER TABLE alunotec.institutions ADD COLUMN IF NOT EXISTS school_years text NOT NULL DEFAULT '[]';
+
+-- Última credencial recuperável apenas pela API administrativa.
+CREATE TABLE IF NOT EXISTS alunotec.credential_secrets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT UNIQUE REFERENCES alunotec.users(id) ON DELETE CASCADE,
+  institution_id TEXT UNIQUE REFERENCES alunotec.institutions(id) ON DELETE CASCADE,
+  ciphertext TEXT NOT NULL,
+  nonce TEXT NOT NULL,
+  auth_tag TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  CHECK ((user_id IS NOT NULL AND institution_id IS NULL) OR (user_id IS NULL AND institution_id IS NOT NULL))
+);
+REVOKE ALL ON alunotec.credential_secrets FROM PUBLIC;

@@ -20,28 +20,29 @@
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
-    <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao" />
+    <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/banner.js?v=20261210-geral" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
     <script src="../shared/teachers-store.js?v=20261204-conexoes" defer></script>
     <script src="../shared/enrollment-store.js?v=20261204-integracao" defer></script>
     <script src="backup.js" defer></script>
-    <script src="config.js" defer></script>
+    <script src="config.js?v=20261210-revisao" defer></script>
     <script src="config-local.js" defer></script>
     <link rel="stylesheet" href="../shared/select.css?v=20261209-acessos">
     <script src="../shared/select.js?v=20261209-acessos" defer></script>
     <link rel="stylesheet" href="accounts.css?v=20261209-acessos">
-    <script src="accounts.js?v=20261209-acessos" defer></script>
-      <link rel="stylesheet" href="../shared/app-extra.css">
+    <script src="accounts.js?v=20261210-revisao" defer></script>
+      <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
       <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
 </head>
   <body data-app-page="settings">
     <!-- =====================================================
@@ -93,9 +94,7 @@
       <section class="management-card" aria-labelledby="backupTitle">
         <h2 id="backupTitle">Cópia de segurança</h2>
         <p class="management-note">
-          Baixe os dados escolares salvos neste navegador em um arquivo JSON. A
-          cópia inclui turmas, frequências, remanejamentos, notificações,
-          alertas, anexos, professores (incluindo seus códigos locais) e o ano letivo. Ela não inclui tokens de acesso. Guarde o arquivo em local reservado à administração.
+          Exporte os dados escolares carregados para a instituição selecionada em um arquivo JSON, incluindo turmas, frequências, remanejamentos, notificações, alertas, anexos e o ano letivo. A cópia não inclui senhas de contas, sessões ou configurações do servidor. Guarde o arquivo em local reservado à administração.
         </p>
         <div class="management-actions">
           <button
@@ -127,7 +126,7 @@
       </section>
       <section class="management-card" id="onlineAccounts" aria-labelledby="accountsTitle">
         <h2 id="accountsTitle">Contas de acesso</h2>
-        <p id="accountsPolicy">Use uma conta por pessoa para identificar quem fez cada alteração. Somente fundadores cadastram administradores. Administradores criam logins institucionais da própria escola; professores são cadastrados na aba Professores.</p>
+        <p id="accountsPolicy">Use uma conta por pessoa para identificar quem fez cada alteração. Somente fundadores concedem acesso administrativo. Administradores gerenciam instituições e cadastram secretárias e coordenadores; professores são cadastrados na aba Professores.</p>
         <p>Secretária e coordenação recebem uma senha inicial de oito dígitos, exibida na confirmação do cadastro. Professores e agentes usam seus próprios códigos de acesso de cinco dígitos.</p>
         <h3 id="accountFormTitle">Nova conta individual</h3>
         <form id="accountForm">
@@ -162,6 +161,6 @@
       </div>
     </dialog>
   
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

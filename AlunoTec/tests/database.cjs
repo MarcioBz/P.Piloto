@@ -28,6 +28,8 @@ test("A conexão exige Supabase, senha do banco, Session pooler e certificado TL
   });
   assert.equal(options.ssl.rejectUnauthorized, true);
   assert.equal(options.ssl.minVersion, "TLSv1.2");
+  assert.equal(options.keepAlive, true);
+  assert.equal(options.keepAliveInitialDelayMillis, 10000);
   assert.equal(new URL(options.connectionString).searchParams.has("sslmode"), false);
   assert.equal(new URL(options.connectionString).searchParams.has("ssl"), false);
 });

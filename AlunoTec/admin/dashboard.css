@@ -1,3 +1,5 @@
+/* Cartões, filtros e tabelas gerais também usam shared/dashboard-panels.css,
+   compartilhado com o Professor. As regras legadas abaixo preservam o shell. */
 /* ==========================================================
    ALUNOTEC | MAPA DE EDIÇÃO — ESTILOS DO PAINEL
    Ordem: fontes/variáveis e reset; estrutura da navegação e cabeçalho;
@@ -439,7 +441,7 @@ body {
       rgba(240, 250, 246, 0.2) 30%,
       rgba(240, 250, 246, 0) 55%
     ),
-    url("../assets/images/dashboard-sala.png");
+    url("../assets/images/login-sala.webp");
 
   background-position: center, center;
 
@@ -1215,7 +1217,7 @@ a:focus-visible {
         rgba(240, 250, 246, 0.8),
         rgba(240, 250, 246, 0.05)
       ),
-      url("../assets/images/dashboard-sala.png");
+      url("../assets/images/login-sala.webp");
   }
   .stats-grid {
     grid-template-columns:
@@ -1421,7 +1423,7 @@ body {
       rgba(50, 113, 46, 0.24) 48%,
       rgba(50, 113, 46, 0) 78%
     ),
-    url("../assets/images/dashboard-sala.png");
+    url("../assets/images/login-sala.webp");
 }
 .hero-photo::after {
   background: linear-gradient(
@@ -1718,7 +1720,7 @@ body[data-app-page="dashboard"] :is(.attendance-panel, .classes-panel) .panel-he
 body[data-app-page="dashboard"] :is(.attendance-panel, .classes-panel) .panel-subtitle {
   margin-top: 5px;
   overflow: hidden;
-  color: #718178;
+  color: #566b5e;
   font-size: 11px;
   line-height: 1.4;
   text-overflow: ellipsis;

@@ -61,6 +61,7 @@ async function backend({ page = "frequency", mode = "server", revision = 0, prev
   let clock = 0;
   let timerId = 0;
   let confirmations = true;
+  ui.window.AlunoTecDialog = { confirm: async () => confirmations };
   let reloads = 0;
   ui.window.AlunoTecBackendState = rules;
   ui.window.AlunoTecAccess = { session: () => ({ mode, role: "ADMINISTRADOR", profile: { id: "test-admin", name: "Administrador" } }) };

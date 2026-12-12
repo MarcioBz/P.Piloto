@@ -56,7 +56,7 @@
       yearSelect.value,
       true,
     );
-    yearStatus.textContent = `Ano letivo ${yearSelect.value} salvo neste navegador.`;
+    yearStatus.textContent = `Ano letivo ${yearSelect.value} selecionado. O histórico dos outros anos foi preservado.`;
   });
 
   window.addEventListener("storage", (event) => {

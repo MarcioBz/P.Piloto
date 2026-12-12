@@ -58,7 +58,7 @@ body[data-app-page] {
       rgba(50, 113, 46, 0.78) 69%,
       rgba(50, 113, 46, 0.08) 100%
     ),
-    url("../assets/images/dashboard-sala.png"),
+    url("../assets/images/login-sala.webp"),
     linear-gradient(115deg, #214f28 0%, #32712e 58%, #4b8746 100%);
   background-position:
     center,
@@ -293,7 +293,7 @@ body[data-app-page] {
         rgba(50, 113, 46, 0.96) 55%,
         rgba(50, 113, 46, 0.45) 100%
       ),
-      url("../assets/images/dashboard-sala.png"),
+      url("../assets/images/login-sala.webp"),
       linear-gradient(115deg, #214f28 0%, #32712e 58%, #4b8746 100%);
     background-size:
       100% 100%,

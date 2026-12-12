@@ -131,7 +131,7 @@
   function statusButton(studentId, status, label, current, locked = "") {
     if (!statuses.includes(status)) fail("Status de frequência inválido.");
     const icon = status === "presente" ? "i-check" : status === "ausente" ? "i-x" : "i-file";
-    return `<button type="button" class="status-button ${current === status ? "selected" : ""}" data-status="${status}" data-student="${escapeHTML(studentId)}" ${locked ? "disabled" : ""}><svg aria-hidden="true"><use href="#${icon}"></use></svg>${escapeHTML(label)}</button>`;
+    return `<button type="button" class="status-button ${current === status ? "selected" : ""}" data-status="${status}" data-student="${escapeHTML(studentId)}" aria-pressed="${current === status}" ${locked ? "disabled" : ""}><span class="status-button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${icon}"></use></svg></span><span class="status-button-label">${escapeHTML(label)}</span></button>`;
   }
 
   // teacherMayEdit: Executa professor may edit.

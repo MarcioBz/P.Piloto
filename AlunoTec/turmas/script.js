@@ -2368,7 +2368,7 @@ document.addEventListener("DOMContentLoaded", () => {
             studentsTableBody.innerHTML = `
                 <tr>
                     <td
-                        colspan="5"
+                        colspan="4"
                         class="empty-state"
                     >
                         <div class="empty-state-content">
@@ -2404,13 +2404,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     const inactive =
                         student.status === "Inativo";
 
-                    const links = window.AlunoTecStudents?.info(student, {
-                        classId: item.id,
-                        year: String(item.year || item.date?.slice(0, 4) || CURRENT_YEAR)
-                    });
-                    const originName = links?.origin.name || student.originBaseClassName ||
-                        student.originClassName || (state.openedClassType === "base" ? item.name : "Não identificada");
-
                     return `
                         <tr class="${
                             inactive
@@ -2422,9 +2415,11 @@ document.addEventListener("DOMContentLoaded", () => {
                                 ${index + 1}
                             </td>
 
-                            <td>
+                            <td class="student-identity-cell">
                                 ${window.AlunoTecStudents?.label(student, {
                                     classId: item.id,
+                                    showMovementState: true,
+                                    classroomContext: state.openedClassType === "electives",
                                     year: String(item.year || item.date?.slice(0, 4) || CURRENT_YEAR)
                                 }) || `<span class="at-student-label"><span class="at-student-label-name">${escapeHTML(student.name || "Aluno sem nome")}</span></span>`}
                             </td>
@@ -2448,10 +2443,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                             </span>
                                         `
                                 }
-                            </td>
-
-                            <td class="student-origin-cell">
-                                ${escapeHTML(originName)}
                             </td>
 
                             <td>

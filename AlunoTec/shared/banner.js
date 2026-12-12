@@ -8,6 +8,8 @@
   const page = document.body.dataset.appPage;
   if (!page) return;
 
+  const teacherSection = page === "teacher" ? window.AlunoTecPermissions?.teacherSection(location.search) : "";
+
   /* Frases usadas apenas nas páginas administrativas sem banner próprio. */
   const bannerCopy = {
     reports: {
@@ -120,8 +122,8 @@
     if (!container) return false;
 
     const oldHeading = container.querySelector(":scope > .management-heading");
-    const title = oldHeading?.querySelector("h1")?.textContent.trim();
-    const description = oldHeading?.querySelector(".lead")?.textContent.trim();
+    const title = teacherSection === "home" ? "Olá!" : oldHeading?.querySelector("h1")?.textContent.trim();
+    const description = teacherSection === "home" ? "Acompanhe a frequência dos alunos, turmas e as principais informações da sua instituição." : teacherSection === "reports" ? "Consulte os relatórios gerais e os indicadores de frequência da sua instituição." : oldHeading?.querySelector(".lead")?.textContent.trim();
     if (!title) return false;
 
     const banner = createBanner({
@@ -161,6 +163,12 @@
   }
 
   /* Reaproveita os textos existentes e deixa o estilo antigo fora do banner. */
+  if (teacherSection === "home") {
+    bannerCopy.teacher.subtitle = "Visão geral da frequência escolar";
+    bannerCopy.teacher.quote = "Mais presença para um futuro com mais oportunidades.";
+  } else if (teacherSection === "reports") {
+    bannerCopy.teacher = bannerCopy.reports;
+  }
   const currentBanner = document.querySelector(".hero, .shared-banner");
   if (currentBanner) {
     currentBanner.classList.remove("hero");

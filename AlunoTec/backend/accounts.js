@@ -29,6 +29,7 @@ function createAccounts(db) {
     institutionId = null,
     teacherId = null,
     status = "active",
+    preservePasswordOnEmailChange = false,
     updateInstitution = false
   }) {
     email = normalizeEmail(email);
@@ -48,7 +49,7 @@ function createAccounts(db) {
     if (existing) {
       const changedEmail = normalizeEmail(existing.email) !== email;
       const changedInstitution = updateInstitution && existing.institution_id !== institutionId;
-      await db.prepare("UPDATE users SET display_name=?,email=?,status=?,password_ready=CASE WHEN ? THEN 0 ELSE password_ready END WHERE id=?").run(name, email, status, changedEmail ? 1 : 0, existing.id);
+      await db.prepare("UPDATE users SET display_name=?,email=?,status=?,password_ready=CASE WHEN ? THEN 0 ELSE password_ready END WHERE id=?").run(name, email, status, changedEmail && !preservePasswordOnEmailChange ? 1 : 0, existing.id);
       if (changedInstitution) await db.prepare("UPDATE users SET institution_id=? WHERE id=?").run(institutionId, existing.id);
       if (changedEmail || changedInstitution) await db.prepare("DELETE FROM sessions WHERE user_id=? OR (? IS NOT NULL AND teacher_id=?)").run(existing.id, existing.teacher_id, existing.teacher_id);
       return {

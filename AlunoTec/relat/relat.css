@@ -1945,3 +1945,45 @@ body[data-app-page="reports"]
     margin: 1.5mm 0;
   }
 }
+
+/* A mesma ordem do PDF: tabela, observação e página de gráficos. */
+@media print {
+  .rp-print-charts {
+    break-before: page;
+  }
+  .rp-print-figure {
+    margin: 0 0 18pt;
+    break-inside: avoid;
+  }
+  .rp-print-figure h3 {
+    margin: 0 0 7pt;
+    color: #173f25;
+    font-size: 11pt;
+  }
+  .rp-print-figure p,
+  .rp-print-table-note {
+    margin: 0 0 10pt;
+    font-size: 8pt;
+  }
+  .rp-print-distribution {
+    display: flex;
+    align-items: center;
+    gap: 24pt;
+  }
+  .rp-print-distribution svg {
+    flex: 0 0 125pt;
+    width: 125pt;
+    height: 125pt;
+  }
+  .rp-print-distribution .rp-legend {
+    flex: 1;
+  }
+}
+
+@media print {
+  .rp-print-layout > thead .rp-print-metadata {
+    padding: 0 12mm;
+    text-align: left;
+    font-weight: 400;
+  }
+}

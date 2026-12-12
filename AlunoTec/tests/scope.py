@@ -55,6 +55,14 @@ for group, label in [
     ('accessDialogsAndSelectDesignChanges', 'janelas de acesso e listas de seleção'),
     ('institutionSizingAndElectiveYearChanges', 'alinhamento de Instituição e seletor de ano das Eletivas'),
     ('accessDialogScrollbarChanges', 'remoção das barras das janelas de Professor e Visitante'),
+    ('postgresConnectionRecoveryChanges', 'tratamento de queda PostgreSQL e recuperação da conexão'),
+    ('visitorApiRecoveryChanges', 'recuperação da aba Visitante quando a API está desatualizada'),
+    ('publicReportsAndClassroomChanges', 'painéis públicos, turma de sala e distribuição das turmas docentes'),
+    ('rosterAlignmentChanges', 'colunas de Alunos, selos alinhados e espaço do nome na Frequência'),
+    ('generalTeacherAndStudentLayoutChanges', 'painel geral docente, listas e acesso lembrado'),
+    ('schoolAccessAndLayoutChanges', 'credenciais protegidas, painéis por perfil, tabelas e relatórios'),
+    ('generalReviewChanges', 'revisão de textos, contraste e imagens compartilhadas'),
+    ('administratorStartupConflictChanges', 'inicialização com conflitos de e-mail sem substituir contas'),
     ('loginProfilesV2Changes', 'login único, perfis, sessões e permissões por instituição'),
 ]:
     updates = manifest.get(group, {})
@@ -62,6 +70,18 @@ for group, label in [
         assert digest((ROOT / name).read_bytes()) == update['sha256'], f'Alteração de {label} não revisada: {name}'
     if updates:
         print(f'PASS {len(updates)} arquivos de {label} conferidos.')
+
+# O antigo estilo docente foi consolidado no componente visual compartilhado.
+for name in manifest.get('generalTeacherRemovedFiles', {}):
+    assert not (ROOT / name).exists(), f'Estilo antigo reapareceu: {name}'
+if manifest.get('generalTeacherRemovedFiles'):
+    print('PASS O painel usa o estilo compartilhado, sem o arquivo docente antigo.')
+
+# Duplicatas e o arquivo compacto legado foram retirados de forma explícita.
+for name in manifest.get('generalReviewRemovedFiles', {}):
+    assert not (ROOT / name).exists(), f'Arquivo removido reapareceu: {name}'
+if manifest.get('generalReviewRemovedFiles'):
+    print('PASS As duplicatas removidas não voltaram ao pacote.')
 
 css = (ROOT / 'matricula/matricula.css').read_bytes()
 base = manifest['enrollmentCSS']

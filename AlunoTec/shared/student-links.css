@@ -1,8 +1,10 @@
 /* Vínculos exibidos junto ao nome em Alunos, Turmas, Frequência e Relatórios. */
 .at-student-label {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   min-width: 0;
-  gap: 7px;
+  gap: 7px 12px;
   white-space: normal;
   text-align: left;
 }
@@ -16,7 +18,7 @@
 }
 
 .at-student-label-details {
-  display: flex;
+  display: contents;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px 7px;
@@ -55,6 +57,12 @@
   background: #e9f3ff;
   color: #2c71ad;
 }
+.at-student-not-remapped,
+.at-student-label-details > .at-student-not-remapped {
+  border-color: #d7eadd;
+  background: #eaf6ee;
+  color: #2b754b;
+}
 
 .at-student-current {
   background: #eff7fb;
@@ -86,4 +94,44 @@
     color: #333;
     font-size: 9px;
   }
+}
+/* Posições iguais em todas as linhas: nome, eletiva, origem e remanejamento.
+   Os complementos permanecem alinhados mesmo quando o aluno não tem eletiva. */
+body[data-app-page="students"] #studentRows .at-student-label,
+body[data-app-page="classes"] #studentsTableBody .at-student-label {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 450px;
+  gap: 24px;
+  width: 100%;
+  align-items: center;
+}
+body[data-app-page="students"] #studentRows .at-student-label-name,
+body[data-app-page="classes"] #studentsTableBody .at-student-label-name {
+  min-width: 240px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+body[data-app-page="students"] #studentRows .at-student-label-details,
+body[data-app-page="classes"] #studentsTableBody .at-student-label-details {
+  display: grid;
+  grid-template-columns: 190px 140px 104px;
+  align-items: center;
+  gap: 8px;
+  width: 450px;
+  max-width: none;
+  white-space: nowrap;
+}
+body[data-app-page="students"] #studentRows .at-student-label-details > span,
+body[data-app-page="classes"] #studentsTableBody .at-student-label-details > span {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+body[data-app-page="classes"] #studentsTableBody .student-identity-cell {
+  width: 72%;
+  min-width: 740px;
 }

@@ -35,6 +35,15 @@
   const institutionalButton = document.getElementById("institutionalLogin");
   const guestButton = document.getElementById("guestLogin");
   const forgotButton = document.getElementById("forgotPassword");
+  const rememberedFields = {
+    email,
+    password,
+    remember
+  };
+  const rememberedAccess = window.AlunoTecRememberAccess?.restore(rememberedFields);
+  remember.addEventListener("change", () => {
+    if (!remember.checked) window.AlunoTecRememberAccess?.clear();
+  });
 
   /* ==========================================================
      MODAL INSTITUCIONAL
@@ -322,6 +331,15 @@
      Atualiza o indicador de rede e mantém a resposta coerente com o estado online ou offline.
   ========================================================== */
 
+  // Uma sessão persistente evita pedir novamente as credenciais ao voltar.
+  // Sem sessão válida, o preenchimento depende do gerenciador do navegador.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!rememberedAccess) return;
+    runAction(async () => {
+      const resumed = await window.AlunoTecAuth?.resume?.(rememberedAccess);
+      if (!resumed) await window.AlunoTecRememberAccess?.autofill(rememberedFields, rememberedAccess.email);
+    });
+  });
   window.addEventListener("online", updateConnection);
   window.addEventListener("offline", updateConnection);
   updateConnection();

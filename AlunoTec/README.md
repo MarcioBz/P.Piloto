@@ -4,9 +4,21 @@ O servidor Node.js continua abrindo o sistema. No modo central, contas, senhas p
 
 ## Preparar a atualização
 
+A correção atual trata quedas de conexão PostgreSQL para evitar que um erro do cliente encerre o Node. Atualize os arquivos e reinicie o servidor, preservando seu `backend/.env`. Não é necessário repetir a migração. Veja [Correção da conexão PostgreSQL](docs/CORRECAO-CONEXAO-POSTGRES.md).
+
+Se o Visitante mostrar **Rota de API não encontrada**, encerre o processo antigo com **Ctrl+C**, atualize também a pasta **backend** e abra **INICIAR.bat** novamente. O Node precisa ser reiniciado depois de substituir seus arquivos. Preserve seu `backend/.env`.
+
+A atualização atual traz Turma de sala nas eletivas, ajustes no painel docente e Início/Relatórios gerais para o Visitante, sem dados pessoais nem exportação. Veja [Visitante e turma de sala](docs/VISITANTE-E-TURMA-DE-SALA.md).
+
+A revisão visual mais recente remove colunas repetidas em Alunos, alinha os complementos e compacta a Frequência. Veja [Listas alinhadas](docs/LISTAS-ALINHADAS.md).
+
+Para os ajustes mais recentes de nomes, complementos, acesso lembrado e consultas docentes gerais, veja [Listas, acesso e painel geral](docs/LISTAS-ACESSO-E-PAINEL-GERAL.md).
+
+A revisão de 10/12/2026 inclui os acessos da equipe, os painéis de Visitante/Professor e a correspondência entre PDF e impressão. Atualize frontend e backend juntos, conforme [Acessos e painéis escolares](docs/ACESSOS-E-PAINEIS-ESCOLARES.md).
+
 Para corrigir as faixas da imagem e os saltos do formulário ao atualizar a entrada, aplique [docs/RECARGA-DO-LOGIN.md](docs/RECARGA-DO-LOGIN.md).
 
-Se a migração já foi concluída, use o pacote pequeno e siga [docs/FUNDADORES-E-PERMISSOES.md](docs/FUNDADORES-E-PERMISSOES.md). Não repita a importação. Preserve o `.env`, o certificado e os dados locais em uso.
+Se a migração já foi concluída, atualize os arquivos do projeto e siga [docs/FUNDADORES-E-PERMISSOES.md](docs/FUNDADORES-E-PERMISSOES.md). Não repita a importação. Preserve o `.env`, o certificado e os dados locais em uso.
 
 Para uma primeira centralização:
 
@@ -37,7 +49,7 @@ O banco compartilhado continua no mesmo Supabase, com autenticação na API Node
 O Gmail remetente continua **Aluno.Tec2K26@gmail.com**. A recuperação por e-mail e as senhas iniciais das contas administrativas continuam disponíveis. As credenciais do remetente não são incluídas no pacote nem devem ser publicadas no GitHub.
 
 
-O login administrativo do Márcio foi corrigido para esse mesmo endereço. A inicialização atualiza a conta existente sem trocar seu identificador; o acesso passa a usar uma senha enviada ao endereço corrigido. Para atualizar uma instalação já migrada, siga [docs/CORRECAO-EMAIL-MARCIO.md](docs/CORRECAO-EMAIL-MARCIO.md).
+O endereço remetente é independente dos logins dos fundadores. Márcio, Estevam e AlunoTec mantêm contas administrativas individuais; mudar o Gmail de envio não altera essas contas. O histórico da correção do endereço do Márcio está em [docs/CORRECAO-EMAIL-MARCIO.md](docs/CORRECAO-EMAIL-MARCIO.md).
 
 ## Verificar a conexão
 
@@ -60,3 +72,7 @@ As permissões, o vínculo dos administradores e a troca de remetente estão em 
 O roteiro detalhado está em [docs/CENTRALIZACAO-SUPABASE.md](docs/CENTRALIZACAO-SUPABASE.md). Instruções anteriores sobre manter contas no SQLite ou conectar pela Secret key foram substituídas por esta revisão.
 
 A aba Instituição tem lista com indicadores e filtros, cadastro em janela, anos escolares e vários coordenadores. Veja [Instituição e equipe](docs/INSTITUICAO-E-EQUIPE.md).
+
+A revisão geral e a otimização de imagens estão documentadas em [docs/REVISAO-GERAL.md](docs/REVISAO-GERAL.md).
+
+Se a inicialização mostrar conflito com um e-mail administrativo antigo, aplique [docs/CORRECAO-INICIALIZACAO-CONTAS.md](docs/CORRECAO-INICIALIZACAO-CONTAS.md).

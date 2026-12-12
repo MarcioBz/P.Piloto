@@ -1,87 +1,227 @@
-/* Executa as novas consultas no DOM controlado. Não mede aparência visual. */
-const { test } = require("node:test");
+/* Dados gerais do professor: fonte em memória e nenhuma leitura do cache local. */
+const {
+  test
+} = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const { Element, flush } = require("./helpers/portal-dom.cjs");
-const records = require("../professores/records.js");
-const core = require("../shared/attendance-core.js");
+const {
+  Element,
+  flush
+} = require("./helpers/portal-dom.cjs");
+const {
+  createSource
+} = require("../professores/overview-data.js");
 const policy = require("../shared/permissions.js");
-
+require("../shared/utils.js");
+const utilities = globalThis.AlunoTecUtils;
+const schoolState = {
+  alunotecSchoolYear: "2026",
+  alunotec_turmas_v2: JSON.stringify({
+    base: [{
+      id: "base",
+      name: "Base comum",
+      year: "2026",
+      students: [{
+        id: "a",
+        name: "Aluno da base"
+      }]
+    }],
+    electives: [{
+      id: "eletiva",
+      name: "Eletiva da escola",
+      year: "2026",
+      students: [{
+        id: "b",
+        name: "Aluno da eletiva"
+      }]
+    }]
+  }),
+  alunotec_frequencia_v1: "{}"
+};
 async function overview(view, change = {}) {
   const nodes = new Map();
   const document = new Element();
   const window = new Element();
-  let year = "2026";
   const queries = [];
-  const html = fs.readFileSync(require.resolve("../professores/area.html"), "utf8");
-  for (const match of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(match[1], new Element(`id="${match[1]}"`));
+  for (const match of fs.readFileSync(require.resolve("../professores/area.html"), "utf8").matchAll(/\bid="([^"]+)"/g)) nodes.set(match[1], new Element(`id="${match[1]}"`));
   document.getElementById = id => nodes.get(id);
-  const profile = { id: "docente", name: "Professor fictício", subject: "Robótica" };
-  const workbook = (id, scope) => ({
-    scope, class: { id, name: "Robótica", status: "Ativa" },
-    students: [{ id: "aluno-1", name: "Aluno autorizado" }], attendance: [], grades: [], diary: [],
-  });
+  document.dispatchEvent = event => document.fire(event.type, event);
   window.AlunoTecPermissions = policy;
-  window.AlunoTecAccess = { canUseCurrentPage: () => true };
-  window.AlunoTecAttendance = core;
-  window.AlunoTecTeacherRecords = records;
-  window.AlunoTecShell = { getYear: () => year };
-  window.AlunoTecSelect = { enhance() {} };
-  window.AlunoTecTeacherService = {
-    session: async () => ({ authenticated: true, role: "PROFESSOR", profile }),
-    classes: async (year, semester) => { queries.push({ year, semester }); return { classes: [{ id: "vinculada" }] }; },
-    workbook: async (id, scope) => {
-      queries.push({ id, ...scope });
-      const result = workbook(id, scope);
-      return change.workbook ? change.workbook(result) : result;
-    },
-    ...change.service,
+  window.AlunoTecAccess = {
+    canUseCurrentPage: () => true
   };
-  Object.defineProperty(window, "localStorage", { get() { throw new Error("As consultas docentes não usam o cache geral."); } });
-  vm.runInNewContext(fs.readFileSync(require.resolve("../professores/overview.js"), "utf8"), {
-    window, document, location: { search: view === "home" ? "?secao=inicio" : "?secao=relatorios" }, Intl, Date,
+  window.AlunoTecTeacherOverviewData = {
+    createSource
+  };
+  window.AlunoTecUtils = utilities;
+  window.AlunoTecShell = {
+    getYear: () => "2026"
+  };
+  window.AlunoTecTeacherService = {
+    session: async () => {
+      queries.push("session");
+      return {
+        authenticated: true,
+        role: "PROFESSOR",
+        institutionId: "escola"
+      };
+    },
+    schoolOverview: async () => {
+      queries.push("overview");
+      return {
+        institution: {
+          id: "escola"
+        },
+        state: schoolState
+      };
+    },
+    ...change
+  };
+  const context = {
+    window,
+    document,
+    location: {
+      search: view === "home" ? "?secao=inicio" : "?secao=relatorios"
+    },
+    CustomEvent: class {
+      constructor(type) {
+        this.type = type;
+      }
+    }
+  };
+  Object.defineProperty(context, "localStorage", {
+    get() {
+      throw new Error("Cache escolar não autorizado.");
+    }
   });
+  vm.runInNewContext(fs.readFileSync(require.resolve("../professores/overview.js"), "utf8"), context);
   await flush();
-  return { get: id => nodes.get(id), queries,
-    async changeBimester(value) { nodes.get("overviewBimester").value = value; await nodes.get("overviewBimester").fire("change"); await flush(); },
-    async changeYear(value) { year = value; await document.fire("alunotec:yearchange"); await flush(); },
+  return {
+    get: id => nodes.get(id),
+    queries,
+    source: window.AlunoTecScopedReports,
+    document,
+    window
   };
 }
-
-test("Início docente mostra alunos e turmas autorizados; mudança de ano refaz as consultas", async () => {
+test("Início docente carrega os dados gerais de Base Comum e Eletivas da escola", async () => {
   const ui = await overview("home");
   assert.equal(ui.get("teacherPortalGuard").hidden, true);
-  assert.equal(ui.get("teacherOverview").hidden, false);
-  assert.match(ui.get("overviewMetrics").innerHTML, /Turmas vinculadas/);
-  assert.match(ui.get("overviewContent").innerHTML, /Robótica/);
-  assert.match(ui.get("overviewContent").innerHTML, /Acessar eletivas/);
-  await ui.changeYear("2027");
-  assert.equal(ui.queries.at(-1).year, "2027");
-  assert.match(ui.get("overviewContext").textContent, /2027/);
+  assert.equal(ui.get("teacherGeneralDashboard").hidden, false);
+  assert.equal(ui.get("teacherReports").hidden, true);
+  assert.deepEqual(ui.queries, ["session", "overview"]);
+  assert.equal(ui.source.read("alunotec_turmas_v2").base[0].name, "Base comum");
+  assert.equal(ui.source.read("alunotec_turmas_v2").electives[0].name, "Eletiva da escola");
+  await ui.document.fire("alunotec:yearchange", {
+    detail: {
+      year: "2027"
+    }
+  });
+  assert.equal(ui.source.getItem("alunotecSchoolYear"), "2027");
+  assert.deepEqual(ui.queries, ["session", "overview"]);
 });
-
-test("Relatórios do professor mostram frequência, notas e diário do bimestre, sem ações de arquivo", async () => {
-  const ui = await overview("reports", { workbook: data => ({
-    ...data,
-    diary: [{ ...data.scope, id: "diario", revision: 1, teacherId: "docente", date: "2026-12-04", content: "Estudo de robótica", activities: "Atividade prática", signature: { teacherId: "docente", name: "Professor fictício" } }],
-    grades: [{ ...data.scope, id: "nota", revision: 1, teacherId: "docente", studentId: "aluno-1", recordedDate: "2026-12-04", assessmentGrade: 8, bimesterGrade: 9 }],
-  }) });
-  assert.match(ui.get("overviewContent").innerHTML, /Aluno autorizado/);
-  assert.match(ui.get("overviewContent").innerHTML, /Estudo de robótica/);
-  assert.match(ui.get("overviewContent").innerHTML, /<td>8<\/td><td>9<\/td>/);
-  assert.doesNotMatch(ui.get("overviewContent").innerHTML, /<button|download=|imprimir/i);
-  await ui.changeBimester("2");
-  assert.equal(ui.queries.at(-1).bimester, 2);
+test("Relatórios usam a mesma leitura geral e os índices de alunos são construídos em memória", async () => {
+  const ui = await overview("reports");
+  assert.equal(ui.get("teacherReports").hidden, false);
+  assert.equal(ui.get("teacherGeneralDashboard").hidden, true);
+  assert.equal(ui.source.students.info({
+    id: "a",
+    name: "Aluno da base"
+  }, {
+    year: "2026"
+  }).name, "Aluno da base");
+  assert.match(ui.source.students.label({
+    id: "b",
+    name: "Aluno da eletiva"
+  }, {
+    year: "2026"
+  }), /Aluno da eletiva/);
+  assert.equal(ui.source.getItem("alunotec_professores_v1"), null);
+  ui.source.setItem("alunotec_turmas_v2", "proibido");
+  assert.notEqual(ui.source.getItem("alunotec_turmas_v2"), "proibido");
 });
-
-test("Resposta de outro professor ou falha de autorização mantém o conteúdo vazio", async () => {
-  const ui = await overview("reports", { workbook: data => ({ ...data, grades: [{
-    ...data.scope, id: "nota", revision: 1, teacherId: "outro-docente", studentId: "aluno-1", recordedDate: "2026-12-04", assessmentGrade: 8,
-  }] }) });
-  assert.equal(ui.get("overviewContent").innerHTML, "");
-  assert.match(ui.get("overviewFeedback").textContent, /fora do professor/);
-  const denied = await overview("reports", { service: { session: async () => ({ authenticated: false }) } });
+test("Falha de sessão ou dados de outra instituição mantêm todos os painéis vazios", async () => {
+  const denied = await overview("reports", {
+    session: async () => ({
+      authenticated: false
+    })
+  });
+  assert.equal(denied.source.ready, false);
+  assert.equal(denied.get("teacherReports").hidden, true);
   assert.equal(denied.queries.length, 0);
-  assert.match(denied.get("overviewFeedback").textContent, /e-mail cadastrado/);
+  assert.match(denied.get("overviewFeedback").textContent, /código individual/);
+  const foreign = await overview("home", {
+    schoolOverview: async () => ({
+      institution: {
+        id: "outra"
+      },
+      state: schoolState
+    })
+  });
+  assert.equal(foreign.source.ready, false);
+  assert.equal(foreign.source.getItem("alunotec_turmas_v2"), null);
+  assert.match(foreign.get("overviewFeedback").textContent, /instituição autenticada/);
+});
+test("Atualização com erro descarta a cópia anterior em memória", async () => {
+  const ui = await overview("home");
+  ui.window.AlunoTecTeacherService.schoolOverview = async () => {
+    throw new Error("Sessão encerrada");
+  };
+  await ui.window.fire("focus");
+  await flush();
+  assert.equal(ui.source.ready, false);
+  assert.equal(ui.get("teacherGeneralDashboard").hidden, true);
+  assert.equal(ui.source.getItem("alunotec_turmas_v2"), null);
+});
+test("A atualização dos indicadores mantém o filtro aplicado e ignora o estado intermediário de carregamento", () => {
+  const source = fs.readFileSync(require.resolve("../relat/relat.js"), "utf8");
+  const start = source.indexOf("  function refreshFromStorage() {");
+  const end = source.indexOf('  for (const id of ["start"', start);
+  assert.ok(start > 0 && end > start);
+  const applied = {
+    year: "2026",
+    start: "2026-05-01",
+    end: "2026-05-20",
+    shift: "Manhã",
+    classId: "base"
+  };
+  const state = {
+    applied: {
+      ...applied
+    },
+    stage: "report",
+    classType: "base"
+  };
+  const scoped = {
+    ready: false
+  };
+  let loads = 0;
+  let renders = 0;
+  const context = {
+    scoped,
+    state,
+    activeReport: () => "room",
+    selectedYear: () => "2026",
+    loadData: () => {
+      loads++;
+    },
+    render: () => {
+      renders++;
+    },
+    isClassReport: () => true,
+    selectedClassId: () => "base",
+    chosenClass: () => ({
+      id: "base"
+    })
+  };
+  vm.runInNewContext(source.slice(start, end) + "\nrefresh = refreshFromStorage;", context);
+  context.refresh();
+  assert.equal(loads, 0);
+  scoped.ready = true;
+  context.refresh();
+  assert.equal(loads, 1);
+  assert.equal(renders, 1);
+  assert.deepEqual(state.applied, applied);
+  assert.equal(state.stage, "report");
 });

@@ -91,6 +91,7 @@
       method: "DELETE",
       body: "{}"
     }),
+    schoolOverview: () => request("/teacher/school-overview"),
     classes: (year, semester) => request(`/teacher/classes?year=${encodeURIComponent(year)}&semester=${encodeURIComponent(semester)}`),
     roster: (id, year, semester) => request(`/teacher/classes/${encodeURIComponent(id)}?year=${encodeURIComponent(year)}&semester=${encodeURIComponent(semester)}`),
     // Professor e agente usam o mesmo recurso canônico de frequência.

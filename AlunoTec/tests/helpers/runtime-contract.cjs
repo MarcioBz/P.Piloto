@@ -112,7 +112,7 @@ function registerRuntimeTests(mode) {
     fs.mkdirSync(path.join(directory, "backend"));
     fs.mkdirSync(path.join(directory, "shared"));
     fs.mkdirSync(path.join(directory, "admin"));
-    for (const name of ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "backend/database.js", "backend/project-files.js", "backend/server.js", "backend/services.js", "backend/accounts.js", "backend/audit.js", "backend/guest.js", "backend/institution-profiles.js", "login/guest-login.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js", "backend/mailer.js", "backend/recovery.js", "backend/supabase.js", "backend/admin-registry.js", "shared/backend-state.js", "shared/permissions.js"]) {
+    for (const name of ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "backend/database.js", "backend/project-files.js", "backend/server.js", "backend/services.js", "backend/credentials.js", "backend/school-overview.js", "backend/public-reports.js", "shared/dashboard-data.js", "shared/utils.js", "relat/relat.js", "backend/accounts.js", "backend/audit.js", "backend/guest.js", "backend/institution-profiles.js", "login/guest-login.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js", "visitante/data.js", "visitante/reports.js", "backend/mailer.js", "backend/recovery.js", "backend/supabase.js", "backend/admin-registry.js", "shared/backend-state.js", "shared/permissions.js"]) {
       fs.mkdirSync(path.dirname(path.join(directory, name)), {
         recursive: true
       });

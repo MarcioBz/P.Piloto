@@ -78,7 +78,7 @@ test("Tabelas extensas continuam paginadas e o rodapé aparece somente na últim
   const bytes = model.pdf(many, meta, paper, charts);
   const raw = content(bytes);
   assert.ok(pageCount(bytes) > 3);
-  assert.equal((raw.match(/\(Fonte: registros locais/g) || []).length, 1);
+  assert.equal((raw.match(/\(Fonte: registros de frequência/g) || []).length, 1);
   assert.match(raw, /Página \d+ de \d+/);
   assert.match(raw, /Turma fictícia 75/);
   assert.match(raw, /Situação Geral/);
@@ -150,4 +150,24 @@ test("As ações reais de PDF, Excel e impressão respeitam a consulta sem expor
   for (const name of ["pdf", "excel", "print-button"]) await actions.get(name)();
   assert.equal(generated, 0);
   assert.match(status.textContent, /somente consultar/);
+});
+
+
+test("Impressão e PDF incluem os mesmos gráficos e consulta aplicada, independentemente dos detalhes na tela", () => {
+  for (const options of [{ view: "overview" }, { view: "room" }, { view: "system" }, { view: "student" }, { mode: "comparison", view: "room" }]) {
+    const charts = model.reportCharts(rows, filters, options);
+    const html = model.printReportContent(table, charts);
+    const document = content(model.pdf(table, meta, paper, charts));
+    assert.equal((html.match(/<figure /g) || []).length, charts.length);
+    for (const chart of charts) {
+      assert.ok(html.includes(chart.title));
+      assert.ok(document.includes(chart.title));
+    }
+    if (charts.length) assert.ok(html.indexOf("</table>") < html.indexOf("<figure"));
+    assert.doesNotMatch(html, /<button|<select|<input|<details|undefined|NaN/);
+    assert.ok(html.includes("01/01/2026 a 31/12/2026") || charts.length === 0);
+  }
+  const safe = model.printReportContent({ headers: ["<script>"], rows: [["<img onerror=alert(1)>"]], note: "<b>nota</b>" }, []);
+  assert.ok(safe.includes("&lt;img"));
+  assert.doesNotMatch(safe, /<img|<script|<b>/);
 });

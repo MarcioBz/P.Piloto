@@ -14,6 +14,7 @@ function createRecovery({
   mailer,
   secret,
   now = () => Date.now(),
+  onPasswordChanged = async () => {},
   allowUser = () => true
 }) {
   const lifetime = 10 * 60 * 1000;
@@ -96,6 +97,7 @@ function createRecovery({
       const salt = crypto.randomBytes(16).toString("hex");
       const hash = crypto.scryptSync(password, salt, 64).toString("hex");
       await db.prepare("UPDATE users SET password_hash=?,password_salt=?,password_ready=1,must_change_password=0,temporary_expires_at=NULL WHERE id=?").run(hash, salt, user.id);
+      await onPasswordChanged(user, password);
       await db.prepare("UPDATE password_recovery SET consumed_at=? WHERE id=?").run(now(), challenge.id);
       await db.prepare("DELETE FROM sessions WHERE user_id=? OR (? IS NOT NULL AND teacher_id=?)").run(user.id, user.teacher_id, user.teacher_id);
       return true;

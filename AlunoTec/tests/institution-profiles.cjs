@@ -229,7 +229,7 @@ test("Instituição mantém anos escolares e várias contas independentes com ed
         }
       })).status, 200);
     });
-    await t.test("Remover coordenador desativa só aquela conta e trocar e-mail gera nova senha", async () => {
+    await t.test("Remover coordenador desativa só aquela conta e trocar e-mail preserva a senha", async () => {
       const detail = (await api("/api/institutions/12345678")).data;
       const changed = await api("/api/institutions/12345678", "PATCH", {
         name: detail.institution.name,
@@ -240,8 +240,9 @@ test("Instituição mantém anos escolares e várias contas independentes com ed
         removedStaffIds: [coordinators[1].id]
       });
       assert.equal(changed.status, 200);
-      assert.equal(changed.data.credentials.length, 1);
-      assert.match(changed.data.credentials[0].initialPassword, /^\d{8}$/);
+      assert.equal(changed.data.credentials.length, 0);
+      const preserved = {};
+      assert.equal((await api("/api/auth/login", "POST", { email: "coord-novo-anos@example.invalid", password: credentials.find(person => person.id === coordinators[0].id).initialPassword }, preserved)).status, 200);
       assert.equal((await fixture.db.prepare("SELECT status FROM users WHERE id=?").get(coordinators[1].id)).status, "inactive");
       assert.equal((await fixture.db.prepare("SELECT status FROM users WHERE id=?").get(secretary.id)).status, "active");
       const secretarySession = {};

@@ -11,7 +11,7 @@
   background: #fff;
 }
 .elective-metrics small {
-  color: #718178;
+  color: #566b5e;
   font-size: 13px;
 }
 .elective-metrics strong {
@@ -35,7 +35,7 @@
 }
 .elective-heading p {
   margin: 6px 0 0;
-  color: #75877c;
+  color: #566b5e;
   font-size: 13px;
 }
 .elective-search label {
@@ -116,7 +116,7 @@
   padding: 28px 18px;
   border: 1px dashed #d9e5d6;
   border-radius: 12px;
-  color: #75877c;
+  color: #566b5e;
   font-size: 14px;
   text-align: center;
 }
@@ -136,51 +136,14 @@
   font-size: 13px;
 }
 
-/* Turma atual ao lado do nome, apenas na lista de Eletivas. */
-.elective-student-identity {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px 10px;
-  min-width: 0;
-}
-
+/* A descrição compartilhada ocupa as colunas de nome e complementos. */
 .elective-student-identity > .at-student-label {
   display: contents;
 }
 
-.elective-student-identity .at-student-label-name {
-  order: 0;
-  max-width: 100%;
-}
-
-.elective-current-class {
-  order: 1;
-  max-width: 100%;
-  padding: 4px 9px;
-  border: 1px solid #d6e7d9;
-  border-radius: 7px;
-  background: #edf6ef;
-  color: #397149;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.elective-current-class.is-empty {
-  border-color: #e4e9e5;
-  background: #f4f6f4;
-  color: #829087;
-}
-
-.elective-student-identity .at-student-label-details {
-  order: 2;
-  flex-basis: 100%;
-}
 .elective-table-wrap th {
   background: #f4f8f2;
-  color: #718178;
+  color: #566b5e;
 }
 #electiveStudentsPanel[hidden] {
   display: none;
@@ -195,4 +158,38 @@
   .elective-search .elective-year {
     flex-basis: 100%;
   }
+}
+
+/* As mesmas posições dos complementos também valem na lista da eletiva. */
+.elective-student-identity {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) 450px;
+  min-width: 0;
+  align-items: center;
+  gap: 24px;
+}
+.elective-student-identity .at-student-label-name {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 240px;
+  white-space: nowrap;
+}
+
+.elective-student-identity .at-student-label-details {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: 190px 140px 104px;
+  align-items: center;
+  gap: 8px;
+  width: 450px;
+}
+.elective-student-identity .at-student-label-details > span {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
 }

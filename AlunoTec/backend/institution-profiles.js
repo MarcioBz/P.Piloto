@@ -67,16 +67,11 @@ function createInstitutionProfiles(db, services) {
         name: person.name,
         email: person.email,
         role: existing.role,
-        status: existing.status
+        status: existing.status,
+        preservePasswordOnEmailChange: true
       });
-      // Alterar nome ou anos da escola preserva a senha. E-mail novo recebe nova credencial.
-      if (saved.emailChanged) credentials.push({
-        id: existing.id,
-        name: person.name,
-        email: String(person.email).trim().toLowerCase(),
-        role: existing.role,
-        initialPassword: await services.issueStaffPassword(existing.id)
-      });
+      // Editar o cadastro preserva a última senha; a troca tem ação própria.
+
     }
     for (const accountId of body.removedStaffIds || []) {
       if (seen.has(accountId)) reject("Não é possível manter e remover a mesma conta.");

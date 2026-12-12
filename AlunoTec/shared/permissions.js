@@ -49,6 +49,7 @@
     return section === "inicio" ? "home" : section === "relatorios" ? "reports" : "electives";
   }
   function logicalPage(page, search = "") {
+    if (page === "visitor") return new URLSearchParams(search).get("secao") === "relatorios" ? "reports" : "dashboard";
     if (page !== "teacher") return page;
     const section = teacherSection(search);
     return section === "home" ? "dashboard" : section === "reports" ? "reports" : "electives";

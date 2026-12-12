@@ -21,7 +21,7 @@
     ADMINISTRADOR: "Administração",
     SECRETARIA_ESCOLAR: "Secretária escolar",
     COORDENADOR: "Coordenação",
-    AGENTE_EDUCACIONAL: "Institucional",
+    AGENTE_EDUCACIONAL: "Agente educacional",
     PROFESSOR: "Professor"
   };
   async function api(path, options = {}) {

@@ -313,6 +313,44 @@
     return charts;
   }
 
+  // Uma única geometria serve à tela e à impressão; o PDF usa o mesmo modelo.
+  function evolutionSVG(model, width = 760, height = 245) {
+    const { left, right, top, bottom, points, series, ticks } = evolutionLayout(model, width, height);
+    // path: Executa path.
+    const path = segment => segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
+    const grid = [0, 25, 50, 75, 100].map(value => { const y = bottom - value / 100 * (bottom - top); return `<path d="M${left} ${y}H${right}" stroke="#edf1ec" stroke-width="1"/><text x="${left - 7}" y="${y + 4}" fill="#849185" text-anchor="end" font-size="10">${value}%</text>`; }).join("");
+    const plots = series.map(({ key, label, color, dash, segments }) => {
+      const lines = segments.filter(s => s.length > 1).map(s => `<path d="${path(s)}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+      const dots = segments.flat().map(point => `<circle cx="${point.x}" cy="${point.y}" r="4" fill="#fff" stroke="${color}" stroke-width="2.5"><title>${escapeHTML(point.key)} · ${label}: ${integer(point.counts[key])} (${percent(point.values[key])})</title></circle>`).join("");
+      return `<g data-rp-series="${key}">${lines}${dots}</g>`;
+    }).join("");
+    const labels = ticks.map(tick => `<text x="${tick.x}" y="231" text-anchor="middle" fill="#78877b" font-size="10">${escapeHTML(tick.label)}</text>`).join("");
+    const description = points.filter(point => point.records).map(point => `${point.key}: ${model.series.map(({ key, label }) => `${label} ${percent(point.values[key])}`).join(", ")}`).join("; ");
+    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Evolução da frequência"><title>Evolução da frequência</title><desc>${escapeHTML(description)}. Períodos sem chamada ficam sem percentual.</desc>${grid}${plots}${labels}</svg>`;
+  }
+
+  // O documento inclui sempre os gráficos do relatório aplicado, mesmo com
+  // os detalhes recolhidos na tela. O relatório individual continua sem gráfico.
+  function printReportContent(table, charts) {
+    const header = table.headers.map(value => `<th scope="col">${escapeHTML(value)}</th>`).join("");
+    const rows = table.rows.map(row => `<tr>${row.map(value => `<td>${escapeHTML(value ?? "—")}</td>`).join("")}</tr>`).join("");
+    const figures = charts.map(chart => {
+      if (chart.type === "evolution") {
+        return `<figure class="rp-print-figure"><h3>${escapeHTML(chart.title)}</h3><p>${br(chart.start)} a ${br(chart.end)}</p><ul class="rp-evolution-legend">${chart.series.map(item => `<li style="--series-color:${item.color}">${escapeHTML(item.label)}</li>`).join("")}</ul><div class="rp-line-chart">${evolutionSVG(chart)}</div></figure>`;
+      }
+      const total = chart.summary.records;
+      let offset = 0;
+      const segments = chart.series.map(item => {
+        const portion = total ? chart.summary[item.key] / total * 100 : 0;
+        const circle = `<circle cx="75" cy="75" r="52" fill="none" stroke="${item.color}" stroke-width="23" pathLength="100" stroke-dasharray="${portion} ${100 - portion}" stroke-dashoffset="${-offset}" transform="rotate(-90 75 75)"/>`;
+        offset += portion;
+        return circle;
+      }).join("");
+      return `<figure class="rp-print-figure"><h3>${escapeHTML(chart.title)}</h3><p>${integer(total)} registro(s) no período aplicado</p><div class="rp-print-distribution"><svg viewBox="0 0 150 150" role="img" aria-label="Distribuição dos registros"><circle cx="75" cy="75" r="52" fill="none" stroke="#edf1ed" stroke-width="23"/>${segments}<text x="75" y="75" text-anchor="middle" fill="#176c32" font-family="Arial" font-size="20" font-weight="700">${percent(chart.summary.rate)}</text><text x="75" y="93" text-anchor="middle" fill="#526a5d" font-size="10">Frequência</text></svg><ul class="rp-legend">${chart.series.map(item => `<li style="--legend-color:${item.color}"><strong>${escapeHTML(item.label)}</strong>${integer(chart.summary[item.key])} (${total ? percent(chart.summary[item.key] / total * 100) : "—"})</li>`).join("")}</ul></div></figure>`;
+    }).join("");
+    return `<div class="rp-table-wrap"><table class="rp-table"><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table></div><p class="rp-print-table-note">${escapeHTML(table.note)}</p>${figures ? `<section class="rp-print-charts" aria-label="Gráficos do relatório">${figures}</section>` : ""}`;
+  }
+
   // dateRangeError: Executa data range erro.
   function dateRangeError(start, end, year) {
     if (!start || !end) return "Escolha a data inicial e a data final.";
@@ -675,7 +713,7 @@
     const pageIds = [];
     pages.forEach((current, index) => {
       if (index === pages.length - 1) {
-        text(current, "Fonte: registros locais do AlunoTec. Frequência = presenças / (presenças + faltas + justificadas).", margin, 72, 6.8);
+        text(current, "Fonte: registros de frequência do AlunoTec. Frequência = presenças / (presenças + faltas + justificadas).", margin, 72, 6.8);
         text(current, `${meta.generated || ""} | Página ${index + 1} de ${pages.length}`, margin, 60, 7);
       }
       const content = current.commands.join("\n"), streamId = objects.length;
@@ -800,13 +838,17 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { prepareData, filterRows, totals, completedSchoolDays, grouped, periodRange, previousRange,
-      classChoices, activeElectives, reportClasses, reportRange, absenceClasses, frequencyEvolution, evolutionLayout, reportCharts, dateRangeError, calendarMonthDays, reportTable, letterheadTitle, reportTitleLayout, pdf, xlsx, studentCatalog, individualSelection };
+      classChoices, activeElectives, reportClasses, reportRange, absenceClasses, frequencyEvolution, evolutionLayout, reportCharts, dateRangeError, calendarMonthDays, reportTable, letterheadTitle, reportTitleLayout, evolutionSVG, printReportContent, pdf, xlsx, studentCatalog, individualSelection };
     return;
   }
 
   /* INTERFACE | Somente IDs e classes rp-* são controlados aqui. */
   if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
-  const mayExport = () => window.AlunoTecAccess?.canExportReports?.() === true;
+  const scoped = document.body.dataset.appPage === "teacher" ? window.AlunoTecScopedReports : null;
+  // A página docente falha fechada: nunca recorre aos cadastros gerais do navegador.
+  if (document.body.dataset.appPage === "teacher" && (!scoped || window.AlunoTecPermissions.teacherSection(location.search) !== "reports")) return;
+  const students = scoped ? scoped.students : window.AlunoTecStudents;
+  const mayExport = () => !scoped && window.AlunoTecAccess?.canExportReports?.() === true;
   const root = document.getElementById("rp-dashboard");
   if (!root) return;
   if (root.dataset.reportsReady === "true") return;
@@ -839,6 +881,12 @@
   // iconHTML: Executa icon html.
   const iconHTML = name => `<span class="rp-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[name] || icons.file}</svg></span>`;
   root.querySelectorAll("[data-rp-icon]").forEach(element => { element.innerHTML = `<svg viewBox="0 0 24 24">${icons[element.dataset.rpIcon] || icons.file}</svg>`; });
+  // A consulta pública usa apenas os desenhos compartilhados; os resultados
+  // chegam agregados pela API. Nenhum cache escolar é lido neste caminho.
+  if (document.body.dataset.appPage === "visitor") {
+    window.AlunoTecPublicReportUI = Object.freeze({ evolutionSVG, iconHTML });
+    return;
+  }
   const viewLabels = { overview: "Visão geral", room: "Realidade de sala", system: "Realidade do sistema", student: "Relatório individual", weekly: "Resumo semanal", electives: "Eletivas" };
   const state = { view: "overview", mode: "default", studentId: "", applied: null,
     data: null, table: null, rows: [], pickerOpen: false, classType: "base", stage: "catalog", rosterClassId: "",
@@ -848,6 +896,7 @@
   // read: Lê a etapa correspondente.
   function read(key, fallback) {
     try {
+      if (scoped) return scoped.read(key, fallback);
       const value = JSON.parse(localStorage.getItem(key) || "null");
       return value == null ? fallback : value;
     } catch { state.readErrors.add(key); return fallback; }
@@ -856,7 +905,7 @@
   function loadData() {
     state.readErrors = new Set();
     const savedClasses = read(KEYS.classes, {}), savedCalls = read(KEYS.calls, {});
-    state.data = prepareData(savedClasses, savedCalls, read(KEYS.movements, []), window.AlunoTecStudents);
+    state.data = prepareData(savedClasses, savedCalls, read(KEYS.movements, []), students);
     state.institution = read(KEYS.institution, {});
     const warnings = [];
     if (state.readErrors.size) warnings.push("Alguns dados locais não puderam ser lidos. Confira a cópia de segurança nas Configurações.");
@@ -957,7 +1006,7 @@
     const year = state.applied.year;
     const annual = { ...state.applied, start: `${year}-01-01`, end: `${year}-12-31` };
     const rows = isIndividualReport() ? individualSelection(state.data, annual, state.rosterClassId,
-      state.studentId, window.AlunoTecStudents).rows : filterRows(state.data, annual, state.view);
+      state.studentId, students).rows : filterRows(state.data, annual, state.view);
     window.AlunoTecCalendar.open({
       title: field === "start" ? "Data inicial" : "Data final",
       trigger: $("chart-" + field + "-button"), value: state.chartDraft[field],
@@ -1060,7 +1109,7 @@
   function currentRows() {
     if (isIndividualReport()) {
       const selection = individualSelection(state.data, state.applied, state.rosterClassId,
-        state.studentId, window.AlunoTecStudents);
+        state.studentId, students);
       const options = selection.catalog.map(item => [item.id, item.label]);
       state.studentCatalog = new Map(selection.catalog.map(item => [item.id, item]));
       state.studentId = selection.selectedId;
@@ -1119,18 +1168,7 @@
     if (!rows.length) { $("line-chart").innerHTML = '<div class="rp-chart-empty">O gráfico aparecerá quando houver chamadas neste período.</div>'; return; }
     const width = Math.max(220, Math.min(960, $("line-chart").clientWidth || 760));
     const height = 245;
-    const { left, right, top, bottom, points, series, ticks } = evolutionLayout(model, width, height);
-    // path: Executa path.
-    const path = segment => segment.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(" ");
-    const grid = [0, 25, 50, 75, 100].map(value => { const y = bottom - value / 100 * (bottom - top); return `<path d="M${left} ${y}H${right}" stroke="#edf1ec" stroke-width="1"/><text x="${left - 7}" y="${y + 4}" fill="#849185" text-anchor="end" font-size="10">${value}%</text>`; }).join("");
-    const plots = series.map(({ key, label, color, dash, segments }) => {
-      const lines = segments.filter(s => s.length > 1).map(s => `<path d="${path(s)}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
-      const dots = segments.flat().map(point => `<circle cx="${point.x}" cy="${point.y}" r="4" fill="#fff" stroke="${color}" stroke-width="2.5"><title>${escapeHTML(point.key)} · ${label}: ${integer(point.counts[key])} (${percent(point.values[key])})</title></circle>`).join("");
-      return `<g data-rp-series="${key}">${lines}${dots}</g>`;
-    }).join("");
-    const labels = ticks.map(tick => `<text x="${tick.x}" y="231" text-anchor="middle" fill="#78877b" font-size="10">${escapeHTML(tick.label)}</text>`).join("");
-    const description = points.filter(point => point.records).map(point => `${point.key}: ${model.series.map(({ key, label }) => `${label} ${percent(point.values[key])}`).join(", ")}`).join("; ");
-    $("line-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="rp-chart-title rp-chart-desc"><title id="rp-chart-title">Evolução da frequência</title><desc id="rp-chart-desc">${escapeHTML(description)}. Períodos sem chamada ficam sem percentual.</desc>${grid}${plots}${labels}</svg>`;
+    $("line-chart").innerHTML = evolutionSVG(model, width, height);
   }
 
   /* TABELAS | Todas as visões usam as mesmas linhas filtradas dos indicadores. */
@@ -1153,8 +1191,8 @@
       const row = document.createElement("tr");
       values.forEach((value, index) => {
         const cell = document.createElement("td");
-        if (index === 0 && table.studentRefs?.[rowIndex] && window.AlunoTecStudents) {
-          cell.innerHTML = window.AlunoTecStudents.label(table.studentRefs[rowIndex], { year: state.applied.year });
+        if (index === 0 && table.studentRefs?.[rowIndex] && students) {
+          cell.innerHTML = students.label(table.studentRefs[rowIndex], { year: state.applied.year });
         } else if (index === table.rateIndex && value !== "—") {
           const badge = document.createElement("span"); badge.className = `rp-rate${Number(String(value).replace("%", "").replace(",", ".")) < 75 ? " is-low" : ""}`; badge.textContent = value; cell.append(badge);
         } else cell.textContent = String(value ?? "—");
@@ -1193,6 +1231,7 @@
   }
   // render: Monta a etapa correspondente.
   function render() {
+    $("export").hidden = !mayExport();
     if (!state.applied) return;
     const selectedReport = activeReport();
     root.querySelectorAll("[data-report]").forEach(button => {
@@ -1246,8 +1285,8 @@
       } else if (query.parentElement !== $("evolution")) $("evolution").insertBefore(query, $("evolution-legend"));
     }
     $("date-range-hint").textContent = individual ?
-      "O período vale para o histórico, os indicadores e as exportações do aluno." :
-      "O período vale para o gráfico, a tabela e as exportações.";
+      mayExport() ? "O período vale para o histórico, os indicadores e as exportações do aluno." : "O período vale para o histórico e os indicadores do aluno." :
+      mayExport() ? "O período vale para o gráfico, a tabela e as exportações." : "O período vale para o gráfico e a tabela.";
     const chartParent = classChart ? $("class-evolution") : $("charts");
     if ($("evolution").parentElement !== chartParent) chartParent.prepend($("evolution"));
     $("class-evolution").hidden = !classChart;
@@ -1295,18 +1334,9 @@
     if (!mayExport()) { $("print").replaceChildren(); return null; }
     if (!state.table) { $("print").replaceChildren(); return; }
     const meta = metadata(), table = state.table, print = $("print");
-    const report = $("view").cloneNode(true);
-    // O conteúdo impresso acompanha a consulta aplicada. Controles de navegação
-    // e exportação ficam somente na tela; gráficos e dados continuam no documento.
-    report.querySelectorAll(".rp-results-heading, #rp-period-query, #rp-weekly-query, #rp-monthly-query, #rp-individual-controls, #rp-comparison-controls, #rp-chart-query, #rp-methodology, #rp-empty").forEach(element => element.remove());
-    report.querySelectorAll("details").forEach(element => {
-      if (element.hidden || !element.open) element.remove();
-      else element.querySelector("summary")?.remove();
-    });
-    report.querySelectorAll("button, select, input, textarea").forEach(element => element.remove());
-    [report, ...report.querySelectorAll("[id], [tabindex], [aria-labelledby], [aria-describedby]")].forEach(element => {
-      ["id", "tabindex", "aria-labelledby", "aria-describedby"].forEach(attribute => element.removeAttribute(attribute));
-    });
+    const charts = reportCharts(state.rows, state.applied, { view: state.view, mode: state.mode });
+    const report = document.createElement("div");
+    report.innerHTML = printReportContent(table, charts);
     report.className = "reports-app rp-print-report";
     const title = document.createElement("h1");
     title.className = "rp-print-letterhead-title";
@@ -1326,12 +1356,13 @@
     header.innerHTML = `<strong>${escapeHTML(meta.school)}</strong><h2>${escapeHTML(table.title)}</h2><p>${escapeHTML(meta.filters)}</p><p>${escapeHTML(meta.summary)}</p><small>${escapeHTML(meta.generated)}</small>`;
     const note = document.createElement("footer");
     note.className = "rp-print-notes";
-    note.innerHTML = `<p>${escapeHTML(table.note)}</p><p>Frequência = presenças ÷ (presenças + faltas + justificadas). Fonte: registros locais do AlunoTec.</p>`;
+    note.innerHTML = `<p>Frequência = presenças ÷ (presenças + faltas + justificadas). Fonte: registros de frequência do AlunoTec.</p>`;
     const layout = document.createElement("table");
     layout.className = "rp-print-layout";
     layout.setAttribute("role", "presentation");
     layout.innerHTML = `<thead aria-hidden="true"><tr><td><div class="rp-print-header-space"></div></td></tr></thead><tbody><tr><td class="rp-print-content"></td></tr></tbody><tfoot aria-hidden="true"><tr><td><div class="rp-print-footer-space"></div></td></tr></tfoot>`;
-    layout.querySelector(".rp-print-content").append(header, report, note);
+    layout.querySelector(".rp-print-header-space").after(header);
+    layout.querySelector(".rp-print-content").append(report, note);
     print.replaceChildren(artwork, title, layout);
     // Fora do shell, para que somente o documento seja visível ao imprimir.
     document.body.append(print);
@@ -1346,7 +1377,7 @@
     exportWithFeedback(() => {
     const meta = metadata();
     const records = [...state.rows].sort((a, b) => compare(a.studentName, b.studentName) || a.date.localeCompare(b.date)).map(row => {
-      const links = window.AlunoTecStudents?.info({ id: row.studentId, name: row.studentName }, { year: row.year });
+      const links = students?.info({ id: row.studentId, name: row.studentName }, { year: row.year });
       return [row.date, row.year, row.studentId, row.personId || row.studentId, row.studentName, row.originName, row.systemName, row.shift, row.classShift,
         { presente: "Presente", ausente: "Falta", justificado: "Justificada" }[row.status],
         links?.electives.map(item => item.name).join(", ") || "", links?.origin.name || "", links?.current.name || ""];
@@ -1440,6 +1471,8 @@
   });
   // refreshFromStorage: Atualiza from armazenamento.
   function refreshFromStorage() {
+    // Uma consulta em andamento não invalida a turma nem o período aplicado.
+    if (scoped?.ready === false) return;
     const action = activeReport();
     loadData();
     if (!state.applied || state.applied.year !== selectedYear()) {
@@ -1461,6 +1494,7 @@
       marks: () => new Set(state.data.rows.filter(row => row.year === state.applied.year).map(row => row.date))
     });
   }
+  document.addEventListener("alunotec:report-data-ready", refreshFromStorage);
   document.addEventListener("alunotec:yearchange", refreshFromStorage);
   window.addEventListener("storage", event => {
     if (!event.key || Object.values(KEYS).includes(event.key)) refreshFromStorage();

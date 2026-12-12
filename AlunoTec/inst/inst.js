@@ -93,7 +93,7 @@
         badge.textContent = "Instituição em uso";
         actions.append(badge);
       } else actions.append(button("Selecionar escola", element => selectSchool(school, element), true));
-      actions.append(button("Editar instituição", () => openForm(school), true), button("Gerar código do agente", element => rotateCode(school, element)));
+      actions.append(button("Editar instituição", () => openForm(school), true), button("Ver senhas e códigos", () => window.AlunoTecInstitutionAccess.open(school), true), button("Alterar senha ou código", () => window.AlunoTecInstitutionAccess.open(school, "change")));
       row.append(info, actions);
       $("institutionList").append(row);
     }
@@ -231,21 +231,6 @@
       setBusy(false);
     }
   });
-  async function rotateCode(school, element) {
-    if (!confirm(`Gerar outro código para ${school.name}? O código anterior deixará de funcionar.`)) return;
-    element.disabled = true;
-    try {
-      const result = await request(`/institutions/${school.inep}/code`, {
-        method: "POST",
-        body: "{}"
-      });
-      showAccess(school, result.accessCode);
-    } catch (error) {
-      setStatus(error.message);
-    } finally {
-      element.disabled = false;
-    }
-  }
   async function selectSchool(school, button) {
     button.disabled = true;
     try {

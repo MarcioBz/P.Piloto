@@ -17,21 +17,28 @@ body[data-at-readonly="true"] :is(input[readonly], textarea[readonly]) {
   background: #f6f9f5;
   color: #294530;
 }
-body[data-report-export="false"] :is(#rp-pdf, #rp-excel, #rp-print-button) {
+body[data-report-export="false"] :is(#rp-export, #rp-pdf, #rp-excel, #rp-print-button) {
   display: none !important;
 }
 @media print {
   body[data-report-export="false"][data-app-page="reports"] .app,
   body[data-report-export="false"][data-app-page="reports"] #rp-print,
-  body[data-report-export="false"][data-app-page="teacher"] .app {
+  body[data-report-export="false"][data-app-page="teacher"] .app,
+  body[data-report-export="false"][data-app-page="visitor"] .app {
     display: none !important;
   }
   body[data-report-export="false"][data-app-page="reports"]::before,
-  body[data-report-export="false"][data-app-page="teacher"]::before {
+  body[data-report-export="false"][data-app-page="teacher"]::before,
+  body[data-report-export="false"][data-app-page="visitor"]::before {
     display: block;
     padding: 24px;
     color: #173f25;
     content: "Seu perfil permite somente consultar os relatórios na tela.";
     font: 16px/1.6 Arial, sans-serif;
   }
+}
+
+/* A consulta ocupa toda a largura quando o perfil não exporta relatórios. */
+body[data-report-export="false"] .rp-workspace {
+  grid-template-columns: minmax(0, 1fr);
 }

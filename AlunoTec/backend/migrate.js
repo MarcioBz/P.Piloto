@@ -14,7 +14,9 @@ const {
 const {
   createQuestions
 } = require("./terminal.js");
-const tables = [["login_limits", ["identity"]], ["initial_password_reservations", ["fingerprint"]], ["institutions", ["id"]], ["teachers", ["id"]], ["users", ["id"]], ["revoked_teacher_codes", ["code_hash"]], ["teacher_workbooks", ["id"]], ["sessions", ["token_hash"]], ["app_state", ["scope_key"]], ["audit_events", ["id"]], ["notification_receipts", ["event_id", "account_key"]], ["password_recovery", ["id"]], ["cloud_state_history", ["id"]], ["audit_cloud_outbox", ["id"]]];
+const tables = [["login_limits", ["identity"]], ["initial_password_reservations", ["fingerprint"]], ["institutions", ["id"]], ["teachers", ["id"]], ["users", ["id"]], ["revoked_teacher_codes", ["code_hash"]], ["teacher_workbooks", ["id"]], ["sessions", ["token_hash"]], ["app_state", ["scope_key"]], ["audit_events", ["id"]], ["notification_receipts", ["event_id", "account_key"]], ["password_recovery", ["id"]], ["cloud_state_history", ["id"]], ["audit_cloud_outbox", ["id"]],
+  ["credential_secrets", ["id"]]
+];
 const jsonColumns = new Set(["payload", "assignments", "attendance", "diary", "grades", "class_ids"]);
 const identifier = value => '"' + String(value).replace(/"/g, '""') + '"';
 function canonical(value) {
@@ -52,7 +54,7 @@ function readSnapshot(filename, secretFilename, secretOverride = null) {
       records[table] = present.has(table) ? source.prepare("SELECT * FROM " + identifier(table)).all() : [];
     }
     source.exec("COMMIT");
-    const encrypted = records.institutions.length + records.teachers.length + records.revoked_teacher_codes.length + records.password_recovery.length;
+    const encrypted = records.institutions.length + records.teachers.length + records.revoked_teacher_codes.length + records.password_recovery.length + records.credential_secrets.length;
     const secret = secretOverride || (fs.existsSync(secretFilename) ? fs.readFileSync(secretFilename, "utf8").trim() : null);
     if (encrypted && !secret) throw new Error("O arquivo code.key é necessário para preservar os códigos existentes. Restaure a chave local antes de migrar.");
     const fingerprint = crypto.createHash("sha256").update(JSON.stringify({

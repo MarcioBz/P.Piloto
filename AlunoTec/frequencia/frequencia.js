@@ -9,9 +9,8 @@
 
 (() => {
   "use strict";
+
   if (window.AlunoTecAccess?.canUseCurrentPage?.() === false) return;
-
-
   const KEYS = {
     classes: "alunotec_turmas_v2",
     year: "alunotecSchoolYear",
@@ -19,11 +18,11 @@
     attendance: "alunotec_frequencia_v1",
     alerts: "alunotec_frequencia_alertas_v1",
     activities: "alunotec_turmas_activity_v1",
-    dismissedAlerts: "alunotec_frequencia_alertas_ocultos_v1",
+    dismissedAlerts: "alunotec_frequencia_alertas_ocultos_v1"
   };
 
   // $: Executa a etapa correspondente.
-  const $ = (id) => document.getElementById(id);
+  const $ = id => document.getElementById(id);
   const attendanceCore = window.AlunoTecAttendance;
   const attendanceSync = window.AlunoTecAttendanceSync;
   let saving = false;
@@ -40,7 +39,7 @@
   const dirtyRows = new Set();
   const collator = new Intl.Collator("pt-BR", {
     sensitivity: "base",
-    numeric: true,
+    numeric: true
   });
 
   // read: Lê a etapa correspondente.
@@ -52,22 +51,14 @@
     }
   };
   // write: Grava a etapa correspondente.
-  const write = (key, value) =>
-    localStorage.setItem(key, JSON.stringify(value));
+  const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   // uid: Executa uid.
-  const uid = () =>
-    `freq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const uid = () => `freq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const esc = window.AlunoTecUtils.escapeHTML;
   // normalize: Normaliza a etapa correspondente.
-  const normalize = (value) =>
-    String(value ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
+  const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   // isoDate: Executa iso data.
-  const isoDate = (date) =>
-    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const isoDate = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   // today: Obtém a etapa correspondente.
   const today = () => isoDate(new Date());
 
@@ -97,82 +88,44 @@
   // loadClasses: Carrega classes.
   function loadClasses() {
     const data = read(KEYS.classes, {});
-    return ["base", "electives"].flatMap((type) => (Array.isArray(data?.[type]) ? data[type] : [])
-      .filter((c) => c && c.id != null)
-      .map((c) => ({
-        ...c,
-        type,
-        id: String(c.id),
-        students: Array.isArray(c.students) ? c.students : [],
-      })));
+    return ["base", "electives"].flatMap(type => (Array.isArray(data?.[type]) ? data[type] : []).filter(c => c && c.id != null).map(c => ({
+      ...c,
+      type,
+      id: String(c.id),
+      students: Array.isArray(c.students) ? c.students : []
+    })));
   }
   // availableClasses: Executa available classes.
   function availableClasses(year, type = classType) {
-    return classes.filter((c) => c.type === type && classSchoolYear(c) === String(year) &&
-      !normalize(c.status).startsWith("inativ"))
-      .sort((a, b) => collator.compare(a.name || "", b.name || ""));
+    return classes.filter(c => c.type === type && classSchoolYear(c) === String(year) && !normalize(c.status).startsWith("inativ")).sort((a, b) => collator.compare(a.name || "", b.name || ""));
   }
   // callClassType: Executa chamada turma type.
   function callClassType(call) {
     if (call.type === "elective" || call.type === "electives") return "electives";
     if (call.type === "base") return "base";
-    return classes.find((item) => item.id === String(call.classId) &&
-      (!call.year || classSchoolYear(item) === String(call.year)))?.type || "base";
+    return classes.find(item => item.id === String(call.classId) && (!call.year || classSchoolYear(item) === String(call.year)))?.type || "base";
   }
   // classSchoolYear: Executa turma escola ano letivo.
   function classSchoolYear(classItem) {
-    return String(
-      window.AlunoTecShell?.getClassYear?.(
-        classItem?.id,
-        classItem?.year || classItem?.date?.slice?.(0, 4),
-      ) ||
-        classItem?.year ||
-        classItem?.date?.slice?.(0, 4) ||
-        new Date().getFullYear(),
-    );
+    return String(window.AlunoTecShell?.getClassYear?.(classItem?.id, classItem?.year || classItem?.date?.slice?.(0, 4)) || classItem?.year || classItem?.date?.slice?.(0, 4) || new Date().getFullYear());
   }
   // attendanceSchoolYear: Executa frequência escola ano letivo.
   function attendanceSchoolYear(call) {
     if (/^\d{4}$/.test(String(call?.year || ""))) return String(call.year);
     const dateYear = String(call?.date || "").slice(0, 4);
     if (/^\d{4}$/.test(dateYear)) return dateYear;
-    const classItem = classes.find(
-      (item) => String(item.id) === String(call?.classId),
-    );
-    return classItem
-      ? classSchoolYear(classItem)
-      : String(
-          window.AlunoTecShell?.getClassYear?.(
-            call?.classId,
-            call?.year || call?.date?.slice?.(0, 4),
-          ) ||
-            call?.year ||
-            call?.date?.slice?.(0, 4) ||
-            "",
-        );
+    const classItem = classes.find(item => String(item.id) === String(call?.classId));
+    return classItem ? classSchoolYear(classItem) : String(window.AlunoTecShell?.getClassYear?.(call?.classId, call?.year || call?.date?.slice?.(0, 4)) || call?.year || call?.date?.slice?.(0, 4) || "");
   }
   // flattenRemaps: Executa flatten remaps.
   function flattenRemaps() {
     const raw = read(KEYS.remaps, []);
     if (Array.isArray(raw)) return raw;
     if (!raw || typeof raw !== "object") return [];
-    for (const key of [
-      "movements",
-      "remanejamentos",
-      "historico",
-      "history",
-      "items",
-      "data",
-    ]) {
+    for (const key of ["movements", "remanejamentos", "historico", "history", "items", "data"]) {
       if (Array.isArray(raw[key])) return raw[key];
     }
-    return Object.values(raw).flatMap((value) =>
-      Array.isArray(value)
-        ? value
-        : value && typeof value === "object"
-          ? [value]
-          : [],
-    );
+    return Object.values(raw).flatMap(value => Array.isArray(value) ? value : value && typeof value === "object" ? [value] : []);
   }
   // movementDateKey: Executa movement data chave.
   function movementDateKey(value) {
@@ -184,53 +137,35 @@
       timeZone: "America/Sao_Paulo",
       year: "numeric",
       month: "2-digit",
-      day: "2-digit",
+      day: "2-digit"
     }).formatToParts(date);
     // part: Executa part.
-    const part = (type) =>
-      parts.find((item) => item.type === type)?.value || "";
+    const part = type => parts.find(item => item.type === type)?.value || "";
     return `${part("year")}-${part("month")}-${part("day")}`;
   }
   // movementFields: Executa movement campos.
   function movementFields(item) {
     return {
-      studentId: String(
-        item.studentId ?? item.alunoId ?? item.idAluno ?? item.student_id ?? "",
-      ),
-      destinationId: String(
-        item.destinationClassId ??
-          item.toClassId ??
-          item.turmaDestinoId ??
-          item.destinoId ??
-          item.classToId ??
-          "",
-      ),
+      studentId: String(item.studentId ?? item.alunoId ?? item.idAluno ?? item.student_id ?? ""),
+      destinationId: String(item.destinationClassId ?? item.toClassId ?? item.turmaDestinoId ?? item.destinoId ?? item.classToId ?? ""),
       sourceId: String(item.sourceClassId ?? item.fromClassId ?? item.turmaOrigemId ?? item.origemId ?? ""),
-      date: movementDateKey(
-        item.date ??
-          item.data ??
-          item.movedAt ??
-          item.createdAt ??
-          item.dataRemanejamento ??
-          "0000-00-00",
-      ),
-      cancelled: item.status === "Cancelado" || item.cancelled === true || item.active === false,
+      date: movementDateKey(item.date ?? item.data ?? item.movedAt ?? item.createdAt ?? item.dataRemanejamento ?? "0000-00-00"),
+      cancelled: item.status === "Cancelado" || item.cancelled === true || item.active === false
     };
   }
   // effectiveClassFor: Executa effective turma for.
   function effectiveClassFor(student, source, date) {
     const links = window.AlunoTecStudents?.info(student, {
-      classId: source.id, year: classSchoolYear(source), date,
+      classId: source.id,
+      year: classSchoolYear(source),
+      date
     });
     if (source.type === "electives") {
-      const raw = links?.history || [
-        ...(Array.isArray(student.transferHistory) ? student.transferHistory.map(event => ({ ...event, type: event.type || "elective" })) : []),
-        ...flattenRemaps(),
-      ];
-      const history = raw.filter(event => ["elective", "electives"].includes(event.type))
-        .map(movementFields).filter(event => !event.cancelled && event.sourceId && event.destinationId &&
-          (!event.studentId || event.studentId === String(student.id)))
-        .sort((a, b) => a.date.localeCompare(b.date));
+      const raw = links?.history || [...(Array.isArray(student.transferHistory) ? student.transferHistory.map(event => ({
+        ...event,
+        type: event.type || "elective"
+      })) : []), ...flattenRemaps()];
+      const history = raw.filter(event => ["elective", "electives"].includes(event.type)).map(movementFields).filter(event => !event.cancelled && event.sourceId && event.destinationId && (!event.studentId || event.studentId === String(student.id))).sort((a, b) => a.date.localeCompare(b.date));
       // Restringe o histórico à eletiva desta matrícula, mesmo com o mesmo ID em várias eletivas.
       const related = new Set([source.id]);
       let expanded = true;
@@ -239,36 +174,27 @@
         history.forEach(event => {
           if (!related.has(event.sourceId) && !related.has(event.destinationId)) return;
           for (const id of [event.sourceId, event.destinationId]) {
-            if (!related.has(id)) { related.add(id); expanded = true; }
+            if (!related.has(id)) {
+              related.add(id);
+              expanded = true;
+            }
           }
         });
       }
       const changes = history.filter(event => related.has(event.sourceId) && related.has(event.destinationId));
       let destination = changes[0]?.sourceId || source.id;
-      changes.filter(event => event.date <= date).forEach(event => { destination = event.destinationId; });
+      changes.filter(event => event.date <= date).forEach(event => {
+        destination = event.destinationId;
+      });
       return String(destination);
     }
     if (links?.current.id) return links.current.id;
-    const direct =
-      student.frequencyClassId ??
-      student.attendanceClassId ??
-      student.turmaFrequenciaId;
+    const direct = student.frequencyClassId ?? student.attendanceClassId ?? student.turmaFrequenciaId;
     if (direct) return String(direct);
     let destination = source.id;
-    flattenRemaps()
-      .filter(item => !["elective", "electives"].includes(item.type))
-      .map(movementFields)
-      .filter(
-        (item) =>
-          item.studentId === String(student.id) &&
-          item.destinationId &&
-          !item.cancelled &&
-          item.date <= date,
-      )
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .forEach((item) => {
-        destination = item.destinationId;
-      });
+    flattenRemaps().filter(item => !["elective", "electives"].includes(item.type)).map(movementFields).filter(item => item.studentId === String(student.id) && item.destinationId && !item.cancelled && item.date <= date).sort((a, b) => a.date.localeCompare(b.date)).forEach(item => {
+      destination = item.destinationId;
+    });
     return String(destination);
   }
 
@@ -284,26 +210,23 @@
     wrap.className = "custom-select native-hidden";
     select.parentNode.insertBefore(wrap, select);
     wrap.appendChild(select);
-
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "custom-select-trigger";
     trigger.setAttribute("aria-haspopup", "listbox");
     trigger.setAttribute("aria-expanded", "false");
     trigger.innerHTML = `<span class="select-label"></span><svg class="select-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>`;
-
     const menu = document.createElement("div");
     menu.className = "custom-select-menu";
     menu.hidden = true;
     menu.setAttribute("role", "listbox");
     wrap.append(trigger, menu);
-
     trigger.addEventListener("click", () => {
       const open = wrap.classList.toggle("open");
       menu.hidden = !open;
       trigger.setAttribute("aria-expanded", String(open));
     });
-    menu.addEventListener("click", (event) => {
+    menu.addEventListener("click", event => {
       const option = event.target.closest("[data-value]");
       if (!option) return;
       select.value = option.dataset.value;
@@ -311,7 +234,9 @@
       wrap.classList.remove("open");
       trigger.setAttribute("aria-expanded", "false");
       refreshCustomSelect(select);
-      select.dispatchEvent(new Event("change", { bubbles: true }));
+      select.dispatchEvent(new Event("change", {
+        bubbles: true
+      }));
     });
     select.addEventListener("change", () => refreshCustomSelect(select));
     refreshCustomSelect(select);
@@ -324,14 +249,8 @@
     const trigger = wrap.querySelector(".custom-select-trigger");
     const menu = wrap.querySelector(".custom-select-menu");
     trigger.disabled = select.disabled;
-    trigger.querySelector(".select-label").textContent =
-      select.options[select.selectedIndex]?.textContent || "Selecione";
-    menu.innerHTML = [...select.options]
-      .map(
-        (option) =>
-          `<button type="button" role="option" aria-selected="${option.selected}" class="custom-select-option ${option.selected ? "selected" : ""}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`,
-      )
-      .join("");
+    trigger.querySelector(".select-label").textContent = select.options[select.selectedIndex]?.textContent || "Selecione";
+    menu.innerHTML = [...select.options].map(option => `<button type="button" role="option" aria-selected="${option.selected}" class="custom-select-option ${option.selected ? "selected" : ""}" data-value="${esc(option.value)}">${esc(option.textContent)}</button>`).join("");
   }
 
   /* ==========================================================
@@ -340,12 +259,16 @@
   ========================================================== */
   // selectedClass: Executa selected turma.
   function selectedClass() {
-    return classes.find((c) => c.id === $("classSelect").value && c.type === classType &&
-      classSchoolYear(c) === localStorage.getItem(KEYS.year));
+    return classes.find(c => c.id === $("classSelect").value && c.type === classType && classSchoolYear(c) === localStorage.getItem(KEYS.year));
   }
   // callId: Executa chamada id.
   function callId(classId, date, shift) {
-    return attendanceCore.key({ year: localStorage.getItem(KEYS.year), classId, date, shift });
+    return attendanceCore.key({
+      year: localStorage.getItem(KEYS.year),
+      classId,
+      date,
+      shift
+    });
   }
 
   // isAttendanceDate: Confere frequência data.
@@ -356,8 +279,7 @@
   function attendanceDateForYear(year) {
     year = String(year);
     if (today().slice(0, 4) === year) return today();
-    const recorded = Object.values(calls()).filter(call => attendanceSchoolYear(call) === year &&
-      isAttendanceDate(call?.date, year)).map(call => call.date).sort();
+    const recorded = Object.values(calls()).filter(call => attendanceSchoolYear(call) === year && isAttendanceDate(call?.date, year)).map(call => call.date).sort();
     return recorded.at(-1) || `${year}-01-01`;
   }
   // syncAttendanceDate: Sincroniza frequência data.
@@ -371,29 +293,25 @@
   function getRoster(classItem, date) {
     if (!classItem) return [];
     const students = [];
-    classes.filter((source) => source.type === classItem.type && classSchoolYear(source) === classSchoolYear(classItem)).forEach((source) =>
-      source.students.forEach((student) => {
-        if (!student || student.status === "Inativo") return;
-        if (source.type === "electives" && student.linkedAt && movementDateKey(student.linkedAt) > date) return;
-        if (effectiveClassFor(student, source, date) !== classItem.id) return;
-        const links = window.AlunoTecStudents?.info(student, {
-          classId: source.id, year: classSchoolYear(source), date,
-        });
-        students.push({
-          ...student,
-          id: String(student.id),
-          originStudentId: String(student.originStudentId || student.sourceStudentId ||
-            links?.linked.find(item => item.type === "base")?.id || student.id),
-          originClassId: links?.origin.id || source.id,
-          originClassName: links?.origin.name || source.name,
-          remanejado: links ? Boolean(links.baseRemapped ||
-            (source.type === "electives" && links.electiveRemapped)) : source.id !== classItem.id,
-        });
-      }),
-    );
-    return [
-      ...new Map(students.map((student) => [student.id, student])).values(),
-    ].sort((a, b) => collator.compare(a.name || "", b.name || ""));
+    classes.filter(source => source.type === classItem.type && classSchoolYear(source) === classSchoolYear(classItem)).forEach(source => source.students.forEach(student => {
+      if (!student || student.status === "Inativo") return;
+      if (source.type === "electives" && student.linkedAt && movementDateKey(student.linkedAt) > date) return;
+      if (effectiveClassFor(student, source, date) !== classItem.id) return;
+      const links = window.AlunoTecStudents?.info(student, {
+        classId: source.id,
+        year: classSchoolYear(source),
+        date
+      });
+      students.push({
+        ...student,
+        id: String(student.id),
+        originStudentId: String(student.originStudentId || student.sourceStudentId || links?.linked.find(item => item.type === "base")?.id || student.id),
+        originClassId: links?.origin.id || source.id,
+        originClassName: links?.origin.name || source.name,
+        remanejado: links ? Boolean(links.baseRemapped || source.type === "electives" && links.electiveRemapped) : source.id !== classItem.id
+      });
+    }));
+    return [...new Map(students.map(student => [student.id, student])).values()].sort((a, b) => collator.compare(a.name || "", b.name || ""));
   }
 
   // monthlyAbsences: Executa monthly absences.
@@ -401,19 +319,17 @@
     const month = date.slice(0, 7);
     let absent = 0,
       justified = 0;
-    Object.values(calls()).forEach((call) => {
-      if (
-        attendanceSchoolYear(call) !== localStorage.getItem(KEYS.year) ||
-        (classItem && (callClassType(call) !== classItem.type ||
-          (classItem.type === "electives" && String(call.classId) !== classItem.id))) ||
-        !call.date?.startsWith(month)
-      )
-        return;
+    Object.values(calls()).forEach(call => {
+      if (attendanceSchoolYear(call) !== localStorage.getItem(KEYS.year) || classItem && (callClassType(call) !== classItem.type || classItem.type === "electives" && String(call.classId) !== classItem.id) || !call.date?.startsWith(month)) return;
       const record = call.students?.[studentId];
       if (record?.status === "ausente") absent++;
       if (record?.status === "justificado") justified++;
     });
-    return { absent, justified, total: absent + justified };
+    return {
+      absent,
+      justified,
+      total: absent + justified
+    };
   }
 
   /* ==========================================================
@@ -423,16 +339,21 @@
   // attendanceIdentity: Executa frequência identity.
   function attendanceIdentity(student, classItem, date) {
     const links = window.AlunoTecStudents?.info(student, {
-      classId: classItem.id, year: classSchoolYear(classItem), date,
+      classId: classItem.id,
+      year: classSchoolYear(classItem),
+      date
     });
     // badge: Executa badge.
-    const badge = value => `<span class="attendance-link-badge">${esc(value)}</span>`;
-    const originName = student.originClassName || links?.origin.name;
+    const badge = value => `<span class="attendance-link-badge" title="${esc(value)}">${esc(value)}</span>`;
+    const classroomContext = classItem.type === "electives";
+    const classroom = links?.linked?.some(item => item.type === "base") ? links.current?.name : "";
+    const originName = classroomContext ? classroom : student.originClassName || links?.origin.name;
     const electives = [...new Set((links?.electives || []).map(item => item.name).filter(Boolean))];
+    const movement = window.AlunoTecUtils.movementBadge(Boolean(student.remanejado));
     return {
-      name: `<span class="at-student-label"><span class="at-student-label-name">${esc(student.name || "Aluno sem nome")}</span>${student.remanejado ? '<span class="at-student-label-details"><span class="at-student-remapped">Remanejado</span></span>' : ""}</span>`,
+      name: `<span class="at-student-label"><span class="at-student-label-name">${esc(student.name || "Aluno sem nome")}</span><span class="at-student-label-details">${movement}</span></span>`,
       origin: originName ? badge(originName) : "—",
-      electives: electives.length ? `<span class="attendance-link-list">${electives.map(badge).join("")}</span>` : "—",
+      electives: electives.length ? `<span class="attendance-link-list">${electives.map(badge).join("")}</span>` : "—"
     };
   }
 
@@ -442,67 +363,57 @@
     const classItem = selectedClass();
     renderClassBrowser(classItem);
     const showElectives = (classItem?.type || classType) === "base";
-    const headers = ["Nº", "Aluno", "Turma de origem", ...(showElectives ? ["Eletiva"] : []), "Status", "Justificativa / anexo", "Ações"];
+    const headers = ["Nº", "Aluno", showElectives ? "Turma de origem" : "Turma de sala", ...(showElectives ? ["Eletiva"] : []), "Status", "Justificativa / anexo", "Ações"];
     $("attendanceTableHead").innerHTML = `<tr>${headers.map(label => `<th>${esc(label)}</th>`).join("")}</tr>`;
+    // As colunas de apoio têm medidas compactas; o nome usa o espaço restante.
+    const columns = ["number", "student", "origin", ...(showElectives ? ["elective"] : []), "attendance", "attachment", "actions"];
+    $("attendanceTableColumns").innerHTML = columns.map(name => `<col class="attendance-column-${name}">`).join("");
     const date = $("attendanceDate").value;
     const validDate = isAttendanceDate(date);
-    const savedCall = classItem && validDate
-      ? calls()[callId(classItem.id, date, $("shiftSelect").value)]
-      : null;
+    const savedCall = classItem && validDate ? calls()[callId(classItem.id, date, $("shiftSelect").value)] : null;
     const key = classItem && validDate ? callId(classItem.id, date, $("shiftSelect").value) : "";
     if (!Object.keys(draft).length || key !== loadedCallKey) {
       loadedCall = savedCall ? attendanceCore.clone(savedCall) : null;
       loadedCallKey = key;
     }
     const previousDraft = draft;
-
     roster = validDate ? getRoster(classItem, date) : [];
     draft = {};
-    roster.forEach((student) => {
-      draft[student.id] = previousDraft[student.id]
-        ? { ...previousDraft[student.id] }
-        : savedCall?.students?.[student.id]
-          ? { ...savedCall.students[student.id] }
-          : { status: "" };
+    roster.forEach(student => {
+      draft[student.id] = previousDraft[student.id] ? {
+        ...previousDraft[student.id]
+      } : savedCall?.students?.[student.id] ? {
+        ...savedCall.students[student.id]
+      } : {
+        status: ""
+      };
     });
-
     if (!classItem || !roster.length) {
-      $("studentsTable").innerHTML =
-        `<tr><td colspan="${headers.length}" class="empty-cell">${!classItem ? "Selecione uma turma para iniciar a chamada." : !validDate ? `Selecione uma data válida do ano letivo ${esc(localStorage.getItem(KEYS.year))}.` : "Não há alunos ativos nesta turma para a data selecionada."}</td></tr>`;
-      $("tableSummary").textContent = classItem
-        ? "0 alunos encontrados."
-        : "Nenhum aluno carregado.";
+      $("studentsTable").innerHTML = `<tr><td colspan="${headers.length}" class="empty-cell">${!classItem ? "Selecione uma turma para iniciar a chamada." : !validDate ? `Selecione uma data válida do ano letivo ${esc(localStorage.getItem(KEYS.year))}.` : "Não há alunos ativos nesta turma para a data selecionada."}</td></tr>`;
+      $("tableSummary").textContent = classItem ? "0 alunos encontrados." : "Nenhum aluno carregado.";
       $("savedStatus").hidden = true;
       updateStats();
       return;
     }
-
-    $("studentsTable").innerHTML = roster
-      .map((student, index) => {
-        const record = draft[student.id];
-        const identity = attendanceIdentity(student, classItem, date);
-        const saved = Boolean(savedCall?.students?.[student.id]);
-        const editing = editingRows.has(student.id);
-        const dirty = dirtyRows.has(student.id);
-        const attachment = record.attachment
-          ? `<div class="attachment-cell"><span class="attachment-info" title="${esc(record.attachment.name)}">${esc(record.attachment.name)}</span><button class="row-action view-attachment" type="button" data-view-attachment="${esc(record.attachment.id)}" data-attachment-name="${esc(record.attachment.name)}" data-attachment-type="${esc(record.attachment.type || "")}">Ver anexo</button></div>`
-          : record.status === "justificado"
-            ? `<span class="attachment-info">Justificada sem anexo</span>`
-            : "—";
-
-        let actions = "—";
-        if (saved && editing && dirty) {
-          actions = `<div class="row-actions"><button class="row-action save" type="button" data-row-action="save" data-student="${esc(student.id)}">Salvar</button><button class="row-action cancel" type="button" data-row-action="cancel" data-student="${esc(student.id)}">Cancelar</button></div>`;
-        } else if (saved && editing) {
-          actions = `<button class="row-action cancel" type="button" data-row-action="cancel" data-student="${esc(student.id)}">Cancelar</button>`;
-        } else if (saved) {
-          actions = `<button class="row-action" type="button" data-row-action="edit" data-student="${esc(student.id)}"><svg><use href="#i-edit"></use></svg>Editar</button>`;
-        }
-
-        const locked = saved && !editing ? "disabled" : "";
-        return `<tr>
+    $("studentsTable").innerHTML = roster.map((student, index) => {
+      const record = draft[student.id];
+      const identity = attendanceIdentity(student, classItem, date);
+      const saved = Boolean(savedCall?.students?.[student.id]);
+      const editing = editingRows.has(student.id);
+      const dirty = dirtyRows.has(student.id);
+      const attachment = record.attachment ? `<div class="attachment-cell"><span class="attachment-info" title="${esc(record.attachment.name)}">${esc(record.attachment.name)}</span><button class="row-action view-attachment" type="button" data-view-attachment="${esc(record.attachment.id)}" data-attachment-name="${esc(record.attachment.name)}" data-attachment-type="${esc(record.attachment.type || "")}">Ver anexo</button></div>` : record.status === "justificado" ? `<span class="attachment-info">Justificada sem anexo</span>` : "—";
+      let actions = "—";
+      if (saved && editing && dirty) {
+        actions = `<div class="row-actions"><button class="row-action save" type="button" data-row-action="save" data-student="${esc(student.id)}">Salvar</button><button class="row-action cancel" type="button" data-row-action="cancel" data-student="${esc(student.id)}">Cancelar</button></div>`;
+      } else if (saved && editing) {
+        actions = `<button class="row-action cancel" type="button" data-row-action="cancel" data-student="${esc(student.id)}">Cancelar</button>`;
+      } else if (saved) {
+        actions = `<button class="row-action" type="button" data-row-action="edit" data-student="${esc(student.id)}"><svg><use href="#i-edit"></use></svg>Editar</button>`;
+      }
+      const locked = saved && !editing ? "disabled" : "";
+      return `<tr>
         <td>${index + 1}</td>
-        <td>${identity.name}</td>
+        <td class="attendance-name-cell">${identity.name}</td>
         <td>${identity.origin}</td>
         ${showElectives ? `<td>${identity.electives}</td>` : ""}
         <td><div class="status-actions">
@@ -512,11 +423,8 @@
         </div></td>
         <td>${attachment}</td><td>${actions}</td>
       </tr>`;
-      })
-      .join("");
-
-    $("tableSummary").textContent =
-      `${roster.length} aluno(s) · ${dateBR(date)}`;
+    }).join("");
+    $("tableSummary").textContent = `${roster.length} aluno(s) · ${dateBR(date)}`;
     $("savedStatus").hidden = !savedCall;
     updateStats();
   }
@@ -532,16 +440,20 @@
   ========================================================== */
   // updateStats: Atualiza stats.
   function updateStats() {
-    const statuses = roster.map((student) => draft[student.id]?.status);
+    const statuses = roster.map(student => draft[student.id]?.status);
     const total = roster.length;
-    const { present, absent, justified } = attendanceCore.summary(statuses.map(status => ({ status })));
+    const {
+      present,
+      absent,
+      justified
+    } = attendanceCore.summary(statuses.map(status => ({
+      status
+    })));
     $("totalCount").textContent = total;
     $("presentCount").textContent = present;
     $("absentCount").textContent = absent;
     $("justifiedCount").textContent = justified;
-    $("attendanceRate").textContent = total
-      ? `${Math.round((present / total) * 100)}%`
-      : "0%";
+    $("attendanceRate").textContent = total ? `${Math.round(present / total * 100)}%` : "0%";
   }
 
   // registeredDates: Executa registered dates.
@@ -550,38 +462,17 @@
     if (!classItem) return new Map();
     const selectedShift = $("shiftSelect").value || "Todos";
     const statuses = new Map();
-    Object.values(calls())
-      .filter(
-        (call) =>
-          attendanceSchoolYear(call) === localStorage.getItem(KEYS.year) &&
-          callClassType(call) === classItem.type &&
-          String(call.classId) === classItem.id &&
-          String(call.shift || "Todos") === selectedShift,
-      )
-      .forEach((call) => {
-        const students = getRoster(classItem, call.date);
-        const complete =
-          students.length > 0 &&
-          students.every((student) =>
-            Boolean(call.students?.[student.id]?.status),
-          );
-        if (complete || !statuses.has(call.date))
-          statuses.set(call.date, complete ? "complete" : "partial");
-      });
-
+    Object.values(calls()).filter(call => attendanceSchoolYear(call) === localStorage.getItem(KEYS.year) && callClassType(call) === classItem.type && String(call.classId) === classItem.id && String(call.shift || "Todos") === selectedShift).forEach(call => {
+      const students = getRoster(classItem, call.date);
+      const complete = students.length > 0 && students.every(student => Boolean(call.students?.[student.id]?.status));
+      if (complete || !statuses.has(call.date)) statuses.set(call.date, complete ? "complete" : "partial");
+    });
     const selectedDate = $("attendanceDate").value;
     if (selectedDate && selectedClass()?.id === classItem.id) {
       const students = getRoster(classItem, selectedDate);
-      const hasDraft = students.some((student) =>
-        Boolean(draft[student.id]?.status),
-      );
+      const hasDraft = students.some(student => Boolean(draft[student.id]?.status));
       if (hasDraft && students.length) {
-        statuses.set(
-          selectedDate,
-          students.every((student) => Boolean(draft[student.id]?.status))
-            ? "complete"
-            : "partial",
-        );
+        statuses.set(selectedDate, students.every(student => Boolean(draft[student.id]?.status)) ? "complete" : "partial");
       }
     }
     return statuses;
@@ -590,7 +481,7 @@
   // weekStart: Executa week start.
   function weekStart(value) {
     const date = new Date(`${value}T12:00:00`);
-    date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+    date.setDate(date.getDate() - (date.getDay() + 6) % 7);
     return isoDate(date);
   }
 
@@ -598,22 +489,18 @@
   function calculateAlerts(selectedYear = localStorage.getItem(KEYS.year)) {
     const students = new Map();
     const currentWeek = weekStart(today());
-
-    Object.values(calls()).forEach((call) => {
+    Object.values(calls()).forEach(call => {
       if (attendanceSchoolYear(call) !== String(selectedYear)) return;
       if (!call.date || call.date > today()) return;
-
       Object.entries(call.students || {}).forEach(([studentId, record]) => {
-        if (
-          !record ||
-          !["ausente", "presente", "justificado"].includes(record.status)
-        )
-          return;
-
+        if (!record || !["ausente", "presente", "justificado"].includes(record.status)) return;
         const type = callClassType(call);
         const scopeId = type === "electives" ? `electives:${call.classId}:${studentId}` : studentId;
-        if (!students.has(scopeId))
-          students.set(scopeId, { studentId, type, days: new Map() });
+        if (!students.has(scopeId)) students.set(scopeId, {
+          studentId,
+          type,
+          days: new Map()
+        });
         const student = students.get(scopeId);
         const day = student.days.get(call.date) || {
           date: call.date,
@@ -621,65 +508,42 @@
           present: false,
           justified: false,
           name: "Aluno",
-          className: "sua turma",
+          className: "sua turma"
         };
-
         if (record.status === "ausente") day.absent = true;
         if (record.status === "presente") day.present = true;
         if (record.status === "justificado") day.justified = true;
         day.name = record.studentName || day.name;
-        day.className =
-          record.currentClassName || call.className || day.className;
+        day.className = record.currentClassName || call.className || day.className;
         student.days.set(call.date, day);
       });
     });
-
     const alerts = [];
     students.forEach((student, scopeId) => {
-      const days = [...student.days.values()].sort((a, b) =>
-        a.date.localeCompare(b.date),
-      );
-      const absentDays = days.filter(
-        (day) => day.absent && !day.present && !day.justified,
-      );
-      const weeklyAbsences = absentDays.filter(
-        (day) => weekStart(day.date) === currentWeek,
-      );
-
+      const days = [...student.days.values()].sort((a, b) => a.date.localeCompare(b.date));
+      const absentDays = days.filter(day => day.absent && !day.present && !day.justified);
+      const weeklyAbsences = absentDays.filter(day => weekStart(day.date) === currentWeek);
       let consecutiveStreak = [];
-      days.forEach((day) => {
-        if (day.absent && !day.present && !day.justified)
-          consecutiveStreak.push(day);
-        else consecutiveStreak = [];
+      days.forEach(day => {
+        if (day.absent && !day.present && !day.justified) consecutiveStreak.push(day);else consecutiveStreak = [];
       });
-
       const missedConsecutively = consecutiveStreak.length >= 3;
       const missedThisWeek = weeklyAbsences.length >= 3;
       if (!missedConsecutively && !missedThisWeek) return;
-
-      const latestRelevantDay = [
-        ...(missedConsecutively ? consecutiveStreak : []),
-        ...weeklyAbsences,
-      ]
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .at(-1);
+      const latestRelevantDay = [...(missedConsecutively ? consecutiveStreak : []), ...weeklyAbsences].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
       const exampleDay = latestRelevantDay || days.at(-1);
       const reasons = [];
-      if (missedConsecutively)
-        reasons.push(`${consecutiveStreak.length} faltas consecutivas`);
-      if (missedThisWeek)
-        reasons.push(`${weeklyAbsences.length} faltas nesta semana`);
-
+      if (missedConsecutively) reasons.push(`${consecutiveStreak.length} faltas consecutivas`);
+      if (missedThisWeek) reasons.push(`${weeklyAbsences.length} faltas nesta semana`);
       alerts.push({
         signature: `${selectedYear}|${scopeId}|${missedThisWeek ? currentWeek : ""}|${missedConsecutively ? consecutiveStreak[0].date : ""}`,
         year: String(selectedYear),
         studentId: String(student.studentId),
         type: student.type,
         message: `${exampleDay.name} teve ${reasons.join(" e ")} em ${exampleDay.className}.`,
-        date: exampleDay.date,
+        date: exampleDay.date
       });
     });
-
     return alerts;
   }
 
@@ -691,20 +555,15 @@
   function clearNotifications() {
     const alerts = read(KEYS.alerts, []);
     const dismissed = new Set(read(KEYS.dismissedAlerts, []));
-    alerts.forEach((alert) => {
+    alerts.forEach(alert => {
       if (alert.signature) dismissed.add(alert.signature);
     });
-    const years = window.AlunoTecShell?.getYears?.() || [
-      localStorage.getItem(KEYS.year),
-    ];
-    years
-      .flatMap((year) => calculateAlerts(year))
-      .forEach((alert) => dismissed.add(alert.signature));
+    const years = window.AlunoTecShell?.getYears?.() || [localStorage.getItem(KEYS.year)];
+    years.flatMap(year => calculateAlerts(year)).forEach(alert => dismissed.add(alert.signature));
     write(KEYS.dismissedAlerts, [...dismissed]);
     write(KEYS.alerts, []);
     write(KEYS.activities, []);
-    $("notificationList").innerHTML =
-      `<div class="notice-empty">Nenhuma notificação por enquanto.</div>`;
+    $("notificationList").innerHTML = `<div class="notice-empty">Nenhuma notificação por enquanto.</div>`;
     updateBell();
     toast("Notificações limpas.");
   }
@@ -746,10 +605,7 @@
       const image = $("attachmentImage"),
         preview = $("attachmentPreview"),
         download = $("downloadAttachment");
-      const type =
-        file.type ||
-        button.dataset.attachmentType ||
-        "application/octet-stream";
+      const type = file.type || button.dataset.attachmentType || "application/octet-stream";
       image.hidden = true;
       image.removeAttribute("src");
       preview.hidden = true;
@@ -757,16 +613,11 @@
       if (type.startsWith("image/")) {
         image.src = attachmentUrl;
         image.hidden = false;
-      } else if (
-        type === "application/pdf" ||
-        button.dataset.attachmentName.toLowerCase().endsWith(".pdf")
-      ) {
+      } else if (type === "application/pdf" || button.dataset.attachmentName.toLowerCase().endsWith(".pdf")) {
         preview.src = attachmentUrl;
         preview.hidden = false;
       } else {
-        return toast(
-          "Este tipo de anexo não pode ser visualizado. Baixe o arquivo para abri-lo.",
-        );
+        return toast("Este tipo de anexo não pode ser visualizado. Baixe o arquivo para abri-lo.");
       }
       download.href = attachmentUrl;
       download.download = button.dataset.attachmentName || "anexo";
@@ -781,42 +632,31 @@
      Seleciona o período, navega entre meses e apresenta os dias com registros.
   ========================================================== */
   // fillFutureCertificateDays: Executa fill future certificate days.
-  async function fillFutureCertificateDays(
-    studentId,
-    startDate,
-    numberOfDays,
-    attachment,
-  ) {
+  async function fillFutureCertificateDays(studentId, startDate, numberOfDays, attachment) {
     if (!isAttendanceDate(startDate)) return 0;
     classes = loadClasses();
     const selected = selectedClass();
     if (!selected) return 0;
-    const source = classes.find((item) => item.type === selected.type &&
-      classSchoolYear(item) === classSchoolYear(selected) && item.students.some((student) =>
-        String(student.id) === String(studentId) && effectiveClassFor(student, item, startDate) === selected.id));
+    const source = classes.find(item => item.type === selected.type && classSchoolYear(item) === classSchoolYear(selected) && item.students.some(student => String(student.id) === String(studentId) && effectiveClassFor(student, item, startDate) === selected.id));
     if (!source) return 0;
-
-    const student = source.students.find(
-      (item) => String(item.id) === String(studentId),
-    );
+    const student = source.students.find(item => String(item.id) === String(studentId));
     const callsData = calls();
     const before = attendanceCore.clone(callsData);
     const shift = $("shiftSelect").value || "Todos";
     let filled = 0;
-
     for (let offset = 1; offset < numberOfDays; offset++) {
       const date = new Date(`${startDate}T12:00:00`);
       date.setDate(date.getDate() + offset);
       const dateKey = isoDate(date);
       if (dateKey.slice(0, 4) !== classSchoolYear(source)) continue;
       const links = window.AlunoTecStudents?.info(student, {
-        classId: source.id, year: classSchoolYear(source), date: dateKey,
+        classId: source.id,
+        year: classSchoolYear(source),
+        date: dateKey
       });
       const effectiveClassId = effectiveClassFor(student, source, dateKey);
-      const targetClass = classes.find((item) => item.id === effectiveClassId &&
-        item.type === source.type && classSchoolYear(item) === classSchoolYear(source));
+      const targetClass = classes.find(item => item.id === effectiveClassId && item.type === source.type && classSchoolYear(item) === classSchoolYear(source));
       if (!targetClass) continue;
-
       const key = callId(targetClass.id, dateKey, shift);
       const call = callsData[key] || {
         id: key,
@@ -827,17 +667,15 @@
         date: dateKey,
         shift,
         updatedAt: new Date().toISOString(),
-        students: {},
+        students: {}
       };
       if (call.students?.[studentId]?.status) continue;
-
       call.students ||= {};
       call.students[studentId] = {
         status: "justificado",
         attachment,
         studentId: String(studentId),
-        originStudentId: String(student.originStudentId || student.sourceStudentId ||
-          links?.linked.find(item => item.type === "base")?.id || studentId),
+        originStudentId: String(student.originStudentId || student.sourceStudentId || links?.linked.find(item => item.type === "base")?.id || studentId),
         studentName: student.name,
         originClassId: links?.origin.id || source.id,
         originClassName: links?.origin.name || source.name,
@@ -845,13 +683,12 @@
         currentClassName: targetClass.name,
         certificateStartDate: startDate,
         certificateDays: numberOfDays,
-        updatedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
       };
       call.updatedAt = new Date().toISOString();
       callsData[key] = call;
       filled++;
     }
-
     if (filled) await persistCalls(before, callsData);
     return filled;
   }
@@ -859,20 +696,13 @@
   // populateYears: Executa populate years.
   function populateYears() {
     classes = loadClasses();
-    const years = window.AlunoTecShell?.getYears?.() || [
-      String(new Date().getFullYear()),
-    ];
-    let selected = String(
-      window.AlunoTecShell?.getYear?.() ||
-        localStorage.getItem(KEYS.year) ||
-        years[0],
-    );
+    const years = window.AlunoTecShell?.getYears?.() || [String(new Date().getFullYear())];
+    let selected = String(window.AlunoTecShell?.getYear?.() || localStorage.getItem(KEYS.year) || years[0]);
     if (!years.includes(selected)) selected = years[0];
     localStorage.setItem(KEYS.year, selected);
     $("selectedYear").textContent = selected;
     $("footerYear").textContent = selected;
     window.AlunoTecShell?.setYears(years.length ? years : [selected], selected);
-
     const previous = $("classSelect").value;
     const options = availableClasses(selected);
     $("baseClassCount").textContent = availableClasses(selected, "base").length;
@@ -882,16 +712,8 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    $("classSelect").innerHTML =
-      `<option value="">${options.length ? (classType === "electives" ? "Selecione uma eletiva" : "Selecione uma turma") : "Nenhuma turma disponível neste ano"}</option>` +
-      options
-        .map(
-          (c) =>
-            `<option value="${esc(c.id)}">${esc([c.name, c.grade].filter(Boolean).join(" · "))}</option>`,
-        )
-        .join("");
-    if (options.some((c) => c.id === previous))
-      $("classSelect").value = previous;
+    $("classSelect").innerHTML = `<option value="">${options.length ? classType === "electives" ? "Selecione uma eletiva" : "Selecione uma turma" : "Nenhuma turma disponível neste ano"}</option>` + options.map(c => `<option value="${esc(c.id)}">${esc([c.name, c.grade].filter(Boolean).join(" · "))}</option>`).join("");
+    if (options.some(c => c.id === previous)) $("classSelect").value = previous;
     $("classSelect").disabled = !options.length;
     syncAttendanceDate();
   }
@@ -944,8 +766,7 @@
   function editSnapshot(key) {
     const previous = calls();
     if (key === loadedCallKey) {
-      if (loadedCall) previous[key] = attendanceCore.clone(loadedCall);
-      else delete previous[key];
+      if (loadedCall) previous[key] = attendanceCore.clone(loadedCall);else delete previous[key];
     }
     return previous;
   }
@@ -964,7 +785,7 @@
     call.students[studentId] = {
       ...call.students[studentId],
       ...draft[studentId],
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     };
     call.id = key;
     call.year = classSchoolYear(classItem);
@@ -980,7 +801,10 @@
       render();
       toast("Alteração da frequência salva.");
       window.dispatchEvent(new CustomEvent("alunotec:frequency-updated", {
-        detail: { date: call.date, classId: classItem.id },
+        detail: {
+          date: call.date,
+          classId: classItem.id
+        }
       }));
     } catch (error) {
       toast(error.message);
@@ -1008,7 +832,7 @@
         shift,
         previous: before[key],
         roster,
-        draft,
+        draft
       });
       await persistCalls(before, data);
       editingRows.clear();
@@ -1020,7 +844,10 @@
       $("savedStatus").hidden = false;
       toast(classItem.type === "electives" && attendanceSync.remote ? "Chamada salva na fonte compartilhada." : "Chamada salva neste dispositivo.");
       window.dispatchEvent(new CustomEvent("alunotec:frequency-updated", {
-        detail: { date, classId: classItem.id },
+        detail: {
+          date,
+          classId: classItem.id
+        }
       }));
     } catch (error) {
       toast(error.message);
@@ -1039,58 +866,44 @@
       message,
       date: new Date().toISOString(),
       read: false,
-      source: "frequencia",
+      source: "frequencia"
     });
     write(KEYS.activities, activities.slice(0, 100));
   }
 
   // refreshAlerts: Atualiza alerts.
   function refreshAlerts() {
-    const previous = new Map(
-      read(KEYS.alerts, []).map((alert) => [alert.signature, alert]),
-    );
+    const previous = new Map(read(KEYS.alerts, []).map(alert => [alert.signature, alert]));
     const dismissed = new Set(read(KEYS.dismissedAlerts, []));
-    const years = window.AlunoTecShell?.getYears?.() || [
-      localStorage.getItem(KEYS.year),
-    ];
-    const active = years
-      .flatMap((year) => calculateAlerts(year))
-      .filter((alert) => !dismissed.has(alert.signature))
-      .map((alert) => {
-        const prior = previous.get(alert.signature);
-        return {
-          ...prior,
-          ...alert,
-          id: prior?.id || uid(),
-          read: prior?.read === true && prior.message === alert.message && prior.date === alert.date,
-          active: true,
-          createdAt: prior?.createdAt || new Date().toISOString(),
-        };
-      });
+    const years = window.AlunoTecShell?.getYears?.() || [localStorage.getItem(KEYS.year)];
+    const active = years.flatMap(year => calculateAlerts(year)).filter(alert => !dismissed.has(alert.signature)).map(alert => {
+      const prior = previous.get(alert.signature);
+      return {
+        ...prior,
+        ...alert,
+        id: prior?.id || uid(),
+        read: prior?.read === true && prior.message === alert.message && prior.date === alert.date,
+        active: true,
+        createdAt: prior?.createdAt || new Date().toISOString()
+      };
+    });
     write(KEYS.alerts, active);
     updateBell();
   }
 
   // updateBell: Atualiza bell.
   function updateBell() {
-    if (window.AlunoTecNotifications) { window.AlunoTecNotifications.update(); return; }
+    if (window.AlunoTecNotifications) {
+      window.AlunoTecNotifications.update();
+      return;
+    }
     const selectedYear = String(localStorage.getItem(KEYS.year) || "");
-    const active = read(KEYS.alerts, []).filter(
-      (alert) =>
-        alert.active !== false &&
-        String(alert.year || selectedYear) === selectedYear,
-    );
-    const unread = active.filter((alert) => !alert.read);
+    const active = read(KEYS.alerts, []).filter(alert => alert.active !== false && String(alert.year || selectedYear) === selectedYear);
+    const unread = active.filter(alert => !alert.read);
     $("activityBellCount").hidden = !unread.length;
-    $("activityBellCount").textContent =
-      unread.length > 99 ? "99+" : unread.length;
+    $("activityBellCount").textContent = unread.length > 99 ? "99+" : unread.length;
     $("activityBell").classList.toggle("urgent", active.length > 0);
-    $("activityBell").setAttribute(
-      "aria-label",
-      active.length
-        ? `Alerta de frequência: ${active.length} aluno(s) com faltas repetidas`
-        : "Notificações",
-    );
+    $("activityBell").setAttribute("aria-label", active.length ? `Alerta de frequência: ${active.length} aluno(s) com faltas repetidas` : "Notificações");
   }
 
   // openNotifications: Abre notifications.
@@ -1098,45 +911,21 @@
     refreshAlerts();
     const selectedYear = String(localStorage.getItem(KEYS.year) || "");
     const storedAlerts = read(KEYS.alerts, []);
-    const alerts = read(KEYS.alerts, [])
-      .filter(
-        (alert) =>
-          alert.active !== false &&
-          String(alert.year || selectedYear) === selectedYear,
-      )
-      .sort((a, b) => b.date.localeCompare(a.date));
+    const alerts = read(KEYS.alerts, []).filter(alert => alert.active !== false && String(alert.year || selectedYear) === selectedYear).sort((a, b) => b.date.localeCompare(a.date));
     const activities = read(KEYS.activities, []).slice(0, 20);
     let html = `<div class="notice-section-title">Alertas de frequência</div>`;
-    html += alerts.length
-      ? alerts
-          .map(
-            (alert) =>
-              `<article class="notice-item urgent"><span class="notice-dot"></span><div><p>${esc(alert.message)}</p><time>${dateBR(alert.date)}</time></div></article>`,
-          )
-          .join("")
-      : `<div class="notice-empty">Nenhum alerta importante de frequência.</div>`;
+    html += alerts.length ? alerts.map(alert => `<article class="notice-item urgent"><span class="notice-dot"></span><div><p>${esc(alert.message)}</p><time>${dateBR(alert.date)}</time></div></article>`).join("") : `<div class="notice-empty">Nenhum alerta importante de frequência.</div>`;
     html += `<div class="notice-section-title">Alterações recentes</div>`;
-    html += activities.length
-      ? activities
-          .map(
-            (item) =>
-              `<article class="notice-item"><span class="notice-dot" style="background:#328344"></span><div><p>${esc(item.message || "Atualização recente.")}</p><time>${new Date(item.date).toLocaleString("pt-BR")}</time></div></article>`,
-          )
-          .join("")
-      : `<div class="notice-empty">Nenhuma alteração recente.</div>`;
+    html += activities.length ? activities.map(item => `<article class="notice-item"><span class="notice-dot" style="background:#328344"></span><div><p>${esc(item.message || "Atualização recente.")}</p><time>${new Date(item.date).toLocaleString("pt-BR")}</time></div></article>`).join("") : `<div class="notice-empty">Nenhuma alteração recente.</div>`;
     $("notificationList").innerHTML = html;
-    write(
-      KEYS.alerts,
-      storedAlerts.map((alert) =>
-        String(alert.year || selectedYear) === selectedYear
-          ? { ...alert, read: true }
-          : alert,
-      ),
-    );
-    write(
-      KEYS.activities,
-      activities.map((item) => ({ ...item, read: true })),
-    );
+    write(KEYS.alerts, storedAlerts.map(alert => String(alert.year || selectedYear) === selectedYear ? {
+      ...alert,
+      read: true
+    } : alert));
+    write(KEYS.activities, activities.map(item => ({
+      ...item,
+      read: true
+    })));
     updateBell();
     $("notificationDialog").showModal();
   }
@@ -1149,8 +938,7 @@
   function storeAttachment(id, file) {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open("alunotec-anexos-frequencia", 1);
-      request.onupgradeneeded = () =>
-        request.result.createObjectStore("atestados");
+      request.onupgradeneeded = () => request.result.createObjectStore("atestados");
       request.onerror = () => reject(request.error);
       request.onsuccess = () => {
         const db = request.result;
@@ -1186,7 +974,7 @@
           id: fileId,
           name: file.name,
           type: file.type,
-          size: file.size,
+          size: file.size
         };
       } catch {
         return toast("Não foi possível guardar o anexo neste dispositivo.");
@@ -1198,34 +986,20 @@
       attachment,
       certificateStartDate: startDate,
       certificateDays: days,
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     };
     if (editingRows.has(studentId)) dirtyRows.add(studentId);
     let filled;
     try {
-      filled = await fillFutureCertificateDays(
-        studentId,
-        startDate,
-        days,
-        attachment,
-      );
+      filled = await fillFutureCertificateDays(studentId, startDate, days, attachment);
     } catch (error) {
       toast(error.message);
       return;
     }
-    if (filled)
-      addActivity(
-        `Atestado de ${days} dia(s) registrado para ${draft[studentId].studentName || "aluno"}; ${filled} dia(s) futuro(s) preenchido(s).`,
-      );
+    if (filled) addActivity(`Atestado de ${days} dia(s) registrado para ${draft[studentId].studentName || "aluno"}; ${filled} dia(s) futuro(s) preenchido(s).`);
     $("justificationDialog").close();
     render();
-    toast(
-      filled
-        ? `Justificativa aplicada. ${filled} dia(s) futuro(s) preenchido(s) como justificado.`
-        : file
-          ? "Falta justificada com atestado."
-          : "Falta justificada sem anexo.",
-    );
+    toast(filled ? `Justificativa aplicada. ${filled} dia(s) futuro(s) preenchido(s) como justificado.` : file ? "Falta justificada com atestado." : "Falta justificada sem anexo.");
   }
 
   /* ==========================================================
@@ -1237,8 +1011,10 @@
     const title = $("connectionTitle"),
       text = $("connectionSubtitle"),
       status = $("connectionStatus");
-    let serverMode=false;
-    try{serverMode=JSON.parse(sessionStorage.getItem("alunotecSession")||"null")?.mode==="server";}catch{}
+    let serverMode = false;
+    try {
+      serverMode = JSON.parse(sessionStorage.getItem("alunotecSession") || "null")?.mode === "server";
+    } catch {}
     status.classList.add("checking");
     if (!navigator.onLine) {
       title.textContent = "Offline";
@@ -1253,10 +1029,10 @@
       await fetch("https://www.gstatic.com/generate_204", {
         mode: "no-cors",
         cache: "no-store",
-        signal: AbortSignal.timeout(4500),
+        signal: AbortSignal.timeout(4500)
       });
       title.textContent = "Online";
-      text.textContent = serverMode ? (window.AlunoTecBackendClient?.status() || "Internet disponível • banco AlunoTec") : "Salvo neste dispositivo • Supabase pendente";
+      text.textContent = serverMode ? window.AlunoTecBackendClient?.status() || "Internet disponível • banco AlunoTec" : "Salvo neste dispositivo • Supabase pendente";
       status.classList.remove("offline", "checking");
     } catch {
       title.textContent = "Offline";
@@ -1276,8 +1052,9 @@
     const classItem = selectedClass();
     if (!classItem) return false;
     const saved = calls()[callId(classItem.id, $("attendanceDate").value, $("shiftSelect").value)];
-    return Object.entries(draft).some(([id, record]) =>
-      !attendanceCore.equal(record, saved?.students?.[id] || { status: "" }));
+    return Object.entries(draft).some(([id, record]) => !attendanceCore.equal(record, saved?.students?.[id] || {
+      status: ""
+    }));
   }
 
   // pullSharedAttendance: Executa pull shared frequência.
@@ -1323,7 +1100,7 @@
     $("attendanceDate").value = today();
     $("dateDisplay").textContent = dateBR(today());
     populateYears();
-    document.addEventListener("alunotec:yearchange", (event) => {
+    document.addEventListener("alunotec:yearchange", event => {
       const year = String(event.detail?.year || "");
       if (!year) return;
       localStorage.setItem(KEYS.year, year);
@@ -1351,34 +1128,34 @@
         if (!["base", "electives"].includes(button.dataset.classType) || button.dataset.classType === classType) return;
         classType = button.dataset.classType;
         $("classSelect").value = "";
-        populateYears(); resetForFilterChange();
+        populateYears();
+        resetForFilterChange();
       });
     });
-
-    document.addEventListener("click", (event) => {
-      document.querySelectorAll(".custom-select.open").forEach((wrap) => {
+    document.addEventListener("click", event => {
+      document.querySelectorAll(".custom-select.open").forEach(wrap => {
         if (!wrap.contains(event.target)) {
           wrap.classList.remove("open");
           wrap.querySelector(".custom-select-menu").hidden = true;
-          wrap
-            .querySelector(".custom-select-trigger")
-            .setAttribute("aria-expanded", "false");
+          wrap.querySelector(".custom-select-trigger").setAttribute("aria-expanded", "false");
         }
       });
     });
-
     $("classSelect").addEventListener("change", resetForFilterChange);
     $("shiftSelect").addEventListener("change", resetForFilterChange);
-
     $("datePickerButton").setAttribute("aria-haspopup", "dialog");
     $("datePickerButton").setAttribute("aria-controls", "at-calendar-dialog");
     $("datePickerButton").addEventListener("click", () => {
       const year = String(localStorage.getItem(KEYS.year));
       window.AlunoTecCalendar.open({
-        title: "Data da chamada", trigger: $("datePickerButton"),
+        title: "Data da chamada",
+        trigger: $("datePickerButton"),
         value: $("attendanceDate").value,
-        min: `${year}-01-01`, max: `${year}-12-31`,
-        marks: registeredDates(), callLabel: "Preenchida", partialLabel: "Pendente",
+        min: `${year}-01-01`,
+        max: `${year}-12-31`,
+        marks: registeredDates(),
+        callLabel: "Preenchida",
+        partialLabel: "Pendente",
         onSelect(value) {
           if (value && !isAttendanceDate(value)) return;
           $("attendanceDate").value = value;
@@ -1387,8 +1164,7 @@
         }
       });
     });
-
-    $("studentsTable").addEventListener("click", (event) => {
+    $("studentsTable").addEventListener("click", event => {
       const attachmentButton = event.target.closest("[data-view-attachment]");
       if (attachmentButton) {
         openAttachment(attachmentButton);
@@ -1404,20 +1180,17 @@
           saveStudentEdit(id);
         } else if (action.dataset.rowAction === "cancel") {
           const classItem = selectedClass();
-          const key = callId(
-            classItem.id,
-            $("attendanceDate").value,
-            $("shiftSelect").value,
-          );
+          const key = callId(classItem.id, $("attendanceDate").value, $("shiftSelect").value);
           const saved = calls()[key]?.students?.[id];
-          if (saved) draft[id] = { ...saved };
+          if (saved) draft[id] = {
+            ...saved
+          };
           editingRows.delete(id);
           dirtyRows.delete(id);
           render();
         }
         return;
       }
-
       const button = event.target.closest(".status-button");
       if (!button || button.disabled) return;
       const id = button.dataset.student;
@@ -1433,61 +1206,44 @@
         ...(draft[id] || {}),
         status: button.dataset.status,
         attachment: null,
-        updatedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
       };
       if (editingRows.has(id)) dirtyRows.add(id);
       render();
     });
-
     $("markAllButton").addEventListener("click", () => {
-      const remaining = roster.filter((student) => !draft[student.id]?.status);
+      const remaining = roster.filter(student => !draft[student.id]?.status);
       if (!remaining.length) return toast("Todos os alunos já estão marcados.");
-      remaining.forEach((student) => {
+      remaining.forEach(student => {
         draft[student.id] = {
           ...(draft[student.id] || {}),
           status: "presente",
-          attachment: null,
+          attachment: null
         };
       });
       render();
-      toast(
-        `${remaining.length} aluno(s) restante(s) marcado(s) como presente(s).`,
-      );
+      toast(`${remaining.length} aluno(s) restante(s) marcado(s) como presente(s).`);
     });
-
     $("saveButton").addEventListener("click", saveCall);
-    $("certificateFile").addEventListener("change", (event) => {
-      $("selectedFileName").textContent =
-        event.target.files?.[0]?.name || "Nenhum arquivo selecionado";
+    $("certificateFile").addEventListener("change", event => {
+      $("selectedFileName").textContent = event.target.files?.[0]?.name || "Nenhum arquivo selecionado";
     });
     $("saveJustificationButton").addEventListener("click", saveJustification);
-
     if (!window.AlunoTecNotifications) $("activityBell").addEventListener("click", openNotifications);
-    $("closeNotificationDialog").addEventListener("click", () =>
-      $("notificationDialog").close(),
-    );
-    $("closeAttachmentDialog").addEventListener("click", () =>
-      $("attachmentDialog").close(),
-    );
-    $("closeAttachmentButton").addEventListener("click", () =>
-      $("attachmentDialog").close(),
-    );
+    $("closeNotificationDialog").addEventListener("click", () => $("notificationDialog").close());
+    $("closeAttachmentDialog").addEventListener("click", () => $("attachmentDialog").close());
+    $("closeAttachmentButton").addEventListener("click", () => $("attachmentDialog").close());
     $("attachmentDialog").addEventListener("close", () => {
       if (attachmentUrl) URL.revokeObjectURL(attachmentUrl);
       attachmentUrl = null;
       $("attachmentImage").removeAttribute("src");
       $("attachmentPreview").removeAttribute("src");
     });
-    document
-      .querySelectorAll("[data-close-dialog]")
-      .forEach((button) =>
-        button.addEventListener("click", () =>
-          $(button.dataset.closeDialog).close(),
-        ),
-      );
-
+    document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => $(button.dataset.closeDialog).close()));
     window.addEventListener("focus", pullSharedAttendance);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSharedAttendance(); });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pullSharedAttendance();
+    });
     window.addEventListener("alunotec:attendance-cache", () => {
       if (saving || syncing || hasUnsavedAttendance()) return;
       draft = {};
@@ -1496,14 +1252,13 @@
     });
     // Atualização automática das chamadas do professor, sem apagar rascunhos.
     if (window.AlunoTecTeacherService.enabled) setInterval(pullSharedAttendance, 30000);
-    window.addEventListener("online", () => { checkConnection(); pullSharedAttendance(); });
+    window.addEventListener("online", () => {
+      checkConnection();
+      pullSharedAttendance();
+    });
     window.addEventListener("offline", checkConnection);
-    window.addEventListener("storage", (event) => {
-      if (
-        [KEYS.classes, KEYS.remaps, KEYS.attendance, KEYS.activities].includes(
-          event.key,
-        )
-      ) {
+    window.addEventListener("storage", event => {
+      if ([KEYS.classes, KEYS.remaps, KEYS.attendance, KEYS.activities].includes(event.key)) {
         if (hasUnsavedAttendance()) {
           toast("Há dados alterados em outra aba. Salve ou descarte seu rascunho antes de atualizar.");
           return;
@@ -1516,37 +1271,26 @@
         refreshAlerts();
       }
     });
-
     $("clearNotificationsButton").addEventListener("click", clearNotifications);
     $("connectionStatus").addEventListener("click", checkConnection);
-
     window.AlunoTecFrequencia = {
       storageKey: KEYS.attendance,
       getFrequencyClass(studentId, originClassId, date = today()) {
-        const source = classes.find((c) => c.id === String(originClassId));
-        const student = source?.students.find(
-          (s) => String(s.id) === String(studentId),
-        );
-        return source && student
-          ? effectiveClassFor(student, source, date)
-          : String(originClassId);
+        const source = classes.find(c => c.id === String(originClassId));
+        const student = source?.students.find(s => String(s.id) === String(studentId));
+        return source && student ? effectiveClassFor(student, source, date) : String(originClassId);
       },
       getStudentAttendance(studentId) {
-        return Object.values(calls()).flatMap((call) => {
+        return Object.values(calls()).flatMap(call => {
           const record = call.students?.[studentId];
-          return record
-            ? [
-                {
-                  date: call.date,
-                  classId: call.classId,
-                  status: record.status,
-                },
-              ]
-            : [];
+          return record ? [{
+            date: call.date,
+            classId: call.classId,
+            status: record.status
+          }] : [];
         });
-      },
+      }
     };
-
     refreshAlerts();
     render();
     checkConnection();
@@ -1563,6 +1307,5 @@
     draft = {};
     render();
   }
-
   document.addEventListener("DOMContentLoaded", initialize);
 })();

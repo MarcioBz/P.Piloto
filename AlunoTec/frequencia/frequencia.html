@@ -15,36 +15,38 @@
     <meta name="theme-color" content="#174523" />
     <title>Frequência</title>
     <link rel="icon" type="image/png" href="../assets/icons/icone.png" />
-    <link rel="stylesheet" href="frequencia.css?v=20261202-cards" />
+    <link rel="stylesheet" href="frequencia.css?v=20261210-listas" />
     <link rel="stylesheet" href="../shared/class-groups.css" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261206-reload">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
-    <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao" />
+    <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/banner.js?v=20261210-geral" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/utils.js" defer></script>
+    <script src="../shared/utils.js?v=20261210-publico" defer></script>
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
     <script src="../shared/teacher-service-config.js" defer></script>
-    <script src="../shared/teacher-service.js?v=20261209-perfis" defer></script>
-    <script src="../shared/attendance-core.js" defer></script>
+    <script src="../shared/teacher-service.js?v=20261210-geral" defer></script>
+    <script src="../shared/attendance-core.js?v=20261210-geral" defer></script>
     <script src="../shared/attendance-sync.js" defer></script>
-    <script src="frequencia.js?v=20261204-perfis" defer></script>
-      <link rel="stylesheet" href="../shared/app-extra.css">
+    <script src="frequencia.js?v=20261210-publico" defer></script>
+      <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/summary-cards.css">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
+  <link rel="stylesheet" href="../shared/school-controls.css?v=20261210-listas">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
 </head>
   <body data-app-page="frequency">
     <!-- =====================================================
@@ -312,7 +314,8 @@
               </button>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="attendance-roster-table">
+                <colgroup id="attendanceTableColumns"></colgroup>
                 <thead id="attendanceTableHead">
                   <tr>
                     <th>Nº</th>
@@ -486,6 +489,6 @@
     ===================================================== -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

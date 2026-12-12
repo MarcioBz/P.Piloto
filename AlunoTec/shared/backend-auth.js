@@ -57,9 +57,20 @@
       rules.replaceState(localStorage, remote.state);
       synchronize = true;
     }
-    if (!schoolAccount && remote.revision > 0 && confirm("Deseja carregar os dados da escola neste dispositivo? Os cadastros locais serão substituídos. Nome, foto e preferências pessoais serão mantidos.")) {
-      rules.replaceState(localStorage, remote.state);
-      synchronize = true;
+    if (!schoolAccount && remote.revision > 0) {
+      const local = rules.snapshot(localStorage);
+      const same = rules.sameState(local, remote.state);
+      const empty = Object.keys(local).length === 0;
+      const accepted = empty || same || (await window.AlunoTecDialog?.confirm({
+        title: "Dados da instituição",
+        message: "Existe uma cópia diferente neste dispositivo. Deseja usar os dados salvos na escola? Nome, foto e preferências pessoais serão mantidos.",
+        confirmLabel: "Usar dados da escola",
+        cancelLabel: "Revisar cópia local"
+      }));
+      if (accepted) {
+        rules.replaceState(localStorage, remote.state);
+        synchronize = true;
+      }
     }
     // Uma troca de escola não apaga nem envia silenciosamente o cache anterior.
     const user = session.user || profile;
@@ -83,7 +94,22 @@
         remember
       })
     });
+    window.AlunoTecRememberAccess?.save({
+      email,
+      password,
+      remember
+    });
     await enter(result, "admin/dashboard.html");
+  }
+
+  /** Retoma somente a sessão validada da conta principal lembrada. */
+  async function resume({
+    email
+  }) {
+    const session = await request("/api/session");
+    if (!session.authenticated || !["ADMINISTRADOR", "SECRETARIA_ESCOLAR", "COORDENADOR"].includes(session.role) || String(session.profile?.email || "").toLowerCase() !== String(email).toLowerCase()) return false;
+    await enter(session, "admin/dashboard.html");
+    return true;
   }
 
   /** Valida o INEP e o código que a administração gerou no cadastro da escola. */
@@ -129,6 +155,7 @@
   }
   window.AlunoTecAuth = Object.freeze({
     login,
+    resume,
     institutionalLogin,
     teacherLogin,
     guestLogin,

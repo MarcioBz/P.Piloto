@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const {
   readAdminRegistry
 } = require("../backend/admin-registry.js");
@@ -156,8 +157,9 @@ test("A correção preserva a conta e seus dados; a senha inicial é enviada só
     await fixture.close();
   }
 });
-test("Contas diferentes com o endereço antigo e o novo interrompem a correção", async () => {
+test("Uma conta administrativa no endereço atual não é fundida com outra conta antiga", async () => {
   const fixture = await createFixture();
+  let app;
   try {
     const accounts = createAccounts(fixture.db);
     await accounts.save({
@@ -170,30 +172,39 @@ test("Contas diferentes com o endereço antigo e o novo interrompem a correção
       email: newEmail,
       role: "ADMINISTRADOR"
     });
-    await assert.rejects(startServer(options(fixture)), /contas diferentes/);
-    assert.equal((await fixture.db.prepare("SELECT count(*) AS total FROM users").get()).total, 2);
+    const before = await fixture.db.prepare("SELECT * FROM users ORDER BY email").all();
+    app = await startServer(options(fixture));
+    assert.equal((await fetch(`http://127.0.0.1:${app.server.address().port}/api/health`)).status, 200);
+    assert.deepEqual(await fixture.db.prepare("SELECT * FROM users ORDER BY email").all(), before);
   } finally {
+    if (app) await app.close();
     await fixture.close();
   }
 });
 test("Uma correção não promove uma conta institucional para administrador", async () => {
   const fixture = await createFixture();
+  let app;
   try {
     await createAccounts(fixture.db).save({
       name: "Institucional",
       email: oldEmail,
       role: "INSTITUCIONAL"
     });
-    await assert.rejects(startServer(options(fixture)), /outro perfil/);
+    const before = await fixture.db.prepare("SELECT * FROM users").all();
+    app = await startServer(options(fixture));
+    assert.equal((await fetch(`http://127.0.0.1:${app.server.address().port}/api/health`)).status, 200);
+    assert.deepEqual(await fixture.db.prepare("SELECT * FROM users").all(), before);
     const remaining = await fixture.db.prepare("SELECT email,role FROM users").get();
     assert.equal(remaining.email, oldEmail);
     assert.equal(remaining.role, "INSTITUCIONAL");
   } finally {
+    if (app) await app.close();
     await fixture.close();
   }
 });
-test("Uma colisão posterior reverte a correção anterior na mesma transação", async () => {
+test("Dois candidatos históricos são preservados sem correção parcial ou interrupção do servidor", async () => {
   const fixture = await createFixture();
+  let app;
   try {
     const accounts = createAccounts(fixture.db);
     const first = await accounts.save({
@@ -208,12 +219,98 @@ test("Uma colisão posterior reverte a correção anterior na mesma transação"
       email: secondEmail,
       role: "ADMINISTRADOR"
     });
-    await assert.rejects(startServer(options(fixture, registry([oldEmail, secondEmail]))), /contas diferentes/);
+    const before = await fixture.db.prepare("SELECT * FROM users ORDER BY email").all();
+    app = await startServer(options(fixture, registry([oldEmail, secondEmail])));
+    assert.equal((await fetch(`http://127.0.0.1:${app.server.address().port}/api/health`)).status, 200);
+    assert.deepEqual(await fixture.db.prepare("SELECT * FROM users ORDER BY email").all(), before);
     const restored = await fixture.db.prepare("SELECT email,password_ready FROM users WHERE id=?").get(first.id);
     assert.equal(restored.email, oldEmail);
     assert.equal(restored.password_ready, 1);
     assert.equal(await fixture.db.prepare("SELECT id FROM users WHERE email=?").get(newEmail), undefined);
   } finally {
+    if (app) await app.close();
+    await fixture.close();
+  }
+});
+test("Conta já corrigida mantém senha e sessões quando o endereço antigo pertence a outro perfil", async () => {
+  const fixture = await createFixture();
+  let app;
+  try {
+    const accounts = createAccounts(fixture.db);
+    const current = await accounts.save({
+      name: "Fundador",
+      email: newEmail,
+      role: "ADMINISTRADOR"
+    });
+    await accounts.save({
+      name: "Funcionário",
+      email: oldEmail,
+      role: "SECRETARIA_ESCOLAR"
+    });
+    const password = "senha-pessoal-preservada";
+    const salt = crypto.randomBytes(16).toString("hex");
+    await fixture.db.prepare("UPDATE users SET password_hash=?,password_salt=?,password_ready=1 WHERE id=?").run(crypto.scryptSync(password, salt, 64).toString("hex"), salt, current.id);
+    await fixture.db.prepare("INSERT INTO sessions(token_hash,user_id,csrf_hash,csrf_token,expires_at,created_at) VALUES(?,?,?,?,?,?)").run("sessao-preservada", current.id, "hash", "token", Date.now() + 60000, "data-ficticia");
+    const before = await fixture.db.prepare("SELECT * FROM users ORDER BY email").all();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      app = await startServer(options(fixture));
+      assert.deepEqual(await fixture.db.prepare("SELECT * FROM users ORDER BY email").all(), before);
+      assert.equal((await fixture.db.prepare("SELECT count(*) AS total FROM sessions WHERE token_hash='sessao-preservada'").get()).total, 1);
+      if (attempt === 0) {
+        await app.close();
+        app = null;
+      }
+    }
+    const origin = `http://127.0.0.1:${app.server.address().port}`;
+    const response = await fetch(origin + "/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: origin
+      },
+      body: JSON.stringify({
+        email: newEmail,
+        password
+      })
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).user.role, "ADMINISTRADOR");
+  } finally {
+    if (app) await app.close();
+    await fixture.close();
+  }
+});
+test("Conflito no endereço atual não promove a conta e não bloqueia outro fundador", async () => {
+  const fixture = await createFixture();
+  let app;
+  try {
+    const accounts = createAccounts(fixture.db);
+    const conflict = await accounts.save({
+      name: "Funcionário",
+      email: newEmail,
+      role: "COORDENADOR"
+    });
+    const validEmail = "fundador-valido@example.invalid";
+    const founder = await accounts.save({
+      name: "Fundador válido",
+      email: validEmail,
+      role: "ADMINISTRADOR"
+    });
+    const before = await fixture.db.prepare("SELECT * FROM users WHERE id=?").get(conflict.id);
+    const config = registry();
+    config.entries.push({
+      name: "Fundador válido",
+      email: validEmail,
+      previousEmails: []
+    });
+    config.allowed = email => [newEmail, validEmail].includes(email);
+    app = await startServer(options(fixture, config));
+    assert.equal((await fetch(`http://127.0.0.1:${app.server.address().port}/api/health`)).status, 200);
+    assert.deepEqual(await fixture.db.prepare("SELECT * FROM users WHERE id=?").get(conflict.id), before);
+    assert.equal((await fixture.db.prepare("SELECT admin_authorized FROM users WHERE id=?").get(founder.id)).admin_authorized, 1);
+    assert.equal((await fixture.db.prepare("SELECT count(*) AS total FROM users").get()).total, 2);
+  } finally {
+    if (app) await app.close();
     await fixture.close();
   }
 });

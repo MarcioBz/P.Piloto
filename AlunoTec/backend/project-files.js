@@ -5,7 +5,7 @@ const path = require("node:path");
 
 // O servidor precisa das páginas na mesma pasta do projeto. Uma cópia só
 // com as subpastas iniciava a API, mas deixava a entrada respondendo 404.
-const requiredFiles = ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "shared/permissions.js", "login/guest-login.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js"];
+const requiredFiles = ["index.html", "admin/dashboard.html", "shared/access.js", "shared/backend-auth.js", "shared/permissions.js", "login/guest-login.js", "backend/credentials.js", "backend/school-overview.js", "backend/public-reports.js", "shared/dashboard-data.js", "shared/utils.js", "relat/relat.js", "inst/staff.js", "visitante/index.html", "visitante/visitor.js", "visitante/data.js", "visitante/reports.js"];
 function assertProjectFiles(root) {
   const missing = requiredFiles.filter(name => {
     try {

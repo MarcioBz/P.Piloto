@@ -44,6 +44,8 @@ function connectionOptions(env) {
     max: 5,
     connectionTimeoutMillis: 10000,
     idleTimeoutMillis: 30000,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10000,
     application_name: "alunotec"
   };
 }
@@ -99,28 +101,99 @@ function safeDatabaseError(error) {
 }
 function createPostgresDatabase(pool, project = "Supabase") {
   const context = new AsyncLocalStorage();
+  const initializedClients = new WeakSet();
+  const clientStates = new WeakMap();
   let connected = false;
   let lastError = "";
-  const initializedClients = new WeakSet();
-  const onIdleError = error => {
+  function unavailable(error) {
+    const safe = safeDatabaseError(error);
     connected = false;
-    lastError = safeDatabaseError(error).message;
-  };
-  if (typeof pool.on === "function") pool.on("error", onIdleError);
-  async function acquire() {
-    const client = await pool.connect().catch(error => {
-      throw safeDatabaseError(error);
-    });
+    lastError = safe.message;
+    return safe;
+  }
+  function brokenConnection(error) {
+    const code = String(error.code || "");
+    return /^(?:08|57P0[123])/.test(code) || ["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "EPIPE", "ENETUNREACH", "EHOSTUNREACH", "ENETDOWN", "EHOSTDOWN", "ENOTFOUND", "EAI_AGAIN"].includes(code) || /connection (?:terminated|closed)|client .*not queryable|socket hang up|write after end/i.test(error.message || "");
+  }
+
+  // O pool só cuida do cliente ocioso. Durante uma transação, inclusive entre
+  // consultas, o cliente também precisa de um listener próprio de erro.
+  function observeClient(client) {
+    let state = clientStates.get(client);
+    if (state) return state;
+    state = {
+      failure: null
+    };
+    clientStates.set(client, state);
+    if (typeof client.on === "function") {
+      client.on("error", error => {
+        state.failure = unavailable(error);
+      });
+    }
+    return state;
+  }
+  function onIdleError(error, client) {
+    const safe = unavailable(error);
+    if (client) observeClient(client).failure = safe;
+    // O próprio pg remove clientes ociosos que emitiram erro. Não liberar
+    // novamente aqui: o cliente em uso será descartado no seu finally.
+  }
+  if (typeof pool.on === "function") {
+    pool.on("error", onIdleError);
+    pool.on("connect", observeClient);
+    pool.on("acquire", observeClient);
+  }
+
+  // Cada SQL é enviado uma única vez. Uma falha no COMMIT pode deixar o
+  // resultado incerto; repetir a transação automaticamente duplicaria escritas.
+  async function execute(client, sql, values = []) {
+    const state = observeClient(client);
+    if (state.failure) throw state.failure;
     try {
+      const result = await client.query(sql, values);
+      if (state.failure) throw state.failure;
+      connected = true;
+      lastError = "";
+      return result;
+    } catch (error) {
+      const safe = unavailable(error);
+      if (brokenConnection(error)) state.failure = safe;
+      throw state.failure || safe;
+    }
+  }
+  async function acquire() {
+    let client;
+    try {
+      client = await pool.connect();
+      const state = observeClient(client);
+      if (state.failure) throw state.failure;
       if (!initializedClients.has(client)) {
-        await client.query("SET search_path TO alunotec,pg_catalog");
-        await client.query("SET statement_timeout TO 15000");
+        await execute(client, "SET search_path TO alunotec,pg_catalog");
+        await execute(client, "SET statement_timeout TO 15000");
         initializedClients.add(client);
       }
       return client;
     } catch (error) {
-      client.release(error);
-      throw safeDatabaseError(error);
+      const safe = unavailable(error);
+      if (client) client.release(safe);
+      throw safe;
+    }
+  }
+  function release(client) {
+    // Um valor verdadeiro faz o pool destruir a conexão rompida. Na próxima
+    // aquisição ele abre outra conexão e aplica novamente a configuração SQL.
+    client.release(clientStates.get(client)?.failure || undefined);
+  }
+  async function rollback(client, savepoint = "") {
+    const state = observeClient(client);
+    if (state.failure) return;
+    try {
+      await execute(client, savepoint ? "ROLLBACK TO SAVEPOINT " + savepoint : "ROLLBACK");
+      if (savepoint) await execute(client, "RELEASE SAVEPOINT " + savepoint);
+    } catch (error) {
+      // Não mascarar o erro que motivou o rollback. A conexão fica inutilizada
+      // para impedir um COMMIT posterior de uma transação que não foi restaurada.
+      state.failure = unavailable(error);
     }
   }
   async function query(sql, values = []) {
@@ -128,17 +201,9 @@ function createPostgresDatabase(pool, project = "Supabase") {
     let client;
     try {
       client = active?.client || (await acquire());
-      const result = await client.query(sql, values);
-      connected = true;
-      lastError = "";
-      return result;
-    } catch (error) {
-      const safe = safeDatabaseError(error);
-      connected = false;
-      lastError = safe.message;
-      throw safe;
+      return await execute(client, sql, values);
     } finally {
-      if (client && !active) client.release();
+      if (client && !active) release(client);
     }
   }
   const database = {
@@ -170,35 +235,32 @@ function createPostgresDatabase(pool, project = "Supabase") {
       const active = context.getStore();
       if (active) {
         const name = "alunotec_nested_" + ++active.sequence;
-        await active.client.query("SAVEPOINT " + name);
+        await execute(active.client, "SAVEPOINT " + name);
         try {
           const result = await operation();
-          await active.client.query("RELEASE SAVEPOINT " + name);
+          await execute(active.client, "RELEASE SAVEPOINT " + name);
           return result;
         } catch (error) {
-          await active.client.query("ROLLBACK TO SAVEPOINT " + name);
-          await active.client.query("RELEASE SAVEPOINT " + name);
+          await rollback(active.client, name);
           throw error;
         }
       }
       const client = await acquire();
       try {
-        await client.query("BEGIN");
+        await execute(client, "BEGIN");
         return await context.run({
           client,
           sequence: 0
         }, async () => {
-          try {
-            const result = await operation();
-            await client.query("COMMIT");
-            return result;
-          } catch (error) {
-            await client.query("ROLLBACK");
-            throw error;
-          }
+          const result = await operation();
+          await execute(client, "COMMIT");
+          return result;
         });
+      } catch (error) {
+        await rollback(client);
+        throw error;
       } finally {
-        client.release();
+        release(client);
       }
     },
     async advisoryLock(key) {
@@ -219,8 +281,17 @@ function createPostgresDatabase(pool, project = "Supabase") {
       };
     },
     async close() {
-      await pool.end();
-      if (typeof pool.removeListener === "function") pool.removeListener("error", onIdleError);
+      try {
+        await pool.end();
+      } finally {
+        connected = false;
+        if (typeof pool.removeListener === "function") {
+          // Conservar o listener de erro até o pool ser coletado: um socket
+          // encerrado ainda pode entregar um evento atrasado durante o shutdown.
+          pool.removeListener("connect", observeClient);
+          pool.removeListener("acquire", observeClient);
+        }
+      }
     }
   };
   return database;

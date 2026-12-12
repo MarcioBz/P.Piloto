@@ -1,98 +1,35 @@
 # AlunoTec
 
-Sistema de gestão da frequência escolar, desenvolvido para facilitar o acompanhamento dos alunos e a organização das informações da instituição.
-
-O AlunoTec reúne cadastros, turmas, eletivas, chamadas e relatórios em uma interface simples e integrada.
+Sistema de gestão escolar para instituições, equipes administrativas e professores. Reúne matrículas, alunos, turmas, eletivas, frequência e relatórios.
 
 > Projeto piloto em desenvolvimento.
 
-## Funcionalidades
-
-- **Painel inicial:** resumo da frequência, indicadores e atividades recentes.
-- **Alunos:** pesquisa, consulta de dados, identificação da turma atual e histórico de remanejamentos.
-- **Turmas:** organização das turmas, cadastro de alunos e importação e exportação de listas.
-- **Eletivas:** acompanhamento dos alunos vinculados e visualização da turma em que cada um se encontra.
-- **Frequência:** registro de presenças, faltas e justificativas, com possibilidade de anexar documentos.
-- **Relatórios:** consultas por aluno, turma e período, com opções de exportação e impressão.
-- **Notificações:** acompanhamento de alterações, cadastros e remanejamentos, com leitura individual e alertas de faltas recorrentes.
-- **Configurações:** gerenciamento de preferências e ferramentas de backup e restauração.
-
-## Tecnologias utilizadas
-
-- HTML5
-- CSS3
-- JavaScript
-- Armazenamento local no navegador
-
 ## Como executar
 
-### 1. Clone o repositório
+No Windows, abra `AlunoTec/INICIAR.bat`. O atalho prepara as dependências de produção e inicia o servidor Node.js. Acesse o endereço informado no terminal, normalmente `http://127.0.0.1:3000/index.html`, e mantenha o servidor aberto.
 
-```bash
-git clone https://github.com/MarcioBz/P.Piloto.git
-```
+O projeto exige Node.js 22.16 ou superior. A autenticação atual usa a API Node; abrir apenas o HTML ou usar Live Server não fornece os serviços de login e de dados.
 
-### 2. Acesse a pasta do projeto
+Se as conexões ainda não foram configuradas, siga o [guia de instalação e banco central](AlunoTec/README.md). Se o Supabase já está em uso, preserve `AlunoTec/backend/.env` e os dados locais existentes ao atualizar. As instalações dos dois colaboradores devem apontar para o mesmo banco para compartilhar os cadastros.
 
-```bash
-cd P.Piloto/AlunoTec
-```
+## Perfis
 
-### 3. Inicie um servidor local
+Administração, Secretária escolar e Coordenação usam o formulário de e-mail e senha. Agente educacional usa INEP e código institucional. Professor usa código individual. Visitante escolhe uma instituição e recebe acesso de consulta.
 
-Com o Python 3 instalado, execute:
+As permissões e o isolamento entre instituições são verificados pela API. Veja [login, perfis e permissões](AlunoTec/docs/LOGIN-PERFIS-E-PERMISSOES.md).
 
-```bash
-python -m http.server 8000
-```
+## Revisão geral e tamanho do projeto
 
-Depois, acesse:
+A [análise geral](AlunoTec/docs/REVISAO-GERAL.md) descreve os ajustes de leitura, textos, validações e otimização do pacote.
 
-```text
-http://localhost:8000
-```
-
-Também é possível abrir o projeto no Visual Studio Code e executar o arquivo `index.html` com a extensão Live Server.
-
-Na tela inicial, escolha **Usar neste dispositivo** para acessar o modo local.
-
-## Armazenamento dos dados
-
-A versão atual mantém os dados no navegador utilizado. A ferramenta de backup, disponível nas Configurações, permite salvar e restaurar uma cópia das informações.
-
-O acesso com contas online e a sincronização entre dispositivos dependem da configuração da integração com o Supabase.
-
-## Organização do projeto
-
-O código está dividido por área do sistema:
-
-| Pasta | Área |
-|---|---|
-| `admin` | Painel inicial |
-| `aluno` | Consulta e acompanhamento dos alunos |
-| `turmas` | Gerenciamento de turmas e cadastros |
-| `eletivas` | Consulta das eletivas e seus alunos |
-| `frequencia` | Registro e acompanhamento das chamadas |
-| `relat` | Relatórios |
-| `inst` | Informações da instituição |
-| `config` | Configurações e backup |
-| `shared` | Componentes, estilos e funções compartilhadas |
+O arquivo antigo `AlunoTec.rar`, na raiz, não é necessário para executar o sistema. Ele foi retirado do pacote revisado. Se você copiar a atualização por cima de uma pasta antiga, remova esse arquivo remanescente e a duplicata `AlunoTec/assets/images/dashboard-sala.png` para obter a mesma redução de tamanho. A imagem usada pelas telas continua em `AlunoTec/assets/images/login-sala.webp`. A foto de sala agora é compartilhada em WebP entre a entrada e os banners.
 
 ## Equipe
 
-**Criador:** Márcio Bezerra
+**Criador:** Márcio Bezerra.
 
-**Colaboradores:**
-- Estevam Martins
-- Mateus Ferreira
+**Colaboradores:** Estevam Martins e Mateus Ferreira.
 
 ## Autoria e uso
 
-O AlunoTec é um projeto desenvolvido por Márcio Bezerra,
-Estevam Martins e Mateus Ferreira.
-
-Este README apresenta o trabalho da equipe e não concede,
-por si só, uma licença de reutilização do código.
-
-Qualquer utilização deve respeitar a autoria, a licença
-aplicável e os termos do GitHub.
+O AlunoTec é um projeto desenvolvido por Márcio Bezerra, Estevam Martins e Mateus Ferreira. Este README não concede, por si só, uma licença de reutilização do código. Qualquer utilização deve respeitar a autoria e a licença aplicável.

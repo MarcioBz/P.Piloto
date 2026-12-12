@@ -123,7 +123,7 @@ body {
   width: 45%;
   background:
     linear-gradient(90deg, #347a36 0%, #347a36aa 22%, transparent 75%),
-    url("../assets/images/dashboard-sala.png") center/cover no-repeat;
+    url("../assets/images/login-sala.webp") center/cover no-repeat;
   opacity: 0.92;
 } /* ==========================================================
    CARTÕES DE RESUMO
@@ -1283,7 +1283,7 @@ td {
   overflow-wrap: anywhere;
 }
 .attendance-card-copy small {
-  color: #7c887f;
+  color: #586a5d;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1299,7 +1299,7 @@ td {
   padding: 28px 16px;
   border: 1px solid #e0e7e1;
   border-radius: 14px;
-  color: #7c887f;
+  color: #586a5d;
   text-align: center;
   font-size: 13px;
 }
@@ -1319,7 +1319,7 @@ td {
 }
 .attendance-selected-class p {
   margin: 0;
-  color: #7c887f;
+  color: #586a5d;
   font-size: 11px;
 }
 .attendance-back-button {
@@ -1418,4 +1418,64 @@ td {
   .attendance-type-panel {
     padding: 18px 16px;
   }
+}
+
+/* Colunas de apoio compactas reservam a maior largura para o nome. */
+body[data-app-page="frequency"] .attendance-roster-table {
+  table-layout: fixed;
+  min-width: 1180px;
+}
+.attendance-column-number {
+  width: 38px;
+}
+.attendance-column-origin {
+  width: 112px;
+}
+.attendance-column-elective {
+  width: 128px;
+}
+.attendance-column-attendance {
+  width: 310px;
+}
+.attendance-column-attachment {
+  width: 112px;
+}
+.attendance-column-actions {
+  width: 86px;
+}
+body[data-app-page="frequency"] .attendance-roster-table th,
+body[data-app-page="frequency"] .attendance-roster-table td {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+body[data-app-page="frequency"] .attendance-name-cell .at-student-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+body[data-app-page="frequency"] .attendance-name-cell .at-student-label-name {
+  min-width: 0;
+}
+body[data-app-page="frequency"] .attendance-name-cell .at-student-label-details {
+  display: block;
+  width: 104px;
+}
+body[data-app-page="frequency"] .attendance-name-cell .at-student-label-details > span {
+  box-sizing: border-box;
+  width: 100%;
+  white-space: nowrap;
+  text-align: center;
+}
+body[data-app-page="frequency"] .attendance-link-badge {
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+body[data-app-page="frequency"] .attendance-roster-table .row-actions {
+  flex-wrap: wrap;
+  gap: 4px;
 }

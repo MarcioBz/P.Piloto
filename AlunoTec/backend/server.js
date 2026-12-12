@@ -12,6 +12,9 @@ const {
 const permissions = require("../shared/permissions.js");
 const institutionRules = require("./institution-profiles.js");
 const {
+  credentialSchema
+} = require("./credentials.js");
+const {
   createServices
 } = require("./services.js");
 const {
@@ -96,6 +99,7 @@ CREATE TABLE IF NOT EXISTS app_state (
     await transaction(db, async () => {
       await advisoryLock(db, "profiles-schema-v2");
       if (db.dialect === "postgres") await db.exec("ALTER TABLE institutions ADD COLUMN IF NOT EXISTS school_years text NOT NULL DEFAULT '[]'");else if (!db.prepare("PRAGMA table_info(institutions)").all().some(column => column.name === "school_years")) db.exec("ALTER TABLE institutions ADD COLUMN school_years TEXT NOT NULL DEFAULT '[]'");
+      await db.exec(credentialSchema);
       // Atualização aditiva e idempotente, sem apagar contas, hashes ou dados escolares.
       if (db.dialect === "postgres") {
         await db.exec("ALTER TABLE sessions ADD COLUMN IF NOT EXISTS auth_method text NOT NULL DEFAULT 'password'");
@@ -247,7 +251,7 @@ CREATE TABLE IF NOT EXISTS app_state (
         return null;
       }
       const pathname = new URL(req.url, "http://localhost").pathname;
-      if (session.role === "CONVIDADO" && !["/api/auth/logout", "/api/logout", "/api/guest/overview"].includes(pathname)) {
+      if (session.role === "CONVIDADO" && !["/api/auth/logout", "/api/logout", "/api/guest/overview", "/api/guest/school-overview", "/api/guest/reports"].includes(pathname)) {
         fail(res, 403, "O visitante pode consultar apenas as informações públicas da instituição selecionada.");
         return null;
       }
@@ -593,6 +597,30 @@ CREATE TABLE IF NOT EXISTS app_state (
             authMethod: "guest"
           }));
         }
+        // O professor consulta os relatórios gerais da escola, sem acesso ao
+        // snapshot bruto ou às operações administrativas de escrita.
+        if (pathname === "/api/teacher/school-overview" && req.method === "GET") {
+          const session = await requireSession(req, res);
+          if (!session) return;
+          if (session.role !== "PROFESSOR") return fail(res, 403, "Esta consulta é exclusiva do professor.");
+          const snapshot = await services.readState("school:" + session.institution_id);
+          return json(res, 200, {
+            ...require("./school-overview.js").schoolOverview(session, snapshot.state),
+            revision: snapshot.revision
+          });
+        }
+        // O escopo público vem exclusivamente da instituição validada na sessão.
+        if (["/api/guest/school-overview", "/api/guest/reports"].includes(pathname) && req.method === "GET") {
+          const session = await requireSession(req, res);
+          if (!session) return;
+          if (session.role !== "CONVIDADO") return fail(res, 403, "Esta consulta é exclusiva do visitante.");
+          const snapshot = await services.readState(session.scope_key);
+          const publicReports = require("./public-reports.js");
+          const payload = pathname === "/api/guest/school-overview"
+            ? publicReports.schoolOverview(session, snapshot.state)
+            : publicReports.report(session, snapshot.state, new URL(req.url, "http://localhost").searchParams);
+          return json(res, 200, payload);
+        }
         if (pathname === "/api/guest/overview" && req.method === "GET") {
           const session = await requireSession(req, res);
           if (!session) return;
@@ -696,6 +724,7 @@ CREATE TABLE IF NOT EXISTS app_state (
           let credentials = [];
           await atomic(async () => {
             await db.prepare("INSERT INTO institutions(id,inep,name,code_hash,code_nonce,created_at,updated_at,school_years) VALUES(?,?,?,?,?,?,?,?)").run(id, inep, name, codeRecord.digest, codeRecord.nonce, now, now, JSON.stringify(offeredYears));
+            await services.credentials.put("institution", id, codeRecord.code);
             if (body.email) newAccount = await services.accounts.save({
               name: body.contactName,
               email: body.email,
@@ -758,6 +787,68 @@ CREATE TABLE IF NOT EXISTS app_state (
             })),
             institutionId: school.id,
             scopeKey: "school:" + school.id
+          });
+        }
+        const accessMatch = pathname.match(/^\/api\/institutions\/(\d{8})\/accesses(?:\/(reveal|reset))?$/);
+        if (accessMatch && ["GET", "POST"].includes(req.method)) {
+          const admin = await requireAdmin(req, res, req.method === "POST");
+          if (!admin) return;
+          const school = await db.prepare("SELECT id,name,inep FROM institutions WHERE inep=?").get(accessMatch[1]);
+          if (!school) return fail(res, 404, "Instituição não encontrada.");
+          if (req.method === "GET" && !accessMatch[2]) {
+            const staff = await db.prepare(`SELECT u.id,u.display_name AS name,u.email,u.role,u.status,c.updated_at AS "credentialUpdatedAt" FROM users u LEFT JOIN credential_secrets c ON c.user_id=u.id WHERE u.institution_id=? AND u.role IN ('SECRETARIA_ESCOLAR','COORDENADOR') ORDER BY u.role,u.display_name,u.id`).all(school.id);
+            const saved = await db.prepare("SELECT updated_at FROM credential_secrets WHERE institution_id=?").get(school.id);
+            return json(res, 200, {
+              institution: school,
+              accounts: [{
+                id: school.id,
+                name: "Agente educacional",
+                role: "AGENTE_EDUCACIONAL",
+                status: "active",
+                inep: school.inep,
+                credentialUpdatedAt: saved?.updated_at || null
+              }, ...staff]
+            });
+          }
+          if (req.method !== "POST" || !accessMatch[2]) return fail(res, 405, "Operação não disponível.");
+          const body = await readBody(req);
+          const agent = body.role === "AGENTE_EDUCACIONAL" && body.accountId === school.id;
+          const account = agent ? null : await db.prepare("SELECT id,display_name AS name,email,role,status FROM users WHERE id=? AND institution_id=? AND role IN ('SECRETARIA_ESCOLAR','COORDENADOR')").get(String(body.accountId || ""), school.id);
+          if (!agent && !account) return fail(res, 404, "Conta não encontrada nesta instituição.");
+          if (account && body.role !== account.role) return fail(res, 400, "O perfil da conta foi alterado. Reabra a janela.");
+          let credential;
+          if (accessMatch[2] === "reveal") {
+            credential = await services.credentials.get(agent ? "institution" : "user", agent ? school.id : account.id);
+            if (!credential) return fail(res, 409, "Essa credencial foi cadastrada antes do armazenamento protegido. Ela ficará disponível após uma alteração explícita.");
+          } else {
+            if (!agent && account.status !== "active") return fail(res, 409, "Ative a conta antes de alterar a senha.");
+            if (agent) {
+              const codeRecord = await unusedCode();
+              await db.prepare("UPDATE institutions SET code_hash=?,code_nonce=?,updated_at=? WHERE id=?").run(codeRecord.digest, codeRecord.nonce, new Date().toISOString(), school.id);
+              await services.credentials.put("institution", school.id, codeRecord.code);
+              await db.prepare("DELETE FROM sessions WHERE institution_id=? AND auth_method='institution-code'").run(school.id);
+              credential = {
+                value: codeRecord.code
+              };
+            } else {
+              credential = {
+                value: await services.issueStaffPassword(account.id)
+              };
+              await db.prepare("DELETE FROM password_recovery WHERE user_id=?").run(account.id);
+            }
+          }
+          await services.record({
+            ...admin,
+            scope_key: "school:" + school.id
+          }, {
+            action: accessMatch[2] === "reveal" ? "credential.viewed" : "credential.changed",
+            message: `${accessMatch[2] === "reveal" ? "consultou" : "alterou"} a credencial de ${agent ? "Agente educacional" : account.name}.`,
+            visibility: "administration"
+          });
+          return json(res, 200, {
+            value: credential.value,
+            updatedAt: credential.updatedAt || new Date().toISOString(),
+            accountId: agent ? school.id : account.id
           });
         }
         const schoolMatch = pathname.match(/^\/api\/institutions\/(\d{8})(?:\/(code))?$/);
@@ -842,6 +933,7 @@ CREATE TABLE IF NOT EXISTS app_state (
           if (!school) return fail(res, 404, "Escola não encontrada.");
           const codeRecord = await unusedCode();
           await db.prepare("UPDATE institutions SET code_hash=?,code_nonce=?,updated_at=? WHERE id=?").run(codeRecord.digest, codeRecord.nonce, new Date().toISOString(), school.id);
+          await services.credentials.put("institution", school.id, codeRecord.code);
           await db.prepare("DELETE FROM sessions WHERE institution_id=? AND auth_method='institution-code'").run(school.id);
           await services.record(admin, {
             action: "institution.code",
@@ -1307,7 +1399,7 @@ CREATE TABLE IF NOT EXISTS app_state (
         if (pathname === "/api/state" && req.method === "GET") {
           const session = await requireSession(req, res);
           if (!session) return;
-          if (session.role === "PROFESSOR") return fail(res, 403, "A área do professor usa somente as turmas e registros autorizados ao seu código.");
+          if (session.role === "PROFESSOR") return fail(res, 403, "Consulte os indicadores gerais em Início e Relatórios ou use os cadernos autorizados ao seu código.");
           const result = await services.readState(session.scope_key);
           return json(res, 200, {
             ...result,
@@ -1411,35 +1503,44 @@ CREATE TABLE IF NOT EXISTS app_state (
       await db.prepare("UPDATE users SET display_name=?,admin_authorized=1 WHERE email=?").run(String(env.ALUNOTEC_ADMIN_NAME || "Administrador").trim().slice(0, 160), email);
       console.log(`Conta administrativa criada: ${email}`);
     }
+    const administratorStartupWarnings = [];
     await transaction(db, async () => {
       await advisoryLock(db, "administrator-provisioning");
       await provisionAdmin();
       for (const administrator of adminRegistry.entries) {
         let existing = await db.prepare("SELECT id,role,display_name FROM users WHERE email=? COLLATE NOCASE").get(administrator.email);
-        // Corrige o endereço da conta existente, preservando seu ID e os dados
-        // vinculados. Uma colisão entre contas interrompe toda a transação.
-        for (const email of administrator.previousEmails || []) {
-          const previous = await db.prepare("SELECT * FROM users WHERE email=? COLLATE NOCASE").get(email);
-          if (!previous) continue;
-          if (previous.role !== "ADMINISTRADOR") {
-            throw new Error("O e-mail administrativo anterior pertence a outro perfil. Nenhuma conta foi substituída.");
-          }
-          if (existing && existing.id !== previous.id) {
-            throw new Error("O e-mail anterior e o novo pertencem a contas diferentes. A correção foi interrompida para preservar as duas contas.");
-          }
-          await services.accounts.save({
-            id: previous.id,
-            name: previous.display_name || administrator.name,
-            email: administrator.email,
-            role: "ADMINISTRADOR",
-            status: previous.status
-          });
-          // A troca exige uma nova senha enviada ao endereço corrigido.
-          // Os códigos de recuperação antigos deixam de ser válidos.
-          await db.prepare("DELETE FROM password_recovery WHERE user_id=?").run(previous.id);
-          existing = await db.prepare("SELECT id,role,display_name FROM users WHERE id=?").get(previous.id);
+        if (existing && existing.role !== "ADMINISTRADOR") {
+          administratorStartupWarnings.push(`A conta de ${administrator.email} usa outro perfil. Ela foi preservada; confira backend/admin-emails.json com a administração.`);
+          continue;
         }
-        if (existing && existing.role !== "ADMINISTRADOR") throw new Error("Há um e-mail da lista administrativa associado a outro perfil. Use um e-mail individual por conta e corrija backend/admin-emails.json.");
+        // Uma conta administrativa no endereço atual já concluiu a correção.
+        // Não procura novamente os endereços históricos nem troca sua senha.
+        if (!existing) {
+          const previousAccounts = [];
+          for (const email of administrator.previousEmails || []) {
+            const previous = await db.prepare("SELECT * FROM users WHERE email=? COLLATE NOCASE").get(email);
+            if (previous) previousAccounts.push(previous);
+          }
+          // Verifica todos os candidatos antes de gravar. Um conflito legado
+          // não pode renomear, promover ou fundir contas, nem parar a aplicação.
+          if (previousAccounts.length > 1 || previousAccounts.some(account => account.role !== "ADMINISTRADOR")) {
+            administratorStartupWarnings.push(`A correção do e-mail de ${administrator.name} ficou pendente por conflito com contas existentes. Nenhuma conta foi substituída; confira backend/admin-emails.json com a administração.`);
+            continue;
+          }
+          if (previousAccounts.length === 1) {
+            const previous = previousAccounts[0];
+            await services.accounts.save({
+              id: previous.id,
+              name: previous.display_name || administrator.name,
+              email: administrator.email,
+              role: "ADMINISTRADOR",
+              status: previous.status
+            });
+            // Somente uma troca real de endereço invalida a recuperação antiga.
+            await db.prepare("DELETE FROM password_recovery WHERE user_id=?").run(previous.id);
+            existing = await db.prepare("SELECT id,role,display_name FROM users WHERE id=?").get(previous.id);
+          }
+        }
         if (!existing) await services.accounts.save({
           name: administrator.name,
           email: administrator.email,
@@ -1485,6 +1586,7 @@ CREATE TABLE IF NOT EXISTS app_state (
     const port = server.address().port;
     console.log(`AlunoTec em http://${HOST}:${port}`);
     console.log(`Entrada do sistema: http://${HOST}:${port}/index.html`);
+    for (const warning of administratorStartupWarnings) console.warn("Aviso de cadastro:", warning);
     console.log(db.dialect === "postgres" ? "Contas, sessões e dados: centralizados no Supabase." : "Modo local: as contas deste SQLite ainda não são compartilhadas entre computadores.");
     console.log("Mantenha esta janela aberta enquanto usa o sistema.");
     if (pendingAdmin) console.log("Há contas administrativas aguardando senha inicial. Configure a senha de app do Gmail para enviar os acessos cadastrados.");

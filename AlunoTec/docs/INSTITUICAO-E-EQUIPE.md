@@ -10,7 +10,7 @@ Após configurar os anos, os seletores de novos cadastros em Turmas e Matrícula
 
 A equipe pode ser criada junto à instituição ou editada posteriormente em Editar instituição. A secretária e cada coordenador têm e-mails e senhas próprios. Adicionar coordenador cria outra linha, sem sobrescrever as anteriores. Uma linha totalmente vazia é ignorada; uma linha parcialmente preenchida precisa ser completada. E-mails não podem se repetir.
 
-Novas contas recebem senhas numéricas exclusivas de oito dígitos. Os acessos aparecem na confirmação, com botões para copiar. Alterar somente nome ou anos da instituição mantém as senhas existentes. Alterar o e-mail de um funcionário gera uma nova senha inicial e encerra suas sessões anteriores. Remover um funcionário na edição desativa apenas a conta correspondente, sem apagar seu histórico.
+Novas contas recebem senhas numéricas exclusivas de oito dígitos. Os acessos aparecem na confirmação, com botões para copiar. Alterar somente nome ou anos da instituição mantém as senhas existentes. Alterar o e-mail de um funcionário mantém a senha e encerra suas sessões anteriores. Administradores podem consultar a última credencial protegida ou confirmar uma alteração em **Ver senhas e códigos** e **Alterar senha ou código**. Credenciais antigas que existem apenas como hash não são recuperáveis. Veja [os detalhes desta atualização](ACESSOS-E-PAINEIS-ESCOLARES.md). Remover um funcionário na edição desativa apenas a conta correspondente, sem apagar seu histórico.
 
 O código do agente permanece com cinco dígitos. Editar a instituição preserva o código atual; Gerar código do agente o substitui e encerra os acessos institucionais anteriores. Os códigos antigos não são revelados ao reabrir a edição.
 

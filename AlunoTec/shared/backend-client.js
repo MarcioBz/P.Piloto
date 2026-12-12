@@ -227,7 +227,7 @@
     clearTimeout(state.timer);
     try {
       const latest = await api("/api/state");
-      if (latest.revision > 0 && !confirm("Salvar a cópia deste dispositivo sobre a cópia da escola? Antes, baixe uma cópia de segurança se precisar preservar as duas versões.")) return;
+      if (latest.revision > 0 && !(await window.AlunoTecDialog?.confirm({ title: "Salvar cópia na escola", message: "Salvar a cópia deste dispositivo sobre a cópia da escola? Baixe uma cópia de segurança se precisar preservar as duas versões.", confirmLabel: "Salvar na escola" }))) return;
       const saved = await api("/api/state", {
         method: "PUT", body: JSON.stringify({ expectedRevision: latest.revision,
           state: rules.writableState(state.user.role, rules.snapshot(localStorage)) }),
@@ -248,7 +248,7 @@
     clearTimeout(state.timer);
     try {
       const remote = await api("/api/state");
-      if (!confirm("Carregar a cópia da escola? Os cadastros deste dispositivo serão substituídos; seu nome, sua foto e as preferências de acessibilidade serão mantidos.")) return;
+      if (!(await window.AlunoTecDialog?.confirm({ title: "Carregar dados da escola", message: "Os cadastros deste dispositivo serão substituídos. Nome, foto e preferências de acessibilidade serão mantidos.", confirmLabel: "Carregar dados" }))) return;
       state.paused = true;
       rules.replaceState(localStorage, remote.state);
       state.revision = remote.revision;

@@ -21,7 +21,7 @@ A lista `admin-emails.json` define os três fundadores: Márcio, Estevam e Aluno
 
 As regras atuais estão em [Login, perfis e permissões](../docs/LOGIN-PERFIS-E-PERMISSOES.md). Todo ADMINISTRADOR autorizado gerencia instituições; a concessão de novas contas administrativas continua exclusiva dos fundadores. SECRETARIA_ESCOLAR e COORDENADOR usam o login principal e gerenciam apenas a instituição vinculada. AGENTE_EDUCACIONAL entra com INEP e código de 5 dígitos. PROFESSOR usa seu código individual de 5 dígitos e acessa apenas atribuições autorizadas. CONVIDADO possui sessão de leitura com instituição explicitamente escolhida e recebe somente indicadores agregados.
 
-O bootstrap acrescenta `sessions.auth_method`, `initial_password_reservations` e `login_limits` por atualização aditiva e idempotente. Preserva IDs, hashes, salts, códigos, vínculos e dados. As senhas iniciais de funcionários são geradas por `crypto.randomInt`, reservadas por HMAC e armazenadas como hash scrypt com salt próprio. As senhas aparecem apenas na resposta protegida de criação. O visitante não recebe snapshots privados nem dados individuais.
+O bootstrap acrescenta `sessions.auth_method`, `initial_password_reservations` e `login_limits` por atualização aditiva e idempotente. Preserva IDs, hashes, salts, códigos, vínculos e dados. As senhas iniciais de funcionários são geradas por `crypto.randomInt`, reservadas por HMAC e armazenadas como hash scrypt com salt próprio. As senhas aparecem na resposta protegida de criação e podem ser consultadas posteriormente apenas por administradores na rota protegida de credenciais. O bootstrap também cria `credential_secrets`: a cópia da última senha da equipe ou código do agente usa AES-256-GCM; o hash scrypt continua verificando o login. Senhas antigas sem cópia cifrada não são recuperadas nem alteradas automaticamente. O visitante não recebe snapshots privados nem dados individuais.
 
 
 ## Transações e concorrência
@@ -37,7 +37,7 @@ As duas tabelas públicas da primeira fase são mantidas. Seus dados são incorp
 Dentro de `backend`:
 
 ```sh
-npm ci
+npm ci --omit=dev --ignore-scripts
 npm start
 ```
 
@@ -69,3 +69,15 @@ A dependência `@electric-sql/pglite` é apenas de desenvolvimento. Os atalhos i
 `GET /api/institutions` retorna as escolas à administração. O cadastro aceita funcionários opcionais em `staff`; `POST /api/institutions/:id/staff` acrescenta funcionários à escola existente. `POST /api/institutions/:id/select` troca o contexto de trabalho e rotaciona cookie e CSRF. `DELETE /api/institutions/:inep` exige confirmação do INEP e sessão administrativa. `GET /api/public/institutions` expõe somente id, nome e INEP. `POST /api/guest/login` exige `institutionId`; `GET /api/guest/overview` usa exclusivamente a instituição da sessão.
 
 Arquivos de `backend`, `.env`, bancos e lista de administradores não são servidos por HTTP. O caminho da entrada continua `/index.html` e o painel `/admin/dashboard.html`.
+
+Detalhes da atualização de credenciais e das telas: [Acessos e painéis escolares](../docs/ACESSOS-E-PAINEIS-ESCOLARES.md).
+
+A consulta docente geral de Início e Relatórios usa `GET /api/teacher/school-overview`: Base Comum e eletivas da escola vinculada à sessão. A projeção exclui contas, credenciais, telefones e documentos. O snapshot bruto e as operações de escrita mantêm suas restrições; a edição docente continua limitada às atribuições de ano e semestre. Veja [Listas, acesso e painel geral](../docs/LISTAS-ACESSO-E-PAINEL-GERAL.md).
+
+
+A consulta pública completa usa `GET /api/guest/school-overview` e `GET /api/guest/reports`. Somente a sessão de Visitante pode chamar essas rotas, sempre no escopo da instituição escolhida no login. Elas devolvem metadados de turmas e indicadores agregados, sem listas de alunos, IDs pessoais ou registros individuais. Datas e turmas são validadas no servidor; relatórios individuais são recusados. O endpoint anterior `/api/guest/overview` continua compatível. Atualize todos os arquivos e reinicie o Node; estas rotas não exigem alteração no esquema ou nova migração. Veja [Visitante e turma de sala](../docs/VISITANTE-E-TURMA-DE-SALA.md).
+
+
+### Interrupções de conexão PostgreSQL
+
+Os clientes em uso e o pool possuem tratamento de erro. Uma conexão rompida é descartada, e uma aquisição posterior abre outra no mesmo banco. Durante a indisponibilidade, a API retorna 503 sem encerrar o HTTP ou usar SQLite como substituto. As transações e gravações não são reenviadas automaticamente; se uma confirmação falhar, confira os registros antes de repetir a alteração. O keep-alive está habilitado e a verificação TLS continua obrigatória. Atualize e reinicie o Node para aplicar; não há alteração de schema ou nova migração. Veja [Correção da conexão PostgreSQL](../docs/CORRECAO-CONEXAO-POSTGRES.md).

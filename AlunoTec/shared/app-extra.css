@@ -184,3 +184,47 @@ button:disabled {
 .profile-dropdown .at-backup-menu-link { display:flex;align-items:center;gap:10px;padding:12px 14px;color:#34513e;font-size:12px;text-decoration:none;border-radius:9px; }
 .profile-dropdown .at-backup-menu-link:hover { background:#f0f7ec; }
 .profile-dropdown .at-backup-menu-link svg { width:19px;height:19px;flex:0 0 19px; }
+/* As confirmações fazem parte do visual da aplicação, sem alertas do navegador. */
+.at-confirm-dialog {
+  width: min(470px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #dce7dc;
+  border-radius: 22px;
+  background: #fff;
+  color: #294535;
+  font: 14px/1.65 Inter, Arial, sans-serif;
+  box-shadow: 0 24px 80px #153d2538;
+}
+.at-confirm-dialog::backdrop {
+  background: #123b226b;
+  backdrop-filter: blur(4px);
+}
+.at-confirm-dialog header {
+  padding: 20px 24px;
+  background: linear-gradient(110deg, #216936, #00814e);
+  color: #fff;
+}
+.at-confirm-dialog h2 { margin: 0; font-size: 21px; }
+.at-confirm-body { padding: 20px 24px; }
+.at-confirm-body p { margin: 0; }
+.at-confirm-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 24px 22px;
+}
+.at-confirm-dialog button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #edf3ef;
+  color: #31533e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.at-confirm-dialog [data-confirm] { background: #08794c; color: #fff; }

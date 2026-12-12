@@ -26,37 +26,39 @@
          ESTILOS DA PÁGINA
          style.css controla layout, formulários, tabelas e janelas de Turmas.
     ===================================================== -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261210-revisao" />
 
     <link rel="stylesheet" href="../shared/responsive-shell.css?v=20261202-retornos" />
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261206-reload">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
     <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes" />
-    <link rel="stylesheet" href="../shared/banner.css" />
-    <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+    <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao" />
+    <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+    <script src="../shared/banner.js?v=20261210-geral" defer></script>
     <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-    <script src="../shared/utils.js" defer></script>
+    <script src="../shared/utils.js?v=20261210-publico" defer></script>
     <script src="../shared/enrollment-store.js?v=20261204-integracao" defer></script>
     <script src="../shared/enrollment-service-config.js" defer></script>
     <script src="../shared/enrollment-service.js" defer></script>
     <script src="../shared/enrollment-picker.js" defer></script>
     <link rel="stylesheet" href="../shared/enrollment-picker.css">
     <script src="../shared/calendar.js?v=20261202-period" defer></script>
-  <script src="script.js?v=20261204-conexoes" defer></script>
-      <link rel="stylesheet" href="../shared/app-extra.css">
+  <script src="script.js?v=20261210-publico" defer></script>
+      <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
     <script src="../shared/institution-grades.js?v=20261209-instituicoes" defer></script>
     <link rel="stylesheet" href="../shared/institution-grades.css?v=20261209-instituicoes">
+  <link rel="stylesheet" href="../shared/school-controls.css?v=20261210-listas">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
 </head>
 
   <body data-app-page="classes">
@@ -273,7 +275,7 @@
 
             <div class="hero-image">
               <img
-                src="../assets/images/dashboard-sala.png"
+                src="../assets/images/login-sala.webp"
                 alt=""
                 class="hero-image-file"
               />
@@ -893,7 +895,6 @@
 
                       <th>WhatsApp do responsável</th>
 
-                      <th>Turma de origem</th>
 
                       <th class="student-actions-column">Ações</th>
                     </tr>
@@ -1695,6 +1696,6 @@
      Carrega o script que controla os formulários e a lista de registros.
 ===================================================== -->
   
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

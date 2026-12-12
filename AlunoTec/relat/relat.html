@@ -14,28 +14,30 @@
     <link rel="stylesheet" href="../shared/navigation-skeleton.css?v=20261203-sidebar">
     <script src="../shared/navigation-skeleton.js?v=20261204-perfis"></script>
   <link rel="stylesheet" href="../shared/profile.css?v=20261204-conexoes">
-  <link rel="stylesheet" href="../shared/banner.css">
-  <link rel="stylesheet" href="relat.css">
+  <link rel="stylesheet" href="../shared/banner.css?v=20261210-revisao">
+  <link rel="stylesheet" href="relat.css?v=20261210-escola">
   <link rel="stylesheet" href="../shared/class-groups.css">
-  <script src="../shared/permissions.js?v=20261209-perfis" defer></script>
+  <script src="../shared/permissions.js?v=20261210-publico" defer></script>
     <script src="../shared/backend-state.js?v=20261209-perfis" defer></script>
     <script src="../shared/access.js?v=20261209-perfis" defer></script>
     <script src="../shared/notifications-client.js?v=20261204-conexoes" defer></script>
     <script src="../shared/app-shell.js?v=20261204-conexoes" defer></script>
-  <script src="../shared/banner.js?v=20261204-perfis" defer></script>
+  <script src="../shared/banner.js?v=20261210-geral" defer></script>
   <script src="../shared/profile.js?v=20261204-conexoes" defer></script>
-  <script src="../shared/utils.js" defer></script>
+  <script src="../shared/utils.js?v=20261210-publico" defer></script>
   <script src="timbre.js" defer></script>
   <script src="../shared/calendar.js?v=20261202-period" defer></script>
   <script src="../shared/select.js?v=20261209-acessos" defer></script>
-  <script src="relat.js?v=20261204-perfis" defer></script>
-    <link rel="stylesheet" href="../shared/app-extra.css">
+  <script src="relat.js?v=20261210-publico" defer></script>
+    <link rel="stylesheet" href="../shared/app-extra.css?v=20261210-escola">
     <link rel="stylesheet" href="../shared/calendar.css?v=20261202-period">
     <link rel="stylesheet" href="../shared/metric-icons.css?v=20261203-refino">
     <link rel="stylesheet" href="../shared/accessibility.css?v=20261203">
     <script src="../shared/accessibility.js?v=20261203"></script>
     <link rel="stylesheet" href="../shared/backend-client.css?v=20261204-integracao">
-    <link rel="stylesheet" href="../shared/access-control.css?v=20261204-perfis">
+    <link rel="stylesheet" href="../shared/access-control.css?v=20261210-publico">
+  <link rel="stylesheet" href="../shared/school-controls.css?v=20261210-listas">
+  <script src="../shared/dialog.js?v=20261210-escola" defer></script>
 </head>
 <body data-app-page="reports">
   <main class="management-main reports-main">
@@ -132,8 +134,8 @@
         </section>
 
       <div id="rp-flow-nav" class="rp-flow-nav" hidden>
-        <button id="rp-back-catalog" class="rp-back-button" type="button" aria-controls="rp-catalog">
-          <span class="rp-back-icon rp-icon" data-rp-icon="chevron" aria-hidden="true"></span>
+        <button id="rp-back-catalog" class="rp-back-button at-back-button" type="button" aria-controls="rp-catalog">
+          <span class="at-back-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span>
           Todos os relatórios
         </button>
       </div>
@@ -270,6 +272,6 @@
     <section id="rp-print" class="rp-print" aria-label="Versão de impressão"></section>
   </main>
 
-    <script src="../shared/backend-client.js?v=20261204-conexoes" defer></script>
+    <script src="../shared/backend-client.js?v=20261210-escola" defer></script>
   </body>
 </html>

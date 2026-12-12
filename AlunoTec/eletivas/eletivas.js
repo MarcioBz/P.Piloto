@@ -63,17 +63,14 @@
     $("electiveStudentRows").innerHTML = roster.length ? roster.map((student, index) => {
       const options = {
         classId: opened.id,
-        year
+        year,
+        showMovementState: true,
+        classroomContext: true
       };
-      const links = window.AlunoTecStudents.info(student, options);
-      const hasBaseEnrollment = links.linked.some(record => record.type === "base");
-      const currentClass = hasBaseEnrollment ? links.current.name : "";
       return `<tr>
         <td>${index + 1}</td>
         <td><span class="elective-student-identity">
           ${window.AlunoTecStudents.label(student, options)}
-          <span class="elective-current-class${currentClass ? "" : " is-empty"}"
-            title="Turma atual da Base Comum">${currentClass ? `Turma atual: ${esc(currentClass)}` : "Turma não identificada"}</span>
         </span></td>
         <td>${esc(student.status || "Ativo")}</td>
       </tr>`;

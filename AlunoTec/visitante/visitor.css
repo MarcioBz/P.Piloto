@@ -1,148 +1,191 @@
-/* O visitante reaproveita as cores, tipografia e cartões das telas administrativas. */
-.visitor-app {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-
+/* A visita usa os mesmos contornos, banner e navegação, sem carregar dados privados. */
+.visitor-school {
+  max-width: 630px;
+  color: #2a4533;
+  font-size: 13px;
+  font-weight: 700;
 }
-.visitor-sidebar {
-  background: #fff;
-  padding: 28px 20px;
-  border-right: 1px solid #e1e9e3;
-
-}
-.visitor-brand {
-  display: flex;
+.visitor-profile {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #145e34;
-  font-size: 26px;
-  font-weight: 800;
-  text-decoration: none;
-  margin-bottom: 36px;
-
+  color: #294535;
+  font-size: 12px;
 }
-.visitor-brand img {
-  width: 40px;
-  height: 40px;
-
-}
-.visitor-sidebar nav a {
-  display: flex;
+.visitor-readonly {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px;
-  color: #234b32;
+  gap: 7px;
+  padding: 9px 12px;
   border-radius: 12px;
-  text-decoration: none;
-
+  background: #edf7ef;
+  color: #276640;
+  font-size: 11px;
+  font-weight: 650;
 }
-.visitor-sidebar nav a[aria-current="page"] {
-  background: #e9f5eb;
-  font-weight: 700;
-
+.visitor-readonly svg {
+  width: 16px;
+  height: 16px;
 }
-.visitor-sidebar svg {
+.visitor-logout {
+  padding: 10px 16px;
+  border: 1px solid #dce7dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #31503a;
+  font-size: 12px;
+  font-weight: 650;
+}
+.visitor-status {
+  margin: 0 0 17px;
+  color: #5c7161;
+  font-size: 12px;
+}
+/* Mesmo espaço útil dos painéis internos, com campos do cabeçalho responsivos. */
+.visitor-main {
+  width: auto;
+  max-width: none;
+  margin: 18px 32px 50px;
+}
+.visitor-year {
+  display: grid;
+  flex: 0 0 126px;
+  gap: 3px;
+  color: #718178;
+  font-size: 11px;
+}
+.visitor-year .at-select {
+  min-width: 110px;
+}
+.visitor-main [hidden] {
+  display: none !important;
+}
+/* Falhas de conexão e atualização mantêm a identidade e oferecem uma saída. */
+.visitor-year[hidden] {
+  display: none !important;
+}
+.visitor-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid #e4e9df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px #244c2f08;
+}
+.visitor-error-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff5df;
+  color: #93621d;
+}
+.visitor-error svg,
+.visitor-action svg {
   width: 22px;
   height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
-
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.visitor-sidebar p {
-  margin-top: 36px;
-  color: #526456;
-  font-size: 13px;
-
-}
-.visitor-topbar {
-  background: #fff;
-  padding: 18px 28px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  align-items: center;
-  border-bottom: 1px solid #e1e9e3;
-
-}
-.visitor-topbar span:first-child {
-  flex: 1;
-  font-weight: 700;
-
-}
-.visitor-topbar button {
-  padding: 9px 20px;
-  border: 1px solid #bdcfc1;
-  border-radius: 9px;
-  background: #fff;
-  cursor: pointer;
-
-}
-.visitor-content {
+.visitor-error-copy {
   min-width: 0;
-
 }
-.visitor-content main {
-  padding: 30px;
-
+.visitor-error h2 {
+  margin: 0 0 10px;
+  color: #173f2c;
+  font-size: 21px;
+  line-height: 1.35;
 }
-.visitor-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-  margin-bottom: 24px;
-
+.visitor-error p,
+.visitor-error li {
+  max-width: 760px;
+  color: #566b5e;
+  font-size: 14px;
+  line-height: 1.7;
 }
-.visitor-metrics article {
-  padding: 24px;
-  border: 1px solid #e1e9e3;
-  border-radius: 18px;
-  background: #fff;
-
+.visitor-error p {
+  margin: 0;
 }
-.visitor-metrics strong {
-  display: block;
-  font-size: 32px;
-  color: #076d3e;
-  margin-top: 10px;
-
+.visitor-error ol {
+  margin: 16px 0 0;
+  padding-left: 22px;
 }
-#visitorAttendance {
+.visitor-error li + li {
+  margin-top: 7px;
+}
+.visitor-error-actions {
   display: flex;
-  gap: 28px;
   flex-wrap: wrap;
-
+  gap: 12px;
+  margin-top: 22px;
 }
-#visitorAttendance dd {
-  margin: 6px 0;
-  font-size: 26px;
-  font-weight: 700;
-
+.visitor-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 17px;
+  border: 1px solid #dce7dd;
+  border-radius: 11px;
+  background: #fff;
+  color: #31503a;
+  font: 650 13px/1.4 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
 }
-@media (max-width: 720px) {
-  .visitor-app {
-  grid-template-columns: 1fr;
-
+.visitor-action-primary {
+  border-color: #087b50;
+  background: #087b50;
+  color: #fff;
 }
-.visitor-sidebar {
-  padding: 16px;
-
+.visitor-action:hover {
+  filter: brightness(.96);
 }
-.visitor-brand {
-  margin: 0 0 12px;
-
+.visitor-action:focus-visible {
+  outline: 3px solid #9fd4b5;
+  outline-offset: 3px;
 }
-.visitor-sidebar nav {
-  display: flex;
-
+.visitor-action:disabled {
+  opacity: .65;
+  cursor: wait;
 }
-.visitor-sidebar p {
-  margin: 12px 0 0;
-
+@media (max-width: 1120px) {
+  .visitor-readonly {
+    display: none;
+  }
+  .visitor-school {
+    max-width: 290px;
+    overflow-wrap: anywhere;
+  }
 }
-.visitor-content main {
-  padding: 20px 16px;
-
-}
+@media (max-width: 700px) {
+  .visitor-main {
+    margin: 16px 16px 40px;
+  }
+  .visitor-error {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .visitor-error-actions {
+    flex-direction: column;
+  }
+  .visitor-school {
+    display: none;
+  }
+  .visitor-profile strong {
+    display: none;
+  }
+  .visitor-profile {
+    gap: 5px;
+  }
+  .visitor-logout {
+    padding: 9px 12px;
+  }
 }

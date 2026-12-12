@@ -1,4 +1,4 @@
-/* Editor de equipe: várias contas independentes, senhas exibidas somente na confirmação. */
+/* Editor de equipe: várias contas independentes, senhas iniciais na confirmação e consulta protegida pelo administrador. */
 (() => {
   "use strict";
 
@@ -35,7 +35,7 @@
     }
     if (!coordinators.length) addCoordinator();
     $("institutionExistingStaffNote").hidden = !active.length;
-    $("institutionExistingStaffNote").textContent = "Remover um profissional desativa o acesso dele. Alterar somente nome ou anos da escola preserva a senha." + (secretaries.length > 1 ? " Há outras contas de secretaria; elas continuam disponíveis em Contas de acesso." : "");
+    $("institutionExistingStaffNote").textContent = "Remover um profissional desativa o acesso dele. Alterar nome, e-mail ou anos da escola preserva a senha." + (secretaries.length > 1 ? " Há outras contas de secretaria; elas continuam disponíveis em Contas de acesso." : "");
   }
   function drafts() {
     const people = [];
